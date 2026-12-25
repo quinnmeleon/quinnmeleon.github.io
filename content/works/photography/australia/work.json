@@ -1,0 +1,71 @@
+{
+  "id": "australia",
+  "title": {
+    "en": "Australia",
+    "zh": "澳大利亚"
+  },
+  "date": {
+    "en": "July to September 2026",
+    "zh": "2026 年 7–9 月"
+  },
+  "medium": {
+    "en": "Photographs",
+    "zh": "摄影"
+  },
+  "text": {
+    "en": "A selection of photographs across Australia, moving between forest, coastline, roads, artificial light and everyday landscapes.",
+    "zh": "一组在澳大利亚拍摄的精选照片，在森林、海岸、道路、人造灯光与日常景观之间移动。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-australia-1.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Ferns and fallen trunks in a dark forest",
+        "zh": "暗林中的蕨类与倒木"
+      }
+    },
+    {
+      "file": "02-australia-2.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A petrol station lit green at night",
+        "zh": "夜里亮着绿光的加油站"
+      }
+    },
+    {
+      "file": "03-australia-3.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Turquoise surf under a deep blue sky",
+        "zh": "深蓝天空下的碧色浪花"
+      }
+    },
+    {
+      "file": "04-australia-4.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Dark water and a wooded shore",
+        "zh": "深色水面与林岸"
+      }
+    },
+    {
+      "file": "05-australia-5.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A dirt track under power lines",
+        "zh": "电线下的土路"
+      }
+    },
+    {
+      "file": "06-australia-6.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Paperbark trees from below",
+        "zh": "仰视的白千层树"
+      }
+    }
+  ]
+}

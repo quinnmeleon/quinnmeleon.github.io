@@ -1,0 +1,28 @@
+{
+  "id": "trunks",
+  "title": {
+    "en": "Trunks",
+    "zh": "树干"
+  },
+  "text": {
+    "en": "Trunks arranges vertical forms around textures of bark, surfaces and attachment, presenting the tree trunk as a habitat shaped by what lives on and within it.",
+    "zh": "《树干》围绕树皮的纹理与附着关系组织纵向形态，将树干呈现为由栖居在其上与内部的生命共同塑造的栖息地。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "trunks.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Four vertical bands of bark, roots, insect-like leaves and yellow tendrils side by side",
+        "zh": "树皮、根系、虫形叶片与黄色藤须并列成四道纵向的带"
+      }
+    }
+  ]
+}

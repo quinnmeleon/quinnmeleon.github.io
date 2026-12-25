@@ -1,0 +1,23 @@
+{
+  "id": "sleep",
+  "title": {
+    "en": "Sleep",
+    "zh": "睡眠"
+  },
+  "date": {
+    "en": "5 December 2026",
+    "zh": "2026 年 12 月 5 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Faces and curls drift across a dark page",
+        "zh": "面孔与卷曲漂浮在暗色纸面"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "water-based-media",
+  "title": {
+    "en": "Water-based Media on Paper",
+    "zh": "纸上水性媒介"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Water-based media on paper",
+    "zh": "纸上水性媒介"
+  },
+  "text": {
+    "en": "A set of studies made with water-based media on paper, observing the spread and interaction of marks.",
+    "zh": "一组纸上水性媒介实验，观察笔迹的扩散与相互作用。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "02-swatches.jpg",
+      "kind": "study",
+      "alt": {
+        "en": "Sixteen square colour tests on a table",
+        "zh": "桌上十六块方形色彩试样"
+      }
+    },
+    {
+      "file": "01-surface.jpg",
+      "kind": "study",
+      "alt": {
+        "en": "Grey stain with torn dark edges on tissue",
+        "zh": "纸巾上边缘破碎的灰色水渍"
+      }
+    },
+    {
+      "file": "03-stack.jpg",
+      "kind": "study",
+      "alt": {
+        "en": "A stack of painted sample papers",
+        "zh": "一叠涂过的纸样"
+      }
+    },
+    {
+      "file": "04-tests-1.jpg",
+      "kind": "study",
+      "alt": {
+        "en": "Rows of grey and blue brush tests",
+        "zh": "成排的灰蓝笔触试验"
+      }
+    },
+    {
+      "file": "05-tests-2.jpg",
+      "kind": "study",
+      "alt": {
+        "en": "Rows of black and grey brush tests",
+        "zh": "成排的黑灰笔触试验"
+      }
+    }
+  ]
+}

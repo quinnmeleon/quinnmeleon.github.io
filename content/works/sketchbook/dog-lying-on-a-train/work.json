@@ -1,0 +1,23 @@
+{
+  "id": "dog-lying-on-a-train",
+  "title": {
+    "en": "Dog Lying on a Train",
+    "zh": "火车上躺着的狗"
+  },
+  "date": {
+    "en": "December 2026",
+    "zh": "2026 年 12 月"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A sleeping dog and a dog-like insect, pencil",
+        "zh": "睡着的狗与狗形的虫，铅笔"
+      }
+    }
+  ]
+}

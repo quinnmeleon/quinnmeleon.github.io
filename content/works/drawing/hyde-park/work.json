@@ -1,0 +1,31 @@
+{
+  "id": "hyde-park",
+  "title": {
+    "en": "Hyde Park: A Sketch of My State",
+    "zh": "海德公园：状态速写"
+  },
+  "date": {
+    "en": "September 2026",
+    "zh": "2026 年 9 月"
+  },
+  "medium": {
+    "en": "Pencil on paper",
+    "zh": "纸上铅笔"
+  },
+  "text": {
+    "en": "Made in Sydney’s Hyde Park on the first morning of a solo trip, the drawing brings plants into contact with imagined bodies and physical sensations.",
+    "zh": "画于悉尼海德公园，独自旅行的第一个清晨。植物、想象中的身体与身体感受在画面中交织。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "hyde-park.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A pencil park scene: a crying long-mouthed figure, a tree with a face and a grinning sun",
+        "zh": "铅笔公园场景：流泪的长嘴人物、长着面孔的树与咧嘴的太阳"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "untitled-2026-08-19",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": {
+    "en": "19 August 2026",
+    "zh": "2026 年 8 月 19 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A standing person, a laptop on a stool and a bulldog clip",
+        "zh": "站着的人、凳上的电脑与长尾夹"
+      }
+    }
+  ]
+}

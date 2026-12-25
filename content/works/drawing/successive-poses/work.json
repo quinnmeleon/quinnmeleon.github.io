@@ -1,0 +1,28 @@
+{
+  "id": "successive-poses",
+  "title": {
+    "en": "Successive Poses",
+    "zh": "连续姿态"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Willow charcoal and pastel on paper",
+    "zh": "纸上柳炭条与色粉"
+  },
+  "text": {
+    "en": "Successive poses share a single surface, allowing different positions of the body to overlap.",
+    "zh": "连续姿态共处于同一画面，身体在不同位置上的形态彼此重叠。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "successive-poses.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Several charcoal nudes share a blue and yellow room around a lamp",
+        "zh": "几个炭笔人体同处一间蓝黄色房间，围着一盏灯"
+      }
+    }
+  ]
+}

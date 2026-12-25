@@ -1,0 +1,27 @@
+{
+  // Settings of the service. Nothing in this file is secret; the moderation key is stored at Cloudflare
+  // with `npx wrangler secret put ADMIN_KEY` and never written down here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leave-a-trace",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node sync.mjs", "watch_dir": "../src/app" },
+  // the moderation page, at /admin
+  "assets": { "directory": "public" },
+  "vars": {
+    // The addresses of the website, separated by spaces. Only pages from here may send traces.
+    // Example: "https://quinnmeleon.github.io"
+    "ALLOWED_ORIGINS": "https://quinnmeleon.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "leave-a-trace",
+      // filled in by `npx wrangler d1 create leave-a-trace` (see README)
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

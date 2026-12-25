@@ -1,0 +1,100 @@
+{
+  "id": "embedded-presence",
+  "title": {
+    "en": "Embedded Presence",
+    "zh": "嵌入式在场"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Performance; still images",
+    "zh": "行为；静帧记录"
+  },
+  "text": {
+    "en": "Moving between tree surfaces, human figures and the wider landscape, the camera explores how an individual appears within an ecological and social space.",
+    "zh": "相机在树木表面、人物与更广阔的景观之间移动，观察个体如何出现在生态与社会空间之中。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-embedded-presence-1.jpg",
+      "kind": "still",
+      "caption": {
+        "en": "Rooting",
+        "zh": "扎根"
+      },
+      "alt": {
+        "en": "A tree trunk with a person walking behind",
+        "zh": "树干，后面有人走过"
+      }
+    },
+    {
+      "file": "02-embedded-presence-2.jpg",
+      "kind": "still",
+      "caption": {
+        "en": "Someone Here",
+        "zh": "有人在此"
+      },
+      "alt": {
+        "en": "A dark figure at a railing under a tree",
+        "zh": "树下栏杆边的暗色人影"
+      }
+    },
+    {
+      "file": "03-embedded-presence-3.jpg",
+      "kind": "still",
+      "caption": {
+        "en": "Embedded Body",
+        "zh": "嵌入的身体"
+      },
+      "alt": {
+        "en": "People half hidden at the foot of a large tree",
+        "zh": "大树脚下半隐的人"
+      }
+    },
+    {
+      "file": "04-embedded-presence-4.jpg",
+      "kind": "still",
+      "caption": {
+        "en": "Connected Landscape",
+        "zh": "相连的景观"
+      },
+      "alt": {
+        "en": "A branch crosses dark foliage",
+        "zh": "横过暗色树叶的枝干"
+      }
+    },
+    {
+      "file": "05-embedded-presence-5.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Bark meeting wooden boards",
+        "zh": "树皮与木板相接处"
+      }
+    },
+    {
+      "file": "06-embedded-presence-6.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A yellow chair against a dark trunk",
+        "zh": "深色树干前的黄椅子"
+      }
+    },
+    {
+      "file": "07-embedded-presence-7.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Yellow posts and empty chairs on a terrace",
+        "zh": "平台上的黄色立柱与空椅"
+      }
+    },
+    {
+      "file": "08-embedded-presence-8.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Pale branches seen from below",
+        "zh": "仰视的浅色枝干"
+      }
+    }
+  ]
+}

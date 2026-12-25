@@ -1,0 +1,20 @@
+{
+  "id": "untitled-platform-shoes",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A figure in platform shoes bends forward",
+        "zh": "穿厚底鞋的人向前弯身"
+      }
+    }
+  ]
+}

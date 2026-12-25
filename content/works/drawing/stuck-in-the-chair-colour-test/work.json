@@ -1,0 +1,31 @@
+{
+  "id": "stuck-in-the-chair-colour-test",
+  "title": {
+    "en": "Stuck in the Chair, Colour Test",
+    "zh": "困在椅子里：色彩试验"
+  },
+  "date": {
+    "en": "September 2026",
+    "zh": "2026 年 9 月"
+  },
+  "medium": {
+    "en": "Watercolour pens and watercolour on paper",
+    "zh": "纸上水彩笔与水彩"
+  },
+  "text": {
+    "en": "A colour variation of Stuck in the Chair, testing how colour changes the reading of a pose.",
+    "zh": "《困在椅子里》的色彩版本，尝试色彩如何改变对同一姿态的理解。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-colour-test.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The seated figure rebuilt in bright yellow, green and purple marks",
+        "zh": "坐着的人物以亮黄、绿、紫的笔触重画"
+      }
+    }
+  ]
+}

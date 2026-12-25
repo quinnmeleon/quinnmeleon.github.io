@@ -1,0 +1,31 @@
+{
+  "id": "binge-eating",
+  "title": {
+    "en": "Binge Eating",
+    "zh": "暴食"
+  },
+  "date": {
+    "en": "2 October 2026",
+    "zh": "2026 年 10 月 2 日"
+  },
+  "medium": {
+    "en": "Watercolour pens and watercolour on paper",
+    "zh": "纸上水彩笔与水彩"
+  },
+  "text": {
+    "en": "Could you just stop eating?",
+    "zh": "你能不能别吃了？"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "binge-eating.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Two swollen heads with open mouths press together in green and red",
+        "zh": "两颗张着嘴的肿胀头颅挤在一起，绿与红交叠"
+      }
+    }
+  ]
+}

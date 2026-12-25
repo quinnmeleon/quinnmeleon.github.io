@@ -1,0 +1,52 @@
+{
+  "id": "refraction-studies",
+  "title": {
+    "en": "Refraction Studies",
+    "zh": "折射习作"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Photograph through a compressed plastic bottle",
+    "zh": "透过受压变形的塑料瓶拍摄的摄影作品"
+  },
+  "text": {
+    "en": "Photographs made through a compressed plastic bottle; distortion and reflected light alter familiar forms.",
+    "zh": "透过受压变形的塑料瓶拍摄，折射、变形和反光改变了原有形态。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-refraction-1.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Blurred green light in dark blue",
+        "zh": "深蓝中的模糊绿光"
+      }
+    },
+    {
+      "file": "02-refraction-2.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Folded teal, black and orange reflections",
+        "zh": "青、黑、橙的褶皱反光"
+      }
+    },
+    {
+      "file": "03-refraction-3.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Green and red folds like liquid metal",
+        "zh": "绿与红的褶皱，如液态金属"
+      }
+    },
+    {
+      "file": "04-refraction-4.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Violet, orange and blue distorted bands",
+        "zh": "紫、橙、蓝的扭曲色带"
+      }
+    }
+  ]
+}

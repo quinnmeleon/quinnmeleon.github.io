@@ -1,0 +1,28 @@
+{
+  "id": "canal",
+  "title": {
+    "en": "Canal",
+    "zh": "河道"
+  },
+  "text": {
+    "en": "Human, animal and plant forms meet through the curves of a reaching body, branching roots, tentacles, a spine and insects.",
+    "zh": "伸展的身体、分岔的根系、触手、脊柱与昆虫，因相似的曲线和姿态而相遇。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "canal.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A reaching body, tentacles and insects woven into red, blue and white waves above a dark strip of water",
+        "zh": "伸展的身体、触手与昆虫织进红、蓝、白的波纹，下方是一道深色水面"
+      }
+    }
+  ]
+}

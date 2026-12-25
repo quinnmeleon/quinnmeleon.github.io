@@ -1,0 +1,20 @@
+{
+  "id": "three-happy-girls",
+  "title": {
+    "en": "Three Happy Girls",
+    "zh": "三个快乐的女孩"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "White hair-like forms run through purple and green washes",
+        "zh": "白色发丝般的形穿过紫绿水色"
+      }
+    }
+  ]
+}

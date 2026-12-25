@@ -1,0 +1,28 @@
+{
+  "id": "interdependence",
+  "title": {
+    "en": "Interdependence",
+    "zh": "相互依存"
+  },
+  "text": {
+    "en": "Seen from below, reaching hands, a mantis and surrounding organic forms intertwine in a network of extension and contact.",
+    "zh": "画面采用仰视视角，伸展的手、螳螂与周围的有机形态相互交织，构成伸展与接触的网络。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "interdependence.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Two root-like hands rise and almost touch in a dark thicket",
+        "zh": "两只根须般的手在暗色丛林中向上伸展，几乎相触"
+      }
+    }
+  ]
+}

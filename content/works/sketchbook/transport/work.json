@@ -1,0 +1,23 @@
+{
+  "id": "transport",
+  "title": {
+    "en": "Transport",
+    "zh": "交通"
+  },
+  "date": {
+    "en": "16 December 2026",
+    "zh": "2026 年 12 月 16 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Figures cling to a train with a face",
+        "zh": "人们攀在长着脸的列车上"
+      }
+    }
+  ]
+}

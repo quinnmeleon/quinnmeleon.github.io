@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Leave a trace</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <form id="door">
+      <label for="key" data-w="key"></label>
+      <input id="key" type="password" autocomplete="current-password" required />
+      <button data-w="enter"></button>
+      <p id="wrong" role="alert"></p>
+    </form>
+    <main hidden>
+      <header>
+        <nav id="tabs"></nav>
+        <p id="sum"></p>
+        <div class="set">
+          <label><input type="checkbox" id="review" /> <span data-w="review"></span></label>
+          <label><input type="checkbox" id="open" /> <span data-w="open"></span></label>
+          <button id="save" data-w="save"></button>
+          <button id="back" data-w="back"></button><input id="file" type="file" accept="application/json,.json" hidden />
+          <button id="out" data-w="out"></button>
+        </div>
+      </header>
+      <p id="say" role="status"></p>
+      <div id="all"><button id="allYes" data-w="allYes"></button></div>
+      <ul id="list"></ul>
+      <button id="more" data-w="more"></button>
+    </main>
+    <button id="lang"></button>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

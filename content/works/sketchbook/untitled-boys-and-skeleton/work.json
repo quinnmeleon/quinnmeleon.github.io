@@ -1,0 +1,20 @@
+{
+  "id": "untitled-boys-and-skeleton",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Four small figures around a faint skeleton",
+        "zh": "淡淡的骨架旁的四个小人"
+      }
+    }
+  ]
+}

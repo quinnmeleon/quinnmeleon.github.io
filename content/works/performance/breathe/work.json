@@ -1,0 +1,114 @@
+{
+  "id": "breathe",
+  "title": {
+    "en": "Breathe",
+    "zh": "呼吸"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Installation performance; video",
+    "zh": "装置行为；影像"
+  },
+  "duration": {
+    "en": "Four videos with sound, 0:21, 0:31, 0:21 and 0:35",
+    "zh": "四段影像，有声，21 秒、31 秒、21 秒、35 秒"
+  },
+  "text": {
+    "en": "Made with the installation Interlocking Tension. While adjusting the light in the studio, we noticed that changes in brightness made a breathing rhythm. With the slight turning of the suspended object, the installation no longer felt still, as if the structure were briefly coming alive.",
+    "zh": "与装置《交错的张力》一同完成。在灯光棚调整光线时，我们注意到明暗的变化形成了呼吸般的节奏。加上悬挂物轻微的转动，装置不再静止，仿佛结构本身短暂地活了过来。"
+  },
+  "credits": {
+    "en": "Installation and performance: Quinn. Filmed together with a studio partner.",
+    "zh": "装置与行为：Quinn。与同伴在灯光棚共同拍摄。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-breathe.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Taped combs and clips hang between two ladders in violet light",
+        "zh": "缠着胶带的梳子与夹子悬在梯子之间，紫光"
+      }
+    },
+    {
+      "file": "02-breathing-light.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "The same hanging bundle at the brightest moment of the light",
+        "zh": "光线最亮时，同一束悬挂物"
+      }
+    },
+    {
+      "file": "03-taping.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Hands wrap a clip and a comb with masking tape",
+        "zh": "双手用胶带缠绕夹子与梳子"
+      }
+    },
+    {
+      "file": "04-turning.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "The taped bundle turns on its strip of tape",
+        "zh": "缠好的一束在胶带上转动"
+      }
+    },
+    {
+      "file": "05-still.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A roll of tape passes around the bundle",
+        "zh": "胶带卷绕过那一束物件"
+      }
+    },
+    {
+      "file": "06-still.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Clips and combs spread from the taped bundle like limbs",
+        "zh": "夹子与梳子从缠束中伸出，像肢体"
+      }
+    }
+  ],
+  "films": [
+    {
+      "still": "01-breathe.jpg",
+      "url": "https://drive.google.com/file/d/1OJiaB_JmWpiZAQfQdNuKEllQbgyrtIGI/view",
+      "length": "0:21",
+      "title": {
+        "en": "Breathe",
+        "zh": "呼吸"
+      }
+    },
+    {
+      "still": "02-breathing-light.jpg",
+      "url": "https://drive.google.com/file/d/1dl04MbEYoVTNHtQ0sqLi5wVRCKgpVeXK/view",
+      "length": "0:31",
+      "title": {
+        "en": "Breathing light, full take",
+        "zh": "灯光的呼吸，完整一镜"
+      }
+    },
+    {
+      "still": "03-taping.jpg",
+      "url": "https://drive.google.com/file/d/1Zn1hxMbEoqUHv8W12EZu2pHkoMLI39sn/view",
+      "length": "0:21",
+      "title": {
+        "en": "Taping",
+        "zh": "缠胶带"
+      }
+    },
+    {
+      "still": "04-turning.jpg",
+      "url": "https://drive.google.com/file/d/1PCygRICAblro6F_-0JqhL-2FHpQLHYXZ/view",
+      "length": "0:35",
+      "title": {
+        "en": "Turning and taping",
+        "zh": "旋转和胶带"
+      }
+    }
+  ]
+}

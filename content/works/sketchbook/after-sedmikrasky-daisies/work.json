@@ -1,0 +1,23 @@
+{
+  "id": "after-sedmikrasky-daisies",
+  "title": {
+    "en": "After Sedmikrásky (Daisies)",
+    "zh": "源自《雏菊》"
+  },
+  "date": {
+    "en": "1 September 2026",
+    "zh": "2026 年 9 月 1 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Two staring faces in black, red and green marker",
+        "zh": "两张凝视的脸，黑、红、绿"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "extended-portrait",
+  "title": {
+    "en": "Extended Portrait",
+    "zh": "延展肖像"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Pencil and watercolour on two joined A1 sheets",
+    "zh": "铅笔、水彩，两张 A1 纸拼接"
+  },
+  "text": {
+    "en": "A portrait extended across two joined A1 sheets, recorded in different stages.",
+    "zh": "跨越两张拼接 A1 画纸的肖像，保留了不同阶段的记录。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-upper-body.jpg",
+      "kind": "detail",
+      "caption": {
+        "en": "Upper body",
+        "zh": "上半身"
+      },
+      "alt": {
+        "en": "Upper body of an older sitter with lowered eyes, pencil with green and red lines",
+        "zh": "垂目的年长模特上半身，铅笔与绿、红色线条"
+      }
+    },
+    {
+      "file": "02-full-figure.jpg",
+      "kind": "work",
+      "caption": {
+        "en": "Full figure",
+        "zh": "全身"
+      },
+      "alt": {
+        "en": "The seated figure across two joined sheets",
+        "zh": "坐姿全身，跨越两张拼接的画纸"
+      }
+    }
+  ]
+}

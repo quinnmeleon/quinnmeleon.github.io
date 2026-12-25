@@ -1,0 +1,28 @@
+{
+  "id": "all-myself",
+  "title": {
+    "en": "All Myself",
+    "zh": "全是我"
+  },
+  "text": {
+    "en": "A face is recomposed through fragments, contrasts and an altered palette.",
+    "zh": "面孔在碎片、反差与改变后的色彩中被重新组合。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "all-myself.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A shouting face, half blue negative and half brown and yellow fragments",
+        "zh": "一张喊叫的脸，一半是蓝色负片，一半是棕黄色碎片"
+      }
+    }
+  ]
+}

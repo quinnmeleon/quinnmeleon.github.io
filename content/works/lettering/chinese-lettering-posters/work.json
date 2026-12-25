@@ -1,0 +1,91 @@
+{
+  "id": "chinese-lettering-posters",
+  "title": {
+    "en": "Chinese Lettering Posters",
+    "zh": "汉字字体海报"
+  },
+  "date": {
+    "en": "October 2025",
+    "zh": "2025 年 10 月"
+  },
+  "medium": {
+    "en": "Lettering and poster design",
+    "zh": "字体与海报设计"
+  },
+  "text": {
+    "en": "Inspired by one of my favourite lines by Shi Tiesheng: “Wild rock music echoes through the mountains; hoarse singing voices fill the spring breeze.”",
+    "zh": "源于我非常喜欢的史铁生的一句话：“群山中响起疯狂的摇滚，春风中遍布沙哑的歌喉。”"
+  },
+  "credits": {
+    "en": "Text: Shi Tiesheng. Lettering and poster design: Quinn.",
+    "zh": "文字：史铁生；字体与海报设计：Quinn。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-lettering-1.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "White angular characters on black",
+        "zh": "黑底白色尖角汉字"
+      }
+    },
+    {
+      "file": "02-lettering-2.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Three large white characters on black",
+        "zh": "黑底三个白色大字"
+      }
+    },
+    {
+      "file": "03-lettering-3.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Red characters repeated on dark green",
+        "zh": "深绿底重复的红字"
+      }
+    },
+    {
+      "file": "04-lettering-4.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Pink characters inside a scratched frame",
+        "zh": "刻痕边框中的粉色字"
+      }
+    },
+    {
+      "file": "05-lettering-5.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Large red characters across dark green",
+        "zh": "横跨深绿底的红色大字"
+      }
+    },
+    {
+      "file": "06-lettering-6.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "White characters on black, second arrangement",
+        "zh": "黑底白字，另一种排布"
+      }
+    },
+    {
+      "file": "07-lettering-7.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Rows of small red characters and one large one",
+        "zh": "成排小红字与一个大字"
+      }
+    },
+    {
+      "file": "08-lettering-8.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Red characters in five columns on dark green",
+        "zh": "深绿底上五列红字"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# made by the tools, never needed in the repository
+node_modules/
+dist/
+preview/
+.local/
+.cache/
+*.new/
+
+# works that are not on the site: they stay on Quinn's computer
+local-only/
+
+# earlier versions of changed files, kept by the editor on this computer only
+.history/
+
+# keys and private settings
+.env*
+.dev.vars*
+!.dev.vars.example
+
+# system files
+Thumbs.db
+desktop.ini
+.DS_Store

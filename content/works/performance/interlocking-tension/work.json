@@ -1,0 +1,80 @@
+{
+  "id": "interlocking-tension",
+  "title": {
+    "en": "Interlocking Tension",
+    "zh": "交错的张力"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Installation; photographic documentation",
+    "zh": "装置；摄影记录"
+  },
+  "text": {
+    "en": "Ordinary clips, combs and tape are reconfigured within an industrial structure. Removed from their everyday use, the objects form a network of grip, overlap, suspension and strain. Photographs document the installation and encounter.",
+    "zh": "日常的夹子、梳子与胶带被重新配置于工业结构之中。脱离原本用途后，它们形成夹持、重叠、悬置与张力的网络。摄影图像记录装置与观看过程。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-documentation-1.jpg",
+      "kind": "documentation",
+      "caption": {
+        "en": "Displaced Routine",
+        "zh": "错位的日常"
+      },
+      "alt": {
+        "en": "Clips and combs hang between two ladders in blue light",
+        "zh": "夹子与梳子悬在两架梯子之间，蓝光"
+      }
+    },
+    {
+      "file": "02-documentation-2.jpg",
+      "kind": "documentation",
+      "caption": {
+        "en": "Interlocked Core",
+        "zh": "交锁核心"
+      },
+      "alt": {
+        "en": "The bundle of combs and clips close up under blue light",
+        "zh": "蓝光下梳子与夹子扎成一束的近景"
+      }
+    },
+    {
+      "file": "03-documentation-3.jpg",
+      "kind": "documentation",
+      "caption": {
+        "en": "Suspended Grip",
+        "zh": "悬置的抓握"
+      },
+      "alt": {
+        "en": "Pink and green combs bound together under violet light",
+        "zh": "紫光下绑在一起的粉、绿色梳子"
+      }
+    },
+    {
+      "file": "04-documentation-4.jpg",
+      "kind": "documentation",
+      "caption": {
+        "en": "Vertical Pressure",
+        "zh": "纵向压力"
+      },
+      "alt": {
+        "en": "The hanging bundle inside the ladder frame, seen from below",
+        "zh": "自下仰视梯架中悬挂的一束"
+      }
+    },
+    {
+      "file": "05-documentation-5.jpg",
+      "kind": "documentation",
+      "caption": {
+        "en": "Witness",
+        "zh": "见证"
+      },
+      "alt": {
+        "en": "A visitor photographs the installation in the dark",
+        "zh": "观者在黑暗中拍摄装置"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "layers-of-protection",
+  "title": {
+    "en": "Layers of Protection",
+    "zh": "层叠守护"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital poster",
+    "zh": "数字海报"
+  },
+  "text": {
+    "en": "A poster drawing on traditional motifs of the Li people of Hainan, arranged through layering and repetition.",
+    "zh": "以海南黎族传统纹样为视觉来源，通过层叠与重复构成海报。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "layers-of-protection.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Dark brown poster of gold, red and teal woven patterns arranged like a doorway",
+        "zh": "深棕底，金、红、青色织纹排成门的形状"
+      }
+    }
+  ]
+}

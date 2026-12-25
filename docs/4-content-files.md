@@ -1,0 +1,78 @@
+# 文件怎么写
+
+给想直接改文件的人、其他开发者和其他 AI。平时用编辑页就够了，它写的就是这些文件。
+For developers and other AI tools. The editor writes these same files.
+
+## 一件作品 A work
+
+`content/works/<category>/<id>/work.json`，图片放在同一个文件夹。`id` 等于文件夹名，也是网址 `/works/<id>/`，定了就不改。
+
+```json
+{
+  "id": "example-work",
+  "title": { "en": "Example Work", "zh": "示例作品" },
+  "date": "2026",
+  "medium": { "en": "Pencil on paper", "zh": "纸本铅笔" },
+  "size": "29.7 × 21 cm",
+  "text": { "en": "…", "zh": "……" },
+  "credits": { "en": "…", "zh": "……" },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-example.jpg",
+      "kind": "work",
+      "caption": { "en": "Dark version", "zh": "深色版本" },
+      "alt": { "en": "What the picture shows", "zh": "画面里有什么" }
+    }
+  ],
+  "films": [
+    {
+      "url": "https://…",
+      "still": "01-example.jpg",
+      "length": "1:16",
+      "title": { "en": "…", "zh": "……" }
+    }
+  ]
+}
+```
+
+- 文字写成 `{ "en", "zh" }`；两种语言一样就写一个字符串。没有的字段直接不写。
+- `images[0]` 是封面。`"full": true` 让一张图占满整行。
+- `kind`：
+  - 算作品 counted: `work` `photograph` `drawing` `poster` `illustration` `study`
+  - 不另外计数 not counted: `panel` 分图、`version` 版本、`detail` 局部、`view` 实物图、`still` 静帧、`documentation` 现场记录、`process` 过程
+- `films`：用 `url`，或者把 95 MB 以内的 mp4 放进文件夹用 `file`，可以加 `captions`（.vtt）。`still` 是 `images` 里的一张。两部以上时每部写 `title`。
+- 同名的“无题”靠 `id` 区分，例如 `untitled-2026-08-25`。
+
+## 其他文件 The other files
+
+| 文件 File      | 内容 What is in it                                                                                                                                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `archive.json` | 类别 → 系列 → 作品 id，顺序就是网站的顺序。系列可以有 `title` `parent` `date` `medium` `text` `credits`。`"hidden": true` 隐藏整个类别。没写进来的作品会排在它那个类别的最后。`held` 是只在本机 `local-only/` 里的作品，编辑页自己维护。 |
+| `home.json`    | `drum`：滚筒里的图（`content/drum/`）、点开的作品、里外的大小；`emblems`：类别页左边的图；`chameleon`：变色龙会经过的作品。                                                                                                              |
+| `site.json`    | 名字、`url`（空着时由 GitHub 自动填）、`indexable`（是否让搜索引擎收录）、联系方式、About。                                                                                                                                              |
+| `words.json`   | 界面上的每一个字。                                                                                                                                                                                                                       |
+| `tags.json`    | `{ "tags": [{ "id": "body", "title": { "en": "Body", "zh": "身体" } }] }`                                                                                                                                                                |
+| `music.json`   | `links`：官方平台的链接。`tracks`：已经拿到授权的音频，放在 `content/music/`，写 `{ "file", "title", "artist" }`。永远不会自动播放。                                                                                                     |
+| `trace.json`   | 最后一页的共享速写：`enabled`，以及后台地址 `endpoint`。空着时只存在访客自己的浏览器里。                                                                                                                                                 |
+
+## 网站怎么建出来 How the site is made
+
+`tools/build.mjs` 读 `content/`（`content.mjs`），把图片做成 480 / 1080 / 2200 三种宽度的 WebP（`images.mjs`），用模板写出每一页的完整 HTML（`pages.mjs`）。英文在根目录，中文在 `/zh/`。没有框架，浏览器直接运行 `src/app/` 里的模块。
+
+- 每一页关掉 JavaScript 也能读、能点。互动是后来加上去的：`main.js` 接管链接和换页，`drum.js` 首页，`rope.js` 类别页的线，`book.js` `trace.js` 速写本，`about.js` About 的下探，`pet.js` 光标，`crack.js` 导航字裂开，`skin.js` 蓝绿紫的配色，`zoom.js` 放大，`arrive.js` 第一次进站的动画（树长出来、人钻出来、吐出眼睛）。`people.js` 是首页的小人，`visit.js` 是其他页偶尔探出来的小人：想让它们来得多一点或少一点，改 `visit.js` 开头的 `FIRST` 和 `NEXT`（秒数），首页的在 `people.js` 里 `due =` 那一行。
+- About 里线条的扭动由 `tools/squirm.mjs` 在生成网站时从画本身算出来，换了 Clues to Myself 的图会自动重算。扭动的幅度是 `about.js` 里 `alive` 那一行的 `0.0062`。
+- 所有地址都是相对的，所以放在 `/`、`/quinnmeleon/` 或别的域名都能用。
+- 系统设置了“减少动态效果”时，互动变成静止或直接完成。
+- `npm run build -- --preview` 做一个单页版本，给只有一个网址的地方用。
+
+## 规矩 House rules
+
+1. 不编造。作品信息、展览、奖项、经历、意图只能来自 Quinn；没有就不写。Never invent facts about the work or the artist.
+2. “待确认”之类的备注不写进 `content/`，它会公开。No internal notes in `content/`.
+3. 中英文都写，互不混排。Always both languages, never mixed on one page.
+4. 原件不进这个仓库；私人照片、日记、密钥、电脑路径也不进。`local-only/` 不要加进 Git。No originals, private material, keys or local paths.
+5. 不给作品加开源许可。No open-source licence.
+6. 不要未经 Quinn 同意就推送、上线、改域名或开付费服务。Never push, publish, change domains or turn on paid services without Quinn’s consent.
+7. 改完运行 `npm run check`，要全部通过。`npm run check` has to pass.

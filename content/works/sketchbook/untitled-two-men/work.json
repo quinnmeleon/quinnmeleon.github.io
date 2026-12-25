@@ -1,0 +1,20 @@
+{
+  "id": "untitled-two-men",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Two men in caps, one with a camera",
+        "zh": "两个戴帽男子，一人举着相机"
+      }
+    }
+  ]
+}

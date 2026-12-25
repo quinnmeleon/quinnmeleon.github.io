@@ -1,0 +1,27 @@
+{
+  "id": "laundromat-sketch",
+  "title": {
+    "en": "Laundromat Sketch",
+    "zh": "自助洗衣店速写"
+  },
+  "date": {
+    "en": "25 October 2026",
+    "zh": "2026 年 10 月 25 日"
+  },
+  "text": {
+    "en": "Made after an experience at a laundromat, the circular forms and crowded marks record a sensation rather than describe the place literally.",
+    "zh": "画于一次自助洗衣店经历之后；圆形结构与密集笔迹记录的是当时的感受，而非场所的写实描述。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A washing machine drum full of teeth and mouths, pencil",
+        "zh": "满是牙齿与嘴的洗衣机滚筒，铅笔"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "dont-be-afraid",
+  "title": {
+    "en": "Don’t Be Afraid",
+    "zh": "不要害怕"
+  },
+  "date": "2026",
+  "duration": {
+    "en": "Found-footage montage, HD, 1:16",
+    "zh": "拾得影像蒙太奇，高清，1 分 16 秒"
+  },
+  "text": {
+    "en": "A one-minute montage recuts an educational film about fear. Interrupting its dialogue with fragments of desire, instinct, medicine and violence shifts a reassuring lesson towards unease.",
+    "zh": "一分钟的拾得影像蒙太奇重剪了一部关于恐惧的教育影片。欲望、本能、医学与暴力的碎片打断原有对白，使安抚性的教导转向不安。"
+  },
+  "credits": {
+    "en": "Montage: Quinn. Found footage sourced from the Internet Archive, including Don’t Be Afraid (Encyclopaedia Britannica Films, 1952), from the Prelinger Archives.",
+    "zh": "蒙太奇：Quinn。影像素材来自 Internet Archive，包括 Prelinger Archives 收藏的《Don’t Be Afraid》（Encyclopaedia Britannica Films，1952）。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-still-1.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A dancing figure seen from behind, black and white",
+        "zh": "舞动的背影，黑白"
+      }
+    },
+    {
+      "file": "02-still-2.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A woman in an apron stands at a child’s bedside",
+        "zh": "系围裙的女人站在孩子床边"
+      }
+    },
+    {
+      "file": "03-still-3.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Diagram of a brain inside a head",
+        "zh": "头部内大脑的示意图"
+      }
+    },
+    {
+      "file": "04-still-4.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Cells under a microscope in black and white",
+        "zh": "显微镜下的细胞，黑白"
+      }
+    }
+  ],
+  "films": [
+    {
+      "still": "01-still-1.jpg",
+      "url": "https://drive.google.com/file/d/1KemgaF59Ct9Mm8iRuwxsRROX4PPlIPik/view",
+      "length": "1:16"
+    }
+  ]
+}

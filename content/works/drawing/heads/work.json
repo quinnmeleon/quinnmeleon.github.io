@@ -1,0 +1,60 @@
+{
+  "id": "heads",
+  "title": {
+    "en": "Heads",
+    "zh": "头部习作"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Willow charcoal, charcoal pencil, graphite pencil and pastel on paper",
+    "zh": "纸上柳炭条、炭笔、铅笔与色粉"
+  },
+  "text": {
+    "en": "A group of head studies using changes in line, tone and colour.",
+    "zh": "一组通过线条、明暗与色彩变化呈现的头部习作。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-heads-1.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Five heads in charcoal at different sizes",
+        "zh": "大小不一的五个炭笔头像"
+      }
+    },
+    {
+      "file": "02-heads-2.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A head built from looping black contour lines",
+        "zh": "由盘绕的黑色轮廓线构成的头像"
+      }
+    },
+    {
+      "file": "03-heads-3.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A head with lowered eyes in brown and black line",
+        "zh": "垂目的头像，棕黑色线条"
+      }
+    },
+    {
+      "file": "04-heads-4.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A head and shoulders in acid yellow",
+        "zh": "酸黄色的头与肩"
+      }
+    },
+    {
+      "file": "05-heads-5.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A seated half figure in blue and purple beside an orange block",
+        "zh": "蓝紫色的半身坐像，旁边是一片橙色"
+      }
+    }
+  ]
+}

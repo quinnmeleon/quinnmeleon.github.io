@@ -1,0 +1,143 @@
+{
+  "drum": [
+    {
+      "image": "liminal.webp",
+      "work": "liminal",
+      "inside": 1.02,
+      "outside": 1
+    },
+    {
+      "image": "let-us-kiss.webp",
+      "work": "let-us-kiss",
+      "inside": 1.02,
+      "outside": 1
+    },
+    {
+      "image": "turbo-chook.webp",
+      "work": "turbo-chook",
+      "inside": 0.82,
+      "outside": 0.92
+    },
+    {
+      "image": "interlocking-tension.webp",
+      "work": "interlocking-tension",
+      "inside": 0.86,
+      "outside": 0.94
+    },
+    {
+      "image": "ink-and-wash.webp",
+      "work": "ink-and-wash",
+      "inside": 0.9,
+      "outside": 1
+    },
+    {
+      "image": "james-chow-twelve-poses.webp",
+      "work": "james-chow-twelve-poses",
+      "inside": 0.84,
+      "outside": 0.92
+    },
+    {
+      "image": "on-the-operating-table.webp",
+      "work": "on-the-operating-table",
+      "inside": 0.92,
+      "outside": 1
+    },
+    {
+      "image": "untitled-2026-08-25.webp",
+      "work": "untitled-2026-08-25",
+      "inside": 0.86,
+      "outside": 0.96
+    },
+    {
+      "image": "mischief.webp",
+      "work": "mischief",
+      "inside": 1.0,
+      "outside": 1
+    },
+    {
+      "image": "sketch.webp",
+      "work": "sketch",
+      "inside": 0.7,
+      "outside": 0.92
+    },
+    {
+      "image": "chinese-lettering-posters.webp",
+      "work": "chinese-lettering-posters",
+      "inside": 0.6,
+      "outside": 0.7
+    },
+    {
+      "image": "untitled-2026-12-13.webp",
+      "work": "untitled-2026-12-13",
+      "inside": 0.96,
+      "outside": 1
+    },
+    {
+      "image": "all-myself.webp",
+      "work": "all-myself",
+      "inside": 0.84,
+      "outside": 0.92
+    },
+    {
+      "image": "visual-system.webp",
+      "work": "visual-system",
+      "inside": 0.66,
+      "outside": 0.8
+    },
+    {
+      "image": "ming-mei.webp",
+      "work": "ming-mei",
+      "inside": 0.66,
+      "outside": 0.78
+    },
+    {
+      "image": "sri-lanka.webp",
+      "work": "sri-lanka",
+      "inside": 0.8,
+      "outside": 0.86
+    },
+    {
+      "image": "water-based-media.webp",
+      "work": "water-based-media",
+      "inside": 0.72,
+      "outside": 0.86
+    },
+    {
+      "image": "hyde-park.webp",
+      "work": "hyde-park",
+      "inside": 0.86,
+      "outside": 0.86
+    },
+    {
+      "image": "untitled-platform-shoes.webp",
+      "work": "untitled-platform-shoes",
+      "inside": 0.9,
+      "outside": 1
+    },
+    {
+      "image": "the-chameleon.webp",
+      "work": "the-chameleon",
+      "inside": 0.8,
+      "outside": 0.9
+    },
+    {
+      "image": "malaysia.webp",
+      "work": "malaysia",
+      "inside": 0.6,
+      "outside": 0.84
+    }
+  ],
+  "emblems": {
+    "collage": "let-us-kiss.webp"
+  },
+  "chameleon": [
+    "society",
+    "the-architect",
+    "three-happy-girls",
+    "canal",
+    "joy",
+    "the-chameleon",
+    "trunks",
+    "hyde-park"
+  ]
+}

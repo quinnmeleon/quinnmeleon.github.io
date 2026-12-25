@@ -1,0 +1,76 @@
+{
+  "id": "scanning",
+  "title": {
+    "en": "Scanning: Space, Infrastructure and Observation",
+    "zh": "扫描：空间、基础设施与观察"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Performance; still images",
+    "zh": "行为；静帧记录"
+  },
+  "text": {
+    "en": "The camera tracks an arrangement of pipes, valves and connections from wider views to close detail. Infrastructure becomes a subject of sustained observation.",
+    "zh": "相机从较广的视角逐渐靠近管道、阀门和连接部位，将基础设施作为持续观察的对象。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-scanning-1.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Red hydrant valves and grey pipes in a yard",
+        "zh": "院子里的红色阀门与灰色管道"
+      }
+    },
+    {
+      "file": "02-scanning-2.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Pipes run along a wall to blue handwheels",
+        "zh": "管道沿墙通向蓝色手轮"
+      }
+    },
+    {
+      "file": "03-scanning-3.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A red valve with gauges and blue wheels",
+        "zh": "带仪表的红色阀门与蓝色手轮"
+      }
+    },
+    {
+      "file": "04-scanning-4.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Bolted pipe bends close up",
+        "zh": "螺栓连接的弯管特写"
+      }
+    },
+    {
+      "file": "05-scanning-5.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A padlocked valve box",
+        "zh": "上锁的阀箱"
+      }
+    },
+    {
+      "file": "06-scanning-6.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Grey pipes meet in the corner of a wall",
+        "zh": "灰色管道在墙角汇合"
+      }
+    },
+    {
+      "file": "07-scanning-7.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A worn handwheel marked open and shut",
+        "zh": "标着开与关的旧手轮"
+      }
+    }
+  ]
+}

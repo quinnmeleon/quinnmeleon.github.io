@@ -1,0 +1,28 @@
+{
+  "id": "too-many-voices",
+  "title": {
+    "en": "Too Many Voices",
+    "zh": "太多声音"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Watercolour pens and watercolour on paper",
+    "zh": "纸上水彩笔与水彩"
+  },
+  "text": {
+    "en": "Lines, eyes and fragments of language emerged without a predetermined composition.",
+    "zh": "线条、眼睛和零散文字在没有预定构图的情况下逐渐出现。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "too-many-voices.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Black brush lines, eyes and stray words over purple washes",
+        "zh": "紫色水渍上的黑色笔触、眼睛与零散的词"
+      }
+    }
+  ]
+}

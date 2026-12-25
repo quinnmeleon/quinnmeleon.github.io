@@ -1,0 +1,28 @@
+{
+  "id": "spray-study",
+  "title": {
+    "en": "Spray Study",
+    "zh": "喷绘习作"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Spray paint",
+    "zh": "喷漆"
+  },
+  "text": {
+    "en": "A material study using sprayed marks and their interaction with the surface.",
+    "zh": "通过喷洒产生的痕迹及其与表面的相互作用进行材料实验。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "spray-study.jpg",
+      "kind": "study",
+      "alt": {
+        "en": "Four sprayed panels with stencilled shapes",
+        "zh": "四格喷绘，带镂空形状"
+      }
+    }
+  ]
+}

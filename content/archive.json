@@ -1,0 +1,366 @@
+{
+  "categories": [
+    {
+      "id": "collage",
+      "title": {
+        "en": "Collage",
+        "zh": "拼贴"
+      },
+      "series": [
+        {
+          "id": "entangled-systems",
+          "title": {
+            "en": "Entangled Systems",
+            "zh": "缠结系统"
+          },
+          "date": "2026",
+          "medium": {
+            "en": "Digital photographic collage",
+            "zh": "数字摄影拼贴"
+          },
+          "text": {
+            "en": "Five collages developed in parallel through recurring roots, curved bodies and built structures. Across the series, attachment, circulation and reach connect biological and constructed forms; support and constraint coexist.",
+            "zh": "五件拼贴在并行创作中反复出现根系、弯曲的身体和人工结构。附着、流动与伸展使生物形态和建造结构彼此关联，支撑与限制同时存在。"
+          },
+          "credits": {
+            "en": "Collage by Quinn, incorporating the artist’s photographs, generated imagery and images sourced from publicly accessible websites.",
+            "zh": "拼贴创作：Quinn。素材包括本人摄影、生成图像，以及来自公开网站的图像。"
+          },
+          "works": [
+            "trunks",
+            "canal",
+            "interdependence",
+            "the-architect",
+            "society"
+          ]
+        },
+        {
+          "id": "early-collages",
+          "title": {
+            "en": "Early Collages",
+            "zh": "早期拼贴"
+          },
+          "date": "2026",
+          "medium": {
+            "en": "Digital photographic collage",
+            "zh": "数字摄影拼贴"
+          },
+          "text": {
+            "en": "A group of early digital collages bringing disparate images into contact through shifts in scale, colour and bodily form.",
+            "zh": "一组早期数字拼贴，通过尺度、色彩与身体形态的变化，使彼此不同的图像发生接触。"
+          },
+          "works": [
+            "liminal",
+            "mischief",
+            "all-myself",
+            "let-us-kiss",
+            "human-weapons",
+            "growth",
+            "sutured-gaze",
+            "entangled-growth",
+            "the-botanical-shrine"
+          ]
+        },
+        {
+          "works": [
+            "memory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "title": {
+        "en": "Drawing",
+        "zh": "绘画"
+      },
+      "series": [
+        {
+          "id": "clues-series",
+          "parent": {
+            "en": "Self-Portraits",
+            "zh": "自画像"
+          },
+          "title": {
+            "en": "Clues to Myself",
+            "zh": "关于我的线索"
+          },
+          "works": [
+            "clues-to-myself",
+            "on-the-operating-table",
+            "joy",
+            "too-many-voices",
+            "on-a-happy-journey",
+            "two-minute-selves",
+            "hyde-park",
+            "when-the-eyes-blur",
+            "binge-eating"
+          ]
+        },
+        {
+          "id": "self-portraits-other",
+          "parent": {
+            "en": "Self-Portraits",
+            "zh": "自画像"
+          },
+          "title": {
+            "en": "Other",
+            "zh": "其他"
+          },
+          "works": [
+            "self-portrait-2026-12-24",
+            "stuck-in-the-chair",
+            "stuck-in-the-chair-colour-test"
+          ]
+        },
+        {
+          "id": "portraits",
+          "title": {
+            "en": "Portraits",
+            "zh": "肖像"
+          },
+          "works": [
+            "grandfather"
+          ]
+        },
+        {
+          "id": "figure",
+          "title": {
+            "en": "Figure",
+            "zh": "人体"
+          },
+          "works": [
+            "long-pose",
+            "extended-portrait",
+            "successive-poses",
+            "heads",
+            "hands-and-feet",
+            "ink-and-wash",
+            "drawing-at-ngv-international",
+            "life-drawing-back",
+            "life-drawing-two-figures",
+            "seated-figure"
+          ]
+        },
+        {
+          "id": "hyperrealistic",
+          "title": {
+            "en": "Hyperrealistic Drawing",
+            "zh": "超写实素描"
+          },
+          "works": [
+            "to-be-or-not-to-be"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moving-image",
+      "title": {
+        "en": "Moving Image",
+        "zh": "动态影像"
+      },
+      "series": [
+        {
+          "works": [
+            "sketch",
+            "dont-be-afraid",
+            "popular-girl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photography",
+      "title": {
+        "en": "Photography",
+        "zh": "摄影"
+      },
+      "count": {
+        "works": {
+          "en": "series",
+          "zh": "组"
+        },
+        "images": {
+          "en": "photographs",
+          "zh": "张照片"
+        }
+      },
+      "series": [
+        {
+          "works": [
+            "malaysia",
+            "sri-lanka",
+            "australia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "title": {
+        "en": "Performance & Installation",
+        "zh": "行为与装置"
+      },
+      "series": [
+        {
+          "works": [
+            "interlocking-tension",
+            "breathe",
+            "embedded-presence",
+            "scanning",
+            "unsettled-sands"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "books",
+      "title": {
+        "en": "Books",
+        "zh": "书籍"
+      },
+      "series": [
+        {
+          "works": [
+            "ming-mei",
+            "flowers-for-algernon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lettering",
+      "title": {
+        "en": "Lettering",
+        "zh": "字体"
+      },
+      "series": [
+        {
+          "works": [
+            "chinese-lettering-posters",
+            "latin-typeface"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "posters",
+      "title": {
+        "en": "Posters",
+        "zh": "海报"
+      },
+      "series": [
+        {
+          "works": [
+            "visual-system",
+            "layers-of-protection",
+            "non-mainstream-exhibition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "illustration",
+      "title": {
+        "en": "Illustration",
+        "zh": "插画"
+      },
+      "series": [
+        {
+          "works": [
+            "the-chameleon",
+            "colour-study-after-angst",
+            "study-after-the-shining",
+            "james-chow",
+            "james-chow-twelve-poses"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "title": {
+        "en": "Material",
+        "zh": "材料实验"
+      },
+      "series": [
+        {
+          "works": [
+            "refraction-studies",
+            "water-based-media",
+            "spray-study"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sketchbook",
+      "title": {
+        "en": "Sketchbook",
+        "zh": "速写本"
+      },
+      "count": {
+        "works": {
+          "en": "pages",
+          "zh": "页"
+        }
+      },
+      "series": [
+        {
+          "id": "selected",
+          "title": {
+            "en": "Selected",
+            "zh": "精选"
+          },
+          "works": [
+            "the-sun-scorches-my-eyes",
+            "turbo-chook",
+            "untitled-2026-12-13",
+            "untitled-platform-shoes",
+            "you-can-never-stop-these-birds-singing",
+            "body-hills",
+            "trainspotting",
+            "transport",
+            "after-sedmikrasky-daisies",
+            "three-happy-girls",
+            "my-friends",
+            "laundromat-sketch",
+            "in-church",
+            "portrait-testing-strong-colour",
+            "film-study-dead-ringers",
+            "untitled-walking-stick"
+          ]
+        },
+        {
+          "id": "more",
+          "title": {
+            "en": "More",
+            "zh": "其余"
+          },
+          "works": [
+            "dog-lying-on-a-train",
+            "sleep",
+            "royal-botanic-gardens",
+            "after-mackennal",
+            "untitled-2026-08-25",
+            "chameleon-study",
+            "muscle-study-two-figures",
+            "observational-studies",
+            "untitled-2026-07-30",
+            "untitled-2026-08-19",
+            "untitled-head",
+            "untitled-two-men",
+            "untitled-boys-and-skeleton",
+            "float",
+            "muscle-study-dancer",
+            "bus-people-devonport-to-burnie"
+          ]
+        }
+      ]
+    }
+  ],
+  "held": [
+    "human-weapons"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "film-study-dead-ringers",
+  "title": {
+    "en": "Film Study: Dead Ringers",
+    "zh": "电影习作：《孽扣》"
+  },
+  "date": "2026",
+  "text": {
+    "en": "A drawing study responding to the film Dead Ringers.",
+    "zh": "对电影《孽扣》的绘画回应。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A dark-haired man with a red face, knees drawn up",
+        "zh": "红面黑发、屈膝而坐的男人"
+      }
+    }
+  ]
+}

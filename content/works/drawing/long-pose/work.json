@@ -1,0 +1,36 @@
+{
+  "id": "long-pose",
+  "title": {
+    "en": "Long Pose",
+    "zh": "长时姿态"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Pencil and pastel on paper",
+    "zh": "纸上铅笔与色粉"
+  },
+  "text": {
+    "en": "Two approaches to sustained figure drawing, extending curves and colour beyond the outline of the pose.",
+    "zh": "长时间人体观察的两种绘画方式，将曲线与色彩延伸至姿态轮廓之外。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-pencil.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A reclining body turned into black spirals and curls",
+        "zh": "卧姿的身体化为黑色螺旋与卷曲"
+      }
+    },
+    {
+      "file": "02-pastel.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A reclining figure in orange and yellow under crossing brown lines",
+        "zh": "橙黄色的卧姿人体，上方是交叉的棕色线条"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "the-chameleon",
+  "title": {
+    "en": "The Chameleon",
+    "zh": "变色龙"
+  },
+  "date": {
+    "en": "May 2026",
+    "zh": "2026 年 5 月"
+  },
+  "medium": {
+    "en": "Digital illustration",
+    "zh": "数字插画"
+  },
+  "text": {
+    "en": "The first image introduces a shape-changing character; the second sets out four yearnings, for victory, beauty, friendship and family. The third imagines a place she could call home.",
+    "zh": "第一幅引入一位不断变换形态的角色；第二幅呈现对胜利、美丽、友谊与家庭的四种渴望；第三幅则想象一个她可以称之为家的地方。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-the-chameleon.jpg",
+      "kind": "illustration",
+      "caption": {
+        "en": "The Chameleon",
+        "zh": "变色龙"
+      },
+      "alt": {
+        "en": "A green chameleon child outside a pink supermarket",
+        "zh": "粉色超市外的绿色变色龙孩子"
+      }
+    },
+    {
+      "file": "02-four-yearnings.jpg",
+      "kind": "illustration",
+      "caption": {
+        "en": "Four Yearnings",
+        "zh": "四种渴望"
+      },
+      "alt": {
+        "en": "Four small scenes on violet, framed by moons",
+        "zh": "紫底上四个小场景，四周是月相"
+      }
+    },
+    {
+      "file": "03-neverland.jpg",
+      "kind": "illustration",
+      "caption": {
+        "en": "Neverland",
+        "zh": "梦幻岛"
+      },
+      "alt": {
+        "en": "A bright landscape with a skull house, hills and a winding path",
+        "zh": "骷髅屋、山丘与弯曲小路的明亮风景"
+      }
+    }
+  ]
+}

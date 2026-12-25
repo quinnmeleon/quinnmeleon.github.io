@@ -1,0 +1,20 @@
+{
+  "id": "you-can-never-stop-these-birds-singing",
+  "title": {
+    "en": "You Can Never Stop These Birds Singing",
+    "zh": "你永远无法阻止这些鸟歌唱"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A red and blue tree with eyes and mouths",
+        "zh": "长着眼与嘴的红蓝色树"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "society",
+  "title": {
+    "en": "Society",
+    "zh": "社会"
+  },
+  "text": {
+    "en": "Plants, organisms and constructed forms inhabit a dense composition with multiple centres, where disorder and harmony coexist.",
+    "zh": "植物、生物与人工形态共处于一个拥有多重中心的密集构图中，混乱与协调同时存在。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "society.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A dense swamp of tentacles, purple beaked forms, reeds and leaves",
+        "zh": "触手、紫色喙形、芦苇与叶片拥挤的沼泽"
+      }
+    }
+  ]
+}

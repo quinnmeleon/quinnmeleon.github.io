@@ -1,0 +1,103 @@
+{
+  "name": "Quinnmeleon",
+  "artist": {
+    "en": "Quinn",
+    "zh": "Quinn"
+  },
+  "wordmark": {
+    "plain": "Quinn",
+    "changing": "meleon"
+  },
+  "url": "",
+  "indexable": true,
+  "description": {
+    "en": "An evolving archive of images, bodies, objects and encounters.",
+    "zh": "一座不断生长的档案：图像、身体、物件与相遇。"
+  },
+  "contact": {
+    "email": "xyquinnmeleon@gmail.com",
+    "links": [
+      {
+        "title": {
+          "en": "Instagram",
+          "zh": "Instagram"
+        },
+        "handle": "q_haosyllpori",
+        "url": "https://www.instagram.com/q_haosyllpori/"
+      }
+    ]
+  },
+  "about": {
+    "statement": {
+      "en": "Each drawing captures a different part of me, yet none can define who I am. I still cannot see myself clearly, and perhaps that uncertainty is part of the portrait.",
+      "zh": "每一幅画都捕捉了我的一部分，却没有一幅能定义我。我仍无法清楚地看见自己；或许，这种不确定性也是肖像的一部分。"
+    },
+    "biography": [
+      {
+        "en": "I’m Quinn (Yingyuke Qi), an artist drawn to embodied experience, living systems and the entanglements of human and nonhuman life. My practice moves between different media, guided by curiosity, sensory encounters and an interest in the overlooked, the playful and the unfamiliar.",
+        "zh": "我是 Quinn（戚应雨可），一名艺术创作者。我关注具身体验、生命系统，以及人类与非人类生命之间的交织。我的创作在不同媒介之间展开，由好奇心、感官经验，以及对被忽略的事物、游戏性和陌生感的兴趣所推动。"
+      },
+      {
+        "en": "I often begin with something I have noticed: a gesture, a surface or a photograph I keep returning to. Drawing lets me stay with it; collage and editing change the order, scale and duration of an encounter. I also make books and work with type, where the pace of turning a page can matter as much as any single image.",
+        "zh": "我的创作常从一个注意到的细节开始：一个动作、一片表面，或一张反复回看的照片。绘画让我停留在其中，拼贴与剪辑则改变相遇的顺序、尺度与时长。我也制作书籍并探索字体，在那里，翻页的节奏和单张图像同样重要。"
+      }
+    ],
+    "cv": [
+      {
+        "date": {
+          "en": "2024–present",
+          "zh": "2024–至今"
+        },
+        "text": {
+          "en": "Shanghai Jiao Tong University, undergraduate in Visual Communication Design",
+          "zh": "上海交通大学，视觉传达设计本科"
+        }
+      },
+      {
+        "date": "2026",
+        "text": {
+          "en": "Monash University, exchange studies",
+          "zh": "莫纳什大学，交换学习"
+        }
+      }
+    ],
+    "portrait": {
+      "file": "portrait.jpg",
+      "alt": {
+        "en": "Overexposed portrait of Quinn in pink, blue and green; the face is almost white",
+        "zh": "Quinn 的过曝肖像，粉、蓝、绿，面孔几乎全白"
+      }
+    },
+    "photographs": [
+      {
+        "file": "with-skeleton.jpg",
+        "alt": {
+          "en": "Quinn in white glasses, eyes closed, next to a model skeleton",
+          "zh": "Quinn 戴白框眼镜，闭着眼，挨着一具骨架模型"
+        }
+      },
+      {
+        "file": "digital-self-portrait.jpg",
+        "alt": {
+          "en": "Digital self-portrait in saturated blue, red and orange",
+          "zh": "高饱和蓝、红、橙的数字自画像"
+        }
+      },
+      {
+        "file": "outdoors.jpg",
+        "alt": {
+          "en": "Quinn outdoors by a wire fence in strong light",
+          "zh": "强光下，Quinn 站在室外铁丝网旁"
+        }
+      },
+      {
+        "file": "screen-and-face.jpg",
+        "alt": {
+          "en": "Half of Quinn’s face close to a glowing laptop screen",
+          "zh": "Quinn 的半张脸贴近发亮的电脑屏幕"
+        }
+      }
+    ],
+    "drawing": "clues-to-myself"
+  }
+}

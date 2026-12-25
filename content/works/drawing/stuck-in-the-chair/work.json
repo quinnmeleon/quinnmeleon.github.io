@@ -1,0 +1,28 @@
+{
+  "id": "stuck-in-the-chair",
+  "title": {
+    "en": "Stuck in the Chair",
+    "zh": "困在椅子里"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Ballpoint pen on paper",
+    "zh": "纸上圆珠笔"
+  },
+  "text": {
+    "en": "Thin black lines retain an immediacy that can disappear in a more finished drawing.",
+    "zh": "纤细的黑色线条保留着某种直接性，而它可能在更完整的绘画中消失。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-ballpoint.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A thin figure sits bent over, one arm stretched to the floor, in fine black line",
+        "zh": "瘦削的人弯身坐着，一只手臂伸向地面，纤细黑线"
+      }
+    }
+  ]
+}

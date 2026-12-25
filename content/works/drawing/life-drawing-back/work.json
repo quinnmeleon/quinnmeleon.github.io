@@ -1,0 +1,24 @@
+{
+  "id": "life-drawing-back",
+  "title": {
+    "en": "Life Drawing",
+    "zh": "人体习作"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Life drawing",
+    "zh": "人体写生"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "life-drawing-back.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A seated nude from behind in charcoal",
+        "zh": "炭笔背面坐姿人体"
+      }
+    }
+  ]
+}

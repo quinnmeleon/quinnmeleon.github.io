@@ -1,0 +1,91 @@
+{
+  "id": "visual-system",
+  "title": {
+    "en": "Visual System",
+    "zh": "视觉系统"
+  },
+  "date": {
+    "en": "April 2026",
+    "zh": "2026 年 4 月"
+  },
+  "medium": {
+    "en": "Digital poster",
+    "zh": "数字海报"
+  },
+  "text": {
+    "en": "Six related posters developed through changes in density, repetition, fragmentation and colour.",
+    "zh": "六张相互关联的海报，通过密度、重复、碎片化与色彩的变化展开。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-visual-system-1.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "Blue cones and a dark burst over a grey woven ground",
+        "zh": "灰色织纹上的蓝色锥形与深色放射"
+      }
+    },
+    {
+      "file": "02-visual-system-1-4.jpg",
+      "kind": "poster",
+      "caption": {
+        "en": "Visual System 1.4",
+        "zh": "视觉系统 1.4"
+      },
+      "alt": {
+        "en": "Pale green and white version of dense radiating lines",
+        "zh": "浅绿与白的密集放射线"
+      }
+    },
+    {
+      "file": "03-visual-system-3-1.jpg",
+      "kind": "poster",
+      "caption": {
+        "en": "Visual System 3.1",
+        "zh": "视觉系统 3.1"
+      },
+      "alt": {
+        "en": "Grey and black fragments around a central burst",
+        "zh": "围绕中心放射的灰黑碎片"
+      }
+    },
+    {
+      "file": "04-visual-system-3-3.jpg",
+      "kind": "poster",
+      "caption": {
+        "en": "Visual System 3.3",
+        "zh": "视觉系统 3.3"
+      },
+      "alt": {
+        "en": "Black shards with blue lines on white",
+        "zh": "白底上的黑色尖片与蓝线"
+      }
+    },
+    {
+      "file": "05-visual-system-3-4.jpg",
+      "kind": "poster",
+      "caption": {
+        "en": "Visual System 3.4",
+        "zh": "视觉系统 3.4"
+      },
+      "alt": {
+        "en": "The same burst as soft green and white relief",
+        "zh": "同一放射化为柔和的绿白浮雕"
+      }
+    },
+    {
+      "file": "06-new-illusion.jpg",
+      "kind": "poster",
+      "caption": {
+        "en": "New Illusion",
+        "zh": "新幻象"
+      },
+      "alt": {
+        "en": "Spinning green and red spirals on violet",
+        "zh": "紫底上旋转的绿红螺旋"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "seated-figure",
+  "title": {
+    "en": "Seated Figure",
+    "zh": "坐姿人体"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Charcoal",
+    "zh": "炭笔"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "seated-figure.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A branch with leaves beside a seated male nude in charcoal",
+        "zh": "带叶的枝条与坐姿男性人体，炭笔"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "untitled-head",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A quick head on a printed page",
+        "zh": "印刷纸上的速写头像"
+      }
+    }
+  ]
+}

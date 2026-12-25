@@ -1,0 +1,71 @@
+{
+  "id": "sketch",
+  "title": {
+    "en": "Sketch",
+    "zh": "速写"
+  },
+  "date": "2026",
+  "duration": {
+    "en": "Single-channel video, 3840 × 2160, stereo, 2:59",
+    "zh": "单通道影像，3840 × 2160，立体声，2 分 59 秒"
+  },
+  "text": {
+    "en": "Beginning with a drawing made in Sydney’s Hyde Park, I filmed a sequence of movements near a tree and brought the drawing into the footage. Layers and changes in pacing carry the image from a dense opening towards a slower encounter with the tree.",
+    "zh": "从悉尼海德公园的一幅绘画出发，我拍摄了树旁的一系列动作，并将绘画融入影像。叠层与节奏变化使画面从密集的开端逐渐走向与树的缓慢相遇。"
+  },
+  "credits": {
+    "en": "Drawing, performance, camera and editing: Quinn. Sound: original recordings and audio sourced online.",
+    "zh": "绘画、行为、拍摄与剪辑：Quinn。声音：本人录制及网络音频素材。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-still-1.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A figure in black stands by a tree drawn over with lines",
+        "zh": "黑衣人站在被线条覆盖的树旁"
+      }
+    },
+    {
+      "file": "02-still-2.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A close eye under blue drawn letters",
+        "zh": "近景的眼睛，上面叠着蓝色手写字母"
+      }
+    },
+    {
+      "file": "03-still-3.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A person leans against a tree in a grey park",
+        "zh": "灰色公园里，一个人靠着树"
+      }
+    },
+    {
+      "file": "04-still-4.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A coloured, long-mouthed drawing appears beside the tree",
+        "zh": "树旁出现一个彩色的长嘴人物"
+      }
+    },
+    {
+      "file": "05-still-5.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Two eyes in high-contrast black and white",
+        "zh": "高反差黑白的双眼"
+      }
+    }
+  ],
+  "films": [
+    {
+      "still": "01-still-1.jpg",
+      "url": "https://drive.google.com/file/d/1ZVtaJSbWCdxNhgFkf9o0YK8fw1MFjh4q/view",
+      "length": "2:59"
+    }
+  ]
+}

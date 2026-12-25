@@ -1,0 +1,28 @@
+{
+  "id": "growth",
+  "title": {
+    "en": "Growth",
+    "zh": "生长"
+  },
+  "text": {
+    "en": "Growth brings the body into contact with plant-like forms, treating it as something capable of growing, changing and connecting.",
+    "zh": "《生长》将身体与植物般的形态相连，将其视为能够生长、变化和建立联系的存在。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "growth.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A tall, narrow body of bark and roots rises through grey clouds",
+        "zh": "树皮与根须构成的狭长身体穿过灰色云层向上生长"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "portrait-testing-strong-colour",
+  "title": {
+    "en": "Portrait: Testing Strong Colour",
+    "zh": "肖像：强烈色彩试验"
+  },
+  "date": {
+    "en": "September 2026",
+    "zh": "2026 年 9 月"
+  },
+  "text": {
+    "en": "A portrait study testing strong, contrasting colour.",
+    "zh": "一张探索强烈对比色的肖像习作。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A green-faced sitter with crossed hands in a blue vest",
+        "zh": "绿色面孔、双手交叉、穿蓝背心的人"
+      }
+    }
+  ]
+}

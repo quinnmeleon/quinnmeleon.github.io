@@ -1,0 +1,31 @@
+{
+  "id": "james-chow-twelve-poses",
+  "title": {
+    "en": "James Chow: Twelve Poses",
+    "zh": "James Chow：十二种姿态"
+  },
+  "date": {
+    "en": "March 2026",
+    "zh": "2026 年 3 月"
+  },
+  "medium": {
+    "en": "Digital drawing",
+    "zh": "数字绘画"
+  },
+  "text": {
+    "en": "Twelve drawings of James Chow, depicting the same person in different poses and gestures.",
+    "zh": "以同一个人物 James Chow 为对象，描绘十二种不同的姿态与动作。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "james-chow-twelve-poses.jpg",
+      "kind": "illustration",
+      "alt": {
+        "en": "Twelve line drawings of one person in different poses",
+        "zh": "同一人物十二种姿态的线稿"
+      }
+    }
+  ]
+}

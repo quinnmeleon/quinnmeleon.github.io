@@ -1,0 +1,50 @@
+# Builds the site and puts it on GitHub Pages. It runs every time something is pushed to the branch "main".
+# To stop publishing for a while: repository page → Actions → "Publish the site" → "…" → Disable workflow.
+name: Publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one publication at a time, and the newest one wins
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # pictures and fonts made last time are used again, so an ordinary change takes about a minute
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: made-${{ github.run_id }}
+          restore-keys: made-
+      - run: npm ci
+      - id: address
+        uses: actions/configure-pages@v6
+      - run: npm run check
+        env:
+          SITE_URL: ${{ steps.address.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true
+      - id: pages
+        uses: actions/deploy-pages@v5

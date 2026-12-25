@@ -1,0 +1,20 @@
+{
+  "id": "body-hills",
+  "title": {
+    "en": "Body Hills",
+    "zh": "身体山丘"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A long green body stretches like a landscape",
+        "zh": "绿色长身体像地貌般延展"
+      }
+    }
+  ]
+}

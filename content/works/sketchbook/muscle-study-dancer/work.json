@@ -1,0 +1,20 @@
+{
+  "id": "muscle-study-dancer",
+  "title": {
+    "en": "Muscle Study, Dancer",
+    "zh": "肌肉习作：舞者"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A dancer with raised arms and wide legs",
+        "zh": "双臂上举、双腿张开的舞者"
+      }
+    }
+  ]
+}

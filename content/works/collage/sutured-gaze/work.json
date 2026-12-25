@@ -1,0 +1,28 @@
+{
+  "id": "sutured-gaze",
+  "title": {
+    "en": "Sutured Gaze",
+    "zh": "缝合的凝视"
+  },
+  "text": {
+    "en": "Inspired by The Substance, Sutured Gaze considers how the female body can be divided, observed and reconstructed under external expectations.",
+    "zh": "受《某种物质》启发，《缝合的凝视》思考女性身体如何在外部期待下被分割、观看与重构。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "sutured-gaze.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A bent back with an open spine above a face lying in the dark",
+        "zh": "弯曲的背部露出脊柱，下方黑暗中躺着一张脸"
+      }
+    }
+  ]
+}

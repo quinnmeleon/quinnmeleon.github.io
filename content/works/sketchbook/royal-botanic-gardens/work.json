@@ -1,0 +1,20 @@
+{
+  "id": "royal-botanic-gardens",
+  "title": {
+    "en": "Royal Botanic Gardens",
+    "zh": "皇家植物园"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A person on a chair in a garden, pencil",
+        "zh": "花园里坐在椅子上的人，铅笔"
+      }
+    }
+  ]
+}

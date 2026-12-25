@@ -1,0 +1,95 @@
+{
+  "id": "sri-lanka",
+  "title": {
+    "en": "Sri Lanka",
+    "zh": "斯里兰卡"
+  },
+  "date": {
+    "en": "January 2026",
+    "zh": "2026 年 1 月"
+  },
+  "medium": {
+    "en": "Photographs",
+    "zh": "摄影"
+  },
+  "text": {
+    "en": "A photographic sequence moving between a fish market, coastline, mountains and densely vegetated spaces.",
+    "zh": "一组摄影，在鱼市、海岸线、山脉与植被茂密的空间之间展开。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-sri-lanka-1.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Crowd at a fish market under a blue roof",
+        "zh": "蓝色棚顶下的鱼市人群"
+      }
+    },
+    {
+      "file": "02-sri-lanka-2.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Fish laid out on a dark cloth",
+        "zh": "摊在深色布上的鱼"
+      }
+    },
+    {
+      "file": "03-sri-lanka-3.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A beach with boats and a flying bird",
+        "zh": "停着船的海滩与飞鸟"
+      }
+    },
+    {
+      "file": "04-sri-lanka-4.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "An egret on stacked white crates",
+        "zh": "白鹭立在叠起的白箱上"
+      }
+    },
+    {
+      "file": "05-sri-lanka-5.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Birds along the edge of the sea",
+        "zh": "海边的一排鸟"
+      }
+    },
+    {
+      "file": "06-sri-lanka-6.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A dark mountain above cloud",
+        "zh": "云上的深色山峰"
+      }
+    },
+    {
+      "file": "07-sri-lanka-7.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A small figure under a huge hanging tree",
+        "zh": "垂枝巨树下的小小人影"
+      }
+    },
+    {
+      "file": "08-sri-lanka-8.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A person sits under a banyan tree",
+        "zh": "榕树下坐着的人"
+      }
+    },
+    {
+      "file": "09-sri-lanka-9.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A bench under a flowering tree",
+        "zh": "开花的树下的长椅"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "study-after-the-shining",
+  "title": {
+    "en": "Study after The Shining",
+    "zh": "《闪灵》影像习作"
+  },
+  "date": {
+    "en": "March 2026",
+    "zh": "2026 年 3 月"
+  },
+  "medium": {
+    "en": "Digital illustration",
+    "zh": "数字插画"
+  },
+  "text": {
+    "en": "Three visual treatments of a scene from the film The Shining.",
+    "zh": "以电影《闪灵》中的同一幕为原型，尝试三种不同的视觉呈现方式。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "study-after-the-shining.jpg",
+      "kind": "illustration",
+      "alt": {
+        "en": "Three panels of a hotel corridor in brown, black and white, and red",
+        "zh": "酒店走廊的三格画面：棕、黑白、红"
+      }
+    }
+  ]
+}

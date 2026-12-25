@@ -1,0 +1,24 @@
+{
+  "id": "life-drawing-two-figures",
+  "title": {
+    "en": "Life Drawing",
+    "zh": "人体习作"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Life drawing",
+    "zh": "人体写生"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "life-drawing-two-figures.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Two nudes on a dark ground, one near and one far",
+        "zh": "深色背景上一近一远两个人体"
+      }
+    }
+  ]
+}

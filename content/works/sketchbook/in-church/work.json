@@ -1,0 +1,27 @@
+{
+  "id": "in-church",
+  "title": {
+    "en": "In Church",
+    "zh": "在教堂里"
+  },
+  "date": {
+    "en": "September 2026",
+    "zh": "2026 年 9 月"
+  },
+  "text": {
+    "en": "A sketch made during a visit to a cathedral in Sydney, recording the feeling of being there.",
+    "zh": "于悉尼一座主教座堂参观时绘制的速写，记录身处其中的感受。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A cross grown over with bodies and chains, pencil",
+        "zh": "被身体与锁链缠满的十字架，铅笔"
+      }
+    }
+  ]
+}

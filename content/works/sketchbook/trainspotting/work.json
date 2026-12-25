@@ -1,0 +1,20 @@
+{
+  "id": "trainspotting",
+  "title": {
+    "en": "Trainspotting",
+    "zh": "观火车"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A head holds a flat, stretched body like a hat, black line",
+        "zh": "头顶着一具平展的身体，黑线"
+      }
+    }
+  ]
+}

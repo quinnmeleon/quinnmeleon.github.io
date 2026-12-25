@@ -1,0 +1,20 @@
+{
+  "id": "observational-studies",
+  "title": {
+    "en": "Observational Studies",
+    "zh": "观察习作"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A man in a hat and three seated women",
+        "zh": "戴帽男子与三位坐着的女子"
+      }
+    }
+  ]
+}

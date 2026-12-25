@@ -1,0 +1,28 @@
+{
+  "id": "on-the-operating-table",
+  "title": {
+    "en": "On the Operating Table",
+    "zh": "手术台上"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Original drawing",
+    "zh": "原创绘画"
+  },
+  "text": {
+    "en": "Inspired by the film Dead Ringers, the drawing brings anatomical and insect-like forms together along a central axis.",
+    "zh": "受电影《孽扣》（Dead Ringers）启发，画面沿中央轴线将人体解剖形态与昆虫般的形态相结合。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "on-the-operating-table.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A moth’s head and chest merge with a ribbed body on orange wings",
+        "zh": "蛾的头胸与肋骨般的身体相融，背后是橙色翅膀"
+      }
+    }
+  ]
+}

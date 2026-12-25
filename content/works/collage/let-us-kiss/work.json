@@ -1,0 +1,28 @@
+{
+  "id": "let-us-kiss",
+  "title": {
+    "en": "Let Us Kiss",
+    "zh": "让我们接吻"
+  },
+  "text": {
+    "en": "Curving forms meet around an exaggerated central face.",
+    "zh": "弯曲形态围绕一张夸张的中央面孔相遇。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "let-us-kiss.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A white head with tentacles and several red mouths, drawn over with a warped grid",
+        "zh": "长着触手与多张红唇的白色头颅，覆盖着扭曲的网格"
+      }
+    }
+  ]
+}

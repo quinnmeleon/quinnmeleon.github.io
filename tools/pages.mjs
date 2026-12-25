@@ -1,0 +1,427 @@
+// Page templates. Every page is complete HTML in one language, so it can be read, linked and refreshed without any script.
+import { t, count, parts, KINDS } from './content.mjs';
+
+export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/** ctx: { m: model, lang, href(path), asset(url), art, css, js, build } */
+/** The player of a video service for an ordinary link to a video, set to start at once: it is only put in after somebody has pressed. */
+export function player(url) {
+  const yt = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(url),
+    vm = /vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/.exec(url),
+    gd = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(url);
+  if (yt) return { service: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&playsinline=1&rel=0` };
+  if (vm) return { service: 'Vimeo', src: `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1${vm[2] ? `&h=${vm[2]}` : ''}` };
+  if (gd) return { service: 'Google Drive', src: `https://drive.google.com/file/d/${gd[1]}/preview` };
+  return { service: new URL(url).hostname.replace(/^www\./, ''), src: '' };
+}
+
+export function pages(ctx) {
+  const { m, lang, href, asset } = ctx,
+    T = v => t(v, lang),
+    W = k => esc(T(m.words[k])),
+    zh = lang === 'zh';
+  const L = path => href(path, lang),
+    join = a => a.filter(Boolean).join(zh ? '，' : ', ');
+  const picture = (im, sizes, { eager, cls, alt } = {}) =>
+    `<img${cls ? ` class="${cls}"` : ''} src="${asset(im.web.files.find(f => f.w >= 1000)?.url ?? im.web.files.at(-1).url)}" srcset="${im.web.files.map(f => `${asset(f.url)} ${f.w}w`).join(', ')}" sizes="${sizes}" width="${im.web.w}" height="${im.web.h}" alt="${esc(alt ?? T(im.alt))}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" draggable="false" style="background-color:${im.web.tone}">`;
+  const paras = v =>
+    (Array.isArray(v) ? v : [v])
+      .filter(Boolean)
+      .map(p =>
+        T(p)
+          .split('\n')
+          .map(x => `<p>${esc(x)}</p>`)
+          .join(''),
+      )
+      .join('');
+  const main = (page, body, attrs = {}) =>
+    `<main id="main" tabindex="-1" data-page="${page}"${Object.entries(attrs)
+      .map(([k, v]) => ` data-${k}="${esc(typeof v === 'string' ? v : JSON.stringify(v))}"`)
+      .join('')}>${body}</main>`;
+  const workHref = w => L(`works/${w.id}/`),
+    catHref = c => L(`${c.id}/`);
+  const contents = w => parts(w, lang);
+
+  // Rows of works for a category. Everything in a row has the same height; k gives each work its share of the width.
+  function rows(list) {
+    const out = [],
+      a = w => w.images[0].web.w / w.images[0].web.h;
+    let i = 0,
+      row = 0;
+    while (i < list.length) {
+      const left = list.length - i,
+        o = list[i];
+      let n = a(o) > 1.9 || left < 2 || (row % 4 === 3 && a(o) > 1.2 && left !== 2) ? 1 : 2;
+      if (n === 2 && list.length > 5 && left > 2 && left !== 4 && row % 2 === 0 && a(o) + a(list[i + 1]) + a(list[i + 2]) < 4.2) n = 3;
+      out.push({ n, side: row % 2, items: list.slice(i, i + n) });
+      i += n;
+      row++;
+    }
+    return out;
+  }
+  const card = (w, sizes, eager) => {
+    const im = w.images[0],
+      more = contents(w);
+    return `<a class="w" href="${workHref(w)}" data-id="${w.id}" style="--a:${(im.web.w / im.web.h).toFixed(4)}"><span class="pic">${picture(im, sizes, { eager })}</span><span class="cap"><b>${esc(T(w.title))}</b><span>${esc(join([T(w.date)]))}</span>${more ? `<span>${esc(cap(more))}</span>` : ''}</span></a>`;
+  };
+
+  const list = [];
+  const add = (path, title, desc, body, extra = {}) => list.push({ path, title, desc: desc || T(m.site.description), body, ...extra });
+
+  // Home ---------------------------------------------------------------------------------------------------------
+  const drum = m.drum.map(d => ({
+    src: asset(d.url),
+    w: d.size[0],
+    h: d.size[1],
+    cat: T(d.w.category.title),
+    href: d.w.category.id === 'sketchbook' ? L('sketchbook/') : catHref(d.w.category),
+    id: d.w.category.id,
+    title: T(d.w.title),
+    date: T(d.w.date),
+    tone: d.w.images[0].web.lively,
+    in: d.inside,
+    out: d.outside,
+  }));
+  add(
+    '',
+    m.site.name,
+    null,
+    main(
+      'home',
+      `<h1 class="sr">${esc(m.site.name)}</h1><p class="sr">${esc(T(m.site.description))}</p><div class="stage"><img class="stage-still" src="${asset('art/drum-still.webp')}" width="1400" height="1186" alt="${zh ? '手绘的洗衣机滚筒' : 'Hand-drawn washing machine drum'}"></div><nav class="home-list" aria-label="${W('categories')}"><ul>${m.categories.map(c => `<li><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></li>`).join('')}</ul></nav><p class="hint" aria-hidden="true"></p><script type="application/json" class="data">${json({ drum })}</script>`,
+    ),
+  );
+
+  // Index --------------------------------------------------------------------------------------------------------
+  const sketch = m.categories.find(c => c.id === 'sketchbook'),
+    pagesN = sketch ? sketch.series.flatMap(s => s.works).length : 0,
+    worksN = m.works.length - pagesN;
+  const used = m.tags.filter(g => m.works.some(w => w.tags.includes(g.id)));
+  const row = w => {
+    const im = w.images[0];
+    return `<li><a href="${workHref(w)}" data-tags="${w.tags.join(' ')}"><span class="ix-pic">${picture(im, '(max-width:759px) 44vw, 260px')}</span><span class="ix-t">${esc(T(w.title))}</span><span class="ix-m">${esc(T(w.medium) || T(w.duration))}</span><span class="ix-c">${esc(cap(contents(w) || ' ').trim())}</span><span class="ix-d">${esc(T(w.date))}</span></a></li>`;
+  };
+  add(
+    'works/',
+    T(m.words.index),
+    null,
+    main(
+      'index',
+      `<div class="page ix-page"><div class="ix-left"><div class="ix-head"><h1>${W('index')}</h1><p class="soft">${zh ? `${worksN} 件作品，${pagesN} 页速写` : `${worksN} works, ${pagesN} sketchbook pages`}</p><div class="ix-view js-only" role="group"><button type="button" data-view="list" aria-pressed="true">${W('list')}</button><button type="button" data-view="images" aria-pressed="false">${W('images')}</button></div></div>
+<nav class="ix-jump" aria-label="${W('categories')}">${m.categories.map(c => `<a href="#${c.id}">${esc(T(c.title))}</a>`).join('')}</nav>${used.length ? `<div class="ix-tags js-only" role="group" aria-label="${W('tags')}"><button type="button" data-tag="" aria-pressed="true">${W('all')}</button>${used.map(g => `<button type="button" data-tag="${g.id}" aria-pressed="false">${esc(T(g.title))}</button>`).join('')}</div>` : ''}
+<div class="ix" data-view="list">${m.categories.map(c => `<section id="${c.id}"><div class="ix-cat"><h2><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></h2><p class="soft">${esc(count(c, lang))}</p></div><div>${c.series.map(s => `${s.title ? `<h3>${esc([s.parent && T(s.parent), T(s.title)].filter(Boolean).join(zh ? '：' : ': '))}</h3>` : ''}<ul>${s.works.map(row).join('')}</ul>`).join('')}</div></section>`).join('')}</div></div><div class="ix-right js-only" aria-hidden="true"><img class="ix-peek" alt=""></div></div>`,
+    ),
+  );
+
+  // Categories ---------------------------------------------------------------------------------------------------
+  m.categories
+    .filter(c => c.id !== 'sketchbook')
+    .forEach((c, ci, all) => {
+      const works = c.series.flatMap(s => s.works),
+        named = c.series.filter(s => s.title),
+        next = all[(ci + 1) % all.length],
+        e = m.emblems[c.id],
+        ne = m.emblems[next.id];
+      let up = '',
+        first = true;
+      const nav =
+        named.length > 1
+          ? `<nav class="cat-nav" aria-label="${W('series')}">${c.series
+              .map((s, i) => {
+                if (!s.title) return '';
+                const p = s.parent ? T(s.parent) : '',
+                  h = p && p !== up ? `<span>${esc(p)}</span>` : '';
+                up = p;
+                return `${h}<a href="#${s.id ?? 's' + i}"${p ? ' class="in"' : ''}>${esc(T(s.title))} <i>${s.works.length}</i></a>`;
+              })
+              .join('')}</nav>`
+          : '';
+      const body = c.series
+        .map(
+          (s, i) =>
+            `<section class="series" id="${s.id ?? 's' + i}">${
+              s.title
+                ? `<header>${s.parent ? `<p class="soft">${esc(T(s.parent))}</p>` : ''}<h2>${esc(T(s.title))}</h2>${
+                    s.date || s.medium
+                      ? `<p class="soft facts">${[T(s.date), T(s.medium)]
+                          .filter(Boolean)
+                          .map(x => `<span>${esc(x)}</span>`)
+                          .join('')}</p>`
+                      : ''
+                  }${s.text ? `<div class="text">${paras(s.text)}</div>` : ''}</header>`
+                : ''
+            }${rows(s.works)
+              .map(
+                r =>
+                  `<div class="row n${r.n} s${r.side}">${r.items
+                    .map(w => {
+                      const o = card(
+                        w,
+                        r.n === 1 ? '(max-width:759px) 92vw, 52vw' : r.n === 2 ? '(max-width:759px) 74vw, 29vw' : '(max-width:759px) 74vw, 19vw',
+                        first,
+                      );
+                      first = false;
+                      return o;
+                    })
+                    .join('')}</div>`,
+              )
+              .join('')}${s.credits ? `<p class="credits">${esc(T(s.credits))}</p>` : ''}</section>`,
+        )
+        .join('');
+      add(
+        `${c.id}/`,
+        T(c.title),
+        T(c.series[0].text) || null,
+        main(
+          'category',
+          `<div class="cat"><div class="cat-side"><div class="cat-head"><h1>${esc(T(c.title))}</h1><p class="soft">${esc(count(c, lang))}</p></div>${e ? `<div class="emblem"><img src="${asset(e.url)}" width="${e.size[0]}" height="${e.size[1]}" alt="" draggable="false"></div>` : ''}${nav}</div><div class="cat-main">${body}<a class="next" href="${catHref(next)}">${ne ? `<img src="${asset(ne.url)}" width="${ne.size[0]}" height="${ne.size[1]}" alt="" loading="lazy" draggable="false">` : ''}<span class="soft">${W('next').replace(/^下一件$/, '下一类')}</span><b>${esc(T(next.title))}</b></a></div></div>`,
+          { id: c.id },
+        ),
+        { image: works[0].images[0], cat: c.id },
+      );
+    });
+
+  // Works --------------------------------------------------------------------------------------------------------
+  for (const w of m.works) {
+    const c = w.category,
+      sibs = c.series.flatMap(s => s.works),
+      i = sibs.indexOf(w),
+      prev = sibs[(i - 1 + sibs.length) % sibs.length],
+      next = sibs[(i + 1) % sibs.length],
+      sk = c.id === 'sketchbook',
+      film = c.id === 'moving-image' || w.films.length,
+      // a picture that stands for a film is not shown a second time under it
+      pictures = w.images.filter(im => !w.films.some(f => f.still === im.file));
+    const kindName = im => {
+      const u = KINDS[im.kind];
+      if (['still', 'documentation', 'detail'].includes(im.kind))
+        return zh
+          ? { still: '静帧', documentation: '现场记录', detail: '局部' }[im.kind]
+          : cap(im.kind === 'documentation' ? 'documentation' : u.en[0]);
+      return '';
+    };
+    const caption = im => {
+      const own = T(im.caption),
+        kind = kindName(im),
+        md = T(im.medium),
+        txt = T(im.text);
+      const head = own || (im.kind === 'still' ? '' : kind);
+      return head || md || txt
+        ? `<figcaption>${head ? `<b>${esc(head)}</b>` : ''}${own && kind ? `<span>${esc(kind)}</span>` : ''}${md ? `<span>${esc(md)}</span>` : ''}${txt ? `<span class="fig-t">${esc(txt)}</span>` : ''}</figcaption>`
+        : '';
+    };
+    // the first picture stands alone; after it, neighbours of the same kind share a row: three upright ones together, longer runs two by two
+    const ratio = im => im.web.w / im.web.h,
+      small = im => !im.full && (im.kind === 'still' || ratio(im) < 1.12),
+      groups = [];
+    for (let j = 0; j < pictures.length;) {
+      const im = pictures[j];
+      let run = 1;
+      if ((j > 0 || w.films.length) && small(im)) while (pictures[j + run]?.kind === im.kind && small(pictures[j + run])) run++;
+      if (run === 3 && im.kind !== 'still') {
+        groups.push(pictures.slice(j, j + 3));
+        j += 3;
+        continue;
+      }
+      if (run % 2) {
+        groups.push([im]);
+        j++;
+        run--;
+      }
+      for (; run > 0; run -= 2, j += 2) groups.push(pictures.slice(j, j + 2));
+    }
+    let n = 0;
+    const pics = groups
+      .map(
+        g =>
+          `<div class="figs f${g.length}">${g
+            .map(im => {
+              const big = (g.length === 1 && ratio(im) > 0.5) || im.full;
+              return `<figure style="--a:${ratio(im).toFixed(4)}"${im.full ? ' class="full"' : ''}><button class="open" type="button" data-n="${n++}" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(im.alt) || T(w.title))}">${picture(im, big ? '(max-width:759px) 94vw, 66vw' : g.length === 3 ? '(max-width:759px) 94vw, 22vw' : '(max-width:759px) 48vw, 33vw', { eager: n === 1 })}</button>${caption(im)}</figure>`;
+            })
+            .join('')}</div>`,
+      )
+      .join('');
+    const S = w.series,
+      place = `<p class="crumb"><a href="${sk ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a>${S?.title ? `<a href="${sk ? L('sketchbook/') : catHref(c)}${ctx.preview ? '' : '#' + S.id}">${esc([S.parent && T(S.parent), T(S.title)].filter(Boolean).join(zh ? '：' : ': '))}</a>` : ''}</p>`;
+    const fact = (k, v) => (v ? `<div><dt>${W(k)}</dt><dd>${esc(v)}</dd></div>` : '');
+    const facts =
+      fact('medium', T(w.medium) || T(S?.medium)) +
+      fact('size', T(w.size)) +
+      fact('duration', T(w.duration)) +
+      fact('contents', cap(contents(w) || ' ').trim());
+    const video = w.films.length ? `<div class="films n${Math.min(w.films.length, 3)}">${w.films.map(f => filmBlock(w, f)).join('')}</div>` : '';
+    const step =
+      sibs.length > 1
+        ? `<nav class="step" aria-label="${esc(T(c.title))}"><a rel="prev" href="${workHref(prev)}">${W(sk ? 'previousPage' : 'previous')}</a><span class="soft">${i + 1} / ${sibs.length}</span><a rel="next" href="${workHref(next)}">${W(sk ? 'nextPage' : 'next')}</a></nav>`
+        : '';
+    const more =
+      sibs.length > 1
+        ? `<nav class="more" aria-label="${W('next')}">${[
+            [prev, 'previous', 'previousPage'],
+            [next, 'next', 'nextPage'],
+          ]
+            .filter((x, j) => j === 1 || prev !== next)
+            .map(
+              ([o, k, k2]) =>
+                `<a href="${workHref(o)}">${picture(o.images[0], '180px', { alt: '' })}<span><span class="soft">${W(sk ? k2 : k)}</span><b>${esc(T(o.title))}</b></span></a>`,
+            )
+            .join('')}</nav>`
+        : '';
+    const credit = T(w.credits) || (S?.credits && !w.credits ? T(S.credits) : '');
+    const cham = w.id === 'the-chameleon' ? `<button type="button" class="let-out js-only">${W('letOut')}</button>` : '';
+    add(
+      `works/${w.id}/`,
+      T(w.title),
+      T(w.text) || join([T(w.title), T(w.medium), T(w.date)]),
+      main(
+        'work',
+        `<article class="wk"><div class="wk-side"><header>${place}<h1>${esc(T(w.title))}</h1><p class="wk-date">${esc(T(w.date))}</p></header><div class="wk-info">${facts ? `<dl>${facts}</dl>` : ''}${w.text ? `<div class="text">${paras(w.text)}</div>` : ''}${cham}${step}</div>${credit ? `<p class="credits">${esc(credit)}</p>` : ''}</div><div class="wk-pics">${video}${pics}</div></article>${more}${cham ? `<script type="application/json" class="data">${json({ chameleon: m.chameleon.map(asset), creature: asset('art/creature.webp') })}</script>` : ''}`,
+        { id: w.id, cat: c.id, film: film ? '1' : '' },
+      ),
+      { image: w.images[0], type: 'article' },
+    );
+  }
+  function filmBlock(w, f) {
+    const still = w.images.find(im => im.file === f.still) ?? w.images[0],
+      big = asset(still.web.files.at(-1).url),
+      name = T(f.title) || T(w.title),
+      box = `class="film" style="--a:${f.ratio ?? 16 / 9}"`;
+    let inside,
+      link = '';
+    if (f.file)
+      inside = `<div ${box}><video controls playsinline preload="none" poster="${big}" aria-label="${esc(name)}"><source src="${asset(f.web)}" type="${/\.webm$/.test(f.file) ? 'video/webm' : 'video/mp4'}">${f.captions ? `<track kind="captions" srclang="${lang}" src="${asset(f.captionsWeb)}" default>` : ''}</video></div>`;
+    else {
+      // the player of the film service is loaded only when somebody presses play
+      const { service, src } = player(f.url);
+      inside = `<div ${box}${src && !ctx.preview ? ` data-embed="${esc(src)}"` : ''}><a class="film-go" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${W('play')}${zh ? '：' : ': '}${esc(name)}">${picture(still, w.films.length > 2 && f !== w.films[0] ? '(max-width:759px) 94vw, 22vw' : '(max-width:759px) 94vw, 66vw', { alt: '', eager: f === w.films[0] })}<b>${W('play')}</b></a></div>`;
+      link = `<a class="soft" href="${esc(f.url)}" target="_blank" rel="noopener">${W('film').replace('{service}', esc(service))}</a>`;
+    }
+    return `<figure>${inside}<figcaption>${f.title ? `<b>${esc(T(f.title))}</b>` : ''}${f.length ? `<span>${esc(f.length)}</span>` : ''}${f.text ? `<span class="fig-t">${esc(T(f.text))}</span>` : ''}${link}</figcaption></figure>`;
+  }
+
+  // Sketchbook ---------------------------------------------------------------------------------------------------
+  if (sketch) {
+    const all = sketch.series.flatMap(s => s.works),
+      book = all.map(w => ({
+        id: w.id,
+        href: workHref(w),
+        title: T(w.title),
+        date: T(w.date),
+        a: +(w.images[0].web.w / w.images[0].web.h).toFixed(4),
+        tone: w.images[0].web.lively,
+        src: w.images[0].web.files.map(f => [f.w, asset(f.url)]),
+      }));
+    add(
+      'sketchbook/',
+      T(sketch.title),
+      null,
+      main(
+        'sketchbook',
+        `<div class="bk js-only"><i id="trace"></i><div class="bk-in"><div class="bk-bar"><div class="bk-cap" aria-live="polite"></div><div class="bk-edge" role="slider" tabindex="0" aria-label="${W('bookEdge')}"></div><div class="bk-go"><button type="button" data-go="-1">${W('previousPage')}</button><button type="button" data-go="1">${W('nextPage')}</button>${ctx.trace?.enabled ? `<a class="bk-last" href="#trace">${W('trace')}</a>` : ''}<a href="#pages">${W('allPages')}</a></div></div></div></div><div class="page" id="pages"><div class="bk-head"><h1>${esc(T(sketch.title))}</h1><p class="soft">${esc(count(sketch, lang))}</p></div>${sketch.series.map(s => `<section class="series"${s.id ? ` id="${s.id}"` : ''}>${s.title ? `<header><h2>${esc(T(s.title))}</h2></header>` : ''}<div class="grid">${s.works.map(w => card(w, '(max-width:759px) 46vw, 23vw')).join('')}</div></section>`).join('')}${ctx.trace?.enabled ? `<p class="bk-end js-only"><a class="bk-last" href="#trace">${W('trace')}</a></p>` : ''}</div><script type="application/json" class="data">${json({ book, line: asset('art/d_chline.webp'), trace: ctx.trace })}</script>`,
+      ),
+      { image: all[0].images[0] },
+    );
+  }
+
+  // About --------------------------------------------------------------------------------------------------------
+  const A = m.site.about,
+    C = m.site.contact,
+    clues = m.all.get(A.drawing);
+  const links = [
+    `<li><a href="mailto:${esc(C.email)}">${esc(C.email)}</a></li>`,
+    ...C.links.map(
+      l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}<span class="soft"> ${esc(l.handle ?? '')}</span></a></li>`,
+    ),
+  ].join('');
+  // the colour versions of the moth, in the order the way in goes through them; each has a large and a small file
+  const first = t => /^[\s\S]*?[.。](?=\s|$|[\u4e00-\u9fff])/.exec(t)?.[0] ?? t; // the sentence that says who this is
+  const versions = part => v => [asset(`art/about/${part}-${v}.webp`), asset(`art/about/${part}-${v}-s.webp`)];
+  add(
+    'about/',
+    T(m.words.about),
+    T(A.statement),
+    main(
+      'about',
+      `<h1 class="sr">${W('about')}</h1><section class="dive js-only"><div class="dive-in"><picture><source media="(max-width:759px)" srcset="${asset('art/about/whole-777-s.webp')}"><img class="dive-first" src="${asset('art/about/whole-777.webp')}" alt="" width="2048" height="1428" fetchpriority="high"></picture><a class="dive-cap" href="${workHref(clues)}">${esc(T(clues.title))}<span>${esc(T(clues.date))}</span></a><div class="dive-who"><p>${esc(first(T(A.biography[0])))}</p><nav aria-label="${W('about')}"><a href="#introduction">${W('introduction')}</a><a href="#contact">${W('contact')}</a></nav></div><p class="hint">${W('down')}</p><a class="dive-skip" href="#introduction">${W('introduction')}</a></div></section><a class="dive-still" href="${workHref(clues)}">${picture(clues.images[0], '100vw')}</a>
+<div class="page me" id="me"><div class="me-pics"><figure class="me-main"><button class="open" type="button" data-n="0" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(A.portrait.alt))}">${picture(A.portrait, '(max-width:759px) 94vw, 46vw')}</button></figure><div class="me-side">${A.photographs.map((p, i) => `<figure style="--a:${(p.web.w / p.web.h).toFixed(4)}"><button class="open" type="button" data-n="${i + 1}" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(p.alt))}">${picture(p, '(max-width:759px) 46vw, 23vw')}</button></figure>`).join('')}</div></div>
+<div class="me-text" id="introduction"><p class="me-state">${esc(T(A.statement))}</p><div class="me-bio">${paras(A.biography)}</div><section class="me-cv"><h2>${W('education')}</h2><ul>${A.cv.map(l => `<li><span class="soft">${esc(T(l.date))}</span><span>${esc(T(l.text))}</span></li>`).join('')}</ul></section><section class="me-contact" id="contact"><h2>${W('contact')}</h2><ul>${links}</ul></section></div></div><script type="application/json" class="data">${json({ whole: ['777', '666'].map(versions('whole')), chest: ['777', '666', '444', '333'].map(versions('chest')), feel: asset('art/feel.webp'), bends: m.bends.map(asset), clues: [clues.images[0].web.files.at(-1), clues.images[0].web.files.find(f => f.w >= 1000) ?? clues.images[0].web.files.at(-1)].map(f => asset(f.url)), ratio: clues.images[0].web.h / clues.images[0].web.w })}</script>`,
+    ),
+    { image: A.portrait },
+  );
+
+  add(
+    '404.html',
+    T(m.words.missing),
+    null,
+    main('missing', `<div class="page"><h1>${W('missing')}</h1><p><a href="${L('works/')}">${W('index')}</a></p></div>`, {}),
+    { noindex: true },
+  );
+
+  // The frame around every page ------------------------------------------------------------------------------------
+  const other = zh ? 'en' : 'zh',
+    music = m.music,
+    link = music.links?.[0];
+  return list.map(p => {
+    const on = k => (p.path === k ? ' aria-current="page"' : '');
+    const word = k => `<span class="word">${W(k)}</span>`;
+    const header = `<header id="top"><a class="mark" href="${L('')}" aria-label="${esc(m.site.name)}"><span class="word" aria-hidden="true">${esc(m.site.wordmark.plain)}<span class="skin">${esc(m.site.wordmark.changing)}</span></span></a><nav aria-label="${zh ? '网站' : 'Site'}"><a href="${L('works/')}"${on('works/')}>${word('index')}</a><a href="${L('sketchbook/')}"${on('sketchbook/')}>${word('sketchbook')}</a><a href="${L('about/')}"${on('about/')}>${word('about')}</a><a class="tongue" data-lang="${other}" lang="${zh ? 'en' : 'zh-Hans'}" hreflang="${zh ? 'en' : 'zh-Hans'}" href="${href(p.path === '404.html' ? '' : p.path, other)}">${word('switchLanguage')}</a></nav></header>`;
+    // Quinn's own tracks first; otherwise the album: its official player, or a link where a player cannot be shown
+    const track = music.tracks?.[0],
+      away = link?.player && ctx.preview ? { url: link.player, service: player(link.player).service } : link;
+    const listen =
+      track || away?.url
+        ? `<a class="listen" href="${track ? asset(track.web) : esc(away.url)}" target="_blank" rel="noopener" data-title="${esc(T((track ?? link).title))}" data-by="${esc(track ? T(track.artist) : join([T(link.artist), T(link.date)]))}"${!track && link.player && !ctx.preview ? ` data-player="${esc(player(link.player).src)}"` : ''}${track ? '' : ` data-open="${W('openIn').replace('{service}', esc(away.service))}"`}>${W('listen')}</a>`
+        : '';
+    const footer = `<footer id="foot"><span>© ${new Date().getFullYear()} ${esc(T(m.site.artist))}</span><a href="mailto:${esc(C.email)}">${esc(C.email)}</a>${C.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}${listen}</footer>`;
+    return { ...p, lang, header, footer, title: p.path === '' ? m.site.name : `${p.title} — ${m.site.name}` };
+  });
+}
+
+/** The front page and About begin behind the drawing that comes to life (src/app/arrive.js) the first time in a visit. */
+const way = (ctx, p) =>
+  ctx.preview || p.path === '' || p.path === 'about/'
+    ? `var s;try{s=sessionStorage.arrived;sessionStorage.arrived=1}catch(e){}if(!s&&${ctx.preview ? '/^(#(en|zh)?(--about)?)?$/.test(location.hash)&&' : ''}!matchMedia('(prefers-reduced-motion:reduce)').matches){d.classList.add('opening');setTimeout(function(){d.classList.remove('opening')},4000)}`
+    : '';
+export function document(p, ctx) {
+  const { m, asset, url } = ctx,
+    zh = p.lang === 'zh',
+    live = m.site.url && m.site.indexable && !p.noindex,
+    abs = u => (m.site.url ? `${m.site.url}/${u}` : asset(u)),
+    here = l => (m.site.url ? `${m.site.url}/${l === 'zh' ? 'zh/' : ''}${p.path}` : '');
+  const share = p.image ? (p.image.web.files.find(f => f.w >= 1000) ?? p.image.web.files.at(-1)) : null,
+    desc = esc(p.desc.length > 180 ? p.desc.slice(0, p.desc.lastIndexOf(zh ? '。' : ' ', 176) + (zh ? 1 : 0)) + (zh ? '' : '…') : p.desc);
+  return `<!DOCTYPE html>
+<html lang="${zh ? 'zh-Hans' : 'en'}"${ctx.preview ? ' data-preview' : ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(p.title)}</title>
+${ctx.preview ? '<meta name="claude:search" content="An artist’s website and archive in English and Chinese. A hand-drawn washing machine drum throws out artworks, pencil lines pull pictures onto category pages, a sketchbook turns its pages and ends with a spread for visitors to draw on, and the About page travels down into a drawing of a moth.">\n' : ''}<meta name="description" content="${desc}">
+${live ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<meta name="theme-color" content="#e9e9e9">
+${m.site.url && !ctx.preview && !p.noindex ? `<link rel="canonical" href="${here(p.lang)}">\n<link rel="alternate" hreflang="en" href="${here('en')}">\n<link rel="alternate" hreflang="zh-Hans" href="${here('zh')}">\n<link rel="alternate" hreflang="x-default" href="${here('en')}">\n<meta property="og:url" content="${here(p.lang)}">\n` : ''}<meta property="og:site_name" content="${esc(m.site.name)}">
+<meta property="og:type" content="${p.type ?? 'website'}">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="${share ? abs(share.url) : abs('share.jpg')}">
+<meta property="og:locale" content="${zh ? 'zh_CN' : 'en_AU'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${asset('favicon.ico')}" sizes="32x32">
+<link rel="icon" href="${asset('icon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${asset('apple-touch-icon.png')}">
+${ctx.preview ? '' : `<link rel="manifest" href="${asset('site.webmanifest')}">\n`}<link rel="preload" href="${asset(ctx.fonts.latin)}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${asset(ctx.css)}">
+${way(ctx, p) ? `<link rel="preload" href="${asset('art/arrive-tree.webp')}" as="image">\n` : ''}<script>(function(d){d.classList.add('js');window.__late=setTimeout(function(){d.classList.remove('js','opening')},8000);${way(ctx, p)}})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#main">${esc(t(m.words.skip, p.lang))}</a>
+${p.header}
+${p.body}
+${p.footer}
+<script type="module" src="${asset(ctx.js)}" onerror="document.documentElement.classList.remove('js','opening')"></script>
+</body>
+</html>
+`;
+}

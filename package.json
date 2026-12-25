@@ -1,0 +1,25 @@
+{
+  "name": "quinnmeleon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quinnmeleon. The website and working archive of Quinn.",
+  "homepage": "https://quinnmeleon.github.io/",
+  "repository": "https://github.com/quinnmeleon/quinnmeleon.github.io.git",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/dev.mjs --open",
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/preview.mjs --open",
+    "check": "node tools/check.mjs",
+    "publish-site": "node tools/publish.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0"
+  }
+}

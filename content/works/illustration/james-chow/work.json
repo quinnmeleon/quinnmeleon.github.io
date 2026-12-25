@@ -1,0 +1,28 @@
+{
+  "id": "james-chow",
+  "title": "James Chow",
+  "date": {
+    "en": "March 2026",
+    "zh": "2026 年 3 月"
+  },
+  "medium": {
+    "en": "Digital illustration",
+    "zh": "数字插画"
+  },
+  "text": {
+    "en": "A portrait of James Chow, an artist I admire.",
+    "zh": "为我非常喜欢的艺人 James Chow 绘制的人物插画。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "james-chow.jpg",
+      "kind": "illustration",
+      "alt": {
+        "en": "A performer reaches towards the viewer with a camera flash, many smaller figures behind",
+        "zh": "伸手举着闪光灯的表演者，身后是多个小人物"
+      }
+    }
+  ]
+}

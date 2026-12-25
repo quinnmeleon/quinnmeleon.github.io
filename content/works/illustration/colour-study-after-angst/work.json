@@ -1,0 +1,39 @@
+{
+  "id": "colour-study-after-angst",
+  "title": {
+    "en": "Colour Study after Angst",
+    "zh": "《焦虑》色彩习作"
+  },
+  "date": {
+    "en": "April 2026",
+    "zh": "2026 年 4 月"
+  },
+  "medium": {
+    "en": "Digital illustration",
+    "zh": "数字插画"
+  },
+  "text": {
+    "en": "Two colour studies of a scene from Gerald Kargl’s film Angst (1983).",
+    "zh": "以杰拉尔德·卡尔格尔的电影《焦虑》（Angst，1983）中的一幕为素材，进行两种色彩处理。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-colour-1.jpg",
+      "kind": "version",
+      "alt": {
+        "en": "A man and a woman on two sides of a wall, in red and green",
+        "zh": "墙两侧的男人与女人，红与绿"
+      }
+    },
+    {
+      "file": "02-colour-2.jpg",
+      "kind": "version",
+      "alt": {
+        "en": "The same scene in blue and yellow",
+        "zh": "同一场景，蓝与黄"
+      }
+    }
+  ]
+}

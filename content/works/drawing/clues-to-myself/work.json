@@ -1,0 +1,60 @@
+{
+  "id": "clues-to-myself",
+  "title": {
+    "en": "Clues to Myself",
+    "zh": "关于我的线索"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital collage of original drawings",
+    "zh": "原创绘画的数字拼贴"
+  },
+  "size": {
+    "en": "3,045 × 6,387 px",
+    "zh": "3,045 × 6,387 像素"
+  },
+  "text": {
+    "en": "Drawings made at different times are assembled into a vertical composition. Recurring curves, eyes and altered bodies become visible through two central drawings and four surrounding groups.",
+    "zh": "不同时期的自我肖像绘画被组合成纵向构图。两幅中心图像与周围四组绘画，使反复出现的曲线、眼睛与变形身体逐渐显现。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-dark.jpg",
+      "kind": "version",
+      "caption": {
+        "en": "Dark version (primary)",
+        "zh": "深色版本（主版本）"
+      },
+      "alt": {
+        "en": "Tall dark composition: a moth, a tree, faces and curled bodies stacked along one axis",
+        "zh": "深色纵向构图：蛾、树、面孔与蜷曲的身体沿一条轴线叠放"
+      }
+    },
+    {
+      "file": "02-grey.jpg",
+      "kind": "version",
+      "caption": {
+        "en": "Grey version",
+        "zh": "灰调版本"
+      },
+      "alt": {
+        "en": "The same composition in muted colour",
+        "zh": "同一构图，灰调色彩"
+      }
+    },
+    {
+      "file": "03-light.jpg",
+      "kind": "version",
+      "caption": {
+        "en": "Light version",
+        "zh": "浅色版本"
+      },
+      "alt": {
+        "en": "The same composition in light colour",
+        "zh": "同一构图，浅亮色彩"
+      }
+    }
+  ]
+}

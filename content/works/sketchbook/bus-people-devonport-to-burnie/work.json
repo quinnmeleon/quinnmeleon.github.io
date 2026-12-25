@@ -1,0 +1,23 @@
+{
+  "id": "bus-people-devonport-to-burnie",
+  "title": {
+    "en": "Bus People, Devonport to Burnie",
+    "zh": "德文波特至伯尼：巴士上的人"
+  },
+  "date": {
+    "en": "28 November 2026",
+    "zh": "2026 年 11 月 28 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Passengers seen from behind on a bus, purple and brown pen",
+        "zh": "从后方看的巴士乘客，紫棕色笔"
+      }
+    }
+  ]
+}

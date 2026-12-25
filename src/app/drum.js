@@ -1,0 +1,444 @@
+// Home. The drum is Quinn's own drawing. Inside it are things cut out of the works; one spin throws out exactly one.
+// What is out stays out while the visitor looks around the site and comes back.
+import { $, W as word, art, calm, clamp, data, ease, el, img, stage, tries } from './core.js';
+import { people } from './people.js';
+
+const GROUND = '#e9e9e9',
+  IN = 11,
+  SHRINK = 0.6,
+  UNDER = 0.5; // things inside at once, their size, how strongly the original drawing shows underneath
+const S = {};
+let B = [],
+  out = [],
+  queue = null,
+  said = 0,
+  count = 0,
+  P = null,
+  W = 1,
+  H = 1; // kept between visits
+
+export default async function drum(root, { open }) {
+  const items = data(root).drum,
+    hint = $('.hint', root),
+    holder = $('.stage', root),
+    canvas = el('canvas');
+  let around,
+    ring,
+    under,
+    scene,
+    live = true;
+  const ui = {
+    hint: t => {
+      if (live) hint.textContent = t;
+    },
+  };
+  const load = i =>
+    S[i]
+      ? Promise.resolve()
+      : tries(() => img(items[i].src)).then(im => {
+          S[i] = im;
+        });
+  P ??= people(ui);
+  P.ui = ui;
+  if (!queue) {
+    const first = items.slice(0, IN + 2).map((_, i) => i);
+    await Promise.all([...first.map(load), P.load()]);
+    B = first.slice(0, IN).map((n, i) => {
+      const an = i * 2.399,
+        r = 0.5 * Math.sqrt((i + 0.5) / IN);
+      return put(n, Math.cos(an) * r, Math.sin(an) * r, an);
+    });
+    queue = items.map((_, i) => i).slice(IN);
+  }
+  [around, ring, under] = await Promise.all(['around', 'ring', 'under'].map(k => tries(() => img(art(`d_${k}.webp`)))));
+  if (!live || !root.isConnected)
+    return {
+      leave() {
+        live = false;
+      },
+    };
+  queue.forEach(i => load(i).catch(() => {}));
+
+  let D = 1,
+    C = [0, 0],
+    R = 1,
+    a = 0,
+    w = 0.28,
+    hold = null,
+    fast = 0,
+    armed = true,
+    quiet = 0,
+    jolt = 0,
+    over = null;
+  function put(n, x, y, an) {
+    return { n, s: items[n].in * SHRINK, x, y, vx: 0, vy: 0, an, va: 0, seen: 0 };
+  }
+  const small = () => W < H;
+  const box = () => (small() ? [W * 0.5, H * 0.16] : [Math.min(W * 0.27, H * 0.48), H * 0.56]);
+  const slot = i =>
+    small()
+      ? [
+          [W * 0.3, H * 0.148],
+          [W * 0.68, H * 0.835],
+        ][i]
+      : [
+          [W * 0.165, H * 0.45],
+          [W * 0.835, H * 0.45],
+        ][i];
+  const fit = o => {
+    const im = S[o.n],
+      b = box();
+    o.z1 = Math.min(b[0] / im.width, b[1] / im.height) * items[o.n].out;
+    o.pw = im.width * o.z1;
+    o.ph = im.height * o.z1;
+  };
+  const rect = o => ({ src: items[o.n].src, x: (o.x - o.pw / 2) / D, y: (o.y - o.ph / 2) / D, w: o.pw / D, h: o.ph / D });
+  const enter = o => open(items[o.n].href, rect(o));
+  function label(o) {
+    const it = items[o.n],
+      t = el(
+        'a',
+        { className: 'tag', href: it.href },
+        el('b', { textContent: it.cat }),
+        el('span', { textContent: [it.title, it.date].filter(Boolean).join(word('comma')) }),
+      );
+    t.dataset.tone = it.tone;
+    t.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      enter(o);
+    });
+    root.append(t);
+    return t;
+  }
+  const drop = o => {
+    out = out.filter(q => q !== o);
+    o.tag.remove();
+  };
+  const sprite = (g, n, x, y, z, an) => {
+    const i = S[n];
+    g.save();
+    g.translate(x, y);
+    g.rotate(an);
+    g.drawImage(i, (-i.width * z) / 2, (-i.height * z) / 2, i.width * z, i.height * z);
+    g.restore();
+  };
+  const keen = tone => {
+    if (tone !== over) {
+      over = tone;
+      canvas.dispatchEvent(new CustomEvent('keen', { bubbles: true, detail: tone }));
+    }
+  };
+  const g = canvas.getContext('2d');
+
+  scene = {
+    size(w0, h0, d) {
+      W = w0;
+      H = h0;
+      D = d;
+      R = small() ? W * 0.46 : Math.min(H * 0.428, W * 0.34);
+      C = [W * 0.5, small() ? H * 0.5 : H * 0.5 - R * 0.115];
+      for (const o of out) {
+        [o.tx, o.ty] = slot(o.i);
+        fit(o);
+        o.x = o.tx;
+        o.y = o.ty;
+        o.t = 1;
+      }
+      P.size(W, H, D, C, R);
+    },
+    spin(v) {
+      w = clamp(v, -24, 24);
+      quiet = 0;
+    },
+    wheel(y) {
+      if (quiet > 0.5) armed = true;
+      scene.spin(w + y * 0.011);
+    },
+    key(k) {
+      if (k === 'ArrowRight' || k === 'ArrowLeft' || k === ' ') {
+        armed = true;
+        scene.spin(k === 'ArrowLeft' ? -15 : 15);
+        return true;
+      }
+    },
+    hit(x, y) {
+      return [...out].reverse().find(o => o.t >= 1 && !o.fall && Math.abs(x - o.x) < o.pw * 0.46 && Math.abs(y - o.y) < o.ph * 0.48) ?? null;
+    },
+    inside(x, y) {
+      let b = null,
+        bd = 1e9;
+      for (const q of B) {
+        const d = Math.hypot(x - C[0] - q.x * R, y - C[1] - q.y * R);
+        if (d < q.s * R * 0.3 && d < bd) {
+          b = q;
+          bd = d;
+        }
+      }
+      return b;
+    },
+    down(x, y) {
+      x *= D;
+      y *= D;
+      const p = P.hit(x, y),
+        o = p ? null : scene.hit(x, y);
+      hold = { x, y, t: performance.now(), m: 0, o, p, b: o || p ? null : scene.inside(x, y) };
+      if (!o && !p) armed = true;
+      canvas.style.cursor = 'grabbing';
+    },
+    move(x, y) {
+      x *= D;
+      y *= D;
+      if (!hold) {
+        const p = P.over(x, y),
+          o = !p && scene.hit(x, y),
+          b = !p && !o && scene.inside(x, y);
+        for (const q of out) q.tag.classList.toggle('on', q === o);
+        canvas.style.cursor = p || o || b ? 'pointer' : 'grab';
+        keen(o ? items[o.n].tone : b ? items[b.n].tone : p ? '#111111' : null);
+        return;
+      }
+      const now = performance.now(),
+        dt = Math.max(0.008, (now - hold.t) / 1000),
+        dx = x - hold.x,
+        dy = y - hold.y;
+      hold.m += Math.hypot(dx, dy);
+      if (hold.o) {
+        hold.o.x += dx;
+        hold.o.y += dy;
+        hold.o.held = 1;
+      } else if (!hold.p && hold.m > 8 * D) {
+        const A = (u, v) => Math.atan2(v - C[1], u - C[0]);
+        let d = A(x, y) - A(hold.x, hold.y);
+        d = Math.atan2(Math.sin(d), Math.cos(d));
+        w += (clamp(d / dt, -24, 24) - w) * 0.32;
+        hold.turn = (hold.turn || 0) + d;
+        if (armed && Math.abs(hold.turn) > 4.4) scene.toss();
+      }
+      Object.assign(hold, { x, y, t: now });
+    },
+    away() {
+      keen(null);
+    },
+    up(x) {
+      const h = hold;
+      hold = null;
+      canvas.style.cursor = 'grab';
+      if (!h) return;
+      if (h.o) h.o.held = 0;
+      if (x == null) return;
+      if (h.m < 8 * D) {
+        if (h.p) return P.swap(h.p, h.x, h.y);
+        if (h.o) return enter(h.o);
+        if (h.b) return scene.toss(h.b);
+        return;
+      }
+      if (h.o && Math.hypot(h.o.x - C[0], h.o.y - C[1]) < R * 0.74) {
+        const o = h.o;
+        drop(o);
+        B.push({ ...put(o.n, (o.x - C[0]) / R, (o.y - C[1]) / R, 0), seen: o.seen });
+        w += w < 0 ? -2 : 2;
+        jolt = 0.6;
+        if (B.length > IN + 3) queue.push(B.shift().n);
+      }
+    },
+    toss(b) {
+      b ??= B.filter(q => S[q.n]).sort((p, q) => p.seen - q.seen || Math.hypot(q.x, q.y) - Math.hypot(p.x, p.y))[0];
+      if (!b) return;
+      armed = false;
+      fast = 0;
+      B.splice(B.indexOf(b), 1);
+      const next = queue.findIndex(n => S[n]);
+      if (next >= 0 && B.length < IN) B.push(put(queue.splice(next, 1)[0], (Math.random() - 0.5) * 0.4, -0.2, Math.random() * 6));
+      const here = out.filter(o => !o.fall),
+        used = here.map(o => o.i),
+        want = b.x * (small() ? 0 : 1) >= 0 ? 1 : 0,
+        i = used.length > 1 ? here[0].i : used.includes(count % 2) ? 1 - (count % 2) : used.length ? count % 2 : want;
+      const old = here.find(o => o.i === i);
+      if (old) {
+        old.fall = 1;
+        old.tag.remove();
+      }
+      const im = S[b.n],
+        o = {
+          n: b.n,
+          seen: b.seen + 1,
+          i,
+          t: 0,
+          fall: 0,
+          vy: 0,
+          x0: C[0] + b.x * R,
+          y0: C[1] + b.y * R,
+          z0: (b.s * R) / Math.max(im.width, im.height),
+          a0: Math.atan2(Math.sin(b.an), Math.cos(b.an)),
+          sg: i ? 1 : -1,
+          sw: 0,
+          sv: 0,
+        };
+      [o.tx, o.ty] = slot(i);
+      fit(o);
+      o.x = o.x0;
+      o.y = o.y0;
+      o.tag = label(o);
+      o.tag.style.opacity = 0;
+      out.push(o);
+      count++;
+      jolt = 1;
+      w *= 0.72;
+      if (said < 1) {
+        said = 1;
+        ui.hint(small() ? '' : word('out'));
+      } else if (said < 2) {
+        said = 2;
+        ui.hint('');
+      }
+      P.wait(count === 1 ? 2.4 : 0);
+    },
+    step(dt) {
+      if (!hold || hold.o || hold.p) w = ease(w, Math.sign(w || 1) * (calm ? 0 : 0.28), 0.55, dt);
+      a += w * dt;
+      const f = Math.min(1, Math.abs(w) / 10);
+      for (const b of B) {
+        const r = b.s * 0.36,
+          L = 0.8 - r * 0.9;
+        b.vy += 2.3 * dt * (1 - f * 0.5);
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.an += b.va * dt;
+        b.vx *= 1 - 0.5 * dt;
+        b.vy *= 1 - 0.5 * dt;
+        const d = Math.hypot(b.x, b.y);
+        if (d > L) {
+          const nx = b.x / d,
+            ny = b.y / d;
+          b.x = nx * L;
+          b.y = ny * L;
+          const v = b.vx * nx + b.vy * ny;
+          if (v > 0) {
+            b.vx -= 1.2 * v * nx;
+            b.vy -= 1.2 * v * ny;
+          }
+          const cur = -b.vx * ny + b.vy * nx,
+            q = Math.min(1, dt * (3 + f * 6)),
+            t = w * L * 0.92;
+          b.vx += (t - cur) * -ny * q;
+          b.vy += (t - cur) * nx * q;
+          b.va += (w * 0.8 - b.va) * q;
+        }
+      }
+      for (let i = 0; i < B.length; i++)
+        for (let j = i + 1; j < B.length; j++) {
+          const p = B[i],
+            q = B[j],
+            dx = q.x - p.x,
+            dy = q.y - p.y,
+            d = Math.hypot(dx, dy) || 1,
+            mn = (p.s + q.s) * 0.29;
+          if (d < mn) {
+            const s = ((mn - d) / d) * 0.16;
+            p.x -= dx * s;
+            p.y -= dy * s;
+            q.x += dx * s;
+            q.y += dy * s;
+          }
+        }
+    },
+    draw(dt) {
+      const n = Math.min(4, Math.ceil(dt / 0.01));
+      for (let i = 0; i < n; i++) scene.step(dt / n);
+      quiet += dt;
+      if (Math.abs(w) > 5.5 && armed) fast += dt;
+      else fast = 0;
+      if (fast > 0.18) scene.toss();
+      jolt = ease(jolt, 0, 9, dt);
+      const f = clamp((Math.abs(w) - 4) / 12);
+      g.globalAlpha = 1 - f * 0.8;
+      g.fillStyle = GROUND;
+      g.fillRect(0, 0, W, H);
+      g.globalAlpha = 1;
+      g.imageSmoothingQuality = 'high';
+      const aw = (R * 2122) / 790,
+        ah = (R * 1798) / 790,
+        j = calm ? 0 : jolt * H * 0.016;
+      g.save();
+      g.translate(C[0] + (Math.random() - 0.5) * j, C[1] + (Math.random() - 0.5) * j);
+      g.globalAlpha = UNDER;
+      g.drawImage(under, (-R * 1012) / 790, (-R * 784) / 790, aw, ah);
+      g.globalAlpha = 1;
+      g.drawImage(around, (-R * 1012) / 790, (-R * 784) / 790, aw, ah);
+      for (const b of B) if (S[b.n]) sprite(g, b.n, b.x * R, b.y * R, (b.s * R) / Math.max(S[b.n].width, S[b.n].height), b.an);
+      g.rotate(a);
+      g.drawImage(ring, (-R * 820) / 814, (-R * 820) / 814, (2 * R * 820) / 814, (2 * R * 820) / 814);
+      g.restore();
+      for (const o of out) {
+        o.t = Math.min(1, o.t + dt / (calm ? 0.2 : 0.62));
+        const e = 1 - (1 - o.t) ** 2.6,
+          u = 1 - e;
+        let an, z;
+        if (o.t < 1) {
+          // out through the mouth, wide of the mark, then back to it
+          const cx = o.x0 + (o.tx - o.x0) * 1.15,
+            cy = Math.min(o.y0, o.ty) - H * 0.2;
+          o.x = u * u * o.x0 + 2 * u * e * cx + e * e * o.tx;
+          o.y = u * u * o.y0 + 2 * u * e * cy + e * e * o.ty;
+          an = o.a0 * u + o.sg * Math.PI * 2 * e * (1 - e) * 1.1;
+          z = o.z0 + (o.z1 - o.z0) * e + o.z1 * 0.26 * Math.sin(e * Math.PI);
+          o.sw = o.sg * 0.2;
+        } else {
+          const k = (o.sw ? -o.sw * 62 : 0) - o.sv * 6.5;
+          o.sv += k * dt;
+          o.sw += o.sv * dt;
+          an = o.sw;
+          z = o.z1;
+        }
+        if (o.fall && !o.held) {
+          o.vy += H * 2.6 * dt;
+          o.y += o.vy * dt;
+          an += (o.vy / H) * 0.25 * o.sg;
+        }
+        sprite(g, o.n, o.x, o.y, z, an);
+        o.tag.style.opacity = o.t < 1 || o.held || o.fall ? 0 : 1;
+        const half = o.tag.offsetWidth / 2,
+          tx = clamp(o.x / D, half + 6, W / D - half - 6),
+          ty = Math.min((o.y + o.ph / 2) / D + 10, H / D - o.tag.offsetHeight - 6);
+        o.tag.style.transform = `translate(-50%,0) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
+      }
+      for (const o of out) if (o.y > H + o.ph) queue.push(o.n);
+      out = out.filter(o => o.y <= H + o.ph);
+      P.draw(g, dt);
+    },
+    get state() {
+      return { w, out, B, queue, P, armed };
+    },
+  };
+
+  for (const o of out) o.tag = label(o);
+  holder.append(canvas);
+  const st = stage(canvas, scene, { wheel: true });
+  holder.classList.add('on');
+  ui.hint(said ? '' : word('spin'));
+  P.wait(said ? 2 : 5);
+  const key = e => {
+    if (e.target.closest?.('a,button,input,dialog')) return;
+    if (scene.key(e.key)) e.preventDefault();
+  };
+  addEventListener('keydown', key);
+  scene.fail = () => {
+    holder.classList.remove('on');
+    canvas.remove();
+  };
+  return {
+    scene,
+    leave() {
+      live = false;
+      st.stop();
+      removeEventListener('keydown', key);
+      out = out.filter(o => !o.fall);
+      for (const o of out) {
+        o.t = 1;
+        o.held = 0;
+      }
+    },
+  };
+}

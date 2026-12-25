@@ -1,0 +1,84 @@
+{
+  "id": "popular-girl",
+  "title": {
+    "en": "Popular Girl",
+    "zh": "受欢迎的女孩"
+  },
+  "date": "2026",
+  "duration": {
+    "en": "Found-footage video in two sound versions, 1:16 and 1:15",
+    "zh": "拾得影像，两版声音，1 分 16 秒与 1 分 15 秒"
+  },
+  "text": {
+    "en": "A girl enters a social gathering and is gradually absorbed into the group. As the gathering disperses, she is left alone again.",
+    "zh": "一个女孩走入社交聚会，逐渐被周围人群吸纳。聚会散去后，她再次独自留下。"
+  },
+  "credits": {
+    "en": "Montage: Quinn. Found footage and sound sourced from the Internet Archive.",
+    "zh": "蒙太奇：Quinn。原始影像与声音素材来自 Internet Archive。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-still-1.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A young woman smiles sideways, tinted pink",
+        "zh": "年轻女子侧目微笑，粉色调"
+      }
+    },
+    {
+      "file": "02-still-2.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A black telephone before pink wallpaper",
+        "zh": "粉色墙纸前的黑色电话"
+      }
+    },
+    {
+      "file": "03-still-3.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A girl stands beside a crowded table, outlined in green",
+        "zh": "女孩站在拥挤的桌边，绿色轮廓"
+      }
+    },
+    {
+      "file": "04-still-4.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A young man in a jumper turns away, orange and blue",
+        "zh": "穿毛衣的年轻男子侧过脸，橙与蓝"
+      }
+    }
+  ],
+  "films": [
+    {
+      "still": "01-still-1.jpg",
+      "url": "https://drive.google.com/file/d/15Vug4PNBex7bB6rL5sFuDyhEGl8ssn3b/view",
+      "length": "1:16",
+      "title": {
+        "en": "Soundtrack 01: Social and Psychological",
+        "zh": "声音一：社交与心理"
+      },
+      "text": {
+        "en": "Stays close to everyday social reality: parts of the original dialogue and the sounds of the gathering, with an upbeat layer of music. Small distortions, reversed sounds and sharpened textures run beneath it.",
+        "zh": "贴近日常社交：保留部分原有对白与聚会声，加入轻快的音乐。细小的失真、倒放与尖锐的质感在表面之下流动。"
+      }
+    },
+    {
+      "still": "03-still-3.jpg",
+      "url": "https://drive.google.com/file/d/1qD6IqMg6300P9JhsGFuKrPSeGv_iLbXj/view",
+      "length": "1:15",
+      "title": {
+        "en": "Soundtrack 02: Human and Nature",
+        "zh": "声音二：人与自然"
+      },
+      "text": {
+        "en": "The same picture with the social sound removed. Birds, insects, wind, animal calls and bodily sounds take its place, and the gathering begins to feel instinctive and animal-like.",
+        "zh": "同一画面，去掉原有的社交声音，换成鸟、昆虫、风、动物叫声与身体的声音，聚会变得出于本能、近似动物。"
+      }
+    }
+  ]
+}

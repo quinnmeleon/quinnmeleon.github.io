@@ -1,0 +1,28 @@
+{
+  "id": "grandfather",
+  "title": {
+    "en": "Grandfather",
+    "zh": "外公"
+  },
+  "date": "2022",
+  "medium": {
+    "en": "Drawing on paper",
+    "zh": "纸本素描"
+  },
+  "size": {
+    "en": "A2",
+    "zh": "A2"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "grandfather.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Drawing of an elderly man in a white singlet, his head turned a little, looking straight out",
+        "zh": "素描：穿白背心的老人，头微微侧着，直视前方"
+      }
+    }
+  ]
+}

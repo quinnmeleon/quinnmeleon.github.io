@@ -1,0 +1,28 @@
+{
+  "id": "two-minute-selves",
+  "title": {
+    "en": "Two-Minute Selves",
+    "zh": "两分钟的自己"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Pencil on paper",
+    "zh": "纸上铅笔"
+  },
+  "text": {
+    "en": "I drew by looking continuously at my reflection rather than at the paper, letting my hand follow the lines I saw and felt.",
+    "zh": "我持续看着镜中的面孔，而非纸面，让手跟随所见和所感的线条。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "two-minute-selves.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Two loose pencil self-portraits on facing pages of a spiral notebook",
+        "zh": "线圈本左右两页上的两张松散铅笔自画像"
+      }
+    }
+  ]
+}

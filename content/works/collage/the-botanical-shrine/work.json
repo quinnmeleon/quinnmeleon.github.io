@@ -1,0 +1,56 @@
+{
+  "id": "the-botanical-shrine",
+  "title": {
+    "en": "The Botanical Shrine",
+    "zh": "植物神龛"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "text": {
+    "en": "A suspended body, mirrored pitcher plants and luminous lines form a shrine-like structure. Transparency and blur leave the central figure only partially visible.",
+    "zh": "悬浮的身体、镜像的猪笼草和发光线条构成近似神龛的结构。透明与模糊使中心人形仅局部可见。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-dark.jpg",
+      "kind": "version",
+      "caption": {
+        "en": "Dark ground",
+        "zh": "深色底"
+      },
+      "alt": {
+        "en": "A symmetrical figure of pitcher plants and glowing lines on black",
+        "zh": "猪笼草与发光线条构成的对称人形，黑底"
+      }
+    },
+    {
+      "file": "02-light.jpg",
+      "kind": "version",
+      "caption": {
+        "en": "Light ground",
+        "zh": "浅色底"
+      },
+      "alt": {
+        "en": "The same figure on white",
+        "zh": "同一人形，白底"
+      }
+    },
+    {
+      "file": "03-grey.jpg",
+      "kind": "version",
+      "caption": {
+        "en": "Grey ground",
+        "zh": "灰色底"
+      },
+      "alt": {
+        "en": "The same figure on grey",
+        "zh": "同一人形，灰底"
+      }
+    }
+  ]
+}

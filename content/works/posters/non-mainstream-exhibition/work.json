@@ -1,0 +1,28 @@
+{
+  "id": "non-mainstream-exhibition",
+  "title": {
+    "en": "Non-mainstream Exhibition Poster",
+    "zh": "非主流展览海报"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Digital poster",
+    "zh": "数字海报"
+  },
+  "text": {
+    "en": "An exhibition poster inviting viewers to engage seriously with non-mainstream culture.",
+    "zh": "希望通过这张展览海报，邀请观众认真了解非主流文化。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "non-mainstream-exhibition.jpg",
+      "kind": "poster",
+      "alt": {
+        "en": "A spiky-haired figure and pixelated Chinese characters in pink, blue and violet",
+        "zh": "刺猬头人物与像素化汉字，粉、蓝、紫"
+      }
+    }
+  ]
+}

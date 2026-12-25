@@ -1,0 +1,88 @@
+{
+  "id": "ming-mei",
+  "title": {
+    "en": "Míng Mèi",
+    "zh": "暝寐"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Collaborative artist’s book",
+    "zh": "合作艺术家书"
+  },
+  "text": {
+    "en": "Made from dreams shared by the authors and friends, the book brings brief poetic texts together with photographs from everyday life. Changes in paper, cuts and page sequence shape the reading experience.",
+    "zh": "书籍以作者与朋友分享的梦为素材，将短诗性文本与日常摄影并置。纸材、裁切和页面顺序的变化共同塑造阅读体验。"
+  },
+  "credits": {
+    "en": "Co-authored by Yingyuke Qi (Quinn) and WXY.",
+    "zh": "合作作者：戚应雨可（Quinn）与 WXY。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-ming-mei-1.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "The black book standing with loose sheets and an eye card",
+        "zh": "立起的黑色书与散页、眼睛卡片"
+      }
+    },
+    {
+      "file": "02-ming-mei-2.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "Front and back cover",
+        "zh": "封面与封底"
+      }
+    },
+    {
+      "file": "03-ming-mei-3.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "Close view of the cover lettering",
+        "zh": "封面字形近景"
+      }
+    },
+    {
+      "file": "04-ming-mei-4.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "Hands hold an open spread with short lines of text",
+        "zh": "手持翻开的跨页，上有短句"
+      }
+    },
+    {
+      "file": "05-ming-mei-5.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "A spread with blurred blue marks and a grey text page",
+        "zh": "模糊蓝色笔触与灰色文字页的跨页"
+      }
+    },
+    {
+      "file": "06-ming-mei-6.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "A spread with two dotted trees on black",
+        "zh": "黑底上两棵点状的树"
+      }
+    },
+    {
+      "file": "07-ming-mei-7.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "An open spread with a cut window and marbled paper",
+        "zh": "带裁切窗口与纹理纸的跨页"
+      }
+    },
+    {
+      "file": "08-ming-mei-8.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "Loose pages with light broken by a diffraction film",
+        "zh": "散页与衍射膜折射出的光"
+      }
+    }
+  ]
+}

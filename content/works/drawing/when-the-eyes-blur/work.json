@@ -1,0 +1,28 @@
+{
+  "id": "when-the-eyes-blur",
+  "title": {
+    "en": "When the Eyes Blur",
+    "zh": "当双眼模糊"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Watercolour pens and watercolour on paper",
+    "zh": "纸上水彩笔与水彩"
+  },
+  "text": {
+    "en": "Layered and altered marks begin with eyes, many of which eventually merge into one another.",
+    "zh": "以眼睛为起点，笔迹不断叠加、改变，最终彼此交融。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "when-the-eyes-blur.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Rows of black outlined heads and eyes dissolve into red and blue washes",
+        "zh": "成排的黑线头像与眼睛溶进红蓝水色"
+      }
+    }
+  ]
+}

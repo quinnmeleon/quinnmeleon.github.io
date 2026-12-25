@@ -1,0 +1,20 @@
+{
+  "id": "turbo-chook",
+  "title": {
+    "en": "Turbo Chook",
+    "zh": "塔斯马尼亚水鸡"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A green bird with a spiral on its body among red trees and flowers",
+        "zh": "身上有螺旋的绿鸟，周围是红树与花"
+      }
+    }
+  ]
+}

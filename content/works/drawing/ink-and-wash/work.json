@@ -1,0 +1,44 @@
+{
+  "id": "ink-and-wash",
+  "title": {
+    "en": "Ink and Wash",
+    "zh": "墨与水色"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Ink and watercolour",
+    "zh": "墨水与水彩"
+  },
+  "text": {
+    "en": "Three figure studies testing the interaction of ink, water and colour.",
+    "zh": "三张人体习作，探索墨水、水与色彩的相互作用。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-ink-1.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A seated man in black ink with grey washes behind",
+        "zh": "黑墨坐姿男子，背后是灰色水渍"
+      }
+    },
+    {
+      "file": "02-ink-2.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A reclining figure in blue and black ink on brown wash",
+        "zh": "棕色水色上的蓝黑墨卧姿人体"
+      }
+    },
+    {
+      "file": "03-ink-3.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A figure in green, black and red wash",
+        "zh": "绿、黑、红水色人体"
+      }
+    }
+  ]
+}

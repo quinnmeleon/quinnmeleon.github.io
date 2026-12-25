@@ -1,0 +1,28 @@
+{
+  "id": "to-be-or-not-to-be",
+  "title": {
+    "en": "To Be, or Not to Be",
+    "zh": "生存，还是毁灭"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Drawing",
+    "zh": "素描"
+  },
+  "text": {
+    "en": "A closely observed drawing of a badminton shuttlecock, using tonal detail to describe its structure.",
+    "zh": "一张观察性素描，以细致的明暗描绘羽毛球的结构。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "to-be-or-not-to-be.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Pencil drawing of a battered shuttlecock with the line “To be, or not to be, that is the question”",
+        "zh": "破损羽毛球的铅笔素描，旁有英文“To be, or not to be, that is the question”"
+      }
+    }
+  ]
+}

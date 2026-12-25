@@ -1,0 +1,56 @@
+{
+  "id": "flowers-for-algernon",
+  "title": {
+    "en": "Flowers for Algernon — Edition Study",
+    "zh": "《献给阿尔吉侬的花束》版本设计"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Editorial design",
+    "zh": "书籍编辑设计"
+  },
+  "size": {
+    "en": "Digital mock-up",
+    "zh": "数字样机"
+  },
+  "text": {
+    "en": "A typographic and editorial study for Daniel Keyes’s Flowers for Algernon, exploring how visual structure and type can shape a reading experience.",
+    "zh": "为丹尼尔·凯斯的《献给阿尔吉侬的花束》制作的字体与书籍设计习作，探索视觉结构与字体如何塑造阅读体验。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-mock-up.jpg",
+      "kind": "view",
+      "alt": {
+        "en": "Mock-up of an open spread with yellow blocks and pixel type",
+        "zh": "展开内页样机，黄色块与像素字体"
+      }
+    },
+    {
+      "file": "02-cover.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Cover",
+        "zh": "封面"
+      },
+      "alt": {
+        "en": "White cover with a halftone reclining figure and pixel type",
+        "zh": "白色封面，网点卧姿人像与像素字体"
+      }
+    },
+    {
+      "file": "03-poster.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Poster",
+        "zh": "海报"
+      },
+      "alt": {
+        "en": "Poster with a spiral of text and a grey mouse",
+        "zh": "文字螺旋与灰色老鼠的海报"
+      }
+    }
+  ]
+}

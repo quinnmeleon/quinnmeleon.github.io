@@ -1,0 +1,61 @@
+# For AI tools and developers
+
+Quinnmeleon is the personal website and archive of the artist Quinn. Quinn owns the repository, the site, the source and every account. You help; Quinn decides. Quinn writes Chinese by default: answer in plain, short Chinese unless asked otherwise.
+
+- Site: https://quinnmeleon.github.io/ (Chinese: `/zh/`)
+- Repository: https://github.com/quinnmeleon/quinnmeleon.github.io, branch `main`. Every push to `main` is checked and published by `.github/workflows/deploy.yml`.
+- Stack: Node 22 or newer, plain HTML, CSS and JavaScript modules, no framework. Two packages: `sharp` (pictures) and `subset-font` (fonts).
+
+## Commands
+
+| Command                | What it does                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `npm ci`               | once, after a fresh copy                                                       |
+| `npm start`            | the site and the editor (`/__edit/`) on this computer, rebuilt as files change |
+| `npm run build`        | writes the finished site to `dist/`                                            |
+| `npm run check`        | builds and checks links, both languages, pictures, private data, sizes         |
+| `npm run preview`      | builds and serves `dist/`                                                      |
+| `npm run publish-site` | checks, lists what becomes public, asks, commits, pushes                       |
+
+`cd trace-backend && npm ci && npm test` tests the optional service for shared drawings.
+
+## Where things are
+
+- `content/`: every word, picture and order on the site. JSON plus JPG. The format is in [docs/4-content-files.md](docs/4-content-files.md). Most requests only need this folder.
+- `src/style.css`, `src/app/*.js`: the look and the interactions. What each script does is in the same guide.
+- `tools/pages.mjs`: the HTML of every page. `tools/build.mjs`, `images.mjs`, `content.mjs`: the build. `tools/check.mjs`: the checks. `tools/editor*`: the editor.
+- `local-only/`: hidden works and the source drawings of the loading picture. Git leaves it out. It exists only on Quinn's computer; a fresh clone builds without it.
+- `trace-backend/`: Cloudflare Worker and D1 database for “Leave a trace”. Its state is in `content/trace.json`: an empty `endpoint` means it is not online, and the page says so.
+
+## Rules
+
+1. Ask Quinn before you push, publish, change the domain, delete something, or turn on any paid service. Never ask for passwords, codes or tokens.
+2. Never invent facts: titles, dates, materials, sizes, exhibitions, prizes, intentions. No information means no field.
+3. Always write both languages (`en` and `zh`). A page never mixes them. The one exception is the invitation on the last sketchbook spread.
+4. Never commit originals, private photographs, diaries, keys, or paths from Quinn's computer. No internal notes in `content/`: it is public.
+5. Do not take a work out of `local-only/` unless Quinn says so.
+6. A work's `id` is its address. Do not rename one that is online.
+7. No open-source licence. See [COPYRIGHT.md](COPYRIGHT.md).
+8. Music never plays by itself. Only audio that Quinn made or has permission for goes into `content/music/`.
+9. After a change: `npm run check` has to pass, then look at the pages at 1440 px and 390 px, in both languages, with a mouse and by keyboard.
+
+## What Quinn likes
+
+- Cold, natural, strange, clear, never childish. The home page is for play. Index and work pages are calm, like a museum archive.
+- Everything strange on the site is cut from Quinn's own drawings. Do not generate creatures, logos or pictures in Quinn's place.
+- Things react as if alive: hairs stand up, letters crack under the insect, lines squirm slightly, blue, green and purple slowly change. The three colours come from one place, `src/app/skin.js`.
+- Not wanted: an AI look, glass, glow or metal effects, water, cream backgrounds, one flat green, science fiction, soft rounded fonts, template layouts, rough cut-outs, explanatory filler text.
+- Ground `#e9e9e9`, ink `#111`, Instrument Sans at one small size.
+
+## Things that are easy to break
+
+- Addresses are relative, so the site works at `/`, `/quinnmeleon/` and on its own domain. Do not write root-relative links.
+- `main.js` replaces only `<main>` when a link is followed. A page part returns a function that cleans up after itself.
+- Every page has to work without JavaScript, without WebGL and with “reduce motion”.
+- A click that moves a few pixels still counts as a click (see `main.js`). Browsers would otherwise treat it as dragging the link.
+- The strange people on other pages keep away from what the visitor reads (`visit.js`).
+- Visitors' traces are stored in Quinn's Cloudflare account, never in this repository. Updating the site does not touch them.
+
+## Handing over
+
+End your work with a short note to Quinn: what changed, which files, what you checked, what is still open.

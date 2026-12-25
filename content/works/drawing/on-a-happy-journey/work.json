@@ -1,0 +1,28 @@
+{
+  "id": "on-a-happy-journey",
+  "title": {
+    "en": "On a Happy Journey",
+    "zh": "愉快的旅程"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Watercolour pens and ballpoint pen on paper",
+    "zh": "纸上水彩笔与圆珠笔"
+  },
+  "text": {
+    "en": "A figure sits on a coach, about to set off on a happy journey.",
+    "zh": "一个人坐在大巴车的座位上，即将踏上一段愉快的旅程。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "on-a-happy-journey.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A hunched green and yellow figure sits by a red window",
+        "zh": "绿黄色的人蜷坐在红色车窗旁"
+      }
+    }
+  ]
+}

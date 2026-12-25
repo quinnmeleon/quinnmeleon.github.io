@@ -1,0 +1,28 @@
+{
+  "id": "latin-typeface",
+  "title": {
+    "en": "Latin Typeface",
+    "zh": "拉丁字母字体设计"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Type design",
+    "zh": "字体设计"
+  },
+  "text": {
+    "en": "An exploratory Latin typeface and its visual applications.",
+    "zh": "一套探索性的拉丁字母字体及其视觉应用。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "latin-typeface.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Specimen of a stepped, pixel-like Latin alphabet with a paragraph of text",
+        "zh": "阶梯状像素感拉丁字母样张与一段文字"
+      }
+    }
+  ]
+}

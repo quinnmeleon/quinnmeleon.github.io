@@ -1,0 +1,28 @@
+{
+  "id": "mischief",
+  "title": {
+    "en": "Mischief",
+    "zh": "顽意"
+  },
+  "text": {
+    "en": "Suspended forms and branching structures occupy an open, pale landscape.",
+    "zh": "悬浮的形态与分岔的结构置于浅色而开阔的空间中。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "mischief.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A figure hangs upside down over a pale green lake with bare trees",
+        "zh": "人形倒悬在长着枯树的浅绿色湖面上"
+      }
+    }
+  ]
+}

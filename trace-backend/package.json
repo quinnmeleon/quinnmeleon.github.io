@@ -1,0 +1,19 @@
+{
+  "name": "leave-a-trace",
+  "private": true,
+  "type": "module",
+  "description": "The small service behind the last spread of the sketchbook. Runs on Cloudflare Workers and D1, in Quinn's own account.",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply leave-a-trace --local && wrangler dev",
+    "test": "node test/run.mjs",
+    "deploy": "wrangler d1 migrations apply leave-a-trace --remote && wrangler deploy",
+    "backup": "node backup.mjs",
+    "setup": "node setup.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}

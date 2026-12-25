@@ -1,0 +1,23 @@
+{
+  "id": "untitled-2026-07-30",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": {
+    "en": "30 July 2026",
+    "zh": "2026 年 7 月 30 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A smiling head and a crouching figure in pen",
+        "zh": "微笑的头像与蜷坐的人，钢笔线"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "drawing-at-ngv-international",
+  "title": {
+    "en": "Drawing at NGV International",
+    "zh": "维多利亚国家美术馆速写"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Pencil; ballpoint pen",
+    "zh": "铅笔；圆珠笔"
+  },
+  "text": {
+    "en": "Observational drawings made at NGV International, including the reclining body and the relation of shoulder, pelvis and support.",
+    "zh": "在维多利亚国家美术馆完成的观察性绘画，包括卧姿人体及肩、骨盆与支撑面的关系。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-reclining.jpg",
+      "kind": "drawing",
+      "caption": {
+        "en": "Pencil",
+        "zh": "铅笔"
+      },
+      "alt": {
+        "en": "Two reclining figures, one above the other, in light pencil",
+        "zh": "上下两个卧姿人体，淡铅笔"
+      }
+    },
+    {
+      "file": "02-facing-heads.jpg",
+      "kind": "drawing",
+      "caption": {
+        "en": "Ballpoint pen",
+        "zh": "圆珠笔"
+      },
+      "alt": {
+        "en": "A sculpted head and a sitter in profile face each other",
+        "zh": "雕塑头像与模特侧面相对"
+      }
+    }
+  ]
+}

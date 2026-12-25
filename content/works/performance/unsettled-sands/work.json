@@ -1,0 +1,63 @@
+{
+  "id": "unsettled-sands",
+  "title": {
+    "en": "Unsettled Sands on North Stradbroke Island",
+    "zh": "北斯特德布鲁克岛：未定之沙"
+  },
+  "date": "2026",
+  "duration": {
+    "en": "Performance video, HD with sound, 2:06",
+    "zh": "行为影像，高清有声，2 分 06 秒"
+  },
+  "text": {
+    "en": "Walking alone on North Stradbroke Island, I filmed my feet burying and uncovering each other. Each attempt to level the sand leaves a fresh mark; towards the sea, the tide takes over.",
+    "zh": "独自走在北斯特德布鲁克岛时，我拍摄了双脚相互掩埋、再从沙中显露的过程。每一次试图抚平沙子的动作都留下新的痕迹；走向海边时，潮汐接过了这一过程。"
+  },
+  "credits": {
+    "en": "Performance and video: Quinn. All sound recorded on location.",
+    "zh": "行为与影像创作：Quinn。声音均为现场录音。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-still-1.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Feet half buried in sand with a shadow beside them",
+        "zh": "半埋在沙里的双脚与旁边的影子"
+      }
+    },
+    {
+      "file": "02-still-2.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Feet push up wet sand",
+        "zh": "双脚推起湿沙"
+      }
+    },
+    {
+      "file": "03-still-3.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "Smooth wet sand with toes at the top edge",
+        "zh": "平整的湿沙，上缘露出脚趾"
+      }
+    },
+    {
+      "file": "04-still-4.jpg",
+      "kind": "still",
+      "alt": {
+        "en": "A wave reaches two marks in the sand",
+        "zh": "海浪漫向沙上的两道痕迹"
+      }
+    }
+  ],
+  "films": [
+    {
+      "still": "01-still-1.jpg",
+      "url": "https://drive.google.com/file/d/1BAncVPsECuGiBmN0q2dYiMVn--wlMTZO/view",
+      "length": "2:06"
+    }
+  ]
+}

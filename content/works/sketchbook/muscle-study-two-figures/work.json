@@ -1,0 +1,23 @@
+{
+  "id": "muscle-study-two-figures",
+  "title": {
+    "en": "Muscle Study, Two Figures",
+    "zh": "肌肉习作：两个人体"
+  },
+  "date": {
+    "en": "5 August 2026",
+    "zh": "2026 年 8 月 5 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Two muscular women, front and back",
+        "zh": "一正一背两位肌肉感的女性"
+      }
+    }
+  ]
+}

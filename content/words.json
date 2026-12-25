@@ -1,0 +1,334 @@
+{
+  "index": {
+    "en": "Index",
+    "zh": "作品索引"
+  },
+  "sketchbook": {
+    "en": "Sketchbook",
+    "zh": "速写本"
+  },
+  "about": {
+    "en": "About",
+    "zh": "关于我"
+  },
+  "spin": {
+    "en": "Drag to spin",
+    "zh": "拖动旋转"
+  },
+  "out": {
+    "en": "Open it, or drag it back in",
+    "zh": "点开，或拖回滚筒里"
+  },
+  "people": {
+    "en": "Change the head, body or legs",
+    "zh": "更换头部、身体或双腿"
+  },
+  "turn": {
+    "en": "Scroll, or turn a page",
+    "zh": "滚动，或翻动书页"
+  },
+  "switchLanguage": {
+    "en": "中文",
+    "zh": "English"
+  },
+  "skip": {
+    "en": "Skip to content",
+    "zh": "跳到正文"
+  },
+  "works": {
+    "en": "works",
+    "zh": "件作品"
+  },
+  "categories": {
+    "en": "Categories",
+    "zh": "类别"
+  },
+  "series": {
+    "en": "Series",
+    "zh": "系列"
+  },
+  "list": {
+    "en": "List",
+    "zh": "列表"
+  },
+  "images": {
+    "en": "Images",
+    "zh": "图片"
+  },
+  "all": {
+    "en": "All",
+    "zh": "全部"
+  },
+  "tags": {
+    "en": "Tags",
+    "zh": "标签"
+  },
+  "medium": {
+    "en": "Medium",
+    "zh": "媒介"
+  },
+  "size": {
+    "en": "Dimensions",
+    "zh": "尺寸"
+  },
+  "duration": {
+    "en": "Format",
+    "zh": "形式"
+  },
+  "credits": {
+    "en": "Credits",
+    "zh": "署名"
+  },
+  "contents": {
+    "en": "Contents",
+    "zh": "内容"
+  },
+  "previous": {
+    "en": "Previous",
+    "zh": "上一件"
+  },
+  "next": {
+    "en": "Next",
+    "zh": "下一件"
+  },
+  "enlarge": {
+    "en": "Enlarge",
+    "zh": "放大"
+  },
+  "close": {
+    "en": "Close",
+    "zh": "关闭"
+  },
+  "bigger": {
+    "en": "Zoom in",
+    "zh": "放大"
+  },
+  "smaller": {
+    "en": "Zoom out",
+    "zh": "缩小"
+  },
+  "previousPicture": {
+    "en": "Previous picture",
+    "zh": "上一张"
+  },
+  "nextPicture": {
+    "en": "Next picture",
+    "zh": "下一张"
+  },
+  "letOut": {
+    "en": "Let it out",
+    "zh": "放它出来"
+  },
+  "still": {
+    "en": "Don’t stay still",
+    "zh": "别停下来"
+  },
+  "play": {
+    "en": "Play film",
+    "zh": "播放影片"
+  },
+  "film": {
+    "en": "Open in {service}",
+    "zh": "在 {service} 打开"
+  },
+  "previousPage": {
+    "en": "Previous page",
+    "zh": "上一页"
+  },
+  "nextPage": {
+    "en": "Next page",
+    "zh": "下一页"
+  },
+  "allPages": {
+    "en": "All pages",
+    "zh": "全部页面"
+  },
+  "down": {
+    "en": "Scroll down",
+    "zh": "向下滚动"
+  },
+  "education": {
+    "en": "Education",
+    "zh": "学习经历"
+  },
+  "contact": {
+    "en": "Contact",
+    "zh": "联系"
+  },
+  "listen": {
+    "en": "Listen",
+    "zh": "听"
+  },
+  "listening": {
+    "en": "Listening to",
+    "zh": "正在听"
+  },
+  "openIn": {
+    "en": "Open in {service}",
+    "zh": "在 {service} 中打开"
+  },
+  "playSound": {
+    "en": "Play",
+    "zh": "播放"
+  },
+  "pause": {
+    "en": "Pause",
+    "zh": "暂停"
+  },
+  "mute": {
+    "en": "Mute",
+    "zh": "静音"
+  },
+  "unmute": {
+    "en": "Unmute",
+    "zh": "取消静音"
+  },
+  "lost": {
+    "en": "This picture did not load.",
+    "zh": "图片没有加载出来。"
+  },
+  "retry": {
+    "en": "Try again",
+    "zh": "重试"
+  },
+  "newTab": {
+    "en": "opens in a new tab",
+    "zh": "在新标签页打开"
+  },
+  "missing": {
+    "en": "This page does not exist.",
+    "zh": "没有这一页。"
+  },
+  "home": {
+    "en": "Home",
+    "zh": "首页"
+  },
+  "comma": {
+    "en": ", ",
+    "zh": "，"
+  },
+  "previous1": {
+    "en": "Previous",
+    "zh": "上一张"
+  },
+  "next1": {
+    "en": "Next",
+    "zh": "下一张"
+  },
+  "trTools": {
+    "en": "Drawing tools",
+    "zh": "画具"
+  },
+  "trPad": {
+    "en": "An empty page to draw, write or type on",
+    "zh": "空白页，可以画、写或打字"
+  },
+  "trInk": {
+    "en": "Colour",
+    "zh": "颜色"
+  },
+  "trNib": {
+    "en": "Line",
+    "zh": "粗细"
+  },
+  "trRub": {
+    "en": "Rub out",
+    "zh": "橡皮"
+  },
+  "trType": {
+    "en": "Type",
+    "zh": "打字"
+  },
+  "trUndo": {
+    "en": "Undo",
+    "zh": "撤销"
+  },
+  "trClear": {
+    "en": "Clear",
+    "zh": "清空"
+  },
+  "trLeave": {
+    "en": "Leave it",
+    "zh": "留下"
+  },
+  "trOlder": {
+    "en": "Earlier page",
+    "zh": "更早的一页"
+  },
+  "trNewer": {
+    "en": "Later page",
+    "zh": "更近的一页"
+  },
+  "trPage": {
+    "en": "Page {n}",
+    "zh": "第 {n} 页"
+  },
+  "trSending": {
+    "en": "Leaving it in the book…",
+    "zh": "正在放进本子……"
+  },
+  "trThanks": {
+    "en": "It is in the book now.",
+    "zh": "已经留在本子里了。"
+  },
+  "trHere": {
+    "en": "Kept in this browser. The shared pages are not open yet.",
+    "zh": "已留在这个浏览器里。共享的页面还没有开放。"
+  },
+  "trWaiting": {
+    "en": "Thank you. Others will see it once Quinn has looked at it.",
+    "zh": "谢谢。Quinn 看过之后，其他人也会看到。"
+  },
+  "trKept": {
+    "en": "The book cannot be reached. Your page is kept on this device.",
+    "zh": "暂时连不上本子，你画的这一页保留在这台设备上。"
+  },
+  "trAway": {
+    "en": "Earlier pages cannot be reached right now.",
+    "zh": "暂时看不到别人留下的页。"
+  },
+  "trEnough": {
+    "en": "That is enough for today. Your page is kept on this device.",
+    "zh": "今天留得够多了，这一页先保留在这台设备上。"
+  },
+  "trClosed": {
+    "en": "The book is closed for now. Your page is kept on this device.",
+    "zh": "本子暂时合上了，这一页先保留在这台设备上。"
+  },
+  "trRefused": {
+    "en": "This one can’t be left. Web addresses are not accepted.",
+    "zh": "这一条无法留下。这里不接受网址。"
+  },
+  "trFull": {
+    "en": "This page is full.",
+    "zh": "这一页满了。"
+  },
+  "trMore": {
+    "en": "Draw a little more first.",
+    "zh": "再多画一点吧。"
+  },
+  "films": {
+    "en": "Films",
+    "zh": "影片"
+  },
+  "introduction": {
+    "en": "Introduction",
+    "zh": "个人介绍"
+  },
+  "trace": {
+    "en": "Leave a trace",
+    "zh": "留下一点痕迹"
+  },
+  "trShut": {
+    "en": "The shared pages are not open yet. What you leave stays in this browser.",
+    "zh": "共享的页面还没有开放，留下的内容只保存在这个浏览器里。"
+  },
+  "trOpen": {
+    "en": "Quinn looks at every page before others see it.",
+    "zh": "每一页都要 Quinn 看过，其他人才会看到。"
+  },
+  "bookEdge": {
+    "en": "Pages of the sketchbook",
+    "zh": "速写本的页"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "entangled-growth",
+  "title": {
+    "en": "Entangled Growth",
+    "zh": "缠结生长"
+  },
+  "text": {
+    "en": "Two embracing figures merge with twisting branches, bringing intimacy into the shared visual language of bodies and plants.",
+    "zh": "两个相拥的人形融入扭转的枝条，使亲密关系进入身体与植物共同的视觉语言。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "entangled-growth.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Two embracing figures grow into a twisted tree",
+        "zh": "两个相拥的人形长进扭转的树干"
+      }
+    }
+  ]
+}

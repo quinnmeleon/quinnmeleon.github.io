@@ -1,0 +1,28 @@
+{
+  "id": "joy",
+  "title": {
+    "en": "Joy",
+    "zh": "欢愉"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Original drawing",
+    "zh": "原创绘画"
+  },
+  "text": {
+    "en": "Forms emerge through an intuitive use of colour rather than a predetermined subject.",
+    "zh": "形态在直觉式的色彩运用中浮现，而非来自预先设定的题材。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "joy.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Green and white bodies, bones and grinning faces twist together",
+        "zh": "绿色与白色的身体、骨骼和咧嘴的脸扭在一起"
+      }
+    }
+  ]
+}

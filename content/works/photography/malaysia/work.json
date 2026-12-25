@@ -1,0 +1,84 @@
+{
+  "id": "malaysia",
+  "title": {
+    "en": "Malaysia",
+    "zh": "马来西亚"
+  },
+  "date": "2025",
+  "medium": {
+    "en": "Photographs",
+    "zh": "摄影"
+  },
+  "text": {
+    "en": "A pier becomes a recurring line between people passing, those waiting and the distance beyond the boards. The sequence moves between shore, water and small details.",
+    "zh": "栈桥成为反复出现的线条，联系着经过的人、等待的人和木板之外的远方。序列在岸边、水面与细部之间移动。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "01-malaysia-1.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Three children crouch at the end of a pier",
+        "zh": "三个孩子蹲在栈桥尽头"
+      }
+    },
+    {
+      "file": "02-malaysia-2.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A pier leads to two people and a far island",
+        "zh": "栈桥通向两个人和远处的岛"
+      }
+    },
+    {
+      "file": "03-malaysia-3.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Children in a small loaded boat",
+        "zh": "载满东西的小船上的孩子们"
+      }
+    },
+    {
+      "file": "04-malaysia-4.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A family on the pier above a boat",
+        "zh": "栈桥上的一家人，下方停着小船"
+      }
+    },
+    {
+      "file": "05-malaysia-5.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Two children fish from the pier",
+        "zh": "两个孩子在栈桥上钓鱼"
+      }
+    },
+    {
+      "file": "06-malaysia-6.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A cyclist crosses the pier at dusk",
+        "zh": "黄昏时骑车经过栈桥的人"
+      }
+    },
+    {
+      "file": "07-malaysia-7.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "Red and green leaves",
+        "zh": "红与绿的叶子"
+      }
+    },
+    {
+      "file": "08-malaysia-8.jpg",
+      "kind": "photograph",
+      "alt": {
+        "en": "A fish in a blue basin",
+        "zh": "蓝盆里的一条鱼"
+      }
+    }
+  ]
+}

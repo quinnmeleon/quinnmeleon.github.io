@@ -1,0 +1,23 @@
+{
+  "id": "the-sun-scorches-my-eyes",
+  "title": {
+    "en": "The Sun Scorches My Eyes",
+    "zh": "阳光灼痛我的眼睛"
+  },
+  "date": {
+    "en": "25 December 2026",
+    "zh": "2026 年 12 月 25 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A many-legged body with an eye-like flower in its belly, black pen",
+        "zh": "腹部长着眼状花的多足身体，黑笔"
+      }
+    }
+  ]
+}

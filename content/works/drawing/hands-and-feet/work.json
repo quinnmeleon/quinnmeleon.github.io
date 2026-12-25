@@ -1,0 +1,28 @@
+{
+  "id": "hands-and-feet",
+  "title": {
+    "en": "Hands and Feet",
+    "zh": "手与脚"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Pastel on paper",
+    "zh": "纸上色粉"
+  },
+  "text": {
+    "en": "Studies of hands and feet with attention to foreshortening and the direction of forms.",
+    "zh": "观察手与脚的透视缩短与形体走向。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "hands-and-feet.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Foreshortened foot and hands in yellow and purple",
+        "zh": "透视缩短的脚与手，黄与紫"
+      }
+    }
+  ]
+}

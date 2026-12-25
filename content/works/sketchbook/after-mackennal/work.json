@@ -1,0 +1,23 @@
+{
+  "id": "after-mackennal",
+  "title": {
+    "en": "After Mackennal, The Earth and the Elements",
+    "zh": "临摹麦肯纳尔《大地与诸元素》"
+  },
+  "date": {
+    "en": "19 September 2026",
+    "zh": "2026 年 9 月 19 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Sculpted figures around a column, pencil",
+        "zh": "环绕柱体的雕塑人像，铅笔"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "chameleon-study",
+  "title": {
+    "en": "Chameleon Study",
+    "zh": "变色龙习作"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A chameleon on a stem, pencil",
+        "zh": "茎上的变色龙，铅笔"
+      }
+    }
+  ]
+}

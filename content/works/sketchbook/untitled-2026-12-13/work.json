@@ -1,0 +1,23 @@
+{
+  "id": "untitled-2026-12-13",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": {
+    "en": "13 December 2026",
+    "zh": "2026 年 12 月 13 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A fish-like body with a walking leg, red and blue pen",
+        "zh": "长着一条行走的腿的鱼形身体，红蓝笔"
+      }
+    }
+  ]
+}

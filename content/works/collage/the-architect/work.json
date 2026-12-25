@@ -1,0 +1,28 @@
+{
+  "id": "the-architect",
+  "title": {
+    "en": "The Architect",
+    "zh": "建筑师"
+  },
+  "text": {
+    "en": "A prison, brain, spine, spider web and roots are brought into one structure. Biological and built systems organise and support the body while also holding it in place.",
+    "zh": "监狱、大脑、脊柱、蛛网与根系被置于同一结构中。生物与人工系统在组织、支撑身体的同时，也将其限制在特定位置。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "the-architect.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A spine with rib-like branches hangs under a coloured, brain-shaped knot, before a prison interior",
+        "zh": "一条脊柱生出肋骨般的枝杈，悬在彩色脑状结节之下，背后是监狱内部"
+      }
+    }
+  ]
+}

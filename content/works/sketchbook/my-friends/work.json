@@ -1,0 +1,20 @@
+{
+  "id": "my-friends",
+  "title": {
+    "en": "My Friends",
+    "zh": "我的朋友们"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "Green pencil creatures with human faces",
+        "zh": "长着人脸的绿色铅笔生物"
+      }
+    }
+  ]
+}

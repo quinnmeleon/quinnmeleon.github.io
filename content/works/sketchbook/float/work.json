@@ -1,0 +1,20 @@
+{
+  "id": "float",
+  "title": {
+    "en": "Float",
+    "zh": "漂浮"
+  },
+  "date": "2026",
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A figure lies with legs in the air beside the word FLOAT",
+        "zh": "仰躺抬腿的人，旁边是单词 FLOAT"
+      }
+    }
+  ]
+}

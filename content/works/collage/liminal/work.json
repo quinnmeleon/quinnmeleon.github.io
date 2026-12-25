@@ -1,0 +1,28 @@
+{
+  "id": "liminal",
+  "title": {
+    "en": "Liminal",
+    "zh": "阈限"
+  },
+  "text": {
+    "en": "A vertical bodily fragment interrupts an otherwise sparse interior.",
+    "zh": "纵向的身体碎片打破了原本空旷的室内空间。"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital photographic collage",
+    "zh": "数字摄影拼贴"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "liminal.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A winged torso without a head stands on long bare legs in an empty room",
+        "zh": "一具带翅膀、没有头的躯干，以细长的双腿立在空房间里"
+      }
+    }
+  ]
+}

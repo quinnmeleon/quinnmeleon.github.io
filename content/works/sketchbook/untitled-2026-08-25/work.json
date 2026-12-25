@@ -1,0 +1,23 @@
+{
+  "id": "untitled-2026-08-25",
+  "title": {
+    "en": "Untitled",
+    "zh": "无题"
+  },
+  "date": {
+    "en": "25 August 2026",
+    "zh": "2026 年 8 月 25 日"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A figure with one enormous reaching hand",
+        "zh": "一只巨手前伸的人"
+      }
+    }
+  ]
+}

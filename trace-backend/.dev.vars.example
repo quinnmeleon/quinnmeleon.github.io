@@ -1,0 +1,3 @@
+# Only for trying the service on your own computer. Copy this file to .dev.vars and put any long text here.
+# The real key is set with: npx wrangler secret put ADMIN_KEY
+ADMIN_KEY="a-long-text-only-for-this-computer"

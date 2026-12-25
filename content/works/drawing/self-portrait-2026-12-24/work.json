@@ -1,0 +1,27 @@
+{
+  "id": "self-portrait-2026-12-24",
+  "title": {
+    "en": "Self-Portrait",
+    "zh": "自画像"
+  },
+  "date": {
+    "en": "24 December 2026",
+    "zh": "2026 年 12 月 24 日"
+  },
+  "medium": {
+    "en": "Pen",
+    "zh": "墨水笔"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "self-portrait.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A bald figure with crossed legs and a long open mouth, in black line",
+        "zh": "光头盘腿、长嘴大张的人物，黑色线条"
+      }
+    }
+  ]
+}
