@@ -18,7 +18,7 @@ let B = [],
   H = 1; // kept between visits
 
 export default async function drum(root, { open }) {
-  const items = data(root).drum,
+  const { drum: items, lead: first } = data(root),
     hint = $('.hint', root),
     holder = $('.stage', root),
     canvas = el('canvas');
@@ -107,12 +107,12 @@ export default async function drum(root, { open }) {
         ][i]
       : [
           [W * 0.165, H * 0.45],
-          [W * 0.835, H * 0.45],
+          [W * 0.835, H * (way.low ? 0.6 : 0.45)],
         ][i];
   const fit = o => {
     const im = S[o.n],
       b = box();
-    o.z1 = Math.min(b[0] / im.width, b[1] / im.height) * items[o.n].out;
+    o.z1 = Math.min(b[0] / im.width, (b[1] * (way.low && o.i && !small() ? 0.86 : 1)) / im.height) * items[o.n].out;
     o.pw = im.width * o.z1;
     o.ph = im.height * o.z1;
   };
@@ -176,14 +176,17 @@ export default async function drum(root, { open }) {
     }
   };
   const g = canvas.getContext('2d');
-  /** Somebody who has played for a while is shown where to go on: a root grows from the drum to the word “Index”. */
-  const way = { timer: 0, end: null };
+  /** Somebody who has played for a while is shown where to go on: small works grow out of the word “Index”. What was thrown out makes room. */
+  const way = { timer: 0, end: null, low: 0 };
   const lead = s => {
     if (way.end) return;
     clearTimeout(way.timer);
     way.timer = setTimeout(async () => {
       const m = await import('./lead.js').catch(() => null);
-      if (m && live && !way.end) way.end = m.default(root, () => ({ x: C[0] / D, y: C[1] / D, r: R / D }));
+      if (!m || !live || way.end) return;
+      way.end = await m.default(root, first);
+      way.low = 1;
+      if (!live) way.end();
     }, s * 1000);
   };
 
@@ -273,7 +276,7 @@ export default async function drum(root, { open }) {
       if (hold.o) {
         hold.o.x += dx;
         hold.o.y += dy;
-        hold.o.held = 1;
+        hold.o.held = hold.o.moved = 1;
       } else if (!hold.p && hold.m > 8 * D) {
         const A = (u, v) => Math.atan2(v - C[1], u - C[0]);
         let d = A(x, y) - A(hold.x, hold.y);
@@ -456,6 +459,7 @@ export default async function drum(root, { open }) {
           z = o.z0 + (o.z1 - o.z0) * e + o.z1 * 0.26 * Math.sin(e * Math.PI);
           o.sw = o.sg * 0.2;
         } else {
+          if (way.low && o.i && !o.moved && !o.fall && !small()) o.y += (slot(1)[1] - o.y) * Math.min(1, dt * 2.4);
           const k = (o.sw ? -o.sw * 62 : 0) - o.sv * 6.5;
           o.sv += k * dt;
           o.sw += o.sv * dt;

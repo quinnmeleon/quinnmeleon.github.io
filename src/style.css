@@ -351,6 +351,7 @@ html[lang='en'] .tongue {
 #foot {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 6px 28px;
   padding: 20px var(--m) 24px;
   font-size: var(--small);
@@ -443,8 +444,30 @@ html[lang='en'] .tongue {
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
+}
+.lead canvas {
+  display: block;
+}
+/* small works on the roots under the word “Index” */
+.lead img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  transform: scale(0);
+  transform-origin: 50% 0;
+  pointer-events: auto;
+}
+.lead img.in {
+  transform: none;
+  transition: transform 0.7s steps(7, end);
+}
+.lead img.in:nth-child(even) {
+  transform: rotate(-1.4deg);
+}
+.lead img[hidden] {
+  display: none;
 }
 .js .home-list {
   position: absolute;
@@ -607,6 +630,9 @@ html[lang='en'] .tongue {
 .facts span + span {
   margin-inline-start: 1.4em;
 }
+.text p {
+  text-wrap: pretty;
+}
 .text p + p {
   margin-top: 0.8em;
 }
@@ -748,11 +774,9 @@ html[lang='en'] .tongue {
   grid-column: 2;
   grid-row: 1;
   position: sticky;
-  top: calc(var(--top) + 20px);
+  top: calc(var(--top) + 20px - var(--tall, 0px));
   align-self: start;
-  height: calc(100svh - var(--top) - 40px);
-  overflow-y: auto;
-  scrollbar-width: thin;
+  min-height: calc(100svh - var(--top) - 40px);
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -844,6 +868,52 @@ html[lang^='zh'] dl > div {
 .open img {
   width: 100%;
   height: auto;
+}
+/* rows inside a part of a work: every picture of a row has the same height. Pictures of the process stay small, a click makes them large. */
+.wk-part {
+  display: grid;
+  gap: clamp(16px, 2.4vw, 32px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--top) + 12px);
+}
+.wk-part h2 {
+  font-size: inherit;
+}
+.wk-part .text {
+  max-width: 62ch;
+  margin-top: calc(6px - clamp(16px, 2.4vw, 32px));
+}
+.wk-part .films {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.wk-part .films > :first-child {
+  grid-column: auto;
+}
+.wk-part .figs {
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.wk-part .figs.f1 figure {
+  margin-inline: 0;
+}
+.figs.even {
+  width: min(100%, calc(var(--s) * 76svh));
+}
+.figs.strip {
+  width: min(100%, calc(var(--s) * 300px));
+}
+.wk-part .figs.strip.f1 figure {
+  width: 100%;
+}
+.wk-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: var(--small);
+}
+.wk-jump a {
+  padding: 3px 0;
 }
 figcaption {
   padding-top: 10px;
@@ -2066,15 +2136,43 @@ dialog::backdrop {
   .wk-side > header {
     order: 1;
   }
+  /* first a picture or the film, then what it is about, then everything else */
   .wk-pics {
+    display: contents;
+  }
+  .wk-pics > * {
+    order: 4;
+    margin-top: 8px;
+  }
+  .wk-pics > :first-child {
     order: 2;
-    gap: 30px;
+    margin-top: 0;
   }
   .wk-info {
     order: 3;
   }
   .wk-side > .credits {
-    order: 4;
+    order: 5;
+  }
+  .wk-part {
+    margin-top: 26px !important;
+  }
+  /* laid anew for a phone: --p is the share of a picture in its row, --g how many gaps the row has (tools/pages.mjs) */
+  .wk-pics .figs:is(.even, .strip) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 10px !important;
+    width: 100%;
+  }
+  .wk-pics .figs:is(.even, .strip) figure {
+    flex: none;
+    width: calc((100% - var(--g, 0) * 10px) * var(--p, 1) - 0.1px);
+  }
+  .wk-jump a {
+    padding: 8px 0;
+  }
+  .wk .step {
+    display: none;
   }
   .crumb {
     margin-bottom: 0;
@@ -2285,8 +2383,7 @@ dialog::backdrop {
   }
   .wk-side {
     position: static;
-    height: auto;
-    overflow: visible;
+    min-height: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2311,6 +2408,16 @@ dialog::backdrop {
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.2s;
+}
+/* fingers need more room than a mouse, also on a telephone held sideways or a tablet */
+@media (pointer: coarse) {
+  .crumb a,
+  .wk-jump a,
+  #foot a {
+    display: inline-block;
+    padding: 10px 0;
+    margin-block: -7px;
+  }
 }
 @media print {
   #top,

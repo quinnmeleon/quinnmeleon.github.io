@@ -4,17 +4,30 @@
     "en": "Trunks",
     "zh": "树干"
   },
-  "text": {
-    "en": "Trunks arranges vertical forms around textures of bark, surfaces and attachment, presenting the tree trunk as a habitat shaped by what lives on and within it.",
-    "zh": "《树干》围绕树皮的纹理与附着关系组织纵向形态，将树干呈现为由栖居在其上与内部的生命共同塑造的栖息地。"
-  },
   "date": "2026",
   "medium": {
     "en": "Digital photographic collage",
     "zh": "数字摄影拼贴"
   },
+  "text": {
+    "en": "Trunks arranges several vertical forms as a study of surface, texture and attachment. Different trunks carry different bark-like textures, organic growths and unfamiliar masses, presenting the trunk as a habitat shaped by what lives on and within it.",
+    "zh": "《树干》把几个纵向的形体并排，研究表面、质感与附着。不同的树干带着不同的树皮质感、有机的增生和陌生的团块，树干由此成为一处栖息地，被生活在它表面和内部的生命塑造。"
+  },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "process",
+      "title": {
+        "en": "Process",
+        "zh": "过程"
+      },
+      "text": {
+        "en": "I placed the trunks side by side to create comparison and horizontal rhythm. Contrasting textures separate the different sections, while repeated vertical lines hold the composition together.",
+        "zh": "我把树干并排放置，让它们互相比较，形成横向的节奏。对比的质感把各个部分分开，重复的竖线又把整个构图连在一起。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "trunks.jpg",
@@ -22,6 +35,42 @@
       "alt": {
         "en": "Four vertical bands of bark, roots, insect-like leaves and yellow tendrils side by side",
         "zh": "树皮、根系、虫形叶片与黄色藤须并列成四道纵向的带"
+      }
+    },
+    {
+      "file": "process-1.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Photographs of trunks and roots side by side",
+        "zh": "树干与树根的照片并排"
+      }
+    },
+    {
+      "file": "process-2.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The trunks with stronger contrast",
+        "zh": "对比加强后的树干"
+      }
+    },
+    {
+      "file": "process-3.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Yellow tendrils and a leaf-shaped window appear",
+        "zh": "出现黄色藤须和叶形的窗口"
+      }
+    },
+    {
+      "file": "process-4.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Roots grow into the left side",
+        "zh": "根系长进画面左侧"
       }
     }
   ]

@@ -10,8 +10,8 @@
     "zh": "行为影像，高清有声，2 分 06 秒"
   },
   "text": {
-    "en": "Walking alone on North Stradbroke Island, I filmed my feet burying and uncovering each other. Each attempt to level the sand leaves a fresh mark; towards the sea, the tide takes over.",
-    "zh": "独自走在北斯特德布鲁克岛时，我拍摄了双脚相互掩埋、再从沙中显露的过程。每一次试图抚平沙子的动作都留下新的痕迹；走向海边时，潮汐接过了这一过程。"
+    "en": "Unsettled Sands gives physical form to an internal conflict through two feet that repeatedly interfere with each other. Attempts to flatten the sand leave fresh impressions. As I move towards the sea, waves cover the marks of these actions. The surface appears clearer, while my body occupies a different place. The ending leaves the relationship between relief and uncertainty open.\nI recorded this performance while walking alone on a beach on North Stradbroke Island. Seeing people in pairs and family groups, I felt both the freedom of being alone and a growing loneliness. I began interacting with the sand, noticing how its texture and resistance changed beneath my feet. These intuitive actions became a way of exploring the conflicting feelings within me.",
+    "zh": "《未定之沙》用两只不断互相干扰的脚，给内心的冲突一个看得见的形状。每次想把沙子抚平，都会留下新的印子。当我走向大海，海浪盖过这些动作的痕迹。表面看上去更干净了，我的身体却已经在另一个地方。结尾让释然与不确定之间的关系保持开放。\n这段行为拍摄于我独自走在北斯特德布鲁克岛的沙滩上。看着成双成对的人和一家一家的人，我既感到独处的自由，也感到越来越强的孤独。我开始和沙子互动，留意它在脚下的质感和阻力如何变化。这些凭直觉的动作，成为我探索内心矛盾感受的方式。"
   },
   "credits": {
     "en": "Performance and video: Quinn. All sound recorded on location.",
@@ -19,6 +19,52 @@
   },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "conflict",
+      "title": {
+        "en": "Conflict and temporary repair",
+        "zh": "冲突与暂时的修复"
+      },
+      "text": {
+        "en": "The feet repeatedly bury each other, intensify their movements and pause before beginning again. They briefly work together to flatten the sand, but their pressure leaves new marks.",
+        "zh": "两只脚反复掩埋对方，动作越来越激烈，停一下，又重新开始。它们短暂地合作，想把沙子抚平，但踩下去的力量又留下新的痕迹。"
+      }
+    },
+    {
+      "id": "tide",
+      "title": {
+        "en": "Exposure to the tide",
+        "zh": "交给潮水"
+      },
+      "text": {
+        "en": "I then move towards the water, dragging through the sand without smoothing it again. Moving closer to the sea places my marks within reach of the waves. My movement initiates this encounter, but I cannot direct how the water changes the surface.",
+        "zh": "随后我走向水边，拖着脚穿过沙子，不再抚平它。离海越近，我的痕迹就越在海浪够得到的地方。这次相遇由我的动作开始，但水怎样改变沙面，我无法决定。"
+      }
+    },
+    {
+      "id": "looking-back",
+      "title": {
+        "en": "Looking back",
+        "zh": "回望"
+      },
+      "text": {
+        "en": "The camera turns back towards the fading trail, then returns to my feet in the water. The feet appear cleaner, yet I have left the original ground. Visible traces fade, while the experience remains with the person who made them.",
+        "zh": "镜头转回去看正在消失的足迹，再回到水中的双脚。脚看上去更干净了，但我已经离开原来的地面。看得见的痕迹消退，经历却留在留下痕迹的人身上。"
+      }
+    },
+    {
+      "id": "editing",
+      "title": {
+        "en": "Editing",
+        "zh": "剪辑"
+      },
+      "text": {
+        "en": "I edited two and a half minutes of footage into a two-minute sequence. I shortened passages and gave important moments more time. I also used a colour filter to slightly mute the bright yellow tones towards grey and white. I kept these changes subtle to retain the texture of the sand.",
+        "zh": "我把两分半的素材剪成两分钟，缩短了一些段落，给重要的瞬间更多时间。我还用滤色把明亮的黄色稍微压向灰和白。这些改动都很轻，为的是保留沙子的质感。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "01-still-1.jpg",
@@ -34,7 +80,8 @@
       "alt": {
         "en": "Feet push up wet sand",
         "zh": "双脚推起湿沙"
-      }
+      },
+      "part": "conflict"
     },
     {
       "file": "03-still-3.jpg",
@@ -42,7 +89,8 @@
       "alt": {
         "en": "Smooth wet sand with toes at the top edge",
         "zh": "平整的湿沙，上缘露出脚趾"
-      }
+      },
+      "part": "conflict"
     },
     {
       "file": "04-still-4.jpg",
@@ -50,7 +98,8 @@
       "alt": {
         "en": "A wave reaches two marks in the sand",
         "zh": "海浪漫向沙上的两道痕迹"
-      }
+      },
+      "part": "tide"
     }
   ],
   "films": [

@@ -30,8 +30,8 @@
             "zh": "数字摄影拼贴"
           },
           "text": {
-            "en": "Five collages developed in parallel through recurring roots, curved bodies and built structures. Across the series, attachment, circulation and reach connect biological and constructed forms; support and constraint coexist.",
-            "zh": "五件拼贴在并行创作中反复出现根系、弯曲的身体和人工结构。附着、流动与伸展使生物形态和建造结构彼此关联，支撑与限制同时存在。"
+            "en": "Entanglement in these works is not only physical; it is also a form of relationship. Living beings and non-living structures often share similar forms, movements and systems, while their relationships can be closely connected and impossible to separate. Life consists of many connections, some direct and others hidden, which cross, influence and reshape one another.\nThe sequence gradually expands in scale: material and attachment, circulation and flow, reach and interdependence, support and confinement, collective coexistence. Instead of completing each collage separately, I developed all five works together before refining them individually.",
+            "zh": "这些作品里的缠结不只是物理上的，也是一种关系。生命与非生命的结构常常有相似的形态、运动和系统，彼此的关系可以紧密到无法分开。生命由许多联系构成，有些直接，有些隐藏，它们交错、影响，并不断重塑彼此。\n这一组的尺度逐渐扩大：材质与附着，循环与流动，伸展与相互依存，支撑与禁锢，集体的共存。五件拼贴不是一件一件做完的，而是一起发展，再逐一细化。"
           },
           "credits": {
             "en": "Collage by Quinn, incorporating the artist’s photographs, generated imagery and images sourced from publicly accessible websites.",
@@ -217,7 +217,6 @@
         {
           "works": [
             "interlocking-tension",
-            "breathe",
             "embedded-presence",
             "scanning",
             "unsettled-sands"
@@ -373,5 +372,8 @@
   ],
   "held": [
     "human-weapons"
-  ]
+  ],
+  "moved": {
+    "breathe": "interlocking-tension"
+  }
 }

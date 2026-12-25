@@ -10,8 +10,8 @@
     "zh": "单通道影像，3840 × 2160，立体声，2 分 59 秒"
   },
   "text": {
-    "en": "Beginning with a drawing made in Sydney’s Hyde Park, I filmed a sequence of movements near a tree and brought the drawing into the footage. Layers and changes in pacing carry the image from a dense opening towards a slower encounter with the tree.",
-    "zh": "从悉尼海德公园的一幅绘画出发，我拍摄了树旁的一系列动作，并将绘画融入影像。叠层与节奏变化使画面从密集的开端逐渐走向与树的缓慢相遇。"
+    "en": "How can drawing reveal a feeling before I can name it?\nThe project began while I was drawing a tree during a solo visit to Sydney’s Hyde Park. As the drawing neared completion, I began to recognise feelings and imagined connections within it that I had not clearly understood while drawing. Physical hunger and discomfort coexisted with unexpected joy in the surrounding environment. I then filmed bodily responses to the tree, extending these associations through walking, circling, touching and pausing.\nCombining observational drawing, bodily performance and digital manipulation, Sketch moves between physical experience and imagined transformation. It allows discomfort, absurdity and pleasure to coexist without resolving them into a single mood.",
+    "zh": "在我能说出一种感觉之前，画画能怎样把它显露出来？\n这个作品开始于我独自去悉尼海德公园、画一棵树的时候。画快完成时，我开始在里面认出一些感觉和想象出来的联系，而画的时候我并没有清楚地意识到它们。身体的饥饿和不适，与周围环境带来的意外的快乐同时存在。之后我拍下身体对这棵树的回应，用行走、绕圈、触摸和停顿延伸这些联想。\n《速写》把观察性的绘画、身体的行为与数字处理结合，在真实的身体经验与想象的变形之间移动，让不适、荒诞和愉悦并存，而不归结为一种情绪。"
   },
   "credits": {
     "en": "Drawing, performance, camera and editing: Quinn. Sound: original recordings and audio sourced online.",
@@ -19,6 +19,63 @@
   },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "drawing",
+      "title": {
+        "en": "Returning to the drawing",
+        "zh": "回到那张画"
+      },
+      "text": {
+        "en": "I was hungry and physically uncomfortable, but very happy in the park. Looking back, I recognised different versions of myself in the drawing: the reaction to salami, pleasure in chocolate, imagined student life and exercise, and a body supported by a tree.\nThe drawing moved from a photographed page to isolated, higher-contrast fragments. Selecting and removing became as important as adding.",
+        "zh": "我又饿，身体又不舒服，但在公园里非常开心。回头看，我在画里认出了不同的自己：对萨拉米肠的反应、吃到巧克力的快乐、想象中的学生生活和锻炼，还有一个被树支撑着的身体。\n这张画从一页被拍下来的纸，变成一个个独立的、对比更强的碎片。挑选和去掉，变得和添加一样重要。"
+      }
+    },
+    {
+      "id": "opening",
+      "title": {
+        "en": "Opening: entering the image",
+        "zh": "开头：进入图像"
+      },
+      "text": {
+        "en": "The eye, cropped drawing and sound guide entry into a subjective world. Shifting scales gradually connect drawing with filmed surroundings, while sound directs attention between details.",
+        "zh": "眼睛、裁切的画面和声音，把人引入一个主观的世界。尺度的变化逐渐把绘画和拍到的环境连起来，声音则让注意力在细节之间移动。"
+      }
+    },
+    {
+      "id": "middle",
+      "title": {
+        "en": "Middle: bodily encounter",
+        "zh": "中段：身体的相遇"
+      },
+      "text": {
+        "en": "Walking, circling, touching and pausing slow the rhythm. Circles, arcs and rotation connect bodily gestures, drawn forms and tree structures, giving these relationships time to emerge.",
+        "zh": "行走、绕圈、触摸和停顿让节奏慢下来。圆、弧线和旋转，把身体的动作、画出的形状和树的结构连在一起，让这些关系有时间浮现。"
+      }
+    },
+    {
+      "id": "ending",
+      "title": {
+        "en": "Ending: accumulation and fusion",
+        "zh": "结尾：累积与融合"
+      },
+      "text": {
+        "en": "Layers, enlargement, repetition and denser sound bring eye, drawing and bark together. Their overlap suggests a possible reciprocal gaze, leaving the relationship open without assigning human consciousness to the tree.",
+        "zh": "叠层、放大、重复和更密集的声音，把眼睛、绘画和树皮聚在一起。它们的重叠暗示一种可能的互相凝视，但我不把人的意识加给树，这段关系保持开放。"
+      }
+    },
+    {
+      "id": "sound",
+      "title": {
+        "en": "Sound: a second collage",
+        "zh": "声音：第二层拼贴"
+      },
+      "text": {
+        "en": "I developed sound as a second collage alongside the images. Continuous ambience establishes an environment; louder bodily sounds interrupt it; brief experimental effects mark transitions. Hunger, eating, discomfort and laughter make internal sensations audible, sometimes without matching the visible action.",
+        "zh": "我把声音当作与画面并行的第二层拼贴。持续的环境声建立起一个环境，更响的身体声音把它打断，短促的实验音效标出转换。饥饿、进食、不适和笑声让身体内部的感觉可以被听见，有时并不与看得见的动作对应。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "01-still-1.jpg",
@@ -34,7 +91,8 @@
       "alt": {
         "en": "A close eye under blue drawn letters",
         "zh": "近景的眼睛，上面叠着蓝色手写字母"
-      }
+      },
+      "part": "opening"
     },
     {
       "file": "03-still-3.jpg",
@@ -42,7 +100,8 @@
       "alt": {
         "en": "A person leans against a tree in a grey park",
         "zh": "灰色公园里，一个人靠着树"
-      }
+      },
+      "part": "middle"
     },
     {
       "file": "04-still-4.jpg",
@@ -50,7 +109,8 @@
       "alt": {
         "en": "A coloured, long-mouthed drawing appears beside the tree",
         "zh": "树旁出现一个彩色的长嘴人物"
-      }
+      },
+      "part": "drawing"
     },
     {
       "file": "05-still-5.jpg",
@@ -58,7 +118,8 @@
       "alt": {
         "en": "Two eyes in high-contrast black and white",
         "zh": "高反差黑白的双眼"
-      }
+      },
+      "part": "opening"
     }
   ],
   "films": [

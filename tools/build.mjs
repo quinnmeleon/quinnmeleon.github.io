@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import { ROOT, CONTENT, LANGS, loadContent, readJson, t } from './content.mjs';
 import { bend, derive, little } from './images.mjs';
-import { pages, document } from './pages.mjs';
+import { pages, document, forward } from './pages.mjs';
 
 const LITTLE = /^(d_|p_|drum-still).*\.webp$/;
 const SRC = path.join(ROOT, 'src'),
@@ -73,6 +73,12 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
     d.url = await put(f, `art/drum/${d.image}`);
     d.small = await put(await little(f, 0.55), `art/drum/s/${path.parse(d.image).name}.webp`);
     d.size = [i.width, i.height];
+  }
+  // the first works of the index, very small: on the front page they hang on roots under the word “Index” (lead.js)
+  m.lead = [];
+  for (const { works } of m.front.slice(0, 5)) {
+    const im = works[0].images[0];
+    m.lead.push({ src: await put(await little(im.path, 220 / im.web.w), `art/lead/${works[0].id}.webp`), w: im.web.w, h: im.web.h });
   }
   // how the lines of the two drawings on the About page can move
   m.bends = [
@@ -242,6 +248,15 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
         await writeFile(f, after ? p.html.replace('</body>', after + '</body>') : p.html);
         all.push(p);
       }
+    for (const [from, to] of Object.entries(m.moved)) {
+      const w = m.works.find(w => w.id === to);
+      if (!w) continue; // hidden for now
+      for (const l of LANGS) {
+        const d = path.join(tmp, l === 'zh' ? 'zh' : '', 'works', from);
+        await mkdir(d, { recursive: true });
+        await writeFile(path.join(d, 'index.html'), forward(to, t(w.title, l), l));
+      }
+    }
     const live = m.site.url && m.site.indexable;
     await writeFile(path.join(tmp, '.nojekyll'), '');
     await writeFile(

@@ -2,13 +2,13 @@
 // its own roots, and they hold on to the works that belong to it. On a work or a name, those roots take on the colours of the skin. Near the pointer they
 // tremble a little. The works and the names are ordinary links; without this file only the roots are missing.
 import { $, $$, calm, clamp, el, phone } from './core.js';
-import { dice, pencil, thread } from './rope.js';
+import { pencil } from './rope.js';
 import { coat } from './skin.js';
+import { lay as laid, trace } from './veins.js';
 
 let been = false; // the roots are quicker the second time
 
-const SEED = 11,
-  NEAR = 130; // how far the pointer is felt
+const NEAR = 130; // how far the pointer is felt
 const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 
 export default function roots(root, { back } = {}) {
@@ -25,7 +25,7 @@ export default function roots(root, { back } = {}) {
     H = 1,
     D = 1,
     was = '',
-    L = [], // every line: points p, width w, where on its parent it begins (from, at), how far it has grown (n), its category and works
+    L = [], // every line, see veins.js; n: how far it has grown
     ink = null,
     skins = [],
     lit = null, // { k: which lines, a pair of ends for each }
@@ -69,95 +69,17 @@ export default function roots(root, { back } = {}) {
 
   /** Where all the roots run. */
   function lay(from, R, T, narrow) {
-    const rnd = dice(SEED),
-      step = narrow ? 8 : 9,
-      list = T.at(1) && T[1].y > T[0].y + T[0].h * 0.6 && Math.abs(T[1].x - T[0].x) < 4, // the names stand under each other
-      hold = R.map((r, i) => ({ ...r, i, k: works[i].dataset.cat }));
-    // a place that would be hidden behind a picture moves to the nearer edge of it
-    const beside = (x, y, pad) => {
-      for (const r of hold)
-        if (y > r.y - 4 && y < r.y + r.h + 4 && x > r.x - pad && x < r.x + r.w + pad) x = x < r.x + r.w / 2 ? r.x - pad : r.x + r.w + pad;
-      return clamp(x, 3, W - 3);
-    };
-    L = [];
-    T.forEach((t, c) => {
-      const k = names[c].dataset.cat,
-        mine = hold.filter(r => r.k === k).sort((a, b) => a.y - b.y),
-        // works beside each other share the roots of their category between them
-        rows = [];
-      for (const r of mine) {
-        const row = rows.find(q => q.some(b => r.y < b.y + b.h * 0.8 && b.y < r.y + r.h * 0.8) && r.i !== 0);
-        if (row) row.push(r);
-        else rows.push([r]);
-      }
-      const many = narrow ? Math.min(5, 2 + mine.length) : Math.min(9, 3 + mine.length * 2),
-        end = list ? [t.x - 5, t.y + t.h / 2 + 1] : [t.x + t.w / 2, t.y + 5];
-      for (let j = 0; j < many; j++) {
-        const P = [[from[0] + (rnd() - 0.5) * 7, from[1]]],
-          held = [];
-        P.push([from[0] + (rnd() - 0.5) * 16, from[1] + 12 + rnd() * 8]);
-        // free: down towards its own end, along the edges of whatever is in the way
-        const wander = (to, last) => {
-          const a = P.at(-1),
-            dy = to[1] - a[1],
-            n = Math.floor(dy / (narrow ? 150 : 210));
-          for (let q = 1; q <= n; q++) {
-            const f = q / (n + 1),
-              x = a[0] + (to[0] - a[0]) * (last ? f * f * (3 - 2 * f) : f) + (rnd() - 0.5) * W * (narrow ? 0.2 : 0.075),
-              y = a[1] + dy * f + (rnd() - 0.5) * 40;
-            P.push([beside(x, y, 5 + rnd() * (narrow ? 6 : 13)), y]);
-          }
-        };
-        for (const row of rows) {
-          const r = row[j % row.length],
-            pad = 4 + rnd() * (narrow ? 6 : 13),
-            a = P.at(-1),
-            turn = Math.floor(j / row.length) % 2,
-            left = a[0] < r.x + r.w / 2 ? !turn : !!turn,
-            x = clamp(left ? r.x - pad : r.x + r.w + pad, 3, W - 3),
-            inn = left ? 1 : -1;
-          held.push(r.i);
-          wander([x, r.y - 20], false);
-          P.push(
-            [x + inn * r.w * (0.1 + rnd() * 0.16), r.y - 5 - rnd() * 9],
-            [x, r.y + r.h * (0.16 + rnd() * 0.12)],
-            [x + (rnd() - 0.5) * 5, r.y + r.h * (0.5 + rnd() * 0.2)],
-          );
-          P.push([x + inn * (4 + rnd() * r.w * 0.12), r.y + r.h + 6 + rnd() * 16]);
-        }
-        if (list) {
-          // down the margin beside the names, then across to its own
-          const lane = 7 + (c / T.length) * 26 + rnd() * 22;
-          wander([lane, T[0].y - 30], true);
-          P.push([lane, Math.min(T[0].y - 20 + rnd() * 20, end[1] - 34)]);
-          if (end[1] - T[0].y > 90) P.push([lane + (rnd() - 0.5) * 9, (T[0].y + end[1]) / 2]);
-          P.push([lane + 5, end[1] - 24 + rnd() * 6], [(lane + end[0]) / 2 + 6, end[1] - 3 + rnd() * 5], end);
-        } else {
-          wander([end[0], end[1] - 60], true);
-          P.push([end[0] + (rnd() - 0.5) * 34, end[1] - 46 - rnd() * 16], [end[0] + (rnd() - 0.5) * 3, end[1]]);
-        }
-        const p = thread(P, step, narrow ? 2.6 : 4.6, rnd),
-          main = {
-            p,
-            w: (narrow ? 1.9 : 2.5) * (0.55 + rnd() * 0.6),
-            thin: 0.62,
-            f: rnd() * 6,
-            from: null,
-            at: 0,
-            n: 0,
-            k,
-            held,
-            v: 0.75 + rnd() * 0.5,
-          };
-        L.push(main);
-        hairs(main, rnd, narrow, step);
-      }
-    });
+    const list = T.at(1) && T[1].y > T[0].y + T[0].h * 0.6 && Math.abs(T[1].x - T[0].x) < 4; // the names stand under each other
+    R.forEach((r, i) => Object.assign(r, { i, k: works[i].dataset.cat }));
+    T.forEach((t, i) => (t.k = names[i].dataset.cat));
+    L = laid({ from, R, T, list, narrow, W, H });
     for (const l of L) {
       let x0 = 1e9,
         y0 = 1e9,
         x1 = -1e9,
         y1 = -1e9;
+      l.n = 0;
+      l.v ??= l.hair ? 0.5 : 0.75 + 0.5 * Math.abs(Math.sin(l.f * 3));
       l.boxes = [];
       l.p.forEach(([x, y], i) => {
         x0 = Math.min(x0, x);
@@ -172,37 +94,6 @@ export default function roots(root, { back } = {}) {
       });
     }
   }
-  /** Fine side roots. */
-  function hairs(m, rnd, narrow, step) {
-    const every = narrow ? 13 : 9;
-    for (let i = 7 + Math.floor(rnd() * every); i < m.p.length - 5; i += Math.floor(every * (0.4 + rnd() * 1.4))) {
-      const grow = (from, at, x, y, a, n, w) => {
-        const p = [[x, y]];
-        let turn = (rnd() - 0.5) * 0.2;
-        for (let q = 0; q < n; q++) {
-          turn = turn * 0.82 + (rnd() - 0.5) * 0.24;
-          a += turn + 0.045 * Math.cos(a);
-          p.push([(x += Math.cos(a) * step * 0.72), (y += Math.sin(a) * step * 0.72)]);
-        }
-        const l = { p, w, thin: 0.85, f: rnd() * 6, from, at, n: 0, k: m.k, held: m.held, v: 0.5 };
-        L.push(l);
-        if (n > 9 && rnd() < 0.5) {
-          const q = 3 + Math.floor(rnd() * (n - 6));
-          grow(l, q, ...p[q], a + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.5), Math.floor(n * 0.5), w * 0.7);
-        }
-      };
-      const [ax, ay] = m.p[i - 1],
-        [bx, by] = m.p[i + 1];
-      grow(
-        m,
-        i,
-        ...m.p[i],
-        Math.atan2(by - ay, bx - ax) + (rnd() < 0.5 ? -1 : 1) * (0.45 + rnd() * 0.75),
-        Math.floor((narrow ? 4 : 5) + rnd() ** 2 * (narrow ? 13 : 24)),
-        0.6 + rnd() * 0.5,
-      );
-    }
-  }
 
   // drawing -------------------------------------------------------------------------------------------------------
   const shift = (x, y, f) => {
@@ -215,25 +106,7 @@ export default function roots(root, { back } = {}) {
       s = Math.sin(clock * 21 + f + d * 0.05) * 3.4 + 3;
     return [x + (dx / (d || 1)) * m * s, y + (dy / (d || 1)) * m * s];
   };
-  function stroke(l, a, b, pens) {
-    const n = l.p.length - 1;
-    for (let i = a; i < b; i += 4) {
-      const e = Math.min(b, i + 4),
-        q = 0.5 + 0.5 * Math.sin(i * 0.17 + l.f);
-      g.strokeStyle = pens ? pens[Math.min(pens.length - 1, Math.floor((0.5 + 0.5 * Math.sin(i * 0.045 + l.f)) * pens.length))] : ink;
-      g.globalAlpha = (0.42 + 0.55 * q) * (l.from ? 0.8 : 1);
-      g.lineWidth = Math.max(0.45, l.w * (0.62 + 0.55 * q) * (1 - (l.thin * i) / n) + (pens ? 0.55 : 0)) * D;
-      g.beginPath();
-      let [x, y] = shift(...l.p[i], l.f);
-      g.moveTo(x * D, y * D);
-      for (let j = i + 1; j <= e; j++) {
-        [x, y] = shift(...l.p[j], l.f);
-        g.lineTo(x * D, y * D);
-      }
-      g.stroke();
-    }
-    g.globalAlpha = 1;
-  }
+  const stroke = (l, a, b, pens) => trace(g, D, l, a, b, ink, pens, shift);
   /** Everything there is so far, or only what lies in a box [x0, y0, x1, y1]. */
   function paint(box) {
     g.save();
@@ -250,7 +123,7 @@ export default function roots(root, { back } = {}) {
           e = Math.min(l.n - 1, i * 24 + 23);
         if (e <= a || (box && (b[2] < box[0] - 8 || b[0] > box[2] + 8 || b[3] < box[1] - 8 || b[1] > box[3] + 8))) return;
         stroke(l, a, e);
-        if (ends && ends[0] < e && ends[1] > a) stroke(l, Math.max(a, ends[0]), Math.min(e, ends[1]), skins);
+        if (ends && ends[0] >= 0 && ends[0] < e && ends[1] > a) stroke(l, Math.max(a, ends[0]), Math.min(e, ends[1]), skins);
       });
     }
     g.restore();
@@ -268,10 +141,10 @@ export default function roots(root, { back } = {}) {
         continue;
       }
       const head = l.p[Math.min(n - 1, Math.floor(l.n))][1];
-      if (!l.from && head > line) continue; // waits for the visitor
+      if (!l.hair && head > line) continue; // waits for the visitor
       const late = Math.max(0, line - head - innerHeight * 0.5) * 4,
         // in small jerks, like something that pushes through the ground
-        go = l.from ? 34 : ((been ? 2.4 : 1) * 1150 + late) / 9,
+        go = l.hair ? 34 : ((been ? 2.4 : 1) * 1150 + late) / 9,
         to = Math.min(n, l.n + go * l.v * dt * (0.35 + 1.3 * Math.max(0, Math.sin(clock * 9 + l.f))));
       const a = Math.floor(l.n),
         b = Math.floor(to);
@@ -281,24 +154,28 @@ export default function roots(root, { back } = {}) {
     }
     return more;
   }
-  /** The colour runs from the place that was touched along its roots, both ways. */
+  /** The colour runs from the place that was touched along its roots, up to the word and out into the fine ones. */
   function colour(dt) {
     if (!lit) return false;
     let more = false;
     for (const [l, e] of lit.ends) {
-      if (l.from && !e.on) {
-        const p = lit.ends.get(l.from);
-        if (!p || p[0] > l.at || p[1] < l.at) {
-          more ||= !!p && (p[0] > 0 || p[1] < l.from.n - 1);
-          continue;
-        }
-        e.on = true;
+      if (e[0] < 0) {
+        // not reached yet
+        const p = l.hair ? lit.ends.get(l.from) : null,
+          at = l.hair
+            ? p && p[0] >= 0 && p[0] <= l.at && p[1] >= l.at
+              ? 0
+              : -1
+            : Math.max(-1, ...e.kids.filter(c => lit.ends.get(c)[0] === 0).map(c => c.at));
+        more = true;
+        if (at < 0) continue;
+        e[0] = e[1] = Math.min(at, Math.max(0, Math.floor(l.n) - 1));
       }
       const [a, b] = e,
-        go = Math.ceil(dt * (l.from ? 60 : 300)),
-        top = Math.max(0, Math.floor(l.n) - 1);
+        go = Math.ceil(dt * (l.hair ? 60 : 300)),
+        top = Math.min(e.top, Math.max(0, Math.floor(l.n) - 1));
       e[0] = Math.max(0, a - go);
-      e[1] = Math.min(top, b + go);
+      e[1] = Math.max(b, Math.min(top, b + go));
       if (e[0] < a) stroke(l, e[0], a, skins);
       if (e[1] > b) stroke(l, b, e[1], skins);
       more ||= e[0] > 0 || e[1] < top;
@@ -313,21 +190,26 @@ export default function roots(root, { back } = {}) {
     if (clean) paint();
     if (!a) return;
     const w = works.indexOf(a),
-      ends = new Map();
+      ends = new Map(),
+      on = (l, from, top, kids = []) => ends.set(l, Object.assign([from, from], { top, kids }));
     skins = coat().map(c => pencil(g, rgb(c)));
-    for (const l of L) {
-      if (w >= 0 ? !l.held.includes(w) : l.k !== a.dataset.cat) continue;
-      let i = l.from ? 0 : l.p.length - 1;
-      if (!l.from && w >= 0) {
-        // begins where the line passes the work
-        const r = pics[w].getBoundingClientRect(),
-          y = r.top + r.height / 2 - root.getBoundingClientRect().top,
-          near = l.p.reduce((m, p, q) => (Math.abs(p[1] - y) < m[0] ? [Math.abs(p[1] - y), q] : m), [1e9, 0]);
-        i = near[1];
+    // the arms of the work, or of all works of the category and its name; then everything above them, up to the word
+    for (const l of L)
+      if (!l.hair && (w >= 0 ? l.work === w || (l.name && l.k === a.dataset.cat) : l.k && l.k === a.dataset.cat)) {
+        const end = Math.max(0, Math.min(l.p.length, Math.floor(l.n)) - 1);
+        on(l, end, l.p.length - 1);
       }
-      i = Math.min(i, Math.max(0, Math.floor(l.n) - 1));
-      ends.set(l, [i, i]);
-    }
+    for (const l of [...ends.keys()])
+      for (let c = l, m = l.from; m; c = m, m = m.from) {
+        const e = ends.get(m);
+        if (!e) on(m, -1, c.at, [c]);
+        else {
+          e.top = Math.max(e.top, c.at);
+          if (e.kids.includes(c)) break;
+          e.kids.push(c);
+        }
+      }
+    for (const l of L) if (l.hair && ends.has(l.from) && l.at <= ends.get(l.from).top) on(l, -1, l.p.length - 1);
     lit = { key, ends };
     wake();
   }
@@ -384,10 +266,13 @@ export default function roots(root, { back } = {}) {
   const over = e => e.pointerType === 'mouse' && touch(e.target.closest?.('.f,.kinds a') ?? null),
     focus = e => touch(e.target.closest?.('.f,.kinds a') ?? null),
     ro = new ResizeObserver(measure);
-  measure();
-  if (!whole) wake();
-  document.fonts?.ready.then(() => !dead && measure());
-  ro.observe(root);
+  // once, when the words have their letters: the places of the names depend on them
+  Promise.race([document.fonts?.ready, new Promise(ok => setTimeout(ok, 700))]).then(() => {
+    if (dead) return;
+    measure();
+    ro.observe(root);
+    if (!whole) wake();
+  });
   root.addEventListener('pointermove', move, { passive: true });
   root.addEventListener('pointerover', over, { passive: true });
   root.addEventListener('focusin', focus);

@@ -4,17 +4,30 @@
     "en": "Canal",
     "zh": "河道"
   },
-  "text": {
-    "en": "Human, animal and plant forms meet through the curves of a reaching body, branching roots, tentacles, a spine and insects.",
-    "zh": "伸展的身体、分岔的根系、触手、脊柱与昆虫，因相似的曲线和姿态而相遇。"
-  },
   "date": "2026",
   "medium": {
     "en": "Digital photographic collage",
     "zh": "数字摄影拼贴"
   },
+  "text": {
+    "en": "Canal connects human, animal and plant forms through similarities in their curves and gestures. A person opening their arms and stretching upward echoes the branching movement of tree roots, while tentacles, the spine and insect forms continue the same rhythm. These visual connections create a sense of flow across the image, allowing separate elements to merge into one continuous organic form.",
+    "zh": "《河道》通过曲线与姿态的相似，把人、动物和植物的形态连在一起。一个人张开双臂向上伸展，呼应树根分岔的动势；触手、脊柱和昆虫延续同样的节奏。这些视觉上的联系让画面流动起来，分离的元素融成一个连续的有机形体。"
+  },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "process",
+      "title": {
+        "en": "Process",
+        "zh": "过程"
+      },
+      "text": {
+        "en": "I used a root illustration as the central structure, then embedded two small figures, insects, octopus tentacles and a human spine. I adjusted their edges, colours and textures so that the separate materials echoed one another and formed a continuous visual rhythm.",
+        "zh": "我以一幅树根插画作为中心结构，再嵌入两个小人、昆虫、章鱼触手和人的脊柱。我调整它们的边缘、颜色和质感，让分离的素材互相呼应，形成连续的视觉节奏。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "canal.jpg",
@@ -22,6 +35,33 @@
       "alt": {
         "en": "A reaching body, tentacles and insects woven into red, blue and white waves above a dark strip of water",
         "zh": "伸展的身体、触手与昆虫织进红、蓝、白的波纹，下方是一道深色水面"
+      }
+    },
+    {
+      "file": "process-1.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Two small figures, an insect, tentacles and a spine laid on green roots",
+        "zh": "两个小人、昆虫、触手和脊柱放在绿色树根上"
+      }
+    },
+    {
+      "file": "process-2.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The roots and figures sharpened into black and green lines",
+        "zh": "树根与人物变成锐利的黑绿线条"
+      }
+    },
+    {
+      "file": "process-3.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The forms reassembled in grey, red and blue above water",
+        "zh": "形体在灰、红、蓝中重组，下方是水面"
       }
     }
   ]

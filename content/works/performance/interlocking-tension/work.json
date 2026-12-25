@@ -1,20 +1,96 @@
 {
   "id": "interlocking-tension",
   "title": {
-    "en": "Interlocking Tension",
-    "zh": "交错的张力"
+    "en": "Interlocking Breath",
+    "zh": "交错呼吸"
   },
   "date": "2026",
   "medium": {
-    "en": "Installation; photographic documentation",
-    "zh": "装置；摄影记录"
+    "en": "Installation; video and photographs",
+    "zh": "装置；影像与摄影"
+  },
+  "duration": {
+    "en": "Four videos with sound, 0:21, 0:31, 0:21 and 0:35",
+    "zh": "四段影像，有声，21 秒、31 秒、21 秒、35 秒"
   },
   "text": {
-    "en": "Ordinary clips, combs and tape are reconfigured within an industrial structure. Removed from their everyday use, the objects form a network of grip, overlap, suspension and strain. Photographs document the installation and encounter.",
-    "zh": "日常的夹子、梳子与胶带被重新配置于工业结构之中。脱离原本用途后，它们形成夹持、重叠、悬置与张力的网络。摄影图像记录装置与观看过程。"
+    "en": "Ordinary clips, combs and tape are repositioned within an industrial structure. Removed from daily use, these familiar objects become a network of grip, overlap, suspension and strain. Through photography, light and framing, the work moves between intimacy and coldness, everyday routine and visual tension.\nI began with familiar objects from everyday grooming: different hair clips and combs. Their teeth, hinges and repeated structures immediately suggested actions such as gripping, biting, overlapping and pulling. Although these objects are not inherently gendered, they are often culturally associated with feminine routines of appearance and care, which introduced another possible tension between care and control.",
+    "zh": "日常的夹子、梳子和胶带，被重新安放在一个工业结构里。离开日常用途之后，这些熟悉的物件变成一张由夹持、重叠、悬挂与拉扯组成的网。通过摄影、光线与取景，作品在亲密与冰冷、日常习惯与视觉张力之间移动。\n我从日常梳妆里熟悉的物件开始：各种发夹和梳子。它们的齿、铰链和重复的结构，让我立刻想到夹住、咬合、重叠和拉扯这些动作。这些物件本身并没有性别，但在文化里常常与女性打理外表、照料自己的习惯联系在一起，于是又多了一层可能的张力：照料与控制之间。"
+  },
+  "credits": {
+    "en": "Installation and performance: Quinn. Filming, testing and adjusting together with a studio partner.",
+    "zh": "装置与行为：Quinn。拍摄、测试与反复调整，与灯光棚的同伴一起完成。"
   },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "breathing",
+      "title": {
+        "en": "Brightness and movement",
+        "zh": "明暗与转动"
+      },
+      "text": {
+        "en": "While adjusting the light, we noticed that changes in brightness created a breathing rhythm. Combined with the slight rotation and movement of the suspended object, the installation began to feel less static, as if the structure itself was temporarily becoming alive.",
+        "zh": "调整灯光时，我们注意到明暗的变化形成了一种呼吸的节奏。加上悬挂物轻微的旋转和晃动，装置不再那么静止，仿佛结构本身短暂地活了过来。"
+      }
+    },
+    {
+      "id": "making",
+      "title": {
+        "en": "Construction and suspension",
+        "zh": "搭建与悬挂"
+      },
+      "text": {
+        "en": "I began by clipping the objects together intuitively, allowing their different teeth, shapes and colours to determine the structure. Rather than designing a fixed sculpture in advance, I adjusted the arrangement as it grew, looking for a balance between visual order and awkward instability. As the cluster became denser, we used masking tape to bind the objects together.\nThe ladder was not part of my original plan. I found it in the lighting studio and became interested in the contrast between colourful personal objects and its rigid industrial structure. I decided to suspend the structure from it and experiment with rotation, height and position.\nAt first, the taped object felt visually separated from the ladder. I therefore extended the masking tape across the ladder itself, allowing the binding to spread beyond the original cluster. This connected the two structures and strengthened the sense of restraint, tension and spatial depth.",
+        "zh": "一开始，我凭直觉把物件夹在一起，让它们不同的齿、形状和颜色来决定结构。我没有预先设计一件固定的雕塑，而是随着它的生长不断调整，在视觉的秩序和别扭的不稳定之间寻找平衡。这一团越来越密，我们就用美纹纸胶带把物件绑在一起。\n梯子不在我最初的计划里。我在灯光棚里发现了它，对色彩鲜艳的私人物件与它坚硬的工业结构之间的反差产生了兴趣，于是决定把这一团悬挂在梯子上，试验旋转、高度和位置。\n起初，缠好的物件看上去和梯子是分开的，所以我把胶带一直延伸到梯子上，让捆绑蔓延到原来那一团之外。两个结构由此连在一起，束缚、张力和空间的纵深也更强了。"
+      }
+    },
+    {
+      "id": "light",
+      "title": {
+        "en": "Light and colour",
+        "zh": "光与色"
+      },
+      "text": {
+        "en": "Changing the colour of the light dramatically altered whether the image was read through its objects, its structure or its atmosphere. Purple lighting intensified the crossing lines and made the suspended objects feel more dreamlike and visually aggressive. Blue created a colder sense of tension, while yellow emphasised the ladder itself and gave the scene a worn, industrial atmosphere. White light reduced the theatrical effect of colour and made the actual materials, textures and construction easier to read.",
+        "zh": "换一种颜色的光，画面是被当作物件、结构还是氛围来看，就会完全不同。紫光加强了交叉的线条，让悬挂的物件更像梦境，也更有攻击性。蓝光带来更冷的张力；黄光突出梯子本身，给现场一种陈旧的工业气息。白光减弱了色彩的戏剧效果，让真实的材料、质感和构造更容易看清。"
+      }
+    },
+    {
+      "id": "angle",
+      "title": {
+        "en": "Distance and angle",
+        "zh": "距离与角度"
+      },
+      "text": {
+        "en": "Close-up views emphasised the teeth, clips, tape and physical tension within the object. A medium distance kept the object dominant while the ladder established depth and an industrial context. Wider views revealed more of the ladder and surrounding space.\nSide views created greater depth, while frontal views made the structure feel clearer. Shooting from below exaggerated the height of the ladder and produced a strange vertical compression, making the objects appear trapped within a larger industrial framework.",
+        "zh": "近景突出齿、夹子、胶带和物件内部的张力。中景让物件仍是主角，梯子则交代出纵深和工业环境。远景露出更多的梯子和周围的空间。\n侧面拍摄纵深更强，正面拍摄结构更清楚。从下往上拍，夸大了梯子的高度，产生一种奇怪的纵向压缩，物件仿佛被困在一个更大的工业框架里。"
+      }
+    },
+    {
+      "id": "grading",
+      "title": {
+        "en": "Post-production colour",
+        "zh": "后期调色"
+      },
+      "text": {
+        "en": "I continued experimenting in post-production to see how colour grading could change the identity of images. My preferred version uses strong cyan, blue and magenta contrast: the familiar grooming objects remain recognisable, but the colour pushes them away from ordinary domestic life into a more artificial and displaced space.\nStronger saturation became visually overwhelming. Warmer grading felt closer to film and everyday life. Graphic colour blocks pushed the photograph towards illustration, and black and white reduced the work to structure, light and form.",
+        "zh": "后期阶段我继续试验，看调色能怎样改变图像的身份。我最喜欢的版本用了强烈的青、蓝和品红对比：熟悉的梳妆物件仍然认得出来，但颜色把它们推离日常家居，进入一个更人工、更错位的空间。\n更高的饱和度在视觉上过于强烈；偏暖的调色更接近胶片和日常；色块让照片走向插画；黑白则把作品还原为结构、光和形。"
+      }
+    },
+    {
+      "id": "recording",
+      "title": {
+        "en": "Documentation",
+        "zh": "记录"
+      },
+      "text": {
+        "en": "We documented the installation through both photography and video. The process was highly collaborative.\nThe physical sculpture alone did not completely satisfy me. Light, camera angle, movement and post-production often created a stronger experience than the object itself. Photography does not only document an artwork; it can actively transform and complete it.",
+        "zh": "我们用摄影和影像两种方式记录这件装置，整个过程高度依赖合作。\n只有实物雕塑，并不能完全让我满意。光线、机位、运动和后期，常常带来比物件本身更强的体验。摄影不只是记录一件作品，它也可以主动地改变它、完成它。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "01-documentation-1.jpg",
@@ -75,6 +151,445 @@
         "en": "A visitor photographs the installation in the dark",
         "zh": "观者在黑暗中拍摄装置"
       }
+    },
+    {
+      "file": "still-breathe.jpg",
+      "kind": "still",
+      "part": "breathing",
+      "alt": {
+        "en": "Taped combs and clips hang between two ladders in violet light",
+        "zh": "缠着胶带的梳子与夹子悬在梯子之间，紫光"
+      }
+    },
+    {
+      "file": "still-breathing-light.jpg",
+      "kind": "still",
+      "part": "breathing",
+      "alt": {
+        "en": "The same hanging bundle as the light grows dim",
+        "zh": "光线变暗时，同一束悬挂物"
+      }
+    },
+    {
+      "file": "breath-1.jpg",
+      "kind": "process",
+      "part": "breathing",
+      "alt": {
+        "en": "The light is bright",
+        "zh": "光亮着"
+      }
+    },
+    {
+      "file": "breath-2.jpg",
+      "kind": "process",
+      "part": "breathing",
+      "alt": {
+        "en": "The light begins to fall",
+        "zh": "光开始变弱"
+      }
+    },
+    {
+      "file": "breath-3.jpg",
+      "kind": "process",
+      "part": "breathing",
+      "alt": {
+        "en": "Only the edges of the ladder are lit",
+        "zh": "只剩梯子的边缘被照亮"
+      }
+    },
+    {
+      "file": "breath-4.jpg",
+      "kind": "process",
+      "part": "breathing",
+      "alt": {
+        "en": "Almost dark",
+        "zh": "几乎全暗"
+      }
+    },
+    {
+      "file": "breath-5.jpg",
+      "kind": "process",
+      "part": "breathing",
+      "alt": {
+        "en": "The light returns",
+        "zh": "光又回来"
+      }
+    },
+    {
+      "file": "still-taping.jpg",
+      "kind": "still",
+      "part": "making",
+      "alt": {
+        "en": "Hands wrap a clip and a comb with masking tape",
+        "zh": "双手用胶带缠绕夹子与梳子"
+      }
+    },
+    {
+      "file": "still-turning.jpg",
+      "kind": "still",
+      "part": "making",
+      "alt": {
+        "en": "The taped bundle turns on its strip of tape",
+        "zh": "缠好的一束在胶带上转动"
+      }
+    },
+    {
+      "file": "making-1.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "Hands clip a comb and a brush together",
+        "zh": "双手把梳子和发刷夹在一起"
+      }
+    },
+    {
+      "file": "making-2.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "The first cluster of clips and combs on a black table",
+        "zh": "黑色桌面上最初的一团夹子和梳子"
+      }
+    },
+    {
+      "file": "making-3.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "A roll of masking tape goes around the bundle",
+        "zh": "一卷胶带绕过这一团"
+      }
+    },
+    {
+      "file": "making-4.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "The taped bundle hangs from a hand",
+        "zh": "缠好的一团挂在手上"
+      }
+    },
+    {
+      "file": "making-5.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "A hand holds the bundle inside the ladder",
+        "zh": "一只手在梯子中间托住这一团"
+      }
+    },
+    {
+      "file": "making-6.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "A hand sets the hanging bundle turning",
+        "zh": "手拨动悬挂的一团，让它转起来"
+      }
+    },
+    {
+      "file": "making-7.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "The bundle hangs from the ladder on a rope of tape",
+        "zh": "这一团由拧成绳的胶带吊在梯子上"
+      }
+    },
+    {
+      "file": "making-8.jpg",
+      "kind": "process",
+      "part": "making",
+      "alt": {
+        "en": "Strips of tape run across the frame of the ladder",
+        "zh": "胶带横过梯子的框架"
+      }
+    },
+    {
+      "file": "light-1-purple.jpg",
+      "kind": "documentation",
+      "part": "light",
+      "caption": {
+        "en": "Purple light",
+        "zh": "紫光"
+      },
+      "alt": {
+        "en": "The whole ladder in purple light against black",
+        "zh": "紫光里的整架梯子，背景全黑"
+      }
+    },
+    {
+      "file": "light-2-purple.jpg",
+      "kind": "documentation",
+      "part": "light",
+      "caption": {
+        "en": "Purple light",
+        "zh": "紫光"
+      },
+      "alt": {
+        "en": "The bundle and the ladder in pale purple light",
+        "zh": "浅紫光里的梯子与悬挂物"
+      }
+    },
+    {
+      "file": "light-5-blue.jpg",
+      "kind": "documentation",
+      "part": "light",
+      "caption": {
+        "en": "Blue light",
+        "zh": "蓝光"
+      },
+      "alt": {
+        "en": "A hand adjusts the bundle in blue light",
+        "zh": "蓝光里，一只手调整悬挂物"
+      }
+    },
+    {
+      "file": "light-3-yellow.jpg",
+      "kind": "documentation",
+      "part": "light",
+      "caption": {
+        "en": "Yellow light",
+        "zh": "黄光"
+      },
+      "alt": {
+        "en": "The ladder and the bundle in yellow light",
+        "zh": "黄光里的梯子与悬挂物"
+      }
+    },
+    {
+      "file": "light-4-white.jpg",
+      "kind": "documentation",
+      "part": "light",
+      "caption": {
+        "en": "White light",
+        "zh": "白光"
+      },
+      "alt": {
+        "en": "The ladder and its shadow in white light",
+        "zh": "白光里的梯子和它的影子"
+      }
+    },
+    {
+      "file": "view-1-close.jpg",
+      "kind": "documentation",
+      "part": "angle",
+      "caption": {
+        "en": "Close-up",
+        "zh": "近景"
+      },
+      "alt": {
+        "en": "Teeth, clips and tape close up in blue light",
+        "zh": "蓝光里，齿、夹子与胶带的近景"
+      }
+    },
+    {
+      "file": "view-2-medium.jpg",
+      "kind": "documentation",
+      "part": "angle",
+      "caption": {
+        "en": "Medium distance",
+        "zh": "中景"
+      },
+      "alt": {
+        "en": "The bundle between the two sides of the ladder",
+        "zh": "悬挂物位于梯子两侧之间"
+      }
+    },
+    {
+      "file": "view-3-wide.jpg",
+      "kind": "documentation",
+      "part": "angle",
+      "caption": {
+        "en": "Wider view",
+        "zh": "远景"
+      },
+      "alt": {
+        "en": "The ladder stands small in a dark room",
+        "zh": "暗室里，梯子显得很小"
+      }
+    },
+    {
+      "file": "view-4-side.jpg",
+      "kind": "documentation",
+      "part": "angle",
+      "caption": {
+        "en": "Side view",
+        "zh": "侧面"
+      },
+      "alt": {
+        "en": "The bundle and the ladder from the side",
+        "zh": "从侧面看悬挂物与梯子"
+      }
+    },
+    {
+      "file": "view-6.jpg",
+      "kind": "documentation",
+      "part": "angle",
+      "alt": {
+        "en": "The bundle hangs deep inside the tall ladder",
+        "zh": "悬挂物垂在高高的梯子深处"
+      }
+    },
+    {
+      "file": "view-5-below.jpg",
+      "kind": "documentation",
+      "part": "angle",
+      "caption": {
+        "en": "From below",
+        "zh": "仰拍"
+      },
+      "alt": {
+        "en": "The bundle seen from below in magenta light",
+        "zh": "品红光里，从下方仰视悬挂物"
+      }
+    },
+    {
+      "file": "grade-1.jpg",
+      "kind": "documentation",
+      "part": "grading",
+      "caption": {
+        "en": "The version I prefer",
+        "zh": "我最喜欢的版本"
+      },
+      "alt": {
+        "en": "The bundle and the ladder in cyan, blue and magenta",
+        "zh": "青、蓝、品红的悬挂物与梯子"
+      }
+    },
+    {
+      "file": "grade-2.jpg",
+      "kind": "documentation",
+      "part": "grading",
+      "alt": {
+        "en": "A red and green version",
+        "zh": "红与绿的版本"
+      }
+    },
+    {
+      "file": "grade-3.jpg",
+      "kind": "documentation",
+      "part": "grading",
+      "caption": {
+        "en": "Stronger saturation",
+        "zh": "更高的饱和度"
+      },
+      "alt": {
+        "en": "A magenta and bright green version",
+        "zh": "品红与亮绿的版本"
+      }
+    },
+    {
+      "file": "grade-4.jpg",
+      "kind": "documentation",
+      "part": "grading",
+      "caption": {
+        "en": "Black and white",
+        "zh": "黑白"
+      },
+      "alt": {
+        "en": "A black-and-white version",
+        "zh": "黑白版本"
+      }
+    },
+    {
+      "file": "grade-5.jpg",
+      "kind": "documentation",
+      "part": "grading",
+      "caption": {
+        "en": "Warmer grading",
+        "zh": "偏暖的调色"
+      },
+      "alt": {
+        "en": "A warm, film-like version",
+        "zh": "偏暖、近似胶片的版本"
+      }
+    },
+    {
+      "file": "grade-6.jpg",
+      "kind": "documentation",
+      "part": "grading",
+      "caption": {
+        "en": "Graphic colour blocks",
+        "zh": "色块"
+      },
+      "alt": {
+        "en": "A photographer behind the ladder, turned into flat blocks of colour",
+        "zh": "梯子后拿着相机的人，被处理成平面的色块"
+      }
+    },
+    {
+      "file": "record-1.jpg",
+      "kind": "documentation",
+      "part": "recording",
+      "alt": {
+        "en": "Two hands lift a camera towards the bundle",
+        "zh": "双手举起相机对准悬挂物"
+      }
+    },
+    {
+      "file": "record-2.jpg",
+      "kind": "documentation",
+      "part": "recording",
+      "alt": {
+        "en": "The installation on the screen of a camera held in front of it",
+        "zh": "相机屏幕里的装置，背后就是装置本身"
+      }
+    },
+    {
+      "file": "record-3.jpg",
+      "kind": "documentation",
+      "part": "recording",
+      "alt": {
+        "en": "Someone kneels under the ladder to photograph it, seen from behind",
+        "zh": "有人蹲在梯子下拍摄，从背后看"
+      }
+    }
+  ],
+  "films": [
+    {
+      "file": "breathe.mp4",
+      "small": "breathe-small.mp4",
+      "still": "still-breathe.jpg",
+      "length": "0:21",
+      "title": {
+        "en": "Breathe",
+        "zh": "呼吸"
+      },
+      "part": "breathing"
+    },
+    {
+      "file": "breathing-light.mp4",
+      "small": "breathing-light-small.mp4",
+      "still": "still-breathing-light.jpg",
+      "length": "0:31",
+      "title": {
+        "en": "Breathing light, full take",
+        "zh": "灯光的呼吸，完整一镜"
+      },
+      "part": "breathing"
+    },
+    {
+      "file": "taping.mp4",
+      "small": "taping-small.mp4",
+      "still": "still-taping.jpg",
+      "length": "0:21",
+      "title": {
+        "en": "Taping",
+        "zh": "缠胶带"
+      },
+      "part": "making"
+    },
+    {
+      "file": "turning.mp4",
+      "small": "turning-small.mp4",
+      "still": "still-turning.jpg",
+      "length": "0:35",
+      "title": {
+        "en": "Turning and taping",
+        "zh": "旋转和胶带"
+      },
+      "part": "making"
     }
   ]
 }

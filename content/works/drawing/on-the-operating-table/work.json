@@ -10,11 +10,20 @@
     "zh": "原创绘画"
   },
   "text": {
-    "en": "Inspired by the film Dead Ringers, the drawing brings anatomical and insect-like forms together along a central axis.",
-    "zh": "受电影《孽扣》（Dead Ringers）启发，画面沿中央轴线将人体解剖形态与昆虫般的形态相结合。"
+    "en": "The final surgery scene in Dead Ringers stayed with me. I combined the suggestion of ribs and an opened body with insects and plants, allowing human and nonhuman forms to grow into one another. I cannot fully name the feeling, but the image feels like me.\nI was also testing how the drawing changed through stages of colour. It later became the upper image in the central part of my self-portrait, Clues to Myself.",
+    "zh": "电影《孽扣》（Dead Ringers）最后那场手术一直留在我心里。我把肋骨和被打开的身体的意象，与昆虫、植物结合，让人与非人的形态长进彼此。我说不清那是什么感觉，但这张画像我。\n我也在试验这幅画如何随着一层层上色而变化。它后来成为我的自画像《关于我的线索》中央部分上方的那一幅。"
   },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "process",
+      "title": {
+        "en": "An earlier stage",
+        "zh": "较早的阶段"
+      }
+    }
+  ],
   "images": [
     {
       "file": "on-the-operating-table.jpg",
@@ -22,6 +31,15 @@
       "alt": {
         "en": "A moth’s head and chest merge with a ribbed body on orange wings",
         "zh": "蛾的头胸与肋骨般的身体相融，背后是橙色翅膀"
+      }
+    },
+    {
+      "file": "process-1.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The same moth in thin green and red washes, before the lines were drawn over it",
+        "zh": "同一只蛾，淡淡的绿与红，线条还没有画上去"
       }
     }
   ]

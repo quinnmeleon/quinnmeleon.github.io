@@ -10,8 +10,8 @@
     "zh": "纸上铅笔与色粉"
   },
   "text": {
-    "en": "Two approaches to sustained figure drawing, extending curves and colour beyond the outline of the pose.",
-    "zh": "长时间人体观察的两种绘画方式，将曲线与色彩延伸至姿态轮廓之外。"
+    "en": "Two approaches to a long pose. One followed and exaggerated connected curves, with extensions growing beyond the body. The other tested lighter colour and the relationship between figure and background.",
+    "zh": "面对长时间姿态的两种画法。一种沿着相连的曲线夸张下去，延伸部分长到身体之外；另一种尝试更轻的颜色，以及人物与背景的关系。"
   },
   "hidden": false,
   "tags": [],
@@ -22,6 +22,10 @@
       "alt": {
         "en": "A reclining body turned into black spirals and curls",
         "zh": "卧姿的身体化为黑色螺旋与卷曲"
+      },
+      "text": {
+        "en": "I like how the forms remain connected while becoming less literal.",
+        "zh": "我喜欢这些形体变得不那么写实，却仍然彼此相连。"
       }
     },
     {
@@ -30,6 +34,50 @@
       "alt": {
         "en": "A reclining figure in orange and yellow under crossing brown lines",
         "zh": "橙黄色的卧姿人体，上方是交叉的棕色线条"
+      },
+      "text": {
+        "en": "After working mainly in black, I wanted a lighter palette and a stronger feeling of vitality. I added background lines to connect the figure with its surroundings. I am still exploring how colour changes the feeling of the image.",
+        "zh": "在主要用黑色作画之后，我想要更轻的颜色和更强的生命感。我加上背景的线条，把人物和周围连起来。颜色如何改变画面的感觉，我还在探索。"
+      }
+    },
+    {
+      "file": "process-1.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Light first curves of the reclining body, with a small sketch below",
+        "zh": "卧姿身体最初的浅色曲线，下方是小草图"
+      }
+    },
+    {
+      "file": "process-2.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The curves darken and lines begin to leave the body",
+        "zh": "曲线加深，线条开始离开身体"
+      }
+    },
+    {
+      "file": "process-3.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Lines reach further beyond the figure",
+        "zh": "线条伸得更远"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "process",
+      "title": {
+        "en": "Process",
+        "zh": "过程"
+      },
+      "text": {
+        "en": "I started lightly, looking for the curves connecting the body. I wanted to choose which relationships to emphasise before making the drawing darker. As the image developed, I exaggerated some connections and allowed the body to become more fluid and graphic. I began extending lines beyond the figure. They suggested roots or growths, without starting from a fixed symbolic meaning.",
+        "zh": "我从很轻的线条开始，寻找连接身体的曲线，想先选好要强调哪些关系，再把画面加深。随着画面推进，我夸张了其中一些联系，让身体变得更流动、更图形化。我开始把线条延伸到人物之外。它们像根，也像某种增生，但并不是从一个固定的象征意义出发。"
       }
     }
   ]

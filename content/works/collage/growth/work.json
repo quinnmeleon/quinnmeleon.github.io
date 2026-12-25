@@ -4,14 +4,14 @@
     "en": "Growth",
     "zh": "生长"
   },
-  "text": {
-    "en": "Growth brings the body into contact with plant-like forms, treating it as something capable of growing, changing and connecting.",
-    "zh": "《生长》将身体与植物般的形态相连，将其视为能够生长、变化和建立联系的存在。"
-  },
   "date": "2026",
   "medium": {
     "en": "Digital photographic collage",
     "zh": "数字摄影拼贴"
+  },
+  "text": {
+    "en": "Growth explores the plant-like qualities of the human body. It combines roots, leaves, skin and unusual skeletal forms to create a figure that appears both human and botanical. The body is no longer a fixed form, but something that can grow, mutate and connect with the natural world.",
+    "zh": "《生长》探索人体像植物的那一面。根、叶、皮肤和不寻常的骨骼形态组合成一个既像人又像植物的形体。身体不再是固定的形状，而是可以生长、变异，并与自然相连的东西。"
   },
   "hidden": false,
   "tags": [],

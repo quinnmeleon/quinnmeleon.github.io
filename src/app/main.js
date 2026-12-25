@@ -77,6 +77,19 @@ async function wake(root, how = {}) {
   const get = PART[root.dataset.page];
   if (root.dataset.page === 'work') {
     $('.let-out', root)?.addEventListener('click', async () => (await import('./chameleon.js')).default(JSON.parse($('.data', root).textContent)));
+    // The text beside the pictures stays in view. When it is longer than the window, it first moves along until its end can be read.
+    const side = $('.wk-side', root),
+      tall = () => {
+        if (!side.isConnected) return removeEventListener('resize', tall);
+        side.style.setProperty(
+          '--tall',
+          `${Math.max(0, parseFloat(getComputedStyle(side.parentNode).paddingTop) + side.offsetHeight + 20 - innerHeight)}px`,
+        );
+      };
+    if (side) {
+      new ResizeObserver(tall).observe(side);
+      addEventListener('resize', tall);
+    }
     // a film of this site: the browser's own player, in the size that suits the screen; the still stays until there is a picture
     for (const f of $$('.film[data-file]', root)) {
       const still = $('.film-go', f);

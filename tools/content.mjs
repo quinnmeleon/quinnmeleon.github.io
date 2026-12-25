@@ -95,6 +95,14 @@ export async function loadContent() {
       w.images ??= [];
       w.tags ??= [];
       if (!w.images.length) (w.hidden ? note : bad)(`${where}：没有图片。No pictures.`);
+      w.parts ??= [];
+      for (const p of w.parts) {
+        if (!/^[a-z][a-z0-9-]*$/.test(p.id ?? '') || ['main', 'top', 'foot'].includes(p.id) || w.parts.filter(x => x.id === p.id).length > 1)
+          bad(`${where}：parts 的 id “${p.id}” 不能用，要小写英文，不能重复。Use a lower-case id once.`);
+        for (const f of ['title', 'text']) for (const l of LANGS) if (p[f] && !t(p[f], l)) note(`${where}：${p.id} 的 ${f} 缺 ${l}。Missing ${l}.`);
+      }
+      for (const x of [...w.images, ...(w.films ?? [])])
+        if (x.part && !w.parts.some(p => p.id === x.part)) bad(`${where}/${x.file}：没有 “${x.part}” 这一段。No such part.`);
       for (const im of w.images) {
         im.path = path.join(folder, im.file ?? '');
         if (!im.file || !existsSync(im.path)) bad(`${where}：找不到图片 ${im.file}。Picture not found.`);
@@ -164,6 +172,9 @@ export async function loadContent() {
         w.series = s;
       }
     }
+  for (const [from, to] of Object.entries(archive.moved ?? {}))
+    if (works.has(from) || !(works.has(to) || archive.held?.includes(to)))
+      bad(`archive.json：moved 里的 “${from}” → “${to}” 不对。The old address must be free, the new one a work.`);
   const shown = categories.filter(c => c.series.length && !c.hidden);
   const list = shown.flatMap(c => c.series.flatMap(s => s.works));
   for (const w of list)
@@ -203,15 +214,34 @@ export async function loadContent() {
       note(`music.json：歌的谱子改过了，手机上放的录音还是旧的（现在的谱子是 ${now}）。The score has changed since it was recorded for phones.`);
   }
   if (site.url && !/^https:\/\/.+[^/]$/.test(site.url)) bad('site.json：url 要像 https://name.github.io/site，结尾不要斜杠。No slash at the end.');
-  return { site, tags: tags.tags, music, categories: shown, works: list, all: works, drum, front, problems, notes, archive, home };
+  return {
+    site,
+    moved: archive.moved ?? {},
+    tags: tags.tags,
+    music,
+    categories: shown,
+    works: list,
+    all: works,
+    drum,
+    front,
+    problems,
+    notes,
+    archive,
+    home,
+  };
 }
 
 /** "3 panels", "8 photographs": what a work consists of besides its main picture. */
 export function parts(w, lang) {
-  if (w.films.length > 1) return lang === 'zh' ? `${w.films.length} 部影片` : `${w.films.length} films`;
-  const n = {};
+  const n = {},
+    out = [];
   for (const im of w.images) n[im.kind] = (n[im.kind] ?? 0) + 1;
-  const out = [];
+  // pictures of how a work was made are not counted; beside several films, only the photographs of the work are
+  delete n.process;
+  if (w.films.length > 1) {
+    out.push(lang === 'zh' ? `${w.films.length} 部影片` : `${w.films.length} films`);
+    for (const k of Object.keys(n)) if (k !== 'documentation') delete n[k];
+  } else if (w.films.length) out.push(lang === 'zh' ? '1 部影片' : '1 film');
   for (const [k, c] of Object.entries(n)) {
     if (k === 'work') continue;
     const u = KINDS[k] ?? PLURAL[k];

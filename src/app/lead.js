@@ -1,110 +1,117 @@
-// The first page, after some play: a root creeps out of the drum, up to the word “Index”, and takes hold of it.
-// It wears the colours of the skin, so that it is not taken for a part of the drawing. The index goes on from there (roots.js).
-import { $, calm, el } from './core.js';
-import { dice, pencil, thread } from './rope.js';
+// The first page, after some play: fine roots come down from the word “Index”, and small works hang on them. That is where they all are.
+// The index goes on in the same way (roots.js). Pressing one of them, or the word, opens it.
+import { $, calm, el, img } from './core.js';
+import { pencil } from './rope.js';
 import { coat } from './skin.js';
+import { lay as vessels, trace } from './veins.js';
 
-/** `drum` tells where the machine is: { x, y, r } in the window. Returns what takes the root away again. */
-export default function lead(root, drum) {
-  const canvas = el('canvas', { className: 'lead' }),
-    g = canvas.getContext('2d');
-  canvas.setAttribute('aria-hidden', 'true');
+// where the works hang: the middle of the upper edge and the width; in hundredths of the room to the right of the word, seen from the word
+const WIDE = [
+    [14, 24, 34],
+    [54, 17, 27],
+    [88, 27, 26],
+    [36, 66, 30],
+    [75, 62, 35],
+  ],
+  NARROW = [
+    [26, 22, 32],
+    [62, 16, 25],
+    [92, 25, 21],
+    [54, 58, 36],
+  ];
+
+/** `works`: [{ src, w, h }]. Returns what takes everything away again. */
+export default async function lead(root, works) {
+  const a = $('#top nav a'),
+    word = $('.word', a) ?? a,
+    canvas = el('canvas'),
+    g = canvas.getContext('2d'),
+    // the word in the menu is the link for the keyboard and for readers; these only repeat it
+    box = el('a', { className: 'lead', href: a.href, tabIndex: -1 }, canvas);
+  box.setAttribute('aria-hidden', 'true');
   let L = [],
     D = 1,
-    ink = [],
+    ink = null,
+    skins = null,
     raf = 0,
     prev = 0,
     clock = 0,
     done = calm,
+    gone = false,
     was = '';
+  const pics = (
+    await Promise.all(
+      works.map(async w => {
+        const i = await img(w.src).catch(() => null);
+        return i && el('img', { src: w.src, alt: '', draggable: false });
+      }),
+    )
+  ).filter(Boolean);
+  box.append(...pics);
+
   function lay() {
-    const a = $('#top nav a'),
-      w = $('.word', a) ?? a,
-      r = w.getBoundingClientRect(),
-      m = drum(),
-      now = [r.left, r.right, r.bottom, m.x, m.y, m.r, innerWidth, innerHeight].map(Math.round).join();
+    const r = word.getBoundingClientRect(),
+      narrow = innerWidth < 760,
+      m = parseFloat(getComputedStyle(a.closest('#top')).paddingRight) || 16,
+      now = [r.left, r.right, r.bottom, innerWidth, innerHeight].map(Math.round).join();
     if (now === was || !r.width) return;
     was = now;
-    const narrow = innerWidth < 760,
-      rnd = dice(4),
-      y = a.getBoundingClientRect().bottom + 1,
-      // out over the rim, on the side of the word
-      an = narrow ? -1.12 : -0.98,
-      from = [m.x + Math.cos(an) * m.r * 0.93, m.y + Math.sin(an) * m.r * 0.93],
-      out = [m.x + Math.cos(an + 0.08) * m.r * 1.2, m.y + Math.sin(an + 0.08) * m.r * 1.2],
-      gap = out[1] - y;
-    L = [];
-    for (let i = 0; i < 9; i++) {
-      const j = () => (rnd() - 0.5) * (narrow ? 9 : 16),
-        // beside the machine the way is short: along under the word. On a phone it leads up past the things that were thrown out.
-        P = narrow
-          ? [
-              [from[0] + j() * 0.9, from[1] + j() * 0.5],
-              [out[0] + j(), out[1] + j()],
-              [r.right + 62 + j() * 1.4, y + gap * 0.78 + j()],
-              [r.right + 20 + j() * 1.6, y + gap * 0.5 + j()],
-              [r.right + 44 + j() * 1.4, y + gap * 0.24 + j()],
-              [r.right + 20 + j() * 0.7, y + 10 + j() * 0.4],
-              [r.right - 4 + j() * 0.3, y + 3 + rnd() * 3],
-              [r.left + r.width * (0.5 + rnd() * 0.1), y + rnd() * 2.4],
-              [r.left - 3 - rnd() * 9, y + 1 + rnd() * 4],
-            ]
-          : [
-              [from[0] + j() * 0.9, from[1] + j() * 0.5],
-              [from[0] + (r.left - from[0]) * 0.36 + j(), Math.max(from[1], y) + 26 + j()],
-              [from[0] + (r.left - from[0]) * 0.72 + j(), y + 24 + j() * 0.8],
-              [r.left - 6 + j() * 0.4, y + 5 + rnd() * 5],
-              [r.left + r.width * (0.45 + rnd() * 0.1), y + rnd() * 2.4],
-              [r.right + 2 + rnd() * 5, y + 1 + rnd() * 5],
-              [r.right + 12 + rnd() * 30, y + 12 + rnd() * 34],
-            ],
-        p = thread(P, 7, narrow ? 2.6 : 3.6, rnd),
-        main = { p, w: (narrow ? 1.3 : 1.9) + rnd() * 1.3, f: rnd() * 6, n: 0, v: 0.8 + rnd() * 0.45, from: null, at: 0 };
-      L.push(main);
-      for (let q = 6 + Math.floor(rnd() * 8); q < p.length - 14; q += 5 + Math.floor(rnd() * 13)) {
-        let [x, v] = p[q],
-          a = Math.atan2(p[q + 1][1] - p[q - 1][1], p[q + 1][0] - p[q - 1][0]) + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.8),
-          turn = 0;
-        const h = [[x, v]];
-        for (let k = 4 + Math.floor(rnd() ** 2 * 13); k > 0; k--) {
-          turn = turn * 0.8 + (rnd() - 0.5) * 0.5;
-          a += turn;
-          h.push([(x += Math.cos(a) * 5), (v += Math.sin(a) * 5)]);
-        }
-        L.push({ p: h, w: 0.8 + rnd() * 0.5, f: rnd() * 6, n: 0, v: 0.4, from: main, at: q });
-      }
+    const x0 = r.left + r.width / 2,
+      y0 = a.getBoundingClientRect().bottom - 2,
+      u = Math.min(innerWidth - m - x0, narrow ? 1e3 : 370) / 100,
+      R = [];
+    let high = 0;
+    pics.forEach((p, i) => {
+      const s = (narrow ? NARROW : WIDE)[i];
+      p.hidden = !s;
+      if (!s) return;
+      const w = s[2] * u,
+        h = (w * works[i].h) / works[i].w,
+        x = x0 + s[0] * u - w / 2,
+        y = y0 + s[1] * u;
+      R.push({ x, y, w, h, k: '', i });
+      Object.assign(p.style, { left: `${x.toFixed(1)}px`, top: `${y.toFixed(1)}px`, width: `${w.toFixed(1)}px`, height: `${h.toFixed(1)}px` });
+      high = Math.max(high, y + h);
+    });
+    // The same vessels as on the index, laid in the piece of the page around the works.
+    const left = Math.round(Math.min(...R.map(r => r.x)) - 34);
+    high = Math.ceil(high + 46);
+    L = vessels({ from: [x0 - left, y0], R: R.map(r => ({ ...r, x: r.x - left })), T: [], list: false, narrow: true, W: innerWidth - left, H: high });
+    for (const l of L) {
+      for (const p of l.p) p[0] += left;
+      // a little stronger than on the index: here they lie beside the lines of the machine
+      l.d = l.d.map(d => d * (l.hair ? 1.25 : 1.6));
+      l.n = 0;
+      l.v ??= l.hair ? 0.45 : 1;
     }
     D = Math.min(devicePixelRatio || 1, 2);
-    const h = Math.ceil(Math.max(from[1], y) + 90);
     canvas.width = Math.round(innerWidth * D);
-    canvas.height = Math.round(h * D);
+    canvas.height = Math.round(high * D);
     canvas.style.width = innerWidth + 'px';
-    canvas.style.height = h + 'px';
-    ink = coat().map(c =>
-      pencil(
-        g,
-        [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)),
-      ),
-    );
+    canvas.style.height = high + 'px';
+    ink = pencil(g);
     g.lineCap = g.lineJoin = 'round';
-    if (done)
-      for (const l of L) {
-        l.n = l.p.length;
-        stroke(l, 0, l.p.length - 1);
-      }
+    if (done) {
+      for (const l of L) l.n = l.p.length;
+      for (const p of pics) p.classList.add('in');
+      paint();
+    }
+  }
+  function paint() {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    for (const l of L) if (l.n > 1) stroke(l, 0, Math.floor(l.n) - 1);
   }
   function stroke(l, a, b) {
-    for (let i = a; i < b; i += 4) {
-      g.strokeStyle = ink[Math.min(2, Math.floor((0.5 + 0.5 * Math.sin(i * 0.06 + l.f)) * 3))];
-      const e = Math.min(b, i + 4),
-        q = 0.5 + 0.5 * Math.sin(i * 0.19 + l.f);
-      g.globalAlpha = 0.6 + 0.4 * q;
-      g.lineWidth = Math.max(0.5, l.w * (0.65 + 0.5 * q) * (1 - (0.55 * i) / l.p.length)) * D;
+    if (!l.hair) {
+      // the drawing of the machine keeps clear of it
+      g.strokeStyle = '#e9e9e9';
+      g.globalAlpha = 0.85;
+      g.lineWidth = (l.d[a] + 5) * D;
       g.beginPath();
-      g.moveTo(l.p[i][0] * D, l.p[i][1] * D);
-      for (let j = i + 1; j <= e; j++) g.lineTo(l.p[j][0] * D, l.p[j][1] * D);
+      for (let j = a; j <= b; j++) g.lineTo(l.p[j][0] * D, l.p[j][1] * D);
       g.stroke();
     }
+    trace(g, D, l, a, b, ink, skins);
   }
   function frame(now) {
     const dt = Math.min(0.05, (now - (prev || now)) / 1000);
@@ -116,28 +123,52 @@ export default function lead(root, drum) {
         more ||= l.n < l.p.length;
         continue;
       }
-      const to = Math.min(l.p.length, l.n + 46 * l.v * dt * (0.3 + 1.5 * Math.max(0, Math.sin(clock * 8 + l.f * 0.2)))),
+      const to = Math.min(l.p.length, l.n + 60 * l.v * dt * (0.3 + 1.5 * Math.max(0, Math.sin(clock * 8 + l.f * 0.2)))),
         a = Math.floor(l.n),
         b = Math.floor(to);
       if (b > a && b > 1) stroke(l, Math.max(0, a - 1), b - 1);
       l.n = to;
+      // a work comes out where the root has got to
+      if (l.work !== undefined && !l.hair && l.n > l.p.length * 0.4) pics[l.work].classList.add('in');
       more = true;
     }
     done = !more;
     raf = more ? requestAnimationFrame(frame) : 0;
   }
   const again = () => {
-    done = true;
-    cancelAnimationFrame(raf);
-    requestAnimationFrame(lay);
-  };
-  root.append(canvas);
+      done = true;
+      cancelAnimationFrame(raf);
+      requestAnimationFrame(() => gone || lay());
+    },
+    colour = on => () => {
+      skins = on
+        ? coat().map(c =>
+            pencil(
+              g,
+              [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)),
+            ),
+          )
+        : null;
+      paint();
+    },
+    enter = colour(true),
+    out = colour(false),
+    end = () => {
+      gone = true;
+      cancelAnimationFrame(raf);
+      removeEventListener('resize', again);
+      a.removeEventListener('pointerenter', enter);
+      a.removeEventListener('pointerleave', out);
+      box.remove();
+    };
+  if (!root.isConnected) return end;
+  root.append(box);
   lay();
   if (!done) raf = requestAnimationFrame(frame);
   addEventListener('resize', again);
-  return () => {
-    cancelAnimationFrame(raf);
-    removeEventListener('resize', again);
-    canvas.remove();
-  };
+  for (const e of [box, a]) {
+    e.addEventListener('pointerenter', enter);
+    e.addEventListener('pointerleave', out);
+  }
+  return end;
 }

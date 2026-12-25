@@ -99,7 +99,7 @@ export function pages(ctx) {
     null,
     main(
       'home',
-      `<h1 class="sr">${esc(m.site.name)}</h1><p class="sr">${esc(T(m.site.description))}</p><div class="stage"><picture><source media="(max-width:759px)" srcset="${asset('art/s/drum-still.webp')}"><img class="stage-still" src="${asset('art/drum-still.webp')}" width="1400" height="1186" alt="${zh ? '手绘的洗衣机滚筒' : 'Hand-drawn washing machine drum'}" fetchpriority="high"></picture></div><nav class="home-list" aria-label="${W('categories')}"><ul>${m.categories.map(c => `<li><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></li>`).join('')}</ul></nav><p class="hint" aria-hidden="true"></p><script type="application/json" class="data">${json({ drum })}</script>`,
+      `<h1 class="sr">${esc(m.site.name)}</h1><p class="sr">${esc(T(m.site.description))}</p><div class="stage"><picture><source media="(max-width:759px)" srcset="${asset('art/s/drum-still.webp')}"><img class="stage-still" src="${asset('art/drum-still.webp')}" width="1400" height="1186" alt="${zh ? '手绘的洗衣机滚筒' : 'Hand-drawn washing machine drum'}" fetchpriority="high"></picture></div><nav class="home-list" aria-label="${W('categories')}"><ul>${m.categories.map(c => `<li><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></li>`).join('')}</ul></nav><p class="hint" aria-hidden="true"></p><script type="application/json" class="data">${json({ drum, lead: m.lead.map(l => ({ ...l, src: asset(l.src) })) })}</script>`,
     ),
   );
 
@@ -216,9 +216,12 @@ export function pages(ctx) {
       sk = c.id === 'sketchbook',
       film = c.id === 'moving-image' || w.films.length,
       // a picture that stands for a film is not shown a second time under it
-      pictures = w.images.filter(im => !w.films.some(f => f.still === im.file));
+      shown = w.images.filter(im => !w.films.some(f => f.still === im.file)),
+      pictures = shown.filter(im => !im.part);
     const kindName = im => {
       const u = KINDS[im.kind];
+      // among many photographs of one installation, the word under each of them says nothing
+      if (im.kind === 'documentation' && w.parts.length) return '';
       if (['still', 'documentation', 'detail'].includes(im.kind))
         return zh
           ? { still: '静帧', documentation: '现场记录', detail: '局部' }[im.kind]
@@ -230,9 +233,9 @@ export function pages(ctx) {
         kind = kindName(im),
         md = T(im.medium),
         txt = T(im.text);
-      const head = own || (im.kind === 'still' ? '' : kind);
+      const head = own || (im.kind === 'still' || im.part ? '' : kind);
       return head || md || txt
-        ? `<figcaption>${head ? `<b>${esc(head)}</b>` : ''}${own && kind ? `<span>${esc(kind)}</span>` : ''}${md ? `<span>${esc(md)}</span>` : ''}${txt ? `<span class="fig-t">${esc(txt)}</span>` : ''}</figcaption>`
+        ? `<figcaption>${head ? `<b>${esc(head)}</b>` : ''}${own && kind && !im.part ? `<span>${esc(kind)}</span>` : ''}${md ? `<span>${esc(md)}</span>` : ''}${txt ? `<span class="fig-t">${esc(txt)}</span>` : ''}</figcaption>`
         : '';
     };
     // the first picture stands alone; after it, neighbours of the same kind share a row: three upright ones together, longer runs two by two
@@ -256,17 +259,85 @@ export function pages(ctx) {
       for (; run > 0; run -= 2, j += 2) groups.push(pictures.slice(j, j + 2));
     }
     let n = 0;
-    const pics = groups
-      .map(
-        g =>
-          `<div class="figs f${g.length}">${g
-            .map(im => {
-              const big = (g.length === 1 && ratio(im) > 0.5) || im.full;
-              return `<figure style="--a:${ratio(im).toFixed(4)}"${im.full ? ' class="full"' : ''}><button class="open" type="button" data-n="${n++}" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(im.alt) || T(w.title))}">${picture(im, big ? '(max-width:759px) 94vw, 66vw' : g.length === 3 ? '(max-width:759px) 94vw, 22vw' : '(max-width:759px) 48vw, 33vw', { eager: n === 1 })}</button>${caption(im)}</figure>`;
-            })
-            .join('')}</div>`,
-      )
+    const figure = (im, sizes, more = '') =>
+      `<figure style="--a:${ratio(im).toFixed(4)}${more && `;${more}`}"${im.full ? ' class="full"' : ''}><button class="open" type="button" data-n="${n++}" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(im.alt) || T(w.title))}">${picture(im, sizes, { eager: n === 1 })}</button>${caption(im)}</figure>`;
+    // A work can have parts with a title, a text, films and pictures of their own (how it was made, a test with light …).
+    // Their pictures fill whole rows of one height: `wide` is how many times wider than high a row should be, more for pictures of the process.
+    const even = (list, wide) => {
+      const sum = a => a.reduce((s, im) => s + ratio(im), 0),
+        k = Math.min(list.length, Math.max(1, Math.round(sum(list) / wide))),
+        goal = sum(list) / k;
+      // ways[e]: the best way so far to put the first e pictures into rows. Best is where the rows differ least in length.
+      let ways = { 0: { cost: 0, rows: [] } };
+      for (let r = 1; r <= k; r++) {
+        const next = {};
+        for (const [at, way] of Object.entries(ways))
+          for (let e = +at + 1; e <= list.length - (k - r); e++) {
+            const row = list.slice(+at, e),
+              cost = way.cost + (sum(row) - goal) ** 2;
+            if (!(next[e]?.cost <= cost)) next[e] = { cost, rows: [...way.rows, row] };
+          }
+        ways = next;
+      }
+      return ways[list.length].rows;
+    };
+    // On a phone such a row is laid anew: three upright pictures side by side, otherwise two by two, an odd first one alone.
+    // `p` is the share of a picture in its row there.
+    const strips = (list, cls, wide) =>
+      even(list, wide)
+        .map(g => {
+          const sum = a => a.reduce((s, im) => s + ratio(im), 0),
+            s = sum(g),
+            odd = (g.length === 3 && s < 2.4) || (cls === 'strip' && g.length === 5) ? 3 : g.length % 2,
+            row = i => (i < odd ? g.slice(0, odd) : g.slice(i - ((i - odd) % 2)).slice(0, 2)),
+            alone = i => row(i).length < 2 || (cls === 'lead' && sum(row(i)) > 2.4);
+          return `<div class="figs ${cls === 'lead' ? 'even' : cls} f${g.length}" style="--s:${s.toFixed(4)}">${g
+            .map((im, i) =>
+              figure(
+                im,
+                `(max-width:759px) ${alone(i) ? '94vw' : `${Math.ceil((94 * ratio(im)) / sum(row(i)))}vw`}, ${Math.ceil((66 * ratio(im)) / Math.max(s, wide * 0.8))}vw`,
+                alone(i) ? '' : `--p:${(ratio(im) / sum(row(i))).toFixed(4)};--g:${row(i).length - 1}`,
+              ),
+            )
+            .join('')}</div>`;
+        })
+        .join('');
+    // the first picture is large; when parts follow, the others share rows, so that the parts are not far away
+    const laid = w.parts.length && pictures.length > 3 ? [pictures.slice(0, 1)] : groups;
+    const pics =
+      laid
+        .map(
+          g =>
+            `<div class="figs f${g.length}">${g
+              .map(im => {
+                const big = (g.length === 1 && ratio(im) > 0.5) || im.full;
+                return figure(
+                  im,
+                  big ? '(max-width:759px) 94vw, 66vw' : g.length === 3 ? '(max-width:759px) 94vw, 22vw' : '(max-width:759px) 48vw, 33vw',
+                );
+              })
+              .join('')}</div>`,
+        )
+        .join('') + (laid === groups ? '' : strips(pictures.slice(1), 'lead', 2.6));
+    const films = list => (list.length ? `<div class="films n${Math.min(list.length, 3)}">${list.map(f => filmBlock(w, f)).join('')}</div>` : '');
+    const sections = w.parts
+      .map(p => {
+        const own = shown.filter(im => im.part === p.id);
+        return `<section class="wk-part" id="${p.id}"><h2>${esc(T(p.title))}</h2>${p.text ? `<div class="text">${paras(p.text)}</div>` : ''}${films(w.films.filter(f => f.part === p.id))}${strips(
+          own.filter(im => im.kind !== 'process'),
+          'even',
+          3.4,
+        )}${strips(
+          own.filter(im => im.kind === 'process'),
+          'strip',
+          7,
+        )}</section>`;
+      })
       .join('');
+    const jump =
+      w.parts.length > 2 && !ctx.preview
+        ? `<nav class="wk-jump" aria-label="${W('onThisPage')}">${w.parts.map(p => `<a href="#${p.id}">${esc(T(p.title))}</a>`).join('')}</nav>`
+        : '';
     const S = w.series,
       place = `<p class="crumb"><a href="${sk ? inBook(w) : catHref(c)}">${esc(T(c.title))}</a>${S?.title ? `<a href="${sk ? L('sketchbook/') : catHref(c)}${ctx.preview ? '' : '#' + S.id}">${esc([S.parent && T(S.parent), T(S.title)].filter(Boolean).join(zh ? '：' : ': '))}</a>` : ''}</p>`;
     const fact = (k, v) => (v ? `<div><dt>${W(k)}</dt><dd>${esc(v)}</dd></div>` : '');
@@ -275,7 +346,7 @@ export function pages(ctx) {
       fact('size', T(w.size)) +
       fact('duration', T(w.duration)) +
       fact('contents', cap(contents(w) || ' ').trim());
-    const video = w.films.length ? `<div class="films n${Math.min(w.films.length, 3)}">${w.films.map(f => filmBlock(w, f)).join('')}</div>` : '';
+    const video = films(w.films.filter(f => !f.part));
     const step =
       sibs.length > 1
         ? `<nav class="step" aria-label="${esc(T(c.title))}"><a rel="prev" href="${workHref(prev)}">${W(sk ? 'previousPage' : 'previous')}</a><span class="soft">${i + 1} / ${sibs.length}</span><a rel="next" href="${workHref(next)}">${W(sk ? 'nextPage' : 'next')}</a></nav>`
@@ -301,7 +372,7 @@ export function pages(ctx) {
       T(w.text) || join([T(w.title), T(w.medium), T(w.date)]),
       main(
         'work',
-        `<article class="wk"><div class="wk-side"><header>${place}<h1>${esc(T(w.title))}</h1><p class="wk-date">${esc(T(w.date))}</p></header><div class="wk-info">${facts ? `<dl>${facts}</dl>` : ''}${w.text ? `<div class="text">${paras(w.text)}</div>` : ''}${cham}${step}</div>${credit ? `<p class="credits">${esc(credit)}</p>` : ''}</div><div class="wk-pics">${video}${pics}</div></article>${more}${cham ? `<script type="application/json" class="data">${json({ chameleon: m.chameleon.map(asset), creature: asset('art/creature.webp') })}</script>` : ''}`,
+        `<article class="wk"><div class="wk-side"><header>${place}<h1>${esc(T(w.title))}</h1><p class="wk-date">${esc(T(w.date))}</p></header><div class="wk-info">${facts ? `<dl>${facts}</dl>` : ''}${w.text ? `<div class="text">${paras(w.text)}</div>` : ''}${jump}${cham}${step}</div>${credit ? `<p class="credits">${esc(credit)}</p>` : ''}</div><div class="wk-pics">${video}${pics}${sections}</div></article>${more}${cham ? `<script type="application/json" class="data">${json({ chameleon: m.chameleon.map(asset), creature: asset('art/creature.webp') })}</script>` : ''}`,
         { id: w.id, cat: c.id, film: film ? '1' : '' },
       ),
       { image: w.images[0], type: 'article' },
@@ -318,7 +389,7 @@ export function pages(ctx) {
         : src && !ctx.preview
           ? ` data-embed="${esc(src)}"`
           : '';
-    const inside = `<div class="film" style="--a:${f.ratio ?? 16 / 9}"${how}><a class="film-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${W('play')}${zh ? '：' : ': '}${esc(name)}">${picture(still, w.films.length > 2 && f !== w.films[0] ? '(max-width:759px) 64vw, 22vw' : '(max-width:759px) 64vw, 66vw', { alt: '', eager: f === w.films[0] })}<b>${W('play')}</b></a></div>`;
+    const inside = `<div class="film" style="--a:${f.ratio ?? 16 / 9}"${how}><a class="film-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${W('play')}${zh ? '：' : ': '}${esc(name)}">${picture(still, f.part ? '(max-width:759px) 94vw, 33vw' : w.films.length > 2 && f !== w.films[0] ? '(max-width:759px) 64vw, 22vw' : '(max-width:759px) 64vw, 66vw', { alt: '', eager: f === w.films[0] && !f.part })}<b>${W('play')}</b></a></div>`;
     const link = f.file
       ? ''
       : `<a class="soft" href="${esc(f.url)}" target="_blank" rel="noopener">${W('film').replace('{service}', esc(service))}</a>`;
@@ -403,6 +474,25 @@ export function pages(ctx) {
   });
 }
 
+/** What stays at the address of a work that has become part of another one (`moved` in archive.json). */
+export function forward(to, title, lang) {
+  const zh = lang === 'zh';
+  return `<!DOCTYPE html>
+<html lang="${zh ? 'zh-Hans' : 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(title)}">
+<meta property="og:title" content="${esc(title)}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url=../${to}/">
+</head>
+<body><h1><a href="../${to}/">${esc(title)}</a></h1></body>
+</html>
+`;
+}
+
 /** The script that belongs to a kind of page (see PART in src/app/main.js). */
 const PART = { home: 'drum.js', category: 'threads.js', index: 'roots.js', sketchbook: 'book.js', about: 'about.js' };
 /** The front page and About begin behind the drawing that comes to life (src/app/arrive.js) the first time in a visit. */
@@ -423,7 +513,8 @@ export function document(p, ctx) {
     abs = u => (m.site.url ? `${m.site.url}/${u}` : asset(u)),
     here = l => (m.site.url ? `${m.site.url}/${l === 'zh' ? 'zh/' : ''}${p.path}` : '');
   const share = p.image ? (p.image.web.files.find(f => f.w >= 1000) ?? p.image.web.files.at(-1)) : null,
-    desc = esc(p.desc.length > 180 ? p.desc.slice(0, p.desc.lastIndexOf(zh ? '。' : ' ', 176) + (zh ? 1 : 0)) + (zh ? '' : '…') : p.desc);
+    about = p.desc.replace(/\s*\n\s*/g, zh ? '' : ' '),
+    desc = esc(about.length > 180 ? about.slice(0, about.lastIndexOf(zh ? '。' : ' ', 176) + (zh ? 1 : 0)) + (zh ? '' : '…') : about);
   return `<!DOCTYPE html>
 <html lang="${zh ? 'zh-Hans' : 'en'}"${ctx.preview ? ' data-preview' : ''}>
 <head>

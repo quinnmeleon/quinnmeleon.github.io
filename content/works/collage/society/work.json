@@ -4,17 +4,30 @@
     "en": "Society",
     "zh": "社会"
   },
-  "text": {
-    "en": "Plants, organisms and constructed forms inhabit a dense composition with multiple centres, where disorder and harmony coexist.",
-    "zh": "植物、生物与人工形态共处于一个拥有多重中心的密集构图中，混乱与协调同时存在。"
-  },
   "date": "2026",
   "medium": {
     "en": "Digital photographic collage",
     "zh": "数字摄影拼贴"
   },
+  "text": {
+    "en": "Society brings many plants, organisms and artificial forms into one dense environment. The composition searches for a state in which disorder and harmony can exist together. It reflects society, nature and the Earth as complex systems in which different beings coexist, affect one another and form temporary relationships.",
+    "zh": "《社会》把许多植物、生物和人造形体放进同一个密集的环境，寻找一种混乱与和谐可以并存的状态。它把社会、自然和地球看作复杂的系统，不同的存在在其中共处、互相影响，并形成暂时的关系。"
+  },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "process",
+      "title": {
+        "en": "Process",
+        "zh": "过程"
+      },
+      "text": {
+        "en": "I combined a large number of my own photographs with found imagery. Through repetition, layering and distortion, I connected different organisms across the frame. The horizontal format allows attention to move through the image without settling on one dominant centre.",
+        "zh": "我把大量自己拍摄的照片与现成图像结合，通过重复、叠加和变形，让不同的生物在画面中连接起来。横向的画幅让视线在画面中移动，不停留在某一个中心。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "society.jpg",
@@ -22,6 +35,42 @@
       "alt": {
         "en": "A dense swamp of tentacles, purple beaked forms, reeds and leaves",
         "zh": "触手、紫色喙形、芦苇与叶片拥挤的沼泽"
+      }
+    },
+    {
+      "file": "process-1.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Cut-out plants on white",
+        "zh": "白底上抠出的植物"
+      }
+    },
+    {
+      "file": "process-2.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "A lizard, trunks and ferns are added",
+        "zh": "加入蜥蜴、树干和蕨类"
+      }
+    },
+    {
+      "file": "process-3.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The plants stand in a dark pond of lily pads",
+        "zh": "植物立在长满睡莲叶的深色水塘里"
+      }
+    },
+    {
+      "file": "process-4.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "Red tentacles and purple forms fill the pond",
+        "zh": "红色触手与紫色形体充满水塘"
       }
     }
   ]

@@ -10,11 +10,24 @@
     "zh": "铅笔、水彩，两张 A1 纸拼接"
   },
   "text": {
-    "en": "A portrait extended across two joined A1 sheets, recorded in different stages.",
-    "zh": "跨越两张拼接 A1 画纸的肖像，保留了不同阶段的记录。"
+    "en": "I began this life drawing with faint pencil lines, following the curves of the neck and collarbones. As I added green washes, I kept returning to the points where the lines met, from the hollow of the throat to the navel. These points suggest connection and a sense of life.",
+    "zh": "这幅人体写生从极淡的铅笔线开始，沿着脖子和锁骨的曲线走。加上绿色的薄彩之后，我一次次回到线条相遇的地方，从喉咙的凹处到肚脐。这些点让我想到连接，也有一种生命感。"
   },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "process",
+      "title": {
+        "en": "Process",
+        "zh": "过程"
+      },
+      "text": {
+        "en": "I deliberately began with very light marks. I usually draw heavily from the start, so I wanted to build the image gradually. I worked for roughly three and a half hours on two joined A1 sheets. Combining flowing lines with watercolour surprised me. This became one of my favourite sustained drawings.",
+        "zh": "我刻意从很轻的笔触开始。我平时一上来就画得很重，所以这次想让画面慢慢建立起来。我在两张拼接的 A1 纸上画了大约三个半小时。流动的线条与水彩结合在一起，让我自己也感到意外。它成了我最喜欢的长时间素描之一。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "01-upper-body.jpg",
@@ -38,6 +51,33 @@
       "alt": {
         "en": "The seated figure across two joined sheets",
         "zh": "坐姿全身，跨越两张拼接的画纸"
+      }
+    },
+    {
+      "file": "process-1.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The first marks, almost invisible",
+        "zh": "最初的笔触，几乎看不见"
+      }
+    },
+    {
+      "file": "process-2.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The face and one side of the chest take shape",
+        "zh": "面孔和一侧胸部逐渐成形"
+      }
+    },
+    {
+      "file": "process-3.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The pencil drawing complete, before colour",
+        "zh": "铅笔部分完成，还没有上色"
       }
     }
   ]

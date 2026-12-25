@@ -179,6 +179,7 @@ export function editor({ status, listen }) {
         [archive, home] = await Promise.all([readJson(top('archive')), readJson(top('home'))]);
       for (const c of archive.categories) for (const s of c.series) s.works = s.works.filter(x => x !== id);
       if (archive.front) archive.front = archive.front.filter(x => x !== id);
+      for (const [from, to] of Object.entries(archive.moved ?? {})) if (to === id) delete archive.moved[from];
       home.drum = home.drum.filter(d => d.work !== id);
       if (home.chameleon) home.chameleon = home.chameleon.filter(x => x !== id);
       await keep(f);

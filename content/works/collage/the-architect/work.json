@@ -4,17 +4,30 @@
     "en": "The Architect",
     "zh": "建筑师"
   },
-  "text": {
-    "en": "A prison, brain, spine, spider web and roots are brought into one structure. Biological and built systems organise and support the body while also holding it in place.",
-    "zh": "监狱、大脑、脊柱、蛛网与根系被置于同一结构中。生物与人工系统在组织、支撑身体的同时，也将其限制在特定位置。"
-  },
   "date": "2026",
   "medium": {
     "en": "Digital photographic collage",
     "zh": "数字摄影拼贴"
   },
+  "text": {
+    "en": "The Architect connects a prison, a brain, a spinal structure, a spider web and tree roots. These biological and constructed systems provide organisation and support, but they also hold the body in a certain place. The work explores the tension between structure and confinement: the same system can make survival possible while also limiting movement.",
+    "zh": "《建筑师》把监狱、大脑、脊柱结构、蛛网和树根连在一起。这些生物的和人造的系统提供秩序与支撑，也把身体控制在某个位置。作品探讨结构与禁锢之间的张力：同一个系统既让生存成为可能，也限制了行动。"
+  },
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "process",
+      "title": {
+        "en": "Process",
+        "zh": "过程"
+      },
+      "text": {
+        "en": "I built the composition around my photograph of a prison and aligned its architectural lines with the spine and spider web. The roots support the lower section, while the rigid background and central structure create a controlled and uncomfortable atmosphere.",
+        "zh": "我围绕自己拍摄的一张监狱照片搭建构图，让建筑的线条与脊柱、蛛网对齐。树根支撑画面下部，僵硬的背景和中央结构形成一种受控的、不舒服的气氛。"
+      }
+    }
+  ],
   "images": [
     {
       "file": "the-architect.jpg",
@@ -22,6 +35,24 @@
       "alt": {
         "en": "A spine with rib-like branches hangs under a coloured, brain-shaped knot, before a prison interior",
         "zh": "一条脊柱生出肋骨般的枝杈，悬在彩色脑状结节之下，背后是监狱内部"
+      }
+    },
+    {
+      "file": "process-1.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "A spine and a brain hang in a prison hall",
+        "zh": "脊柱与大脑悬在监狱大厅里"
+      }
+    },
+    {
+      "file": "process-2.jpg",
+      "kind": "process",
+      "part": "process",
+      "alt": {
+        "en": "The spine grows branches in front of a white web",
+        "zh": "脊柱长出枝杈，背后是白色的网"
       }
     }
   ]

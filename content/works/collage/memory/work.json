@@ -14,8 +14,8 @@
     "zh": "整体 13,587 × 4,529 像素；每幅 4,529 × 4,529 像素"
   },
   "text": {
-    "en": "Specific events can fade while a temperature or texture remains vivid. Across three panels, tactile surfaces, a mouth and branching structures accumulate into a denser field.",
-    "zh": "具体事件可能消退，而温度或质感依然鲜明。三个画面由触觉性的表面、嘴与分岔结构逐渐汇聚为更密集的场域。"
+    "en": "Memory is a continuous photographic collage composed of three connected panels. It moves from muted, tactile surfaces on the left, through the mouth and branching structures at the centre, to denser fragments and richer colours on the right. As bodily and environmental forms gradually merge, the work reflects how sensory encounters with our surroundings shape our sense of self, even when specific memories begin to fade.\nMy earlier collages already combined human and organic forms, but the body often remained the dominant subject. This project develops that visual language further, allowing bodily fragments and more environmental elements to become part of one continuous composition. I combined my photographs of the Australian landscape with found images of the body.",
+    "zh": "《记忆》是一幅连续的摄影拼贴，由三幅相连的画面组成。它从左边灰暗、触觉性的表面开始，经过中间的嘴和分岔的结构，走向右边更密集的碎片和更浓的颜色。身体与环境的形态逐渐融合，作品由此思考：即使具体的记忆开始消退，我们与周围环境的感官接触仍在塑造自我。\n我更早的拼贴已经把人体与有机形态结合起来，但身体往往仍是主角。这件作品把那套视觉语言继续推进，让身体的碎片和更多环境元素成为同一个连续构图的一部分。我把自己拍摄的澳大利亚风景与找到的人体图像结合在一起。"
   },
   "credits": {
     "en": "Collage by Quinn, incorporating the artist’s photographs and images sourced from publicly accessible websites.",
@@ -40,36 +40,48 @@
       "file": "02-panel-1.jpg",
       "kind": "panel",
       "caption": {
-        "en": "Panel 1",
-        "zh": "第一幅"
+        "en": "Touch / Sensation",
+        "zh": "触碰／感觉"
       },
       "alt": {
         "en": "Feathered and shell-like textures with two hands at the edges",
         "zh": "羽状与贝壳般的质感，边缘伸出两只手"
+      },
+      "text": {
+        "en": "Fingerprints, hands and skin meet bark, flowers and leaves in a muted purple-grey palette. Changes of scale bring fine plant details against larger bodily textures.",
+        "zh": "指纹、手和皮肤，在灰紫的色调里遇见树皮、花与叶。尺度的变化让细小的植物细节贴近更大的身体质感。"
       }
     },
     {
       "file": "03-panel-2.jpg",
       "kind": "panel",
       "caption": {
-        "en": "Panel 2",
-        "zh": "第二幅"
+        "en": "Structure / Connection",
+        "zh": "结构／连接"
       },
       "alt": {
         "en": "A long-haired face with a mouth on its cheek beside a green hanging form",
         "zh": "长发的面孔脸颊上长着嘴，旁边悬着绿色形体"
+      },
+      "text": {
+        "en": "The mouth is the clearest visual node, joining taste, breath and bodily perception with the spine and branching trees. Linked contours bring these structures together.",
+        "zh": "嘴是最清晰的视觉节点，把味觉、呼吸和身体的感知与脊柱、分岔的树连在一起。相接的轮廓让这些结构聚拢。"
       }
     },
     {
       "file": "04-panel-3.jpg",
       "kind": "panel",
       "caption": {
-        "en": "Panel 3",
-        "zh": "第三幅"
+        "en": "Body / Reassembly",
+        "zh": "身体／重组"
       },
       "alt": {
         "en": "A barrel-like head of bark with eyes and a mouth under a tangle of roots",
         "zh": "树皮构成的桶状头部，有眼睛和嘴，上方根系缠绕"
+      },
+      "text": {
+        "en": "Eyes, roots, skin-like surfaces and branches distribute the body throughout the environment. The self remains within the interconnected composition rather than returning as one isolated figure.",
+        "zh": "眼睛、根、皮肤般的表面和枝条，把身体散布到整个环境里。自我留在这个互相连接的构图之中，而不是重新变成一个孤立的人形。"
       }
     }
   ]
