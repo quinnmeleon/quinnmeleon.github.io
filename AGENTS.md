@@ -57,7 +57,8 @@ Quinnmeleon is the personal website and archive of the artist Quinn. Quinn owns 
 - WeChat keeps a page for a long time and shows it again after an update, when its scripts have a new address. `anew()` in `pages.mjs` then fetches the new page. Do not remove it, nor the small `app/<old>/main.js` files written by `build.mjs`.
 - WeChat's browser can be some years old. The build writes `vh` before every `svh` and `dvh` in the style sheet. In scripts, set a `vh` value first.
 - `sketchbook/#<id>` opens the book at that page. Drawings thrown out of the drum on the home page use it.
-- Pressing “Listen” lets a small pod grow out of the word and spit out three small eyes (`sprout.js`). Quinn chose it: keep it small, at the word, and never over the card. The song it starts is `live` in `content/music.json`, a score played by `forest.js`; recorded songs go into `tracks`.
+- Pressing “Listen” lets a small pod grow out of the word and spit out three small eyes (`sprout.js`). Quinn chose it: keep it small and at the word, and keep the box of buttons beside the word, never over it: the eyes walk along the upper edge of the box. The box can be dragged; its × closes it and stops the sound.
+- The song is `live` in `content/music.json`, a score played by `forest.js`. Phones play `recording` instead: an iPhone switched to silent mutes everything made by Web Audio, but not an `<audio>` file. The recording also steps in where the engine cannot be reached. When the score changes, `npm run check` prints a reminder: record it again (four seasons, 256 bars) and put the new score's code into `recordedFrom`. Finished songs go into `tracks`.
 - Visitors' traces are stored in Quinn's Cloudflare account, never in this repository. Updating the site does not touch them.
 
 ## Handing over

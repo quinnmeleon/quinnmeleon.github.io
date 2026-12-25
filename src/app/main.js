@@ -253,12 +253,17 @@ document.addEventListener(
   true,
 );
 
+// what “Listen” needs is here before it is pressed
+const bring = () => Promise.all([import('./ear.js'), calm || import('./sprout.js')]).catch(() => {});
+document.addEventListener('pointerover', e => e.target.closest?.('.listen') && bring(), { passive: true });
+
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a');
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.classList.contains('listen')) {
     e.preventDefault();
-    if (a.hasAttribute('data-live') && !$('.ear')) unlockForestAudio().catch(() => {});
+    if (a.hasAttribute('data-live') && !$('.ear'))
+      unlockForestAudio(a.dataset.tape && new URL(a.dataset.tape, document.baseURI).href).catch(() => {});
     Promise.all([import('./ear.js'), calm ? null : import('./sprout.js').catch(() => null)])
       .then(([m, plant]) => m.ear(a, plant))
       .catch(() => {
@@ -416,6 +421,7 @@ begun.finally(() =>
     else if (!navigator.connection?.saveData) for (const a of $$('#top nav a')) page(pathOf(new URL(a.href)), a.href).catch(() => {});
   }, 400),
 );
+if (!navigator.connection?.saveData) setTimeout(bring, 3000);
 clearTimeout(window.__late);
 HTML.classList.add('js');
 HTML.dataset.ready = '1';

@@ -1,6 +1,7 @@
 // Reads everything in content/ and turns it into one model that the build, the editor and the checks share.
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -179,6 +180,18 @@ export async function loadContent() {
   }
   for (const m of [...(music.tracks ?? []), ...(music.live ? [music.live] : [])])
     if (!m.file || !existsSync(path.join(CONTENT, 'music', m.file))) bad(`music.json：找不到 music/${m.file}。Audio file not found.`);
+  // phones play a recording of the live score; when the score has changed since, somebody has to record it again
+  const live = music.live;
+  if (live?.recording && !existsSync(path.join(CONTENT, 'music', live.recording)))
+    bad(`music.json：找不到 music/${live.recording}。Recording not found.`);
+  else if (live?.recording && existsSync(path.join(CONTENT, 'music', live.file))) {
+    const now = createHash('sha256')
+      .update((await readFile(path.join(CONTENT, 'music', live.file), 'utf8')).replace(/\r\n/g, '\n'))
+      .digest('hex')
+      .slice(0, 12);
+    if (now !== live.recordedFrom)
+      note(`music.json：歌的谱子改过了，手机上放的录音还是旧的（现在的谱子是 ${now}）。The score has changed since it was recorded for phones.`);
+  }
   if (site.url && !/^https:\/\/.+[^/]$/.test(site.url)) bad('site.json：url 要像 https://name.github.io/site，结尾不要斜杠。No slash at the end.');
   return { site, tags: tags.tags, music, categories: shown, works: list, all: works, drum, problems, notes, archive, home };
 }

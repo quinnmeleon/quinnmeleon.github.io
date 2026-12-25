@@ -1,4 +1,6 @@
 // The score plays in the browser's audio engine. Load the engine only when asked.
+// Phones play a recording of the score instead: an iPhone switched to silent mutes everything an audio engine makes, but not a recording, and the engine and
+// its sounds come from other websites that are slow or closed in some countries. The recording also steps in wherever the engine cannot start.
 const runtimeUrl = 'https://esm.sh/@strudel/web@1.4.0/web.mjs';
 const soundfontsUrl = 'https://esm.sh/@strudel/soundfonts@1.4.0/fontloader.mjs';
 // The score uses only these sounds. Register their URLs without loading whole banks.
@@ -25,10 +27,25 @@ const drums = Object.fromEntries(
     [`RolandTR909_${name}`, encodeURI(drumBank + file)],
   ]),
 );
-let context, setup, engine, output, generation = 0, loadedScore;
+const phone = matchMedia('(pointer: coarse)').matches,
+  PATIENCE = 15000; // ms to wait for the engine if there is a recording
+let tape = null; // the recording, once it is in use
+function recording(src) {
+  tape ??= Object.assign(new Audio(), { loop: true });
+  if (tape.src !== src) tape.src = src;
+  return tape;
+}
+let context,
+  setup,
+  engine,
+  output,
+  generation = 0,
+  loadedScore;
 
-export function unlockForestAudio() {
+/** Called in the press itself: sound is only allowed there. */
+export function unlockForestAudio(taped) {
   try {
+    if (tape || (phone && taped)) return recording(taped).play();
     const Context = window.AudioContext ?? window.webkitAudioContext;
     context ??= new Context();
     return context.resume();
@@ -46,11 +63,7 @@ function prepare() {
           fonts.registerSoundfonts();
           await strudel.samples({ ...drums, ...field });
           // Let the first wind and insect events begin on time on a cold cache.
-          await Promise.allSettled(
-            Object.entries({ ...field, lt: drums.lt }).map(([name, url]) =>
-              strudel.loadBuffer(url, context, name),
-            ),
-          );
+          await Promise.allSettled(Object.entries({ ...field, lt: drums.lt }).map(([name, url]) => strudel.loadBuffer(url, context, name)));
         },
       });
       await strudel.initAudio({ maxPolyphony: 48 });
@@ -64,9 +77,26 @@ function prepare() {
   return setup;
 }
 
-export async function playForest(source, muted) {
+export async function playForest(source, muted, taped) {
   const started = ++generation;
-  const [player] = await Promise.all([prepare(), unlockForestAudio()]);
+  if (!tape && !(phone && taped))
+    try {
+      return await playScore(source, muted, started, taped);
+    } catch (error) {
+      if (!taped) throw error;
+      if (started !== generation) return false;
+      engine?.stop();
+    }
+  recording(taped).muted = muted;
+  await tape.play();
+  if (started !== generation) return false;
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: 'Tidal Forest · Life Cycle', artist: 'Quinn' });
+  return true;
+}
+
+async function playScore(source, muted, started, taped) {
+  const wait = taped ? [new Promise((_, no) => setTimeout(no, PATIENCE, new Error('The engine did not come')))] : [];
+  const [player] = await Promise.race([Promise.all([prepare(), unlockForestAudio()]), ...wait]);
   if (started !== generation) return false;
   if (loadedScore !== source) {
     const response = await fetch(source);
@@ -83,19 +113,26 @@ export async function playForest(source, muted) {
 }
 
 export function muteForest(muted) {
+  if (tape) tape.muted = muted;
   if (!output) return;
-  const gain = muted ? 0 : .48;
-  output.gain.setTargetAtTime(gain, context.currentTime, .025);
+  const gain = muted ? 0 : 0.48;
+  output.gain.setTargetAtTime(gain, context.currentTime, 0.025);
 }
 
 export function pauseForest() {
   generation++;
+  if (tape) return tape.pause();
   muteForest(true);
   engine?.pause();
 }
 
 export function stopForest() {
   generation++;
+  if (tape) {
+    tape.pause();
+    tape.currentTime = 0;
+    return;
+  }
   muteForest(true);
   engine?.stop();
 }

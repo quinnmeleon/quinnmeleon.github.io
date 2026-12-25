@@ -1,4 +1,4 @@
-// The words at the top of the page are thin plates: where the animal stands on one, it breaks and gives way a little, harder when it is pressed, and it
+// The words at the top of the page, and “Listen” at the bottom, are thin plates: where the animal stands on one, it breaks and gives way a little, harder when it is pressed, and it
 // grows together again behind the animal. The real word stays in the page; while it is broken, clipped copies of it are shown in its place.
 import { $, clamp, ease, el } from './core.js';
 
@@ -131,7 +131,7 @@ export default function crack() {
     e => {
       if (e.pointerType !== 'mouse') return;
       px = e.clientX;
-      const a = e.target.closest?.('#top a') ?? null;
+      const a = e.target.closest?.('#top a,.listen') ?? null;
       if (a === on) return;
       on = a;
       if (a && !live.has(a) && $('.word', a)) live.set(a, new Plate(a));

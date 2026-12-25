@@ -376,7 +376,7 @@ export function pages(ctx) {
       away = link?.player && ctx.preview ? { url: link.player, service: player(link.player).service } : link;
     const listen =
       track || away?.url
-        ? `<a class="listen" href="${track ? asset(track.web) : esc(away.url)}"${music.live ? ' data-live' : ''} target="_blank" rel="noopener" data-title="${esc(T((track ?? link).title))}" data-by="${esc(track ? T(track.artist) : join([T(link.artist), T(link.date)]))}"${!track && link.player && !ctx.preview ? ` data-player="${esc(player(link.player).src)}"` : ''}${track ? '' : ` data-open="${W('openIn').replace('{service}', esc(away.service))}"`}>${W('listen')}</a>`
+        ? `<a class="listen" href="${track ? asset(track.web) : esc(away.url)}"${music.live ? ' data-live' : ''}${music.live?.tape ? ` data-tape="${asset(music.live.tape)}"` : ''} target="_blank" rel="noopener" data-title="${esc(T((track ?? link).title))}" data-by="${esc(track ? T(track.artist) : join([T(link.artist), T(link.date)]))}"${!track && link.player && !ctx.preview ? ` data-player="${esc(player(link.player).src)}"` : ''}${track ? '' : ` data-open="${W('openIn').replace('{service}', esc(away.service))}"`}>${word('listen')}</a>`
         : '';
     const footer = `<footer id="foot"><span>© ${new Date().getFullYear()} ${esc(T(m.site.artist))}</span><a href="mailto:${esc(C.email)}">${esc(C.email)}</a>${C.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}${listen}</footer>`;
     return { ...p, lang, header, footer, title: p.path === '' ? m.site.name : `${p.title} — ${m.site.name}` };

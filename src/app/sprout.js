@@ -1,6 +1,6 @@
 // What grows out of the word "Listen" when it is pressed: the toothed pod from Quinn's drawing The Sun Scorches My Eyes, about a hundred pixels high. It pops up,
-// chews three times and spits out three small eyes on legs, the ones the pointer is made of. They land on the lower edge of the
-// window, blink, run off under the card and hop out, and the pod goes back into the word. Pressing the word again sends it back at once. It takes no clicks. Never with reduced motion.
+// chews three times and spits out three small eyes on legs, the ones the pointer is made of. They land on the box
+// with the buttons, run along its upper edge, jump off its end and out of the window, and the pod goes back into the word. Pressing the word again sends it back at once. It takes no clicks. Never with reduced motion.
 import { art, clamp, el, img } from './core.js';
 import { coat } from './skin.js';
 
@@ -225,9 +225,10 @@ class Pod {
 
 const AIR = 0,
   LAND = 1,
-  OFF = 2;
+  OFF = 2,
+  FALL = 760;
 class Bug {
-  /** `away` is where it hops out of the window. */
+  /** `away` is where it hops out of the window. All heights are counted from the lower edge of the window. */
   constructor(x, y, dir, away, skin) {
     Object.assign(this, { x, y, dir, away, skin });
     this.vx = dir * (34 + Math.random() * 30);
@@ -237,25 +238,63 @@ class Bug {
     this.fat = new Spring(420, 15);
     this.feet = [-2.6, -1.9, -1.2, 1.2, 1.9, 2.6].map(a => ({ a, x: 0, from: 0, p: 1 }));
     this.state = AIR;
-    this.size = this.t = this.roll = this.went = 0;
+    this.size = this.t = this.roll = this.went = this.ground = 0;
+    this.box = null; // the box it stands on
     this.stop = 0.45 + Math.random() * 0.3;
     this.next = 26 + Math.random() * 30;
   }
-  step(dt) {
+  get low() {
+    return this.r + 3;
+  }
+  /** It jumps so that it comes down at `x`, on something `h` high. */
+  aim(x, h) {
+    const t = (this.vy + Math.sqrt(this.vy ** 2 + 2 * FALL * Math.max(0, this.y - this.low - h))) / FALL;
+    this.vx = (x - this.x) / t;
+  }
+  /** What is under it: the box if it is over it, or the edge of the window. */
+  under(box) {
+    return box && this.x > box.left - 5 && this.x < box.right + 5 && this.y - this.low > box.top - 7 ? box : null;
+  }
+  step(dt, box) {
     this.t += dt;
     this.size = Math.min(1, this.size + dt * 5);
     this.fat.step(dt);
     if (this.state !== LAND) {
-      this.vy -= 760 * dt;
+      const on = this.state === AIR ? this.under(box) : null,
+        ground = on ? on.top : 0;
+      this.vy -= FALL * dt;
       this.x += this.vx * dt;
       this.y += this.vy * dt;
-      if (this.state === AIR && this.vy < 0 && this.y < this.r + 3) {
+      if (this.state === AIR && this.vy < 0 && this.y < ground + this.low) {
         this.state = LAND;
-        this.y = this.r + 3;
+        this.box = on;
+        this.ground = ground;
+        this.y = ground + this.low;
         this.fat.s += 9;
         for (const f of this.feet) f.x = this.x + Math.sin(f.a) * this.r * 1.9;
       }
       return;
+    }
+    if (this.box) {
+      // the box can be dragged away with it
+      if (box) {
+        const dx = box.left - this.box.left;
+        this.x += dx;
+        for (const f of this.feet) {
+          f.x += dx;
+          f.from += dx;
+        }
+        this.ground = box.top;
+        this.y = box.top + this.low;
+      }
+      this.box = this.under(box);
+      if (!this.box) {
+        this.state = AIR;
+        this.vx = this.dir * (box ? 74 : 20);
+        this.vy = box ? 120 : 30;
+        this.stop = 0.12;
+        return;
+      }
     }
     this.stop -= dt;
     const v = this.stop > 0 ? 0 : this.pace * this.dir;
@@ -277,16 +316,17 @@ class Bug {
         f.x = f.from + (home - f.from) * f.p;
       }
     }
-    if ((this.x - this.away) * this.dir > 0) {
+    if (!this.box && (this.x - this.away) * this.dir > 0) {
       this.state = OFF;
       this.vx = this.dir * 60;
       this.vy = 150;
     }
   }
-  draw(g, ground, iris) {
+  draw(g, edge, iris) {
     const { r, x, size } = this,
       on = this.state === LAND,
-      y = ground - this.y - (on ? 2 : 0),
+      ground = edge - this.ground,
+      y = edge - this.y - (on ? 2 : 0),
       fat = this.fat.v * 0.5;
     g.strokeStyle = INK;
     g.lineCap = 'round';
@@ -368,8 +408,8 @@ class Bug {
 export const HEIGHT = 124; // how much room it needs above the word
 let now = null; // the one that is out
 
-/** `word` is the link that was pressed; `done()` is called when the pod is back in it. */
-export function sprout(word, done) {
+/** `word` is the link that was pressed, `box()` the box that opened beside it, if any; `done()` is called when the pod is back in the word. */
+export function sprout(word, { box, done } = {}) {
   now?.end();
   const wide = innerWidth,
     H = Math.min(innerHeight, 360), // the lower part of the window is all it needs
@@ -399,12 +439,26 @@ export function sprout(word, done) {
       return [(r.left + r.right) / 2, r.top + (r.height - letters) / 2 - (innerHeight - H)];
     },
     more = Math.sign(wide / 2 - foot()[0]) || 1; // the side with more room
+  /** The box, with its upper edge counted from the lower edge of the window. */
+  const ledge = () => {
+    const b = box?.()?.getBoundingClientRect();
+    return b?.width ? { left: b.left, right: b.right, top: innerHeight - 3 - b.top } : null;
+  };
   const spit = i => {
     const [u, v] = pod.at([90, 250, 0, TONGUE], t),
       [x, y] = foot(),
       dir = i === 1 ? -more : more,
       s = coat();
-    bugs.push(new Bug(x + u, floor - y + v, dir, x + dir * (180 + Math.random() * 460), [s[i % 3], s[(i + 2) % 3]]));
+    const b = ledge(),
+      near = b && (dir > 0 ? b.left : b.right),
+      far = b && (dir > 0 ? b.right : b.left),
+      over = b && (near - x) * dir > 0 && Math.abs(near - x) < 90 && b.top < floor - y + v - 12, // it stands beside the plant and is lower
+      bug = new Bug(x + u, floor - y + v, dir, (over ? far : x) + dir * (over ? 60 + Math.random() * 300 : 180 + Math.random() * 460), [
+        s[i % 3],
+        s[(i + 2) % 3],
+      ]);
+    if (over) bug.aim(near + dir * (12 + Math.random() * 40), b.top);
+    bugs.push(bug);
   };
   const back = () => {
     if (left) return;
@@ -444,9 +498,10 @@ export function sprout(word, done) {
     g.setTransform(D, 0, 0, D, 0, 0);
     g.clearRect(0, 0, wide, H);
     pod.draw(g, ...foot(), t, paper);
+    const under = bugs.length ? ledge() : null;
     for (let i = bugs.length; i--;) {
       const b = bugs[i];
-      b.step(dt);
+      b.step(dt, under);
       if (b.x < -30 || b.x > wide + 30 || b.y < -20) bugs.splice(i, 1);
       else b.draw(g, floor, iris);
     }

@@ -268,13 +268,15 @@ html[lang='en'] .tongue {
   inherits: true;
   initial-value: #0b74a6;
 }
-.mark {
+.mark,
+.listen {
   transition:
     --skin-a 0.55s ease,
     --skin-b 0.8s 0.1s ease,
     --skin-c 0.7s 0.2s ease;
 }
-.skin {
+.skin,
+.listen:is(:hover, :active, .is-broken) .word {
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
@@ -301,9 +303,10 @@ html[lang='en'] .tongue {
   }
 }
 @media (forced-colors: active), print {
-  .skin {
-    background: none;
-    color: inherit;
+  .skin,
+  .listen .word {
+    background: none !important;
+    color: inherit !important;
   }
 }
 /* a word that breaks under the animal: crack.js */
@@ -357,8 +360,20 @@ html[lang='en'] .tongue {
   color: var(--ink);
 }
 #foot .listen {
+  position: relative;
   margin-inline-start: auto;
+  user-select: none;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+/* much more than the word can be pressed; on the first page the whole corner of the window */
+#foot .listen::after {
+  content: '';
+  position: absolute;
+  inset: -16px -10px;
+}
+.js [data-page='home'] ~ #foot .listen::after {
+  inset: -28px -26px -30px -34px;
 }
 
 /* ---- home ---- */
@@ -1699,40 +1714,69 @@ dialog::backdrop {
 }
 
 .ear.live {
-  left: var(--listen-left, var(--m));
-  bottom: var(--listen-bottom, 22px);
+  left: 0;
+  top: 0;
+  bottom: auto;
   right: auto;
-  max-width: min(230px, calc(100vw - 20px));
-  padding: 0 5px 0 10px;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 0 2px 0 13px;
   grid-template-columns: minmax(0, max-content) max-content;
   align-items: center;
-  column-gap: 6px;
+  column-gap: 8px;
   row-gap: 0;
   transition: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.ear.live b {
+.ear.live.held {
+  cursor: grabbing;
+}
+.ear.live[hidden] {
+  display: none;
+}
+.ear.live :is(b, [role='status']) {
+  grid-column: 1;
+  grid-row: 1;
   font-size: var(--small);
   font-weight: 500;
 }
+.ear.live [role='status'] {
+  font-weight: 400;
+}
+.ear.live.tight {
+  padding-left: 4px;
+}
+.ear.live .x {
+  font-size: 17px;
+  line-height: 1;
+}
+.ear.live.tight b {
+  display: none;
+}
 .ear.live div {
+  grid-column: 2;
   margin: 0;
   flex-wrap: nowrap;
   gap: 0;
 }
 .ear.live button {
-  min-width: 32px;
-  min-height: 40px;
-  padding: 0 4px;
+  min-width: 34px;
+  min-height: 42px;
+  padding: 0 5px;
   text-align: center;
   text-decoration: none;
 }
+.ear.live svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: auto;
+  fill: currentColor;
+}
 .ear.live button:hover {
   text-decoration: underline;
-}
-.ear.live [role='status'] {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  padding-bottom: 5px;
 }
 
 /* the plant that comes out of the word */

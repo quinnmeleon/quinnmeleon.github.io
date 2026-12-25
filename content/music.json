@@ -11,6 +11,8 @@
   "tracks": [],
   "live": {
     "file": "tidal-forest-v5.txt",
+    "recording": "tidal-forest.mp3",
+    "recordedFrom": "8e5ef15b2326",
     "title": {
       "en": "Tidal Forest · Life Cycle",
       "zh": "潮汐森林 · 生命循环"
