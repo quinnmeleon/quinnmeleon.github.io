@@ -286,19 +286,19 @@ export function pages(ctx) {
   }
   function filmBlock(w, f) {
     const still = w.images.find(im => im.file === f.still) ?? w.images[0],
-      big = asset(still.web.files.at(-1).url),
       name = T(f.title) || T(w.title),
-      box = `class="film" style="--a:${f.ratio ?? 16 / 9}"`;
-    let inside,
-      link = '';
-    if (f.file)
-      inside = `<div ${box}><video controls playsinline preload="none" poster="${big}" aria-label="${esc(name)}"><source src="${asset(f.web)}" type="${/\.webm$/.test(f.file) ? 'video/webm' : 'video/mp4'}">${f.captions ? `<track kind="captions" srclang="${lang}" src="${asset(f.captionsWeb)}" default>` : ''}</video></div>`;
-    else {
-      // the player of the film service is loaded only when somebody presses play
-      const { service, src } = player(f.url);
-      inside = `<div ${box}${src && !ctx.preview ? ` data-embed="${esc(src)}"` : ''}><a class="film-go" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${W('play')}${zh ? '：' : ': '}${esc(name)}">${picture(still, w.films.length > 2 && f !== w.films[0] ? '(max-width:759px) 94vw, 22vw' : '(max-width:759px) 94vw, 66vw', { alt: '', eager: f === w.films[0] })}<b>${W('play')}</b></a></div>`;
-      link = `<a class="soft" href="${esc(f.url)}" target="_blank" rel="noopener">${W('film').replace('{service}', esc(service))}</a>`;
-    }
+      { service, src } = f.file ? {} : player(f.url),
+      url = f.file ? asset(f.web) : f.url,
+      // Nothing of a film is fetched before somebody presses play: neither a file of this site nor the player of a film service.
+      how = f.file
+        ? ` data-file="${url}"${f.small ? ` data-small="${asset(f.smallWeb)}"` : ''}${f.captions ? ` data-captions="${asset(f.captionsWeb)}"` : ''}`
+        : src && !ctx.preview
+          ? ` data-embed="${esc(src)}"`
+          : '';
+    const inside = `<div class="film" style="--a:${f.ratio ?? 16 / 9}"${how}><a class="film-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${W('play')}${zh ? '：' : ': '}${esc(name)}">${picture(still, w.films.length > 2 && f !== w.films[0] ? '(max-width:759px) 94vw, 22vw' : '(max-width:759px) 94vw, 66vw', { alt: '', eager: f === w.films[0] })}<b>${W('play')}</b></a></div>`;
+    const link = f.file
+      ? ''
+      : `<a class="soft" href="${esc(f.url)}" target="_blank" rel="noopener">${W('film').replace('{service}', esc(service))}</a>`;
     return `<figure>${inside}<figcaption>${f.title ? `<b>${esc(T(f.title))}</b>` : ''}${f.length ? `<span>${esc(f.length)}</span>` : ''}${f.text ? `<span class="fig-t">${esc(T(f.text))}</span>` : ''}${link}</figcaption></figure>`;
   }
 

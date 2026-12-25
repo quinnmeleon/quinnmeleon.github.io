@@ -27,6 +27,10 @@
     "en": "Scroll, or turn a page",
     "zh": "滚动，或翻动书页"
   },
+  "turnPinch": {
+    "en": "Swipe to turn, pinch to zoom",
+    "zh": "左右滑动翻页，双指缩放"
+  },
   "switchLanguage": {
     "en": "中文",
     "zh": "English"
@@ -122,6 +126,14 @@
   "still": {
     "en": "Don’t stay still",
     "zh": "别停下来"
+  },
+  "loading": {
+    "en": "Loading",
+    "zh": "正在载入"
+  },
+  "lostFilm": {
+    "en": "The film did not load. Try again",
+    "zh": "影片没有加载出来。重试"
   },
   "play": {
     "en": "Play film",

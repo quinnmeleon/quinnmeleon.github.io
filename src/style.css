@@ -842,6 +842,18 @@ figcaption .fig-t {
 .film video {
   object-fit: contain;
 }
+.film iframe {
+  right: auto;
+  bottom: auto;
+  transform-origin: 0 0;
+}
+.film > video {
+  background: #111;
+}
+.film-go.soon {
+  z-index: 1;
+  pointer-events: none;
+}
 .film-go b {
   position: absolute;
   left: 0;
@@ -1148,6 +1160,22 @@ html:not(.js) [data-page='sketchbook'] .page {
 }
 .bk-bar > * {
   pointer-events: auto;
+}
+/* while the book is enlarged nothing lies over the drawing but the way back */
+.bk-back {
+  position: absolute;
+  right: var(--m);
+  bottom: 20px;
+  padding: 9px 12px;
+  background: var(--bg);
+  font-size: var(--small);
+}
+.bk-in:not(.close) .bk-back,
+.bk-in.close .bk-bar {
+  visibility: hidden;
+}
+#top:has(~ [data-page='sketchbook'] .bk-in.close) {
+  background: var(--bg);
 }
 .bk-cap p {
   max-width: 300px;
@@ -1521,7 +1549,6 @@ dialog::backdrop {
   top: 0;
   max-width: none;
   transform-origin: 0 0;
-  will-change: transform;
   user-select: none;
 }
 .zoom-bar {

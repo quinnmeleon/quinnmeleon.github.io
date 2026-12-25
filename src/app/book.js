@@ -66,7 +66,19 @@ export default async function book(root, { go }) {
     line = null,
     traces = null,
     narrow = false,
-    dead = false;
+    dead = false,
+    stops = [{ k: 0, cam: 1, z: 1 }], // the views one goes through, see plan()
+    whole = false, // the visitor has pinched the book small on a phone: whole openings instead of single pages
+    mine = null, // the view the visitor has made with two fingers
+    share = 0, // how far that view is on, 0 to 1
+    pinch = null,
+    past = 0, // how far a finger pulls beyond the edge of an enlarged page
+    tapped = 0,
+    stir = true, // something has changed that the numbers below do not show
+    was = '';
+  const seenAt = { z: 1, x: 0, y: 0 }, // what is drawn now: how large, and which point of the book (from the middle of the fold) is in the middle
+    sharp = new Map(), // pages drawn finer, while they are enlarged
+    veil = new Map(); // the shadow under the book
 
   function build() {
     pages = [{ t: 'cover' }, { t: 'end' }];
@@ -82,19 +94,32 @@ export default async function book(root, { go }) {
     } else if (pages.length % 2 === 0) pages.push({ t: 'paper' });
     pages.push({ t: 'back' });
     leaves = pages.length / 2;
-    cache.clear();
+    forget();
   }
-  const src = e => {
-    const need = e.a > 1.1 ? pw * 2 : pw;
-    return (e.src.find(f => f[0] >= need * 0.9) ?? e.src.at(-1))[1];
+  const forget = () => {
+    cache.clear();
+    sharp.clear();
+    stir = true;
+  };
+  const src = (e, q = 1) => {
+    const need = (e.a > 1.1 ? pw * 2 : pw) * q;
+    return e.src.find(f => f[0] >= need * 0.9) ?? e.src.at(-1);
+  };
+  const bare = e => {
+    stir = true;
+    pages.forEach((p, i) => {
+      if (p.e === e) {
+        cache.delete(i);
+        sharp.delete(i);
+      }
+    });
   };
   const load = e => {
-    e.wait ??= img(src(e))
-      .then(im => {
+    e.wait ??= img(src(e)[1])
+      .then(async im => {
+        await im.decode?.().catch(() => {});
         e.im = im;
-        pages.forEach((p, i) => {
-          if (p.e === e) cache.delete(i);
-        });
+        bare(e);
       })
       .catch(() => {
         setTimeout(() => {
@@ -110,16 +135,32 @@ export default async function book(root, { go }) {
     }
     for (const k of cache.keys()) if (Math.abs(k - i) > 8) cache.delete(k);
   }
-  function face(i) {
-    const p = pages[i];
+  /** One page as a picture; with q > 1 a finer one, for when it is enlarged. */
+  function face(i, q = 1) {
+    const p = pages[i],
+      kept = q > 1 ? sharp : cache;
     if (!p) return null;
-    const had = cache.get(i);
-    if (had) return had;
-    const c = el('canvas', { width: Math.round(pw), height: Math.round(ph) }),
+    const had = kept.get(i);
+    if (had && (q === 1 || had.q === q)) return had;
+    if (q > 1 && p.e) {
+      const [w, u] = src(p.e, q);
+      if (p.e.im && p.e.im.naturalWidth < w * 0.9 && !p.e.more) {
+        p.e.more = 1;
+        img(u).then(
+          im => {
+            p.e.im = im;
+            bare(p.e);
+          },
+          () => (p.e.more = 0),
+        );
+      }
+    }
+    const c = el('canvas', { width: Math.round(pw * q), height: Math.round(ph * q) }),
       x = c.getContext('2d'),
       w = c.width,
       h = c.height;
-    cache.set(i, c);
+    c.q = q;
+    kept.set(i, c);
     if (p.t === 'cover' || p.t === 'back') {
       x.fillStyle = '#171717';
       x.fillRect(0, 0, w, h);
@@ -185,26 +226,61 @@ export default async function book(root, { go }) {
     return c;
   }
 
-  // On a wide screen one step is one leaf. On a phone one page fills the width, and a step is a turn or a slide to the facing page.
+  // On a wide screen every view is an opening of the book. On a phone it is one page at a time, so that it can be read; a drawing that lies across
+  // both pages is shown whole, and so is everything once the visitor has pinched the book small. k: the opening, cam: -1 left page, 0 both, 1 right.
+  const fit = () => (W * 0.965) / (pw * 2);
+  function plan() {
+    stops = [];
+    for (let k = 0; k < leaves; k++) {
+      const across = pages[2 * k - 1]?.half === 0,
+        end = traces && k === leaves - 1; // to draw on the visitors' page it has to be large
+      if (!narrow) stops.push({ k, cam: k ? 0 : 1, z: 1 });
+      else if (k && !end && (whole || across)) stops.push({ k, cam: 0, z: fit() });
+      else {
+        if (k) stops.push({ k, cam: -1, z: 1 });
+        stops.push({ k, cam: 1, z: whole && !k ? fit() * 1.4 : 1 });
+      }
+    }
+    steps = stops.length - 1;
+  }
   const split = v => {
-    if (!narrow) return [v, 0];
-    const k = Math.floor(v / 2),
-      f = v - 2 * k;
-    return f < 1 ? [k + smooth(f), 1 - 2 * smooth(f)] : [k + 1, -1 + 2 * smooth(f - 1)];
+    const i = Math.min(steps, Math.floor(v)),
+      a = stops[i],
+      b = stops[Math.min(steps, i + 1)],
+      f = narrow ? smooth(v - i) : v - i;
+    return [a.k + (b.k - a.k) * f, a.cam + (b.cam - a.cam) * f, a.z + (b.z - a.z) * f];
   };
   const jump = n => {
     const v = clamp(n, 0, steps);
+    if (v !== to) loose();
     to = v;
     idle = 9;
     scrollTo({ top: wrap.offsetTop + root.offsetTop + v * len, behavior: 'instant' });
   };
   const turn = d => jump(Math.round(to) + d);
-  const last = () => (narrow ? to >= steps - 1.02 : to >= steps - 0.02);
+  const last = () => stops[clamp(Math.floor(to + 0.02), 0, steps)].k === leaves - 1;
+  /** Back from the visitor's own view to that of the page. */
+  const loose = () => {
+    if (mine) mine.go = 1;
+    inner.classList.remove('close');
+    canvas.style.touchAction = '';
+  };
+  /** Other views, the same place in the book. */
+  function again(side) {
+    const { k } = stops[Math.round(to)];
+    plan();
+    rule();
+    wrap.style.height = `calc(100svh + ${steps * len}px)`;
+    let n = stops.findIndex(o => o.k === k);
+    if (side > 0 && stops[n + 1]?.k === k) n++;
+    s = to = n;
+    shown = '';
+    scrollTo({ top: wrap.offsetTop + root.offsetTop + n * len, behavior: 'instant' });
+  }
 
   function captions() {
     const i = Math.round(pos),
-      pair = [pages[2 * i - 1], pages[2 * i]],
-      view = narrow ? [cam < 0 ? pair[0] : pair[1]] : pair,
+      view = narrow ? at(Math.round(s)) : [pages[2 * i - 1], pages[2 * i]],
       e = [...new Set(view.filter(p => p?.e).map(p => p.e))],
       key = e.map(x => x.id).join() + '|' + Math.round(to) + '|' + view.map(p => p?.t).join();
     if (key === shown) return;
@@ -216,7 +292,7 @@ export default async function book(root, { go }) {
         return a;
       }),
     );
-    if (!e.length && i === 0) cap.append(el('span', { className: 'soft', textContent: word('turn') }));
+    if (!e.length && i === 0) cap.append(el('span', { className: 'soft', textContent: word(narrow ? 'turnPinch' : 'turn') }));
     if (view.some(p => p?.t === 'yours' || p?.t === 'others'))
       cap.append(el('p', {}, el('b', { textContent: word('trace') }), el('span', { textContent: word(cfg.endpoint ? 'trOpen' : 'trShut') })));
     const now = Math.round(to);
@@ -229,7 +305,10 @@ export default async function book(root, { go }) {
   }
 
   // The edge of the book: a line for every opening. Pointing at a line shows what is there; pressing it, or pulling along the edge, opens the book there.
-  const at = k => (narrow ? [pages[k]] : [pages[2 * k - 1], pages[2 * k]]).filter(Boolean),
+  const at = n => {
+      const { k, cam } = stops[n];
+      return [cam < 1 && pages[2 * k - 1], cam > -1 && pages[2 * k]].filter(Boolean);
+    },
     nameOf = k => {
       const p = at(k),
         n = [...new Set(p.filter(x => x.e).map(x => x.e.title))];
@@ -298,31 +377,51 @@ export default async function book(root, { go }) {
       H = h;
       D = d;
       narrow = W / D < 760 && W < H;
-      ph = Math.round(narrow ? Math.min(H * 0.74, (W * 0.93) / RATIO, H - 270 * D) : Math.min(H * 0.76, (W * 0.9) / (RATIO * 2)));
-      pw = Math.round(ph * RATIO);
-      cache.clear();
-      const was = steps ? to / steps : 0;
-      steps = narrow ? 2 * (leaves - 1) : leaves - 1;
+      // even numbers, so that the middle falls between two dots and the drawings stay sharp
+      ph = 2 * Math.round((narrow ? Math.min(H * 0.74, (W * 0.93) / RATIO, H - 270 * D) : Math.min(H * 0.76, (W * 0.9) / (RATIO * 2))) / 2);
+      pw = 2 * Math.round((ph * RATIO) / 2);
+      forget();
+      veil.clear();
+      mine = pinch = null;
+      share = 0;
+      const { k, cam: side } = stops[Math.round(to)];
+      plan();
       rule();
       len = Math.round(innerHeight * (narrow ? 0.3 : 0.42));
       wrap.style.height = `calc(100svh + ${steps * len}px)`;
-      if (scene.sized > 1) jump(Math.round(was * steps));
+      if (scene.sized > 1) {
+        const n = stops.findIndex(o => o.k === Math.min(k, leaves - 1));
+        jump(n + (side > 0 && stops[n + 1]?.k === k ? 1 : 0));
+        s = to;
+      }
       scene.sized++;
       shown = '';
     },
     holds: () => true,
-    down(x) {
+    down(x, y) {
+      if (pinch) return;
       x *= D;
-      const r = x > spine();
-      hold = { x, r, m: 0, s0: Math.round(to) };
+      y *= D;
+      hold = { x, y, r: x > W / 2 - seenAt.x * seenAt.z, m: 0, s0: Math.round(to), own: mine && !mine.go ? { ...mine } : null };
     },
-    move(x) {
+    move(x, y) {
       x *= D;
+      y *= D;
+      if (pinch) return;
       if (!hold) {
         canvas.style.cursor = 'grab';
         return;
       }
-      hold.m = Math.max(hold.m, Math.abs(x - hold.x));
+      hold.m = Math.max(hold.m, Math.abs(x - hold.x), hold.own ? Math.abs(y - hold.y) : 0);
+      if (hold.own) {
+        // an enlarged page is moved about
+        mine.x = hold.own.x - (x - hold.x) / mine.z;
+        mine.y = hold.own.y - (y - hold.y) / mine.z;
+        const x0 = mine.x;
+        inBounds(mine);
+        past = (x0 - mine.x) * mine.z;
+        return;
+      }
       if (hold.m > 6 * D) {
         const d = (hold.x - x) / (pw * (narrow ? 1 : 1.7));
         to = clamp(hold.s0 + clamp(d, narrow || !hold.r ? -1 : 0, narrow || hold.r ? 1 : 0), 0, steps);
@@ -333,6 +432,18 @@ export default async function book(root, { go }) {
       const h = hold;
       hold = null;
       if (!h) return;
+      if (h.own) {
+        const p = past,
+          now = performance.now();
+        past = 0;
+        // pulled well over the edge: the next page; two taps: back to the whole page
+        if (x != null && Math.abs(p) > 70 * D) turn(Math.sign(p));
+        else if (x != null && h.m <= 6 * D) {
+          if (now - tapped < 340) loose();
+          tapped = now;
+        }
+        return;
+      }
       if (x == null) {
         to = h.s0;
         return;
@@ -349,25 +460,30 @@ export default async function book(root, { go }) {
       if (idle > 0.28 && !hold) to = Math.round(to);
       s = calm ? to : ease(s, to, hold ? 22 : 5, dt);
       if (Math.abs(s - to) < 0.0008) s = to;
-      [pos, cam] = split(s);
+      let z;
+      [pos, cam, z] = split(s);
       captions();
+      look(z, dt);
+      settle();
+      const now = [s, seenAt.z, seenAt.x, seenAt.y].map(v => v.toFixed(4)).join() + !!pinch;
+      if (now === was && !stir) return; // nothing has moved: a phone may rest
+      was = now;
+      stir = false;
+      g.setTransform(1, 0, 0, 1, 0, 0);
       g.fillStyle = GROUND;
       g.fillRect(0, 0, W, H);
-      const X = spine(),
-        Y = middle(),
+      // from here on the middle of the fold is 0, 0
+      g.setTransform(seenAt.z, 0, 0, seenAt.z, Math.round(W / 2 - seenAt.x * seenAt.z), Math.round(middle() - seenAt.y * seenAt.z));
+      g.imageSmoothingQuality = 'high';
+      const X = 0,
+        Y = 0,
+        fine = finer(),
         i = Math.min(leaves - 1, Math.floor(pos)),
         t = pos - i,
         right = i + 1 < leaves;
       const l0 = X - (pos > 0.02 ? pw * (i > 0 ? 1 : 0) : 0),
         r0 = X + pw * (i + 1 < leaves || t < 0.02 ? 1 : 0);
-      g.save();
-      g.shadowColor = 'rgba(20,20,20,.42)';
-      g.shadowBlur = 60 * D;
-      g.shadowOffsetY = 26 * D;
-      g.shadowOffsetX = 10 * D;
-      g.fillStyle = '#171717';
-      if (r0 > l0) g.fillRect(l0, Y - ph / 2 + 2 * D, r0 - l0, ph - 4 * D);
-      g.restore();
+      if (r0 > l0) shadow(l0, r0 - l0);
       const thick = k => Math.min(9, Math.ceil(k * 0.9)) * 1.1 * D,
         edge = (k, x) => {
           g.fillStyle = ((k / D / 1.1) | 0) % 2 ? '#d2d2d2' : '#f0f0f0';
@@ -376,7 +492,7 @@ export default async function book(root, { go }) {
       for (let k = thick(i); k > 0 && i > 0; k -= 1.1 * D) edge(k, X - pw - k);
       for (let k = thick(leaves - i - 1); k > 0 && right; k -= 1.1 * D) edge(k, X + k);
       const flat = (p, x) => {
-        const c = face(p);
+        const c = face(p, fine);
         if (c) g.drawImage(c, x, Y - ph / 2, pw, ph);
       };
       if (i > 0) flat(2 * i - 1, X - pw);
@@ -385,7 +501,7 @@ export default async function book(root, { go }) {
       } else flat(2 * i, X);
       if (t > 0) {
         // the leaf being turned bends; it is drawn in narrow strips
-        const N = 160,
+        const N = narrow ? 84 : 160,
           F = 3.1,
           hard = i === 0 || i === leaves - 1,
           lag = hard ? 0 : 0.42,
@@ -432,28 +548,127 @@ export default async function book(root, { go }) {
           g.fillRect(dx, yy, w, hh);
         }
       }
-      if (traces) {
-        const open = Math.abs(pos - (leaves - 1)) < 0.001;
-        traces.place(
-          open
-            ? {
-                x: (X - pw) / D,
-                y: (Y - ph / 2) / D,
-                w: pw / D,
-                h: ph / D,
-                side: narrow ? (cam < -0.98 ? 'others' : cam > 0.98 ? 'yours' : '') : 'both',
-              }
-            : null,
-        );
-        inner.classList.toggle('last', open && last());
-      }
     },
     fail() {
       wrap.hidden = true;
     },
   };
-  const spine = () => W / 2 - (narrow ? (cam * pw) / 2 : (pw / 2) * clamp(1 - pos)),
-    middle = () => H * (narrow ? 0.455 : 0.5);
+  const middle = () => H * (narrow ? 0.455 : 0.5);
+  /** Where the view is: that of the page, or the visitor's own, or on the way from one to the other. */
+  function look(z, dt) {
+    if (mine) {
+      if (mine.go) share = calm ? 0 : share < 0.004 ? 0 : ease(share, 0, 11, dt);
+      if (!share) mine = null;
+    }
+    const v = smooth(share);
+    seenAt.z = z + ((mine?.z ?? z) - z) * v;
+    seenAt.x = (cam * pw) / 2 + ((mine?.x ?? 0) - (mine ? (cam * pw) / 2 : 0)) * v;
+    seenAt.y = (mine?.y ?? 0) * v;
+    if (!mine && sharp.size) sharp.clear();
+  }
+  /** An enlarged page is drawn finer once the fingers have let go. */
+  const finer = () => (mine && !mine.go && !pinch && s === to && mine.z > 1.15 ? Math.min(2.5, Math.ceil(mine.z * 2) / 2) : 1);
+  /** Keeps the book in the window. */
+  function inBounds(m) {
+    const { k } = stops[Math.round(to)],
+      lo = k ? -pw : 0,
+      hi = pw,
+      hw = W / 2 / m.z - 12 * D,
+      hh = (H * 0.4) / m.z;
+    m.x = hi - lo < 2 * hw ? (lo + hi) / 2 : clamp(m.x, lo + hw, hi - hw);
+    m.y = ph < 2 * hh ? 0 : clamp(m.y, hh - ph / 2, ph / 2 - hh);
+  }
+  /** The visitors' page takes ink only where it lies still. */
+  function settle() {
+    if (!traces) return;
+    const open = Math.abs(pos - (leaves - 1)) < 0.001;
+    traces.place(
+      open
+        ? {
+            x: (Math.round(W / 2 - seenAt.x) - pw) / D,
+            y: (Math.round(middle()) - ph / 2) / D,
+            w: pw / D,
+            h: ph / D,
+            side: mine ? '' : narrow ? (cam < -0.98 ? 'others' : cam > 0.98 ? 'yours' : '') : 'both',
+          }
+        : null,
+    );
+    inner.classList.toggle('last', open && last());
+  }
+  // The shadow is soft, so a small picture of it is enough. Working it out for every frame is slow on a phone.
+  function shadow(x, w) {
+    const out = 110 * D,
+      k = 0.25;
+    if (!veil.has(w)) {
+      const c = el('canvas', { width: Math.ceil((w + 2 * out) * k), height: Math.ceil((ph + 2 * out) * k) }),
+        q = c.getContext('2d');
+      q.shadowColor = 'rgba(20,20,20,.42)';
+      q.shadowBlur = 60 * D * k;
+      q.shadowOffsetX = 10 * D * k + 4000;
+      q.shadowOffsetY = 26 * D * k;
+      q.fillRect(out * k - 4000, (out + 2 * D) * k, w * k, (ph - 4 * D) * k);
+      veil.set(w, c);
+    }
+    g.drawImage(veil.get(w), x - out, -ph / 2 - out, w + 2 * out, ph + 2 * out);
+    g.fillStyle = '#171717';
+    g.fillRect(x, -ph / 2 + 2 * D, w, ph - 4 * D);
+  }
+  // Two fingers. The browser's own zoom is kept away from the book, so that it does not carry the buttons off.
+  const both = e => {
+    const r = canvas.getBoundingClientRect(),
+      [a, b] = e.touches;
+    return [
+      Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) * D,
+      ((a.clientX + b.clientX) / 2 - r.left) * D,
+      ((a.clientY + b.clientY) / 2 - r.top) * D,
+    ];
+  };
+  const touch = e => {
+    if (e.touches.length === 2) {
+      if (e.cancelable) e.preventDefault();
+      const [d, x, y] = both(e);
+      if (!pinch) {
+        if (hold) to = hold.s0;
+        hold = null;
+        s = to = Math.round(to);
+        mine = { ...seenAt };
+        share = 1;
+        // the place in the book between the two fingers stays between them
+        pinch = { d, z: mine.z, x: mine.x + (x - W / 2) / mine.z, y: mine.y + (y - middle()) / mine.z };
+      }
+      mine.z = clamp((pinch.z * d) / (pinch.d || 1), (narrow ? fit() : 1) * 0.8, 4);
+      mine.x = pinch.x - (x - W / 2) / mine.z;
+      mine.y = pinch.y - (y - middle()) / mine.z;
+    } else if ((pinch || (mine && !mine.go)) && e.type === 'touchmove' && e.cancelable) e.preventDefault();
+  };
+  const lift = e => {
+    if (!pinch || e.touches.length > 1) return;
+    pinch = null;
+    hold = null;
+    const here = stops[Math.round(to)],
+      z = mine.z,
+      small = Math.sqrt(fit()); // half way between a whole opening and one page
+    stir = true;
+    if (narrow && z < small && here.k && here.z === 1 && !(traces && here.k === leaves - 1)) {
+      whole = true;
+      again(0);
+    } else if (narrow && whole && z >= small && z < 1.25 && pages[2 * here.k - 1]?.half !== 0) {
+      whole = false;
+      again(mine.x);
+    } else if (z > here.z * 1.15) {
+      inBounds(mine);
+      canvas.style.touchAction = 'none';
+      inner.classList.add('close');
+      return;
+    }
+    loose();
+  };
+  const stopIt = e => e.preventDefault();
+  canvas.addEventListener('touchstart', touch, { passive: false });
+  canvas.addEventListener('touchmove', touch, { passive: false });
+  canvas.addEventListener('touchend', lift);
+  canvas.addEventListener('touchcancel', lift);
+  canvas.addEventListener('gesturestart', stopIt);
 
   line = await img(lineSrc ?? art('d_chline.webp')).catch(() => null);
   if (cfg?.enabled) {
@@ -461,8 +676,12 @@ export default async function book(root, { go }) {
     traces = m.default(inner, cfg, {
       redraw: k => {
         pages.forEach((p, i) => {
-          if (p.t === k) cache.delete(i);
+          if (p.t === k) {
+            cache.delete(i);
+            sharp.delete(i);
+          }
         });
+        stir = true;
       },
     });
   }
@@ -475,13 +694,15 @@ export default async function book(root, { go }) {
   build();
   steps = 1;
   inner.prepend(canvas);
+  inner.append(el('button', { type: 'button', className: 'bk-back', textContent: word('smaller'), onclick: loose }));
   scene.sized = 0;
   const st = stage(canvas, scene, { max: 2 });
   const y0 = () => wrap.offsetTop + root.offsetTop,
     scroll = () => {
-      if (hold) return;
+      if (hold || pinch) return;
       const v = clamp((scrollY - y0()) / len, 0, steps);
       if (Math.abs(v - to) > 0.004) {
+        if (mine) loose();
         to = v;
         idle = 0;
       }
@@ -509,6 +730,9 @@ export default async function book(root, { go }) {
   scroll();
   s = to = Math.round(to);
   return {
+    get view() {
+      return { ...seenAt, whole, mine: !!mine, stops, page: at(Math.round(s)) };
+    },
     scene,
     jump,
     trace: traces,

@@ -90,6 +90,7 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
   for (const w of m.works)
     for (const f of w.films) {
       if (f.file) f.web = await put(path.join(w.folder, f.file), `media/${w.id}/${f.file}`);
+      if (f.small) f.smallWeb = await put(path.join(w.folder, f.small), `media/${w.id}/${f.small}`);
       if (f.captions) f.captionsWeb = await put(path.join(w.folder, f.captions), `media/${w.id}/${f.captions}`);
     }
   for (const k of m.music.tracks ?? []) k.web = await put(path.join(CONTENT, 'music', k.file), `music/${k.file}`);

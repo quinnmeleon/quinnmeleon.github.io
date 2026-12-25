@@ -138,14 +138,29 @@ export default async function threads(root, { flight, back }) {
       : [cx + q * p.w, cy + Math.sign(dy) * p.h * 0.44, dy > 0 ? Math.PI / 2 : -Math.PI / 2];
   }
   const page = () => scrollY - root.offsetTop;
+  // On a phone one work fills the screen, so it is on its way before its place comes into view, and quicker.
+  const early = () => H * (narrow ? 1.7 : 0.92);
   function draw(now) {
     raf = 0;
     if (dead) return;
-    const dt = Math.min(0.05, (now - (prev || now)) / 1000);
+    try {
+      frame(now);
+    } catch (e) {
+      // whatever happens to the lines, the works have to be there
+      console.error(e);
+      dead = true;
+      canvas.remove();
+      items.forEach(rest);
+      return;
+    }
+    if (!document.hidden) raf = requestAnimationFrame(draw);
+  }
+  function frame(now) {
+    const dt = Math.min(narrow ? 0.1 : 0.05, (now - (prev || now)) / 1000);
     prev = now;
     clock += dt;
     const y = page();
-    if (fig) {
+    if (fig?.isConnected) {
       // the figure stands still beside the works; coming from the drum it flies to its place first
       const r = fig.parentElement.getBoundingClientRect(),
         x0 = r.left + (r.width - em.w) / 2,
@@ -164,22 +179,22 @@ export default async function threads(root, { flight, back }) {
     for (const o of items) if (o.st === 1) going++;
     for (const o of items) {
       const t = o.y - y;
-      if (!o.st && t < H * 0.92 && ft >= 1 && (!o.prev || o.prev.st || o.prev.y - y > H * 0.92)) {
+      if (!o.st && t < early() && ft >= 1 && (!o.prev || o.prev.st || o.prev.y - y > early())) {
         if (t + o.h < H * 0.2) rest(o);
-        else if (going < 3 && clock > gap && (o.im.complete || (o.wait = (o.wait || 0) + dt) > 1.2)) {
+        else if (going < (narrow ? 4 : 3) && clock > gap && (o.im.complete || (o.wait = (o.wait || 0) + dt) > 1.2)) {
           o.st = 1;
           o.t = 0;
           o.f = 0;
           going++;
-          gap = clock + 0.3;
+          gap = clock + (narrow ? 0.1 : 0.3);
           const right = narrow ? o.sg > 0 : true;
           o.dx = right ? W - o.x + 40 : -o.x - o.w - 40;
-          o.dy = (Math.random() - 0.5) * H * 0.5;
-          o.r0 = (Math.random() - 0.5) * 0.6;
+          o.dy = (Math.random() - 0.5) * H * (narrow ? 0.2 : 0.5);
+          o.r0 = (Math.random() - 0.5) * (narrow ? 0.3 : 0.6);
         }
       }
       if (o.st === 1) {
-        o.t += dt;
+        o.t += narrow ? dt * 2.1 : dt;
         const f = (o.f = jerk((o.t - 0.62) / 1.35));
         o.el.classList.add('in');
         o.el.style.transform = `translate(${(o.dx * (1 - f)).toFixed(1)}px,${(o.dy * (1 - f)).toFixed(1)}px) rotate(${(o.r0 * (1 - f)).toFixed(4)}rad)`;
@@ -187,14 +202,19 @@ export default async function threads(root, { flight, back }) {
         dirty = 1;
       }
     }
-    const b = calm ? 0 : Math.floor(clock * 4) % 3;
-    if (b !== last || Math.abs(y - seenY) > 0.3) dirty = 1;
-    last = b;
+    const b = calm ? 0 : Math.floor(clock * 4) % 3,
+      moves = Math.abs(y - seenY) > 0.3,
+      left = y < top + H * 0.15 || y + H > top + tall - H * 0.15; // the visitor has come to the edge of what is drawn
+    // on a phone the figure moves with the page, so scrolling alone changes nothing in the drawing
+    if (narrow ? (b !== last && !moves) || (moves && left) : b !== last || moves) {
+      dirty = 1;
+      last = b;
+    }
     seenY = y;
     if (dirty) {
       dirty = 0;
       const full = root.offsetHeight;
-      if (y < top + H * 0.15 || y + H > top + tall - H * 0.15) top = Math.round(clamp(y - H * 0.5, 0, Math.max(0, full - tall)));
+      if (left) top = Math.round(clamp(y - H * 0.5, 0, Math.max(0, full - tall)));
       canvas.style.transform = `translateY(${top}px)`;
       g.clearRect(0, 0, canvas.width, canvas.height);
       if (ft >= 1)
@@ -204,7 +224,7 @@ export default async function threads(root, { flight, back }) {
             k = o.st === 1 ? 1 - f : 0,
             cx = o.x + o.w / 2 + o.dx * k,
             cy = o.y + o.h / 2 + o.dy * k;
-          if (cy + o.h / 2 < y - H * 0.35 || cy - o.h / 2 > y + H * 1.1) continue;
+          if (cy + o.h / 2 < (narrow ? top : y) - H * 0.35 || cy - o.h / 2 > (narrow ? top + tall : y + H) + H * 0.1) continue;
           const [ax, ay, aa] = start(o);
           rope(
             g,
@@ -216,7 +236,6 @@ export default async function threads(root, { flight, back }) {
           );
         }
     }
-    if (!document.hidden) raf = requestAnimationFrame(draw);
   }
   const wake = () => {
     prev = 0;
@@ -243,7 +262,7 @@ export default async function threads(root, { flight, back }) {
   };
 
   if (fig) {
-    if (flight?.src) {
+    if (flight?.src && (await img(flight.src).catch(() => null))) {
       from = flight;
       ft = 0;
       fig.src = flight.src;

@@ -27,6 +27,8 @@ export default async function drum(root, { open }) {
     under,
     scene,
     live = true;
+  // written in full: on the next page, a folder deeper, the short addresses would lead nowhere
+  for (const it of items) it.src = new URL(it.src, document.baseURI).href;
   const ui = {
     hint: t => {
       if (live) hint.textContent = t;
@@ -35,7 +37,8 @@ export default async function drum(root, { open }) {
   const load = i =>
     S[i]
       ? Promise.resolve()
-      : tries(() => img(items[i].src)).then(im => {
+      : tries(() => img(items[i].src)).then(async im => {
+          await im.decode?.().catch(() => {});
           S[i] = im;
         });
   P ??= people(ui);
@@ -57,7 +60,13 @@ export default async function drum(root, { open }) {
         live = false;
       },
     };
-  queue.forEach(i => load(i).catch(() => {}));
+  // the others come two at a time, so that the first turns are smooth on a phone too
+  const others = [...queue],
+    next = async () => {
+      while (live && others.length) await load(others.shift()).catch(() => {});
+    };
+  next();
+  next();
 
   let D = 1,
     C = [0, 0],
@@ -69,7 +78,10 @@ export default async function drum(root, { open }) {
     armed = true,
     quiet = 0,
     jolt = 0,
-    over = null;
+    over = null,
+    pane = null, // the drawing around the drum with the original under it, at the size of this window
+    rim = null, // the turning ring, the same
+    cut = new Map(); // the things, each no larger than it is shown
   function put(n, x, y, an) {
     return { n, s: items[n].in * SHRINK, x, y, vx: 0, vy: 0, an, va: 0, seen: 0 };
   }
@@ -103,6 +115,8 @@ export default async function drum(root, { open }) {
         el('span', { textContent: [it.title, it.date].filter(Boolean).join(word('comma')) }),
       );
     t.dataset.tone = it.tone;
+    o.tw = o.age = 0;
+    o.sure = o.shown = o.place = null;
     t.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
@@ -116,12 +130,31 @@ export default async function drum(root, { open }) {
     out = out.filter(q => q !== o);
     o.tag.remove();
   };
-  const sprite = (g, n, x, y, z, an) => {
-    const i = S[n];
+  // Scaling large pictures down for every frame is what makes a phone slow. It is done once for each size.
+  const sheet = (w, h, paint) => {
+    const c = el('canvas', { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) }),
+      x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    paint(x, c.width, c.height);
+    return c;
+  };
+  const light = (n, z, kind) => {
+    const i = S[n],
+      k = kind + n,
+      s = z * 1.5; // a little larger than it is shown, so that it stays sharp when turned
+    if (s >= 1) return i;
+    if (!cut.has(k))
+      cut.set(
+        k,
+        sheet(i.width * s, i.height * s, (x, w, h) => x.drawImage(i, 0, 0, w, h)),
+      );
+    return cut.get(k);
+  };
+  const sprite = (g, i, w, h, x, y, an) => {
     g.save();
     g.translate(x, y);
     g.rotate(an);
-    g.drawImage(i, (-i.width * z) / 2, (-i.height * z) / 2, i.width * z, i.height * z);
+    g.drawImage(i, -w / 2, -h / 2, w, h);
     g.restore();
   };
   const keen = tone => {
@@ -139,12 +172,22 @@ export default async function drum(root, { open }) {
       D = d;
       R = small() ? W * 0.46 : Math.min(H * 0.428, W * 0.34);
       C = [W * 0.5, small() ? H * 0.5 : H * 0.5 - R * 0.115];
+      cut.clear();
+      pane = sheet((R * 2122) / 790, (R * 1798) / 790, (x, w, h) => {
+        x.globalAlpha = UNDER;
+        x.drawImage(under, 0, 0, w, h);
+        x.globalAlpha = 1;
+        x.drawImage(around, 0, 0, w, h);
+      });
+      const r = Math.min(ring.width, ((2 * R * 820) / 814) * 1.5);
+      rim = sheet(r, r, (x, w, h) => x.drawImage(ring, 0, 0, w, h));
       for (const o of out) {
         [o.tx, o.ty] = slot(o.i);
         fit(o);
         o.x = o.tx;
         o.y = o.ty;
         o.t = 1;
+        o.tw = 0;
       }
       P.size(W, H, D, C, R);
     },
@@ -357,19 +400,22 @@ export default async function drum(root, { open }) {
       g.fillStyle = GROUND;
       g.fillRect(0, 0, W, H);
       g.globalAlpha = 1;
-      g.imageSmoothingQuality = 'high';
-      const aw = (R * 2122) / 790,
-        ah = (R * 1798) / 790,
-        j = calm ? 0 : jolt * H * 0.016;
+      g.imageSmoothingQuality = 'medium';
+      const j = calm ? 0 : jolt * H * 0.016,
+        jx = (Math.random() - 0.5) * j,
+        jy = (Math.random() - 0.5) * j;
+      // on whole pixels, so that the hand-drawn lines stay sharp
+      g.drawImage(pane, Math.round(C[0] + jx - (R * 1012) / 790), Math.round(C[1] + jy - (R * 784) / 790));
       g.save();
-      g.translate(C[0] + (Math.random() - 0.5) * j, C[1] + (Math.random() - 0.5) * j);
-      g.globalAlpha = UNDER;
-      g.drawImage(under, (-R * 1012) / 790, (-R * 784) / 790, aw, ah);
-      g.globalAlpha = 1;
-      g.drawImage(around, (-R * 1012) / 790, (-R * 784) / 790, aw, ah);
-      for (const b of B) if (S[b.n]) sprite(g, b.n, b.x * R, b.y * R, (b.s * R) / Math.max(S[b.n].width, S[b.n].height), b.an);
+      g.translate(C[0] + jx, C[1] + jy);
+      for (const b of B) {
+        const im = S[b.n];
+        if (!im) continue;
+        const z = (b.s * R) / Math.max(im.width, im.height);
+        sprite(g, light(b.n, z, 'in'), im.width * z, im.height * z, b.x * R, b.y * R, b.an);
+      }
       g.rotate(a);
-      g.drawImage(ring, (-R * 820) / 814, (-R * 820) / 814, (2 * R * 820) / 814, (2 * R * 820) / 814);
+      g.drawImage(rim, (-R * 820) / 814, (-R * 820) / 814, (2 * R * 820) / 814, (2 * R * 820) / 814);
       g.restore();
       for (const o of out) {
         o.t = Math.min(1, o.t + dt / (calm ? 0.2 : 0.62));
@@ -397,12 +443,21 @@ export default async function drum(root, { open }) {
           o.y += o.vy * dt;
           an += (o.vy / H) * 0.25 * o.sg;
         }
-        sprite(g, o.n, o.x, o.y, z, an);
-        o.tag.style.opacity = o.t < 1 || o.held || o.fall ? 0 : 1;
-        const half = o.tag.offsetWidth / 2,
+        sprite(g, light(o.n, o.z1, 'out'), S[o.n].width * z, S[o.n].height * z, o.x, o.y, an);
+        const shown = o.t < 1 || o.held || o.fall ? 0 : 1;
+        if (shown !== o.shown) o.tag.style.opacity = o.shown = shown;
+        // its words are measured when they appear and once more when their letters are surely here
+        o.age = (o.age ?? 0) + dt;
+        if (!o.tw || (o.age > 1.5 && !o.sure)) {
+          o.tw = o.tag.offsetWidth;
+          o.th = o.tag.offsetHeight;
+          o.sure = o.age > 1.5;
+        }
+        const half = o.tw / 2,
           tx = clamp(o.x / D, half + 6, W / D - half - 6),
-          ty = Math.min((o.y + o.ph / 2) / D + 10, H / D - o.tag.offsetHeight - 6);
-        o.tag.style.transform = `translate(-50%,0) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
+          ty = Math.min((o.y + o.ph / 2) / D + 10, H / D - o.th - 6),
+          place = `translate(-50%,0) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
+        if (place !== o.place) o.tag.style.transform = o.place = place;
       }
       for (const o of out) if (o.y > H + o.ph) queue.push(o.n);
       out = out.filter(o => o.y <= H + o.ph);

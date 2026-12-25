@@ -82,6 +82,20 @@ export function context(canvas, { alpha = false } = {}) {
       smooth(gl.TEXTURE_2D);
       return { t, kind: gl.TEXTURE_2D, w: 1, h: 1 };
     },
+    // a small square of chance, repeated without end: one look at it gives a soft random value, instead of working out four for every dot
+    chance(n = 256) {
+      const t = gl.createTexture(),
+        a = new Uint8Array(n * n);
+      for (let i = 0; i < a.length; i++) a[i] = Math.random() * 256;
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      plain();
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, a);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return { t, kind: gl.TEXTURE_2D, w: n, h: n };
+    },
     // several pictures of the same size in one texture; put() adds one, has[] says which are here
     stack(n) {
       const o = { t: gl.createTexture(), kind: gl.TEXTURE_2D_ARRAY, w: 0, h: 0, has: Array(n).fill(false) };
@@ -115,6 +129,10 @@ export function context(canvas, { alpha = false } = {}) {
     },
   };
 }
+// Two ways to a soft random value between 0 and 1. NOISE works it out; SOFT reads it from chance() (bound as `dice`), which is much lighter.
 export const NOISE = `float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+`;
+export const SOFT = `uniform highp sampler2D dice;
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(dice,(i+f+.5)/256.,0.).r;}
 `;

@@ -7,7 +7,7 @@
 // across itself (the maps come from tools/squirm.mjs). The page scrolls normally; the scroll position is the clock (0 at the top, DIVE at the
 // end of the way in).
 import { $, HTML, calm, clamp, data, ease, el, stage } from './core.js';
-import { NOISE, context } from './gl.js';
+import { SOFT, context } from './gl.js';
 
 const W = 1600,
   H = 1116; // the painting, in its own units
@@ -38,7 +38,7 @@ const LAYERS = [
 const N = LAYERS.length;
 
 const SHADER =
-  NOISE +
+  SOFT +
   `
 precision highp sampler2DArray;
 uniform vec2 res, vp, ptr, vh;
@@ -46,16 +46,23 @@ uniform float time, push, dim;
 uniform sampler2DArray whole, chest;
 uniform sampler2D feel, clues, bendMoth, bendClues;
 uniform vec2 alive;
-uniform vec4 A[${N}], B[${N}], C[${N}], R;   // A: opening, size, mirrored, light. B: centre, turn. C: colour from, colour to, change
+uniform vec2 fine;
+uniform vec4 A[${N}], B[${N}], C[${N}], E[${N}], R;   // A: opening, size, mirrored, light. B: centre, turn. C: colour from, colour to, change
+// E and fine: how far each picture is scaled down (the mipmap to read): chest, whole, feel, bend; clues, bend
 const vec2 PAINT = vec2(${W}., ${H}.), AT = vec2(${CX}., ${CY}.), CHEST = vec2(${CW}., ${CH}.);
 
 // a slow wave runs through one place, then through another; near the pointer it is stronger
-vec2 squirm(sampler2D map, vec2 u, float tall, float many, float near) {
-  vec3 t = texture(map, u).rgb * 2. - 1.;
+vec2 squirm(sampler2D map, float lod, vec2 u, float tall, float many, float near) {
+  vec3 t = textureLod(map, u, lod).rgb * 2. - 1.;
   vec2 p = u * vec2(1., tall);
   vec2 v = 2. * vec2(ns(p * many + vec2(time * .55, 4.)), ns(p * many + vec2(31., -time * .47))) - 1.;
   float g = .4 + 1.1 * smoothstep(.38, .7, ns(p * 3.4 + vec2(-time * .16, time * .11) + 9.)) + 1.3 * near;
   return vec2(t.x * v.x + t.y * v.y, t.y * v.x + t.z * v.y) * g / vec2(1., tall);
+}
+
+vec3 coat(vec2 q, vec4 c, float lod, float soak) {
+  vec3 a = textureLod(chest, vec3(q, c.x), lod).rgb;
+  return soak > 0. ? mix(a, textureLod(chest, vec3(q, c.y), lod).rgb, soak) : a;
 }
 
 void main() {
@@ -63,6 +70,7 @@ void main() {
   vec3 col = vec3(0);
   float left = 1., shade = 0., near = exp(-dot(tp, tp) / (res.y * res.y) * 26.) * push;
   for (int i = 0; i < ${N}; i++) {
+    if (left < .004) break; // front to back: what is covered is not worked out
     if (A[i].y <= 0.) continue;
     float th = A[i].x, s = A[i].y, c = cos(B[i].z), n = sin(B[i].z);
     vec2 d = (fp - (i == 0 ? vh : vp)) / s;
@@ -76,23 +84,23 @@ void main() {
     if (i == 0 && q.y > 1.) q.y = 2. - q.y;
     bool inside = q.x > 0. && q.y > 0. && q.x < 1. && q.y < 1.;
     if (i > 0) { q = 1. - abs(1. - abs(q)); inside = true; }
-    q += squirm(bendMoth, (q * CHEST + AT) / PAINT, PAINT.y / PAINT.x, 15., near) * alive.x * PAINT / CHEST;
-    vec2 fg = inside ? texture(feel, q).rg : vec2(1, 0);
+    q += squirm(bendMoth, E[i].w, (q * CHEST + AT) / PAINT, PAINT.y / PAINT.x, 15., near) * alive.x * PAINT / CHEST;
+    vec2 fg = inside ? textureLod(feel, q, E[i].z).rg : vec2(1, 0);
     // the new colour comes from the middle and runs along the feelers first
     float vein = inside ? fg.r : .5, far = length(d / vec2(620., 520.));
-    float soak = smoothstep(0., .42, C[i].z * 1.75 - .62 * far - .42 * (1. - vein) - .16 * ns(d * .03 + float(i) * 7.));
+    float soak = C[i].z <= 0. ? 0. : smoothstep(0., .42, C[i].z * 1.75 - .62 * far - .42 * (1. - vein) - .16 * ns(d * .03 + float(i) * 7.));
     vec3 l;
     if (i == 0) {
       vec2 u = (q * CHEST + AT) / PAINT;
-      l = mix(texture(whole, vec3(u, 0)).rgb, texture(whole, vec3(u, 1)).rgb, soak);
+      l = mix(textureLod(whole, vec3(u, 0), E[i].y).rgb, textureLod(whole, vec3(u, 1), E[i].y).rgb, soak);
       if (inside) {
         float e = smoothstep(0., .05, min(min(q.x, 1. - q.x), min(q.y, 1. - q.y)));
-        l = mix(l, mix(texture(chest, vec3(q, C[i].x)).rgb, texture(chest, vec3(q, C[i].y)).rgb, soak), e);
+        l = mix(l, coat(q, C[i], E[i].x, soak), e);
       }
-    } else l = mix(texture(chest, vec3(q, C[i].x)).rgb, texture(chest, vec3(q, C[i].y)).rgb, soak);
+    } else l = coat(q, C[i], E[i].x, soak);
     float f = fg.r;
     if (i == 0) f = mix(1., f, (inside ? smoothstep(0., .05, min(q.x, 1. - q.x)) : 0.) * fg.g);
-    float w = .028 + .012 * fwidth(f), m = th <= 0. ? 1. : smoothstep(th - w, th + w, f);
+    float w = .028, m = th <= 0. ? 1. : smoothstep(th - w, th + w, f);
     // everything under a layer lies in its shadow, and thin ends darken towards the root
     l *= A[i].w * (1. - .72 * shade) * (1. - .30 * go * (1. - smoothstep(th, th + .16, f)));
     col += left * m * l;
@@ -100,13 +108,13 @@ void main() {
     float b = inside ? textureLod(feel, q + vec2(0., -.018), 3.6).r : 1.;
     shade = max(shade * .75, go * smoothstep(th - .16, th + .10, b));
   }
-  vec3 g = vec3(.050, .049, .047);
+  vec3 g = vec3(.9137);
   vec2 w = (fp - R.xy) / R.zw;
-  if (w.y < 1.) {
+  if (left > .004 && w.y < 1.) {
     vec2 v = vec2(1. - abs(1. - abs(w.x)), abs(w.y));
     v = vec2(.004, .002) + v * vec2(.992, .996);
-    g = texture(clues, v + squirm(bendClues, v, R.w / R.z, 17., near) * alive.y).rgb;
-  } else g = vec3(.9137);
+    g = textureLod(clues, v + squirm(bendClues, fine.y, v, R.w / R.z, 17., near) * alive.y, fine.x).rgb;
+  }
   col += left * g * mix(.18, 1., dim) * (1. - .6 * shade * (1. - smoothstep(.96, 1., dim)));
   O = vec4(col, 1);
 }`;
@@ -127,7 +135,8 @@ export default async function about(root) {
     chest,
     feel,
     clues,
-    bends;
+    bends,
+    dice;
   canvas.setAttribute('aria-hidden', 'true');
   const give = () => {
     HTML.classList.add('no-dive');
@@ -143,6 +152,7 @@ export default async function about(root) {
     chest = G.stack(D0.chest.length);
     clues = G.blank();
     bends = [G.blank(), G.blank()];
+    dice = G.chance();
     [feel] = await Promise.all([G.tex(D0.feel), whole.put(0, file(D0.whole[0])), chest.put(0, file(D0.chest[0]))]);
   } catch (e) {
     console.info('About is shown without its moving part:', e.message);
@@ -197,7 +207,9 @@ export default async function about(root) {
     pw = 0,
     full = 0,
     shown = null,
-    vh = innerHeight;
+    vh = innerHeight,
+    waited = 0, // time that has passed since the last drawing
+    was = [];
   const scrolled = () => scrollY - wrap.offsetTop - root.offsetTop;
   const to = () => {
     const y = Math.max(0, scrolled()),
@@ -222,6 +234,13 @@ export default async function about(root) {
     holds: () => false,
     draw(dt, tm) {
       const goal = to();
+      // on a phone, while nobody scrolls or touches, half the drawings are enough for lines that only stir
+      const now = [goal, pos, D, push < 0.01];
+      waited += dt;
+      if (small && waited < 0.03 && now.every((v, i) => v === was[i])) return;
+      was = now;
+      dt = Math.min(0.05, waited);
+      waited = 0;
       pos = calm || Math.abs(goal - pos) > 4 ? goal : ease(pos, goal, 9, dt);
       if ((goal > DIVE && pos > DIVE) || Math.abs(goal - pos) < 0.0004) pos = goal;
       push = ease(push, pw * (calm ? 0 : 1), 2.5, dt);
@@ -242,6 +261,8 @@ export default async function about(root) {
       const A = [],
         B = [],
         C = [],
+        E = [],
+        less = (texels, size) => Math.max(0, Math.log2(texels / size)),
         KC = Math.max(w / CW, h / CH) * 1.24;
       LAYERS.forEach((L, i) => {
         const u = c - L.open,
@@ -249,12 +270,10 @@ export default async function about(root) {
           from = here(L.from),
           next = here(L.to);
         come[i] = next === from ? 0 : ease(come[i], 1, 4, dt);
-        A.push(
-          th > 0 ? 0.1 + th * 1.02 : 0,
-          th >= 0.999 || u < -1.3 ? 0 : (i ? KC : K) * Math.exp(Math.max(u, -0.12) * (i ? 0.62 : 0.8)),
-          L.flip,
-          L.lit + (1 - L.lit) * clamp(u / 0.7 + 0.4),
-        );
+        const size = th >= 0.999 || u < -1.3 ? 0 : (i ? KC : K) * Math.exp(Math.max(u, -0.12) * (i ? 0.62 : 0.8)),
+          s = size || 1;
+        E.push(less(chest.w, CW * s), less(whole.w, W * s), less(feel.w, CW * s), less(bends[0].w, W * s));
+        A.push(th > 0 ? 0.1 + th * 1.02 : 0, size, L.flip, L.lit + (1 - L.lit) * clamp(u / 0.7 + 0.4));
         B.push(...L.at, L.turn, 0);
         C.push(from, next, clamp((c - L.change[0]) / (L.change[1] - L.change[0])) * come[i], 0);
       });
@@ -284,6 +303,9 @@ export default async function about(root) {
       p.v4('A', A);
       p.v4('B', B);
       p.v4('C', C);
+      p.v4('E', E);
+      p.f('fine', less(clues.w, ww), less(bends[1].w, ww));
+      G.bind(p, 'dice', 6, dice);
       G.draw();
       const say = (pos < 0.25) + '|' + (pos > DIVE - 0.3);
       if (say !== shown) {

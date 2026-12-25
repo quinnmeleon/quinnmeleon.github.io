@@ -108,6 +108,7 @@ export async function loadContent() {
         if (f.file && !existsSync(path.join(folder, f.file))) bad(`${which}：找不到 ${f.file}。File not found.`);
         else if (f.file && (await stat(path.join(folder, f.file))).size > 95e6)
           bad(`${which}：超过 95 MB，GitHub 不收，请用链接。Over 95 MB: use a link.`);
+        if (f.small && !existsSync(path.join(folder, f.small))) bad(`${which}：找不到 ${f.small}。File not found.`);
         if (f.still && !w.images.some(im => im.file === f.still))
           bad(`${which}：still “${f.still}” 不在 images 里。The still is not one of the images.`);
       }

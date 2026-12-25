@@ -1,5 +1,5 @@
 // Looking closely at a picture: wheel, pinch, double click, drag, arrow keys, buttons. Esc closes.
-import { $, $$, W as word, clamp, el } from './core.js';
+import { $, $$, W as word, clamp, el, tries } from './core.js';
 
 export function zoom(root) {
   const buttons = $$('.open', root);
@@ -41,7 +41,7 @@ export function zoom(root) {
         h = nh * fit * Z;
       x = w <= W ? (W - w) / 2 : clamp(x, W - w, 0);
       y = h <= H ? (H - h) / 2 : clamp(y, H - h, 0);
-      pic.style.transform = `translate(${x}px,${y}px) scale(${fit * Z})`;
+      pic.style.transform = `translate(${x}px,${y}px) scale(${Z})`;
     };
     const most = () => Math.max(3, 1.6 / fit),
       at = (z, cx = W / 2, cy = H / 2) => {
@@ -58,6 +58,8 @@ export function zoom(root) {
       H = r.height;
       const pad = W < 760 ? [0, 96] : [48, 116];
       fit = Math.min((W - pad[0]) / nw, (H - pad[1]) / nh);
+      pic.style.width = nw * fit + 'px';
+      pic.style.height = nh * fit + 'px';
       put();
     };
     const load = () => {
@@ -65,16 +67,21 @@ export function zoom(root) {
         big = from.srcset.split(',').at(-1).trim().split(' ')[0] || from.src;
       nw = +from.getAttribute('width');
       nh = +from.getAttribute('height');
-      pic.width = nw;
-      pic.height = nh;
       pic.style.backgroundColor = from.style.backgroundColor;
       pic.src = from.currentSrc || from.src;
-      const full = new Image();
-      const here = i;
-      full.onload = () => {
-        if (here === i) pic.src = full.src;
-      };
-      full.src = new URL(big, document.baseURI).href;
+      // the full picture takes its place once it is ready to be shown; the one from the page stays if it does not come
+      const here = i,
+        url = new URL(big, document.baseURI).href;
+      tries(async () => {
+        const full = new Image();
+        full.src = url;
+        await full.decode();
+      }).then(
+        () => {
+          if (here === i && box) pic.src = url;
+        },
+        () => {},
+      );
       pic.alt = from.alt;
       box.setAttribute('aria-label', from.alt);
       cap.textContent = [...(buttons[i].closest('figure')?.querySelectorAll('figcaption>*') ?? [])].map(e => e.textContent).join(word('comma'));

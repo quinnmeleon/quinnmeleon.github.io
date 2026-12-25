@@ -99,6 +99,7 @@ export function stage(canvas, scene, { max = 2, wheel = false, least = 1 } = {})
   const tick = now => {
     raf = 0;
     if (dead) return;
+    if (last && now - last < 10.5) return run(); // on a screen of 120 pictures a second every other one is enough
     const real = now - (last || now),
       dt = Math.min(0.05, real / 1000);
     last = now;

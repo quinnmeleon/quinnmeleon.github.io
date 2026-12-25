@@ -76,6 +76,32 @@ async function wake(root, how = {}) {
   const get = PART[root.dataset.page];
   if (root.dataset.page === 'work') {
     $('.let-out', root)?.addEventListener('click', async () => (await import('./chameleon.js')).default(JSON.parse($('.data', root).textContent)));
+    // a film of this site: the browser's own player, in the size that suits the screen; the still stays until there is a picture
+    for (const f of $$('.film[data-file]', root)) {
+      const still = $('.film-go', f);
+      still.addEventListener('click', e => {
+        e.preventDefault();
+        const { file, small, captions } = f.dataset,
+          film = el('video', {
+            src: small && innerWidth < 760 ? small : file,
+            poster: $('img', still)?.currentSrc ?? '',
+            controls: true,
+            playsInline: true,
+            ariaLabel: still.getAttribute('aria-label'),
+          });
+        film.setAttribute('controlslist', 'nodownload');
+        if (captions) film.append(el('track', { kind: 'captions', srclang: HTML.lang.slice(0, 2), src: captions, default: true }));
+        film.addEventListener('contextmenu', ev => ev.preventDefault());
+        film.addEventListener('play', () => $$('video').forEach(o => o !== film && o.pause()));
+        film.addEventListener('error', () => {
+          $('b', still).textContent = word('lostFilm');
+          f.replaceChildren(still);
+        });
+        f.replaceChildren(film);
+        film.play().catch(() => {});
+        film.focus({ preventScroll: true });
+      });
+    }
     for (const f of $$('.film[data-embed]', root))
       $('.film-go', f).addEventListener('click', e => {
         e.preventDefault();
@@ -85,8 +111,19 @@ async function wake(root, how = {}) {
           allowFullscreen: true,
           title: $('.film-go', f).getAttribute('aria-label'),
         });
-        f.replaceChildren(frame);
-        frame.focus();
+        // On a narrow screen the player would cut its picture and hide its buttons. It is made wider and shown smaller.
+        // The still stays until the player is there.
+        const still = $('.film-go', f),
+          fit = () => {
+            const k = Math.min(1, f.clientWidth / 640);
+            frame.style.cssText = k < 1 ? `width:${f.clientWidth / k}px;height:${f.clientHeight / k}px;transform:scale(${k})` : '';
+          };
+        still.classList.add('soon');
+        $('b', still).textContent = word('loading');
+        frame.addEventListener('load', () => setTimeout(() => f.replaceChildren(...[...f.children].filter(c => c !== still)), 500), { once: true });
+        f.append(frame);
+        new ResizeObserver(fit).observe(f);
+        frame.focus({ preventScroll: true });
       });
   }
   // a picture may have failed before this file was running
@@ -183,7 +220,13 @@ async function go(url, { push = true, y = 0, flight = null, back = false, keep =
   } else swap();
 }
 /** Opens a page from the drum: the thing that was clicked flies to its place on the next page. */
-const open = (href, flight) => go(href, { flight });
+const open = (href, flight) => {
+  // a finger's click comes after it is lifted; by then the next page may be here, and the click would open whatever lies under the finger
+  const late = e => (e.preventDefault(), e.stopPropagation());
+  addEventListener('click', late, { capture: true, once: true });
+  setTimeout(() => removeEventListener('click', late, true), 450);
+  return go(href, { flight });
+};
 
 // Somebody who presses while a page is still changing means what they see on the new page.
 let early = false;
@@ -327,6 +370,9 @@ document.addEventListener(
   },
   true,
 );
+
+// the addresses in the head are written in full, because the page they were written for changes
+for (const l of $$('link[rel~=icon],link[rel=manifest],link[rel=apple-touch-icon]', document.head)) l.href = String(l.href);
 
 // start
 const opening = HTML.classList.contains('opening');
