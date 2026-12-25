@@ -1,6 +1,6 @@
 // Sketchbook. Quick drawings bound as a small book. Scrolling turns it, so does pulling or clicking a page, the arrow keys and the two buttons.
 // Its last spread is shared with visitors (trace.js). Below the book every page is also listed as ordinary pictures.
-import { $, W as word, art, calm, clamp, data, ease, el, img, stage } from './core.js';
+import { $, W as word, art, calm, clamp, data, ease, el, img, stage, phone } from './core.js';
 
 const PAPER = '#f7f7f7',
   GROUND = '#e9e9e9',
@@ -102,7 +102,8 @@ export default async function book(root, { y }) {
     stir = true;
   };
   const src = (e, q = 1) => {
-    const need = (e.a > 1.1 ? pw * 2 : pw) * q;
+    // on a phone a drawing over two pages is first seen whole, at half its size; enlarged, it gets the finer picture
+    const need = (e.a > 1.1 ? pw * (narrow && q === 1 ? 1.2 : 2) : pw) * q;
     return e.src.find(f => f[0] >= need * 0.9) ?? e.src.at(-1);
   };
   const bare = e => {
@@ -129,7 +130,7 @@ export default async function book(root, { y }) {
   };
   function near() {
     const i = Math.round(pos) * 2;
-    for (let j = i - 3; j < i + 6; j++) {
+    for (let j = i - (narrow ? 1 : 3); j < i + (narrow ? 4 : 6); j++) {
       const e = pages[j]?.e;
       if (e && !e.im) load(e);
     }
@@ -674,7 +675,7 @@ export default async function book(root, { y }) {
   canvas.addEventListener('touchcancel', lift);
   canvas.addEventListener('gesturestart', stopIt);
 
-  line = await img(lineSrc ?? art('d_chline.webp')).catch(() => null);
+  line = await img(phone ? art('d_chline.webp') : (lineSrc ?? art('d_chline.webp'))).catch(() => null);
   if (cfg?.enabled) {
     const m = await import('./trace.js');
     traces = m.default(inner, cfg, {

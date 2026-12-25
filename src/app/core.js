@@ -2,7 +2,9 @@
 import words from './words.js';
 export const HTML = document.documentElement;
 export const HERE = new URL('../../', import.meta.url); // the folder the site is in
-export const art = name => new URL('art/' + name, HERE).href;
+/** A telephone, held either way: it gets smaller pictures (tools/build.mjs makes them), because its connection is often slow. */
+export const phone = innerWidth < 760 || Math.min(screen.width, screen.height) < 500;
+export const art = name => new URL('art/' + (phone && /^[dp]_/.test(name) ? 's/' : '') + name, HERE).href;
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const lang = () => (HTML.lang.startsWith('zh') ? 'zh' : 'en');
 export const W = k => words[lang()][k] ?? k;

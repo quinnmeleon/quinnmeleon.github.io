@@ -1,6 +1,6 @@
 // Home. The drum is Quinn's own drawing. Inside it are things cut out of the works; one spin throws out exactly one.
 // What is out stays out while the visitor looks around the site and comes back.
-import { $, W as word, art, calm, clamp, data, ease, el, img, stage, tries } from './core.js';
+import { $, W as word, art, calm, clamp, data, ease, el, img, phone, stage, tries } from './core.js';
 import { people } from './people.js';
 
 const GROUND = '#e9e9e9',
@@ -28,7 +28,7 @@ export default async function drum(root, { open }) {
     scene,
     live = true;
   // written in full: on the next page, a folder deeper, the short addresses would lead nowhere
-  for (const it of items) it.src = new URL(it.src, document.baseURI).href;
+  for (const it of items) it.src = new URL(phone ? it.small : it.src, document.baseURI).href;
   const ui = {
     hint: t => {
       if (live) hint.textContent = t;
@@ -43,9 +43,22 @@ export default async function drum(root, { open }) {
         });
   P ??= people(ui);
   P.ui = ui;
+  const machine = Promise.all(['around', 'ring', 'under'].map(k => tries(() => img(art(`d_${k}.webp`)))));
   if (!queue) {
+    // the machine turns as soon as a few things are in it; the rest drop in while it is turning, and the people come last
     const first = items.slice(0, IN + 2).map((_, i) => i);
-    await Promise.all([...first.map(load), P.load()]);
+    let here = 0;
+    await Promise.race([
+      Promise.all(first.map(load)),
+      new Promise(ok =>
+        first.forEach(i =>
+          load(i).then(
+            () => ++here > 5 && machine.then(ok, ok),
+            () => {},
+          ),
+        ),
+      ),
+    ]).catch(() => {});
     B = first.slice(0, IN).map((n, i) => {
       const an = i * 2.399,
         r = 0.5 * Math.sqrt((i + 0.5) / IN);
@@ -53,7 +66,7 @@ export default async function drum(root, { open }) {
     });
     queue = items.map((_, i) => i).slice(IN);
   }
-  [around, ring, under] = await Promise.all(['around', 'ring', 'under'].map(k => tries(() => img(art(`d_${k}.webp`)))));
+  [around, ring, under] = await machine;
   if (!live || !root.isConnected)
     return {
       leave() {
@@ -65,8 +78,7 @@ export default async function drum(root, { open }) {
     next = async () => {
       while (live && others.length) await load(others.shift()).catch(() => {});
     };
-  next();
-  next();
+  Promise.allSettled([next(), next()]).then(() => live && P.load().catch(() => {}));
 
   let D = 1,
     C = [0, 0],
@@ -164,14 +176,25 @@ export default async function drum(root, { open }) {
     }
   };
   const g = canvas.getContext('2d');
+  /** Somebody who has played for a while is shown where to go on: a root grows from the drum to the word “Index”. */
+  const way = { timer: 0, end: null };
+  const lead = s => {
+    if (way.end) return;
+    clearTimeout(way.timer);
+    way.timer = setTimeout(async () => {
+      const m = await import('./lead.js').catch(() => null);
+      if (m && live && !way.end) way.end = m.default(root, () => ({ x: C[0] / D, y: C[1] / D, r: R / D }));
+    }, s * 1000);
+  };
 
   scene = {
     size(w0, h0, d) {
       W = w0;
       H = h0;
       D = d;
-      R = small() ? W * 0.46 : Math.min(H * 0.428, W * 0.34);
-      C = [W * 0.5, small() ? H * 0.5 : H * 0.5 - R * 0.115];
+      // on a phone the whole drawing is as wide as the screen, with the words written beside the machine
+      R = small() ? Math.min(W * 0.361, H * 0.3) : Math.min(H * 0.428, W * 0.34);
+      C = [W * 0.5 - (small() ? R * 0.064 : 0), small() ? H * 0.5 : H * 0.5 - R * 0.115];
       cut.clear();
       pane = sheet((R * 2122) / 790, (R * 1798) / 790, (x, w, h) => {
         x.globalAlpha = UNDER;
@@ -337,6 +360,7 @@ export default async function drum(root, { open }) {
         ui.hint('');
       }
       P.wait(count === 1 ? 2.4 : 0);
+      if (count > 1) lead(1.5);
     },
     step(dt) {
       if (!hold || hold.o || hold.p) w = ease(w, Math.sign(w || 1) * (calm ? 0 : 0.28), 0.55, dt);
@@ -474,6 +498,7 @@ export default async function drum(root, { open }) {
   holder.classList.add('on');
   ui.hint(said ? '' : word('spin'));
   P.wait(said ? 2 : 5);
+  lead(count > 1 ? 0.2 : 16);
   const key = e => {
     if (e.target.closest?.('a,button,input,dialog')) return;
     if (scene.key(e.key)) e.preventDefault();
@@ -487,6 +512,8 @@ export default async function drum(root, { open }) {
     scene,
     leave() {
       live = false;
+      clearTimeout(way.timer);
+      way.end?.();
       st.stop();
       removeEventListener('keydown', key);
       out = out.filter(o => !o.fall);

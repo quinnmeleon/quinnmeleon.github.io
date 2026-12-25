@@ -7,9 +7,10 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import { ROOT, CONTENT, LANGS, loadContent, readJson, t } from './content.mjs';
-import { bend, derive } from './images.mjs';
+import { bend, derive, little } from './images.mjs';
 import { pages, document } from './pages.mjs';
 
+const LITTLE = /^(d_|p_|drum-still).*\.webp$/;
 const SRC = path.join(ROOT, 'src'),
   sha = b => createHash('sha1').update(b).digest('hex').slice(0, 8);
 async function each(list, n, fn) {
@@ -70,6 +71,7 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
     const f = path.join(CONTENT, 'drum', d.image),
       i = await sharp(f).metadata();
     d.url = await put(f, `art/drum/${d.image}`);
+    d.small = await put(await little(f, 0.55), `art/drum/s/${path.parse(d.image).name}.webp`);
     d.size = [i.width, i.height];
   }
   // how the lines of the two drawings on the About page can move
@@ -98,6 +100,18 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
   if (live) live.web = await put(path.join(CONTENT, 'music', live.file), `music/${live.file}`);
   if (live?.recording) live.tape = await put(path.join(CONTENT, 'music', live.recording), `music/${live.recording}`);
   await cp(path.join(SRC, 'art'), path.join(tmp, 'art'), { recursive: true });
+  // what phones get instead (see art() in core.js)
+  await mkdir(path.join(tmp, 'art', 's'));
+  await each(
+    (await readdir(path.join(SRC, 'art'))).filter(f => LITTLE.test(f)),
+    4,
+    async f => copyFile(await little(path.join(SRC, 'art', f), ...(f.startsWith('d_under') ? [0.45, 50] : [0.55])), path.join(tmp, 'art', 's', f)),
+  );
+  await each(
+    (await readdir(path.join(SRC, 'art', 'about'))).filter(f => f.endsWith('-s.webp')),
+    4,
+    async f => copyFile(await little(path.join(SRC, 'art', 'about', f), 0.8, 60), path.join(tmp, 'art', 'about', f)),
+  );
   await cp(path.join(SRC, 'brand'), tmp, { recursive: true });
 
   // scripts, all in one folder whose name changes when anything in it changes
@@ -105,6 +119,18 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
     code = await Promise.all(files.map(f => readFile(path.join(SRC, 'app', f))));
   const words = `export default ${JSON.stringify(Object.fromEntries(LANGS.map(l => [l, Object.fromEntries(Object.entries(m.words).map(([k, v]) => [k, t(v, l)]))])))};\nexport const music = ${JSON.stringify(m.music.tracks?.map(k => ({ src: k.web, title: k.title, artist: k.artist })) ?? [])};\n`;
   const app = `app/${sha(Buffer.concat([...code, Buffer.from(words)]))}`;
+  // A script that needs others would only ask for them once it is here itself. The page asks for all of them at once.
+  const needs = Object.fromEntries(
+      files.map((f, i) => [f, [...String(code[i]).matchAll(/^(?:import|export) [^'";]*from '\.\/([\w-]+\.js)';/gm)].map(x => x[1])]),
+    ),
+    chain = (list, got = new Set()) => {
+      for (const f of list)
+        if (!got.has(f)) {
+          got.add(f);
+          chain(needs[f] ?? [], got);
+        }
+      return [...got];
+    };
   await mkdir(path.join(tmp, app), { recursive: true });
   await Promise.all([...files.map((f, i) => writeFile(path.join(tmp, app, f), code[i])), writeFile(path.join(tmp, app, 'words.js'), words)]);
   // The first pages that went online could not find their way to a newer one by themselves (see anew() in pages.mjs). Where they are still kept
@@ -135,6 +161,7 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
         trace,
         fonts,
         js: `${app}/main.js`,
+        scripts: part => chain(['main.js', part].filter(Boolean)).map(f => `${app}/${f}`),
         get css() {
           return css;
         },

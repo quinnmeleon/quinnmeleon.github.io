@@ -168,6 +168,16 @@ export async function loadContent() {
   const list = shown.flatMap(c => c.series.flatMap(s => s.works));
   for (const w of list)
     for (const g of w.tags) if (!tags.tags.some(x => x.id === g)) bad(`${w.id}：标签 “${g}” 没有写在 tags.json 里。Tag is not in tags.json.`);
+  // what stands at the top of the index: works, or a whole series under its first work
+  const front = [];
+  for (const id of archive.front ?? []) {
+    const s = shown.flatMap(c => c.series).find(s => s.id === id),
+      w = works.get(id);
+    if (s) front.push({ series: s, works: s.works });
+    else if (list.includes(w)) front.push({ works: [w] });
+    else if (!w && !held.has(id) && !archive.categories.some(c => c.series?.some(s => s.id === id)))
+      bad(`archive.json：front 里的 “${id}” 不是作品，也不是系列。Neither a work nor a series.`);
+  }
   const drum = [];
   for (const d of home.drum) {
     const w = works.get(d.work);
@@ -193,7 +203,7 @@ export async function loadContent() {
       note(`music.json：歌的谱子改过了，手机上放的录音还是旧的（现在的谱子是 ${now}）。The score has changed since it was recorded for phones.`);
   }
   if (site.url && !/^https:\/\/.+[^/]$/.test(site.url)) bad('site.json：url 要像 https://name.github.io/site，结尾不要斜杠。No slash at the end.');
-  return { site, tags: tags.tags, music, categories: shown, works: list, all: works, drum, problems, notes, archive, home };
+  return { site, tags: tags.tags, music, categories: shown, works: list, all: works, drum, front, problems, notes, archive, home };
 }
 
 /** "3 panels", "8 photographs": what a work consists of besides its main picture. */

@@ -43,6 +43,10 @@
     "en": "works",
     "zh": "件作品"
   },
+  "front": {
+    "en": "Works",
+    "zh": "作品"
+  },
   "categories": {
     "en": "Categories",
     "zh": "类别"

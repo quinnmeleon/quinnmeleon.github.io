@@ -6,7 +6,8 @@ import { jerk, mkgrain, rope, strands } from './rope.js';
 const been = new Set(); // categories already seen in this visit come back at rest
 
 export default async function threads(root, { flight, back }) {
-  const fig = $('.emblem img', root),
+  const seat = $('.emblem', root),
+    fig = $('img', seat ?? el('p')),
     side = $('.cat-side', root),
     canvas = el('canvas', { className: 'ropes' }),
     g = canvas.getContext('2d');
@@ -162,7 +163,7 @@ export default async function threads(root, { flight, back }) {
     const y = page();
     if (fig?.isConnected) {
       // the figure stands still beside the works; coming from the drum it flies to its place first
-      const r = fig.parentElement.getBoundingClientRect(),
+      const r = seat.getBoundingClientRect(),
         x0 = r.left + (r.width - em.w) / 2,
         y0 = r.top + (r.height - em.h) / 2;
       em.x = x0;
@@ -265,6 +266,7 @@ export default async function threads(root, { flight, back }) {
     if (flight?.src && (await img(flight.src).catch(() => null))) {
       from = flight;
       ft = 0;
+      $('source', seat)?.remove();
       fig.src = flight.src;
       fig.removeAttribute('width');
       fig.removeAttribute('height');

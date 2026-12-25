@@ -84,8 +84,9 @@ export function people(first) {
       f: p.f,
     });
   }
+  let ready = false;
   const T = {
-    load,
+    load: () => load().then(() => (ready = true)),
     wait(s) {
       due = s ? s : due;
     },
@@ -154,7 +155,7 @@ export function people(first) {
     },
     draw(g, dt) {
       due -= dt;
-      if (due < 0 && L.length < 2 && !document.hidden) {
+      if (due < 0 && ready && L.length < 2 && !document.hidden) {
         T.come();
         due = 7 + Math.random() * 9;
       }

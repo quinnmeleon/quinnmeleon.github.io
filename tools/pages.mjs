@@ -1,5 +1,6 @@
 // Page templates. Every page is complete HTML in one language, so it can be read, linked and refreshed without any script.
 import { t, count, parts, KINDS } from './content.mjs';
+import { arrange } from './roots.mjs';
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
@@ -70,12 +71,17 @@ export function pages(ctx) {
   /** The sketchbook, open at this page. */
   const inBook = w => L('sketchbook/') + (ctx.preview ? '' : '#' + w.id);
 
+  // the cut-out piece that stands for a category; a phone gets the lighter copy
+  const sign = (d, later) =>
+    `<picture><source media="(max-width:759px)" srcset="${asset(d.small)}"><img src="${asset(d.url)}" width="${d.size[0]}" height="${d.size[1]}" alt=""${later ? ' loading="lazy"' : ''} draggable="false"></picture>`;
+
   const list = [];
   const add = (path, title, desc, body, extra = {}) => list.push({ path, title, desc: desc || T(m.site.description), body, ...extra });
 
   // Home ---------------------------------------------------------------------------------------------------------
   const drum = m.drum.map(d => ({
     src: asset(d.url),
+    small: asset(d.small),
     w: d.size[0],
     h: d.size[1],
     cat: T(d.w.category.title),
@@ -93,7 +99,7 @@ export function pages(ctx) {
     null,
     main(
       'home',
-      `<h1 class="sr">${esc(m.site.name)}</h1><p class="sr">${esc(T(m.site.description))}</p><div class="stage"><img class="stage-still" src="${asset('art/drum-still.webp')}" width="1400" height="1186" alt="${zh ? '手绘的洗衣机滚筒' : 'Hand-drawn washing machine drum'}"></div><nav class="home-list" aria-label="${W('categories')}"><ul>${m.categories.map(c => `<li><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></li>`).join('')}</ul></nav><p class="hint" aria-hidden="true"></p><script type="application/json" class="data">${json({ drum })}</script>`,
+      `<h1 class="sr">${esc(m.site.name)}</h1><p class="sr">${esc(T(m.site.description))}</p><div class="stage"><picture><source media="(max-width:759px)" srcset="${asset('art/s/drum-still.webp')}"><img class="stage-still" src="${asset('art/drum-still.webp')}" width="1400" height="1186" alt="${zh ? '手绘的洗衣机滚筒' : 'Hand-drawn washing machine drum'}" fetchpriority="high"></picture></div><nav class="home-list" aria-label="${W('categories')}"><ul>${m.categories.map(c => `<li><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></li>`).join('')}</ul></nav><p class="hint" aria-hidden="true"></p><script type="application/json" class="data">${json({ drum })}</script>`,
     ),
   );
 
@@ -106,15 +112,29 @@ export function pages(ctx) {
     const im = w.images[0];
     return `<li><a href="${workHref(w)}" data-tags="${w.tags.join(' ')}"><span class="ix-pic">${picture(im, '(max-width:759px) 44vw, 260px')}</span><span class="ix-t">${esc(T(w.title))}</span><span class="ix-m">${esc(T(w.medium) || T(w.duration))}</span><span class="ix-c">${esc(cap(contents(w) || ' ').trim())}</span><span class="ix-d">${esc(T(w.date))}</span></a></li>`;
   };
+  // At the top some works hang in one root system (src/app/roots.js draws it). Its ends lead to the categories, and the list follows.
+  const kind = c => (c.id === 'sketchbook' ? L('sketchbook/') : catHref(c));
+  const front = () => {
+    if (!m.front.length) return '';
+    const { boxes, high } = arrange(m.front),
+      n = v => +v.toFixed(2);
+    return `<section class="front" aria-label="${W('front')}" style="--h:${n(high[0])};--mh:${n(high[1])}"><div class="front-in">${boxes
+      .map(({ w, series, small, at: [a, b] }, i) => {
+        const im = w.images[0],
+          c = w.category,
+          to = series ? `${catHref(c)}#${series.id}` : c.id === 'sketchbook' ? inBook(w) : workHref(w);
+        return `<a class="f${small ? ' few' : ''}" href="${to}" data-cat="${c.id}" style="--x:${n(a.x)};--y:${n(a.y)};--w:${n(a.w)};--mx:${n(b.x)};--my:${n(b.y)};--mw:${n(b.w)}"><span class="pic">${picture(im, `(max-width:759px) ${Math.round(b.w * 0.68)}vw, ${Math.ceil(a.w * 0.97)}vw`, { eager: i < 1 })}</span><span class="cap"><b>${esc(T((series ?? w).title))}</b>${small ? '' : `<span>${esc(T((series ?? w).date) || T(w.date))}</span>`}${series ? `<span>${zh ? `${series.works.length} 件作品` : `${series.works.length} works`}</span>` : ''}</span></a>`;
+      })
+      .join('')}</div></section>`;
+  };
   add(
     'works/',
     T(m.words.index),
     null,
     main(
       'index',
-      `<div class="page ix-page"><div class="ix-left"><div class="ix-head"><h1>${W('index')}</h1><p class="soft">${zh ? `${worksN} 件作品，${pagesN} 页速写` : `${worksN} works, ${pagesN} sketchbook pages`}</p><div class="ix-view js-only" role="group"><button type="button" data-view="list" aria-pressed="true">${W('list')}</button><button type="button" data-view="images" aria-pressed="false">${W('images')}</button></div></div>
-<nav class="ix-jump" aria-label="${W('categories')}">${m.categories.map(c => `<a href="#${c.id}">${esc(T(c.title))}</a>`).join('')}</nav>${used.length ? `<div class="ix-tags js-only" role="group" aria-label="${W('tags')}"><button type="button" data-tag="" aria-pressed="true">${W('all')}</button>${used.map(g => `<button type="button" data-tag="${g.id}" aria-pressed="false">${esc(T(g.title))}</button>`).join('')}</div>` : ''}
-<div class="ix" data-view="list">${m.categories.map(c => `<section id="${c.id}"><div class="ix-cat"><h2><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></h2><p class="soft">${esc(count(c, lang))}</p></div><div>${c.series.map(s => `${s.title ? `<h3>${esc([s.parent && T(s.parent), T(s.title)].filter(Boolean).join(zh ? '：' : ': '))}</h3>` : ''}<ul>${s.works.map(row).join('')}</ul>`).join('')}</div></section>`).join('')}</div></div><div class="ix-right js-only" aria-hidden="true"><img class="ix-peek" alt=""></div></div>`,
+      `${front()}<nav class="kinds" aria-label="${W('categories')}">${m.categories.map(c => `<a href="${kind(c)}" data-cat="${c.id}">${esc(T(c.title))}</a>`).join('')}</nav><div class="page ix-page"><div class="ix-left"><div class="ix-head"><h1>${W('index')}</h1><p class="soft">${zh ? `${worksN} 件作品，${pagesN} 页速写` : `${worksN} works, ${pagesN} sketchbook pages`}</p><div class="ix-view js-only" role="group"><button type="button" data-view="list" aria-pressed="true">${W('list')}</button><button type="button" data-view="images" aria-pressed="false">${W('images')}</button></div></div>${used.length ? `<div class="ix-tags js-only" role="group" aria-label="${W('tags')}"><button type="button" data-tag="" aria-pressed="true">${W('all')}</button>${used.map(g => `<button type="button" data-tag="${g.id}" aria-pressed="false">${esc(T(g.title))}</button>`).join('')}</div>` : ''}
+<div class="ix" data-view="list">${m.categories.map(c => `<section id="${c.id}"><div class="ix-cat"><h2><a href="${kind(c)}">${esc(T(c.title))}</a></h2><p class="soft">${esc(count(c, lang))}</p></div><div>${c.series.map(s => `${s.title ? `<h3>${esc([s.parent && T(s.parent), T(s.title)].filter(Boolean).join(zh ? '：' : ': '))}</h3>` : ''}<ul>${s.works.map(row).join('')}</ul>`).join('')}</div></section>`).join('')}</div></div><div class="ix-right js-only" aria-hidden="true"><img class="ix-peek" alt=""></div></div>`,
     ),
   );
 
@@ -162,7 +182,7 @@ export function pages(ctx) {
                     .map(w => {
                       const o = card(
                         w,
-                        r.n === 1 ? '(max-width:759px) 92vw, 52vw' : r.n === 2 ? '(max-width:759px) 74vw, 29vw' : '(max-width:759px) 74vw, 19vw',
+                        r.n === 1 ? '(max-width:759px) 62vw, 52vw' : r.n === 2 ? '(max-width:759px) 62vw, 29vw' : '(max-width:759px) 62vw, 19vw',
                         first,
                       );
                       first = false;
@@ -179,7 +199,7 @@ export function pages(ctx) {
         T(c.series[0].text) || null,
         main(
           'category',
-          `<div class="cat"><div class="cat-side"><div class="cat-head"><h1>${esc(T(c.title))}</h1><p class="soft">${esc(count(c, lang))}</p></div>${e ? `<div class="emblem"><img src="${asset(e.url)}" width="${e.size[0]}" height="${e.size[1]}" alt="" draggable="false"></div>` : ''}${nav}</div><div class="cat-main">${body}<a class="next" href="${catHref(next)}">${ne ? `<img src="${asset(ne.url)}" width="${ne.size[0]}" height="${ne.size[1]}" alt="" loading="lazy" draggable="false">` : ''}<span class="soft">${W('next').replace(/^下一件$/, '下一类')}</span><b>${esc(T(next.title))}</b></a></div></div>`,
+          `<div class="cat"><div class="cat-side"><div class="cat-head"><h1>${esc(T(c.title))}</h1><p class="soft">${esc(count(c, lang))}</p></div>${e ? `<div class="emblem">${sign(e)}</div>` : ''}${nav}</div><div class="cat-main">${body}<a class="next" href="${catHref(next)}">${ne ? `${sign(ne, true)}` : ''}<span class="soft">${W('next').replace(/^下一件$/, '下一类')}</span><b>${esc(T(next.title))}</b></a></div></div>`,
           { id: c.id },
         ),
         { image: works[0].images[0], cat: c.id },
@@ -298,7 +318,7 @@ export function pages(ctx) {
         : src && !ctx.preview
           ? ` data-embed="${esc(src)}"`
           : '';
-    const inside = `<div class="film" style="--a:${f.ratio ?? 16 / 9}"${how}><a class="film-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${W('play')}${zh ? '：' : ': '}${esc(name)}">${picture(still, w.films.length > 2 && f !== w.films[0] ? '(max-width:759px) 94vw, 22vw' : '(max-width:759px) 94vw, 66vw', { alt: '', eager: f === w.films[0] })}<b>${W('play')}</b></a></div>`;
+    const inside = `<div class="film" style="--a:${f.ratio ?? 16 / 9}"${how}><a class="film-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${W('play')}${zh ? '：' : ': '}${esc(name)}">${picture(still, w.films.length > 2 && f !== w.films[0] ? '(max-width:759px) 64vw, 22vw' : '(max-width:759px) 64vw, 66vw', { alt: '', eager: f === w.films[0] })}<b>${W('play')}</b></a></div>`;
     const link = f.file
       ? ''
       : `<a class="soft" href="${esc(f.url)}" target="_blank" rel="noopener">${W('film').replace('{service}', esc(service))}</a>`;
@@ -323,7 +343,7 @@ export function pages(ctx) {
       null,
       main(
         'sketchbook',
-        `<div class="bk js-only"><i id="trace"></i><div class="bk-in"><div class="bk-bar"><div class="bk-cap" aria-live="polite"></div><div class="bk-edge" role="slider" tabindex="0" aria-label="${W('bookEdge')}"></div><div class="bk-go"><button type="button" data-go="-1">${W('previousPage')}</button><button type="button" data-go="1">${W('nextPage')}</button>${ctx.trace?.enabled ? `<a class="bk-last" href="#trace">${W('trace')}</a>` : ''}<a href="#pages">${W('allPages')}</a></div></div></div></div><div class="page" id="pages"><div class="bk-head"><h1>${esc(T(sketch.title))}</h1><p class="soft">${esc(count(sketch, lang))}</p></div>${sketch.series.map(s => `<section class="series"${s.id ? ` id="${s.id}"` : ''}>${s.title ? `<header><h2>${esc(T(s.title))}</h2></header>` : ''}<div class="grid">${s.works.map(w => card(w, '(max-width:759px) 46vw, 23vw')).join('')}</div></section>`).join('')}${ctx.trace?.enabled ? `<p class="bk-end js-only"><a class="bk-last" href="#trace">${W('trace')}</a></p>` : ''}</div><script type="application/json" class="data">${json({ book, line: asset('art/d_chline.webp'), trace: ctx.trace })}</script>`,
+        `<div class="bk js-only"><i id="trace"></i><div class="bk-in"><div class="bk-bar"><div class="bk-cap" aria-live="polite"></div><div class="bk-edge" role="slider" tabindex="0" aria-label="${W('bookEdge')}"></div><div class="bk-go"><button type="button" data-go="-1">${W('previousPage')}</button><button type="button" data-go="1">${W('nextPage')}</button>${ctx.trace?.enabled ? `<a class="bk-last" href="#trace">${W('trace')}</a>` : ''}<a href="#pages">${W('allPages')}</a></div></div></div></div><div class="page" id="pages"><div class="bk-head"><h1>${esc(T(sketch.title))}</h1><p class="soft">${esc(count(sketch, lang))}</p></div>${sketch.series.map(s => `<section class="series"${s.id ? ` id="${s.id}"` : ''}>${s.title ? `<header><h2>${esc(T(s.title))}</h2></header>` : ''}<div class="grid">${s.works.map(w => card(w, '(max-width:759px) 40vw, 23vw')).join('')}</div></section>`).join('')}${ctx.trace?.enabled ? `<p class="bk-end js-only"><a class="bk-last" href="#trace">${W('trace')}</a></p>` : ''}</div><script type="application/json" class="data">${json({ book, line: asset('art/d_chline.webp'), trace: ctx.trace })}</script>`,
       ),
       { image: all[0].images[0] },
     );
@@ -349,8 +369,8 @@ export function pages(ctx) {
     main(
       'about',
       `<h1 class="sr">${W('about')}</h1><section class="dive js-only"><div class="dive-in"><picture><source media="(max-width:759px)" srcset="${asset('art/about/whole-777-s.webp')}"><img class="dive-first" src="${asset('art/about/whole-777.webp')}" alt="" width="2048" height="1428" fetchpriority="high"></picture><a class="dive-cap" href="${workHref(clues)}">${esc(T(clues.title))}<span>${esc(T(clues.date))}</span></a><div class="dive-who"><p>${esc(first(T(A.biography[0])))}</p><nav aria-label="${W('about')}"><a href="#introduction">${W('introduction')}</a><a href="#contact">${W('contact')}</a></nav></div><p class="hint">${W('down')}</p><a class="dive-skip" href="#introduction">${W('introduction')}</a></div></section><a class="dive-still" href="${workHref(clues)}">${picture(clues.images[0], '100vw')}</a>
-<div class="page me" id="me"><div class="me-pics"><figure class="me-main"><button class="open" type="button" data-n="0" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(A.portrait.alt))}">${picture(A.portrait, '(max-width:759px) 94vw, 46vw')}</button></figure><div class="me-side">${A.photographs.map((p, i) => `<figure style="--a:${(p.web.w / p.web.h).toFixed(4)}"><button class="open" type="button" data-n="${i + 1}" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(p.alt))}">${picture(p, '(max-width:759px) 46vw, 23vw')}</button></figure>`).join('')}</div></div>
-<div class="me-text" id="introduction"><p class="me-state">${esc(T(A.statement))}</p><div class="me-bio">${paras(A.biography)}</div><section class="me-cv"><h2>${W('education')}</h2><ul>${A.cv.map(l => `<li><span class="soft">${esc(T(l.date))}</span><span>${esc(T(l.text))}</span></li>`).join('')}</ul></section><section class="me-contact" id="contact"><h2>${W('contact')}</h2><ul>${links}</ul></section></div></div><script type="application/json" class="data">${json({ whole: ['777', '666'].map(versions('whole')), chest: ['777', '666', '444', '333'].map(versions('chest')), feel: asset('art/feel.webp'), bends: m.bends.map(asset), clues: [clues.images[0].web.files.at(-1), clues.images[0].web.files.find(f => f.w >= 1000) ?? clues.images[0].web.files.at(-1)].map(f => asset(f.url)), ratio: clues.images[0].web.h / clues.images[0].web.w })}</script>`,
+<div class="page me" id="me"><div class="me-pics"><figure class="me-main"><button class="open" type="button" data-n="0" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(A.portrait.alt))}">${picture(A.portrait, '(max-width:759px) 64vw, 46vw')}</button></figure><div class="me-side">${A.photographs.map((p, i) => `<figure style="--a:${(p.web.w / p.web.h).toFixed(4)}"><button class="open" type="button" data-n="${i + 1}" aria-label="${W('enlarge')}${zh ? '：' : ': '}${esc(T(p.alt))}">${picture(p, '(max-width:759px) 40vw, 23vw')}</button></figure>`).join('')}</div></div>
+<div class="me-text" id="introduction"><p class="me-state">${esc(T(A.statement))}</p><div class="me-bio">${paras(A.biography)}</div><section class="me-cv"><h2>${W('education')}</h2><ul>${A.cv.map(l => `<li><span class="soft">${esc(T(l.date))}</span><span>${esc(T(l.text))}</span></li>`).join('')}</ul></section><section class="me-contact" id="contact"><h2>${W('contact')}</h2><ul>${links}</ul></section></div></div><script type="application/json" class="data">${json({ whole: ['777', '666'].map(versions('whole')), chest: ['777', '666', '444', '333'].map(versions('chest')), feel: asset('art/feel.webp'), bends: m.bends.map(asset), clues: [clues.images[0].web.files.at(-1), clues.images[0].web.files.find(f => f.w >= 700) ?? clues.images[0].web.files.at(-1)].map(f => asset(f.url)), ratio: clues.images[0].web.h / clues.images[0].web.w })}</script>`,
     ),
     { image: A.portrait },
   );
@@ -383,6 +403,8 @@ export function pages(ctx) {
   });
 }
 
+/** The script that belongs to a kind of page (see PART in src/app/main.js). */
+const PART = { home: 'drum.js', category: 'threads.js', index: 'roots.js', sketchbook: 'book.js', about: 'about.js' };
 /** The front page and About begin behind the drawing that comes to life (src/app/arrive.js) the first time in a visit. */
 const way = (ctx, p) =>
   ctx.preview || p.path === '' || p.path === 'about/'
@@ -423,6 +445,10 @@ ${m.site.url && !ctx.preview && !p.noindex ? `<link rel="canonical" href="${here
 ${ctx.preview ? '' : `<link rel="manifest" href="${asset('site.webmanifest')}">\n`}<link rel="preload" href="${asset(ctx.fonts.latin)}" as="font" type="font/woff2" crossorigin>
 ${way(ctx, p) ? `<link rel="preload" href="${asset('art/arrive-tree.webp')}" as="image">\n` : ''}<script>(function(d){d.classList.add('js');[].at||Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i]}});${ctx.preview ? '' : anew(ctx.js)}window.__late=setTimeout(function(){d.classList.remove('js','opening')},8000);${way(ctx, p)}})(document.documentElement)</script>
 <link rel="stylesheet" href="${asset(ctx.css)}"${ctx.preview ? '' : ' onerror="__anew()"'}>
+${ctx
+  .scripts(PART[/data-page="(\w+)"/.exec(p.body)?.[1]])
+  .map(f => `<link rel="modulepreload" href="${asset(f)}">`)
+  .join('\n')}
 </head>
 <body>
 <a class="skip" href="#main">${esc(t(m.words.skip, p.lang))}</a>

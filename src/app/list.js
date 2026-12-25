@@ -1,7 +1,8 @@
 // The index: list or pictures, tags, and the picture that belongs to the row under the pointer.
 import { $, $$ } from './core.js';
+import roots from './roots.js';
 let last = 'list'; // the index opens as a list; pictures stay chosen only until the site is opened again
-export default function list(root) {
+export default function list(root, how) {
   const ix = $('.ix', root),
     peek = $('.ix-peek', root),
     views = $$('.ix-view button', root),
@@ -40,5 +41,5 @@ export default function list(root) {
   const over = e => show(e.target.closest?.('li a'));
   ix.addEventListener('pointerover', over);
   ix.addEventListener('focusin', over);
-  return { leave() {} };
+  return roots(root, how);
 }

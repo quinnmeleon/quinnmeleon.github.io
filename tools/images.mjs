@@ -1,4 +1,4 @@
-// Web copies of the pictures in content/. Three widths, WebP, no metadata, kept in .cache so that only changed pictures are made again.
+// Web copies of the pictures in content/. Four widths, WebP, no metadata, kept in .cache so that only changed pictures are made again.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, copyFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -9,8 +9,8 @@ import { ROOT } from './content.mjs';
 import { squirm } from './squirm.mjs';
 
 const CACHE = path.join(ROOT, '.cache', 'media');
-export const WIDTHS = [480, 1080, 2200];
-const Q = { 480: 74, 1080: 78, 2200: 80 };
+export const WIDTHS = [480, 760, 1080, 2200]; // 760 is what a phone gets
+const Q = { 480: 74, 760: 62, 1080: 78, 2200: 80 };
 const RECIPE = 'v3';
 
 /** Up to three clearly different strong colours of a picture, dark enough to read on the grey ground. The name in the corner and the pointer borrow them. */
@@ -66,14 +66,15 @@ export async function derive(file, name, out) {
   await mkdir(CACHE, { recursive: true });
   const card = path.join(CACHE, `${key}.json`);
   let info = existsSync(card) ? JSON.parse(await readFile(card, 'utf8')) : null;
-  if (!info || !info.widths.every(w => existsSync(path.join(CACHE, `${key}-${w}.webp`)))) {
+  const made = w => existsSync(path.join(CACHE, `${key}-${w}.webp`));
+  if (!info || !WIDTHS.every(w => made(Math.min(w, info.w)))) {
     const src = sharp(file, { limitInputPixels: false }).rotate(),
       meta = await sharp(file, { limitInputPixels: false }).metadata();
     const turned = (meta.orientation ?? 1) > 4,
       W = turned ? meta.height : meta.width,
       H = turned ? meta.width : meta.height;
     const widths = [...new Set(WIDTHS.map(w => Math.min(w, W)))];
-    for (const w of widths)
+    for (const w of widths.filter(w => !made(w)))
       await src
         .clone()
         .resize({ width: w, withoutEnlargement: true })
@@ -86,7 +87,7 @@ export async function derive(file, name, out) {
       for (let i = k; i < px.length; i += 3) a += px[i];
       return Math.round(a / (px.length / 3));
     });
-    info = { w: W, h: H, widths, tone: hex(avg), bytes: s.size };
+    info = { ...info, w: W, h: H, widths, tone: hex(avg), bytes: s.size };
     await writeFile(card, JSON.stringify(info));
   }
   if (info.palette !== 4) {
@@ -121,6 +122,22 @@ export async function bend(file) {
   if (!existsSync(kept)) {
     await mkdir(CACHE, { recursive: true });
     await writeFile(kept, await squirm(file));
+  }
+  return kept;
+}
+
+/** A smaller copy for phones of a picture that a script draws. Where the original is small already, it is the original. */
+export async function little(file, share, quality = 72) {
+  const b = await readFile(file),
+    kept = path.join(CACHE, createHash('sha1').update(`little1 ${share} ${quality}`).update(b).digest('hex').slice(0, 12) + '-little.webp');
+  if (!existsSync(kept)) {
+    await mkdir(CACHE, { recursive: true });
+    const { width } = await sharp(b).metadata(),
+      small = await sharp(b)
+        .resize({ width: Math.max(96, Math.round(width * share)), withoutEnlargement: true })
+        .webp({ quality, alphaQuality: 80, effort: 5, smartSubsample: true })
+        .toBuffer();
+    await writeFile(kept, small.length < b.length ? small : b);
   }
   return kept;
 }

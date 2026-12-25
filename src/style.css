@@ -65,6 +65,7 @@ body {
     'Microsoft YaHei',
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 html[lang^='zh'] body {
@@ -227,6 +228,10 @@ main {
 #top:has(~ :is([data-page='work'], [data-page='index'])) {
   background: var(--bg);
 }
+/* the roots at the top of the index begin under its name */
+.js #top:has(~ [data-page='index'].atop) {
+  background: none;
+}
 #top nav {
   display: flex;
   gap: 26px;
@@ -382,7 +387,7 @@ html[lang='en'] .tongue {
   padding-top: var(--top);
 }
 .stage-still {
-  width: min(86vw, 96svh);
+  width: min(97vw, 96svh);
   height: auto;
   margin: 0 auto;
 }
@@ -433,6 +438,13 @@ html[lang='en'] .tongue {
   width: 100%;
   height: 100%;
   touch-action: none;
+}
+.lead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 .js .home-list {
   position: absolute;
@@ -526,6 +538,10 @@ html[lang='en'] .tongue {
   display: grid;
   place-items: center;
   padding: 22px 0;
+}
+.emblem picture,
+.next picture {
+  display: contents;
 }
 .emblem img {
   max-width: 88%;
@@ -682,6 +698,10 @@ html[lang='en'] .tongue {
   top: 0;
   pointer-events: none;
   z-index: 0;
+}
+/* works come in from outside the page; the page must not grow wider for them (a phone would zoom out) */
+[data-page='category'] {
+  overflow-x: clip;
 }
 .js [data-page='category'].pull .w:not(.in) {
   opacity: 0;
@@ -943,6 +963,82 @@ figcaption .fig-t {
 }
 
 /* ---- index ---- */
+/* works in one root system; tools/roots.mjs says where they hang, src/app/roots.js draws the roots under them */
+[data-page='index'] {
+  position: relative;
+}
+.roots {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.front {
+  width: min(100% - 2 * var(--m), 1500px);
+  margin: 0 auto;
+  padding-top: calc(var(--top) + 34px);
+}
+.front-in {
+  position: relative;
+  padding-bottom: calc(var(--h) * 1%);
+}
+.f {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) / var(--h) * 100%);
+  width: calc(var(--w) * 1%);
+  text-decoration: none !important;
+}
+.f .pic {
+  display: block;
+}
+.f img {
+  width: 100%;
+  height: auto;
+}
+.f .cap {
+  padding-top: 9px;
+}
+.f .cap > * {
+  padding-inline: 5px 8px;
+  margin-inline-start: -5px;
+}
+.f .cap span {
+  font-size: var(--small);
+}
+.f.few .cap b {
+  font-size: var(--small);
+  font-weight: 400;
+  color: var(--soft);
+}
+.f:is(:hover, :focus-visible) .cap b {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.kinds {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 34px 26px;
+  width: min(100% - 2 * var(--m), 1500px);
+  margin: clamp(80px, 9vw, 130px) auto 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.kinds a {
+  padding: 7px 2px;
+  background: linear-gradient(var(--bg), var(--bg)) no-repeat 0 100% / 100% calc(100% - 7px);
+}
+.kinds + .page {
+  padding-top: 78px;
+}
+.ix-head {
+  margin-bottom: 40px;
+}
 .ix-head {
   display: flex;
   flex-wrap: wrap;
@@ -969,22 +1065,8 @@ figcaption .fig-t {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.28em;
 }
-.ix-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 22px;
-  margin: 20px 0 40px;
-  font-size: var(--small);
-  color: var(--soft);
-}
-.ix-jump a {
-  padding: 5px 0;
-}
-.ix-jump a:hover {
-  color: var(--ink);
-}
 .ix-tags {
-  margin: -24px 0 36px;
+  margin: 0 0 36px;
   font-size: var(--small);
 }
 .ix section {
@@ -1917,18 +1999,26 @@ dialog::backdrop {
   .cat-side {
     position: static;
     height: auto;
+    display: grid;
+    grid-template: auto 1fr / minmax(min-content, 1fr) minmax(0, 43%);
+    gap: 0 10px;
     padding: calc(var(--top) + 22px) 0 0;
   }
+  .cat-head h1 {
+    overflow-wrap: normal;
+  }
   .emblem {
-    height: 38svh;
-    padding: 14px 0;
+    grid-area: 1 / 2 / 3;
+    min-height: 26svh;
+    padding: 0;
   }
   .emblem img {
-    max-width: 64%;
-    max-height: calc(38svh - 28px);
+    max-width: 100%;
+    max-height: 32svh;
   }
   .cat-nav {
-    padding-top: 12px;
+    grid-area: 2 / 1;
+    padding-top: 16px;
   }
   .cat-nav a {
     padding: 8px 0;
@@ -1987,7 +2077,12 @@ dialog::backdrop {
     order: 4;
   }
   .crumb {
-    margin-bottom: 10px;
+    margin-bottom: 0;
+  }
+  .crumb a {
+    display: inline-block;
+    padding: 10px 0;
+    margin-top: -10px;
   }
   .wk-date {
     margin-top: 6px;
@@ -2048,11 +2143,37 @@ dialog::backdrop {
   .ix-view {
     margin-inline-start: 0;
   }
+  .front {
+    padding-top: calc(var(--top) + 30px);
+  }
+  .front-in {
+    padding-bottom: calc(var(--mh) * 1%);
+  }
+  .f {
+    left: calc(var(--mx) * 1%);
+    top: calc(var(--my) / var(--mh) * 100%);
+    width: calc(var(--mw) * 1%);
+  }
+  .f.few .cap {
+    display: none;
+  }
+  .kinds {
+    display: block;
+    margin-top: 56px;
+    padding-inline-start: 88px;
+    font-size: 21px;
+  }
+  .kinds a {
+    display: block;
+    width: fit-content;
+    padding: 9px 12px 9px 4px;
+    background: none;
+  }
+  .kinds + .page {
+    padding-top: 64px;
+  }
   .ix-view button {
     padding: 9px 0;
-  }
-  .ix-jump a {
-    padding: 7px 0;
   }
   .ix[data-view='images'] ul {
     grid-template-columns: 1fr 1fr;
@@ -2074,8 +2195,8 @@ dialog::backdrop {
   .bk-go {
     margin-top: 2px;
     justify-content: flex-start;
-    gap: 2px 16px;
-    flex-wrap: wrap;
+    gap: 0 clamp(8px, 3vw, 16px);
+    white-space: nowrap;
   }
   .dive-who {
     width: auto;
@@ -2143,6 +2264,10 @@ dialog::backdrop {
   }
   .mark {
     font-size: 14.5px;
+  }
+  .bk-go {
+    gap: 0 8px;
+    font-size: 12.5px;
   }
 }
 @media (max-height: 560px) {

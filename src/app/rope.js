@@ -1,19 +1,23 @@
 // Pencil line that behaves like rope. It leaves a figure, goes out of the page, ties itself round a work and drags it in, a jerk at a time.
 import { clamp } from './core.js';
 let grain;
-export function mkgrain(g) {
+/** Pencil: a colour with the grain of paper in it. */
+export function pencil(g, [red, green, blue] = [15, 15, 15]) {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
   const x = c.getContext('2d'),
     d = x.createImageData(256, 256);
   for (let i = 0; i < d.data.length; i += 4) {
     const v = Math.random();
-    d.data[i] = d.data[i + 1] = d.data[i + 2] = 15;
+    d.data[i] = red;
+    d.data[i + 1] = green;
+    d.data[i + 2] = blue;
     d.data[i + 3] = v < 0.3 ? 30 : v < 0.55 ? 130 : 235;
   }
   x.putImageData(d, 0, 0);
-  grain = g.createPattern(c, 'repeat');
+  return g.createPattern(c, 'repeat');
 }
+export const mkgrain = g => (grain = pencil(g));
 const rnd = Math.random;
 export const strands = n => Array.from({ length: n }, () => [rnd() - 0.5, rnd() * 6.3, 0.4 + rnd() * 0.6]);
 // p: {x,y (centre of the work), w,h,r, ax,ay (where the line leaves the figure), aa (its direction), sg, s (strands)}
@@ -81,3 +85,47 @@ export const jerk = f => {
   const j = Math.floor(f * 9) / 9 + Math.min(1 / 9, ((f * 9) % 1) ** 3 / 9);
   return 1 - (1 - clamp(j)) ** 2;
 };
+/** The same numbers every time, so that roots do not change their shape with the size of the window. */
+export const dice = seed => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+/** A smooth line through the given points, as points `step` apart that waver a little. */
+export function thread(P, step, sway, rnd) {
+  const out = [],
+    f = [rnd() * 6, rnd() * 6, rnd() * 6];
+  let run = 0;
+  const Q = [P[0], ...P, P.at(-1)];
+  for (let i = 1; i < Q.length - 2; i++) {
+    const [a, b, c, d] = [Q[i - 1], Q[i], Q[i + 1], Q[i + 2]],
+      far = Math.hypot(c[0] - b[0], c[1] - b[1]),
+      n = Math.max(2, Math.round(far / step)),
+      pull = p => Math.min(1, far / (Math.hypot(...p) || 1)), // short pieces between long ones do not overshoot
+      t1 = [(c[0] - a[0]) * 0.5, (c[1] - a[1]) * 0.5],
+      t2 = [(d[0] - b[0]) * 0.5, (d[1] - b[1]) * 0.5],
+      k1 = pull(t1),
+      k2 = pull(t2);
+    for (let j = 0; j < n; j++) {
+      const t = j / n,
+        s = 1 - t,
+        h1 = (1 + 2 * t) * s * s,
+        h2 = t * s * s,
+        h3 = t * t * (3 - 2 * t),
+        h4 = -t * t * s;
+      out.push([h1 * b[0] + h2 * t1[0] * k1 + h3 * c[0] + h4 * t2[0] * k2, h1 * b[1] + h2 * t1[1] * k1 + h3 * c[1] + h4 * t2[1] * k2]);
+    }
+  }
+  out.push([...P.at(-1)]);
+  const N = out.length;
+  return out.map(([x, y], i) => {
+    const [px, py] = out[Math.max(0, i - 1)],
+      [qx, qy] = out[Math.min(N - 1, i + 1)],
+      l = Math.hypot(qx - px, qy - py) || 1,
+      w =
+        sway * Math.min(1, i / 9, (N - 1 - i) / 9) * (Math.sin(run / 96 + f[0]) + 0.6 * Math.sin(run / 41 + f[1]) + 0.3 * Math.sin(run / 17 + f[2]));
+    run += step;
+    return [x - ((qy - py) / l) * w, y + ((qx - px) / l) * w];
+  });
+}
