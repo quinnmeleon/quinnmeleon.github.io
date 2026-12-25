@@ -517,7 +517,9 @@ function workForm(w) {
   w.films.forEach((f, i) => {
     const s = k => v => (put(f, k)(v), save());
     films.append(
-      one('链接 Link（YouTube、Vimeo、Google Drive；要设成“知道链接的人可看”）', f.url, s('url'), { type: 'url' }),
+      f.file
+        ? el('p', { textContent: `影片文件在这件作品的文件夹里：${[f.file, f.small].filter(Boolean).join('、')}` })
+        : one('链接 Link（YouTube、Vimeo、Google Drive；要设成“知道链接的人可看”）', f.url, s('url'), { type: 'url' }),
       pair('这一段的名称（只有一部可空）Title', f.title, s('title')),
       pair('这一段的说明（可空）', f.text, s('text'), { long: true }),
       el(

@@ -75,8 +75,9 @@
   ],
   "films": [
     {
+      "file": "breathe.mp4",
+      "small": "breathe-small.mp4",
       "still": "01-breathe.jpg",
-      "url": "https://drive.google.com/file/d/1OJiaB_JmWpiZAQfQdNuKEllQbgyrtIGI/view",
       "length": "0:21",
       "title": {
         "en": "Breathe",
@@ -84,8 +85,9 @@
       }
     },
     {
+      "file": "breathing-light.mp4",
+      "small": "breathing-light-small.mp4",
       "still": "02-breathing-light.jpg",
-      "url": "https://drive.google.com/file/d/1dl04MbEYoVTNHtQ0sqLi5wVRCKgpVeXK/view",
       "length": "0:31",
       "title": {
         "en": "Breathing light, full take",
@@ -93,8 +95,9 @@
       }
     },
     {
+      "file": "taping.mp4",
+      "small": "taping-small.mp4",
       "still": "03-taping.jpg",
-      "url": "https://drive.google.com/file/d/1Zn1hxMbEoqUHv8W12EZu2pHkoMLI39sn/view",
       "length": "0:21",
       "title": {
         "en": "Taping",
@@ -102,8 +105,9 @@
       }
     },
     {
+      "file": "turning.mp4",
+      "small": "turning-small.mp4",
       "still": "04-turning.jpg",
-      "url": "https://drive.google.com/file/d/1PCygRICAblro6F_-0JqhL-2FHpQLHYXZ/view",
       "length": "0:35",
       "title": {
         "en": "Turning and taping",

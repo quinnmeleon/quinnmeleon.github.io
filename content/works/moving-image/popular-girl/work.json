@@ -55,8 +55,8 @@
   ],
   "films": [
     {
+      "file": "soundtrack-01.mp4",
       "still": "01-still-1.jpg",
-      "url": "https://drive.google.com/file/d/15Vug4PNBex7bB6rL5sFuDyhEGl8ssn3b/view",
       "length": "1:16",
       "title": {
         "en": "Soundtrack 01: Social and Psychological",
@@ -68,8 +68,8 @@
       }
     },
     {
+      "file": "soundtrack-02.mp4",
       "still": "03-still-3.jpg",
-      "url": "https://drive.google.com/file/d/1qD6IqMg6300P9JhsGFuKrPSeGv_iLbXj/view",
       "length": "1:15",
       "title": {
         "en": "Soundtrack 02: Human and Nature",

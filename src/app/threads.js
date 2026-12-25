@@ -156,7 +156,7 @@ export default async function threads(root, { flight, back }) {
     if (!document.hidden) raf = requestAnimationFrame(draw);
   }
   function frame(now) {
-    const dt = Math.min(narrow ? 0.1 : 0.05, (now - (prev || now)) / 1000);
+    const dt = Math.min(0.1, (now - (prev || now)) / 1000);
     prev = now;
     clock += dt;
     const y = page();

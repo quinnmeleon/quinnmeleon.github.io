@@ -55,8 +55,8 @@
   ],
   "films": [
     {
+      "file": "film.mp4",
       "still": "01-still-1.jpg",
-      "url": "https://drive.google.com/file/d/1KemgaF59Ct9Mm8iRuwxsRROX4PPlIPik/view",
       "length": "1:16"
     }
   ]

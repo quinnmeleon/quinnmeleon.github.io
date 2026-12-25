@@ -40,7 +40,17 @@ if (!existsSync(path.join(ROOT, '.git'))) {
     rmSync(path.join(ROOT, '.git'), { recursive: true, force: true });
     stop('连不上 GitHub 仓库，检查网络后再试一次。Could not reach the repository. Check the internet connection and try again.');
   }
-  git('reset', '-q', 'origin/main');
+  // The copy may be older than the site online. It is joined to the version it was made from, the one it differs least from, so that whatever was
+  // changed online since then stays.
+  let from = 'origin/main',
+    least = Infinity;
+  for (const c of read('rev-list', '--max-count=40', 'origin/main').split('\n')) {
+    git('reset', '-q', c);
+    const n = read('status', '--porcelain').split('\n').filter(Boolean).length;
+    if (n < least) [from, least] = [c, n];
+    if (!n) break;
+  }
+  git('reset', '-q', from);
   git('branch', '-q', '--set-upstream-to=origin/main');
 }
 // GitHub's own address for this account, so that no private e-mail address ends up in the public history

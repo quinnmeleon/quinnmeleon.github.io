@@ -28,7 +28,8 @@ For developers and other AI tools. The editor writes these same files.
   ],
   "films": [
     {
-      "url": "https://…",
+      "file": "film.mp4",
+      "small": "film-small.mp4",
       "still": "01-example.jpg",
       "length": "1:16",
       "title": { "en": "…", "zh": "……" }
@@ -42,7 +43,10 @@ For developers and other AI tools. The editor writes these same files.
 - `kind`：
   - 算作品 counted: `work` `photograph` `drawing` `poster` `illustration` `study`
   - 不另外计数 not counted: `panel` 分图、`version` 版本、`detail` 局部、`view` 实物图、`still` 静帧、`documentation` 现场记录、`process` 过程
-- `films`：用 `url`，或者把 95 MB 以内的 mp4 放进文件夹用 `file`，可以加 `captions`（.vtt）。`still` 是 `images` 里的一张。两部以上时每部写 `title`。
+- `films`：把 95 MB 以内的 mp4 放进文件夹用 `file`，或者用 `url`（YouTube、Vimeo、Google Drive）。`small` 是给手机的小一号文件（可空），`captions` 是字幕（.vtt，可空）。`still` 是 `images` 里的一张。两部以上时每部写 `title`。
+  - 压法（ffmpeg；大的 1080，手机的 720，去掉拍摄信息，能边下边播）：
+    `ffmpeg -i 原片 -map 0:v:0 -map 0:a:0 -map_metadata -1 -vf "scale=-2:1080:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -crf 24 -maxrate 4500k -bufsize 9000k -c:a aac -b:a 160k -movflags +faststart film.mp4`
+    手机的把 `1080` 换成 `720`，`4500k` / `9000k` 换成 `2300k` / `4600k`，文件叫 `film-small.mp4`。
 - 同名的“无题”靠 `id` 区分，例如 `untitled-2026-08-25`。
 
 ## 其他文件 The other files
