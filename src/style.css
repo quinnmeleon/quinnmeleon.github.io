@@ -373,7 +373,7 @@ html[lang='en'] .tongue {
   inset: -16px -10px;
 }
 .js [data-page='home'] ~ #foot .listen::after {
-  inset: -28px -26px -30px -34px;
+  inset: -28px -26px -24px -34px; /* down to the edge and not beyond it: a scroll bar would come */
 }
 
 /* ---- home ---- */
@@ -1901,6 +1901,9 @@ dialog::backdrop {
   }
   .js [data-page='home'] ~ #foot {
     padding-bottom: 10px;
+  }
+  .js [data-page='home'] ~ #foot .listen::after {
+    bottom: -10px;
   }
   #foot {
     gap: 4px 20px;
