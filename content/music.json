@@ -5,9 +5,19 @@
       "artist": "Bad Bunny",
       "date": "2022",
       "service": "Apple Music",
-      "url": "https://music.apple.com/album/1622045624",
-      "player": "https://www.youtube.com/watch?v=REyv4cblksI"
+      "url": "https://music.apple.com/album/1622045624"
     }
   ],
-  "tracks": []
+  "tracks": [],
+  "live": {
+    "file": "tidal-forest-v5.txt",
+    "title": {
+      "en": "Tidal Forest · Life Cycle",
+      "zh": "潮汐森林 · 生命循环"
+    },
+    "artist": {
+      "en": "Quinn",
+      "zh": "Quinn"
+    }
+  }
 }

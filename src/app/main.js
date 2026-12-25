@@ -1,5 +1,6 @@
 // The shell. Every page is complete HTML from the server; this file moves between them without a full reload, and wakes up the part of the site
 // that belongs to each page. If anything here fails, links still work as links.
+import { unlockForestAudio } from './forest.js';
 import { $, $$, HERE, HTML, W as word, calm, el, store } from './core.js';
 import list from './list.js';
 import { change as reskin, touch } from './skin.js';
@@ -257,6 +258,7 @@ document.addEventListener('click', e => {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.classList.contains('listen')) {
     e.preventDefault();
+    if (a.hasAttribute('data-live') && !$('.ear')) unlockForestAudio().catch(() => {});
     import('./ear.js')
       .then(m => m.ear(a))
       .catch(() => {

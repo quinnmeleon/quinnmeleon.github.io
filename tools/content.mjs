@@ -177,7 +177,7 @@ export async function loadContent() {
     else if (d.image && !existsSync(path.join(CONTENT, 'drum', d.image))) bad(`home.json：找不到 drum/${d.image}。Picture not found.`);
     else drum.push({ ...d, w });
   }
-  for (const m of music.tracks ?? [])
+  for (const m of [...(music.tracks ?? []), ...(music.live ? [music.live] : [])])
     if (!m.file || !existsSync(path.join(CONTENT, 'music', m.file))) bad(`music.json：找不到 music/${m.file}。Audio file not found.`);
   if (site.url && !/^https:\/\/.+[^/]$/.test(site.url)) bad('site.json：url 要像 https://name.github.io/site，结尾不要斜杠。No slash at the end.');
   return { site, tags: tags.tags, music, categories: shown, works: list, all: works, drum, problems, notes, archive, home };

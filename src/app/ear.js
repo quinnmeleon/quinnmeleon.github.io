@@ -3,6 +3,7 @@
 // The card stays while other pages are opened, and closing it stops the sound.
 import { $, HERE, HTML, W as word, el, lang } from './core.js';
 import { music } from './words.js';
+import { playForest, muteForest, pauseForest, stopForest } from './forest.js';
 let box = null,
   sound = null,
   n = 0;
@@ -16,22 +17,65 @@ export function ear(a) {
     key = f => el('button', { type: 'button', onclick: f }),
     x = key(shut),
     out = el('a', { target: '_blank', rel: 'noopener' }),
-    own = music.length > 0,
+    live = a.hasAttribute('data-live'),
+    own = live || music.length > 0,
     player = !own && a.dataset.player;
-  let play, quiet, next;
+  let play, quiet, next, status, playing = false, loading = false, muted = false, failed = false;
+  let panel;
   const label = () => {
     const now = $('.listen') ?? a; // the footer is a new one on every page, and in the other language
     box.setAttribute('aria-label', word('listen'));
-    title.textContent = own ? said(music[n].title) : now.dataset.title;
-    by.textContent = own ? said(music[n].artist) : now.dataset.by;
+    title.textContent = own && !live ? said(music[n].title) : now.dataset.title;
+    by.textContent = own && !live ? said(music[n].artist) : now.dataset.by;
     x.textContent = word('close');
     out.textContent = now.dataset.open ?? '';
+    if (live) {
+      play.textContent = word(playing ? 'pause' : 'playSound');
+      play.disabled = loading;
+      quiet.textContent = word(muted ? 'unmute' : 'mute');
+      status.textContent = loading ? word('loadingSound') : failed ? word('lostSound') : '';
+      status.hidden = !loading && !failed;
+      return;
+    }
     if (!own) return;
     play.textContent = word(sound.paused ? 'playSound' : 'pause');
     quiet.textContent = word(sound.muted ? 'unmute' : 'mute');
     next.textContent = word('next1');
   };
-  if (own) {
+  const begin = async () => {
+    loading = true;
+    failed = false;
+    label();
+    try {
+      playing = await playForest(a.href, muted);
+    } catch {
+      failed = true;
+    } finally {
+      loading = false;
+      if (panel === box) {
+        label();
+        if (document.activeElement === document.body) {
+          play.focus({ preventScroll: true });
+        }
+      }
+    }
+  };
+  if (live) {
+    play = key(() => {
+      if (!playing) return begin();
+      pauseForest();
+      playing = false;
+      label();
+    });
+    quiet = key(() => {
+      muted = !muted;
+      if (playing) muteForest(muted);
+      label();
+    });
+    status = el('span');
+    status.setAttribute('role', 'status');
+    keys.append(play, quiet);
+  } else if (own) {
     sound ??= new Audio();
     const put = () => {
       sound.src = new URL(music[n].src, HERE).href;
@@ -51,7 +95,8 @@ export function ear(a) {
   }
   x.className = 'x';
   keys.append(x);
-  box = el('aside', { className: 'ear' });
+  box = panel = el('aside', { className: 'ear' });
+  box.live = live;
   if (player) {
     box.classList.add('plays');
     box.append(
@@ -63,7 +108,7 @@ export function ear(a) {
       }),
     );
   }
-  box.append(title, by, keys);
+  box.append(title, by, ...(status ? [status] : []), keys);
   label();
   box.back = back;
   box.key = e => {
@@ -75,11 +120,13 @@ export function ear(a) {
   // the card opens on the side where the word is
   box.classList.toggle('right', a.getBoundingClientRect().left > innerWidth / 2);
   document.body.append(box);
-  (own ? play : player ? x : out).focus({ preventScroll: true });
+  (live ? x : own ? play : player ? x : out).focus({ preventScroll: true });
+  if (live) void begin();
 }
 export function shut() {
   if (!box) return;
-  sound?.pause();
+  if (box.live) stopForest();
+  else sound?.pause();
   document.removeEventListener('keydown', box.key);
   box.tongue.disconnect();
   box.remove();

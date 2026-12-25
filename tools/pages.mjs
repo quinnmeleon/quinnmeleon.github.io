@@ -372,11 +372,11 @@ export function pages(ctx) {
     const word = k => `<span class="word">${W(k)}</span>`;
     const header = `<header id="top"><a class="mark" href="${L('')}" aria-label="${esc(m.site.name)}"><span class="word" aria-hidden="true">${esc(m.site.wordmark.plain)}<span class="skin">${esc(m.site.wordmark.changing)}</span></span></a><nav aria-label="${zh ? '网站' : 'Site'}"><a href="${L('works/')}"${on('works/')}>${word('index')}</a><a href="${L('sketchbook/')}"${on('sketchbook/')}>${word('sketchbook')}</a><a href="${L('about/')}"${on('about/')}>${word('about')}</a><a class="tongue" data-lang="${other}" lang="${zh ? 'en' : 'zh-Hans'}" hreflang="${zh ? 'en' : 'zh-Hans'}" href="${href(p.path === '404.html' ? '' : p.path, other)}">${word('switchLanguage')}</a></nav></header>`;
     // Quinn's own tracks first; otherwise the album: its official player, or a link where a player cannot be shown
-    const track = music.tracks?.[0],
+    const track = music.live ?? music.tracks?.[0],
       away = link?.player && ctx.preview ? { url: link.player, service: player(link.player).service } : link;
     const listen =
       track || away?.url
-        ? `<a class="listen" href="${track ? asset(track.web) : esc(away.url)}" target="_blank" rel="noopener" data-title="${esc(T((track ?? link).title))}" data-by="${esc(track ? T(track.artist) : join([T(link.artist), T(link.date)]))}"${!track && link.player && !ctx.preview ? ` data-player="${esc(player(link.player).src)}"` : ''}${track ? '' : ` data-open="${W('openIn').replace('{service}', esc(away.service))}"`}>${W('listen')}</a>`
+        ? `<a class="listen" href="${track ? asset(track.web) : esc(away.url)}"${music.live ? ' data-live' : ''} target="_blank" rel="noopener" data-title="${esc(T((track ?? link).title))}" data-by="${esc(track ? T(track.artist) : join([T(link.artist), T(link.date)]))}"${!track && link.player && !ctx.preview ? ` data-player="${esc(player(link.player).src)}"` : ''}${track ? '' : ` data-open="${W('openIn').replace('{service}', esc(away.service))}"`}>${W('listen')}</a>`
         : '';
     const footer = `<footer id="foot"><span>© ${new Date().getFullYear()} ${esc(T(m.site.artist))}</span><a href="mailto:${esc(C.email)}">${esc(C.email)}</a>${C.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}${listen}</footer>`;
     return { ...p, lang, header, footer, title: p.path === '' ? m.site.name : `${p.title} — ${m.site.name}` };

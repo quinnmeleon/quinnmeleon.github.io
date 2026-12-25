@@ -94,6 +94,8 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
       if (f.captions) f.captionsWeb = await put(path.join(w.folder, f.captions), `media/${w.id}/${f.captions}`);
     }
   for (const k of m.music.tracks ?? []) k.web = await put(path.join(CONTENT, 'music', k.file), `music/${k.file}`);
+  const live = m.music.live;
+  if (live) live.web = await put(path.join(CONTENT, 'music', live.file), `music/${live.file}`);
   await cp(path.join(SRC, 'art'), path.join(tmp, 'art'), { recursive: true });
   await cp(path.join(SRC, 'brand'), tmp, { recursive: true });
 

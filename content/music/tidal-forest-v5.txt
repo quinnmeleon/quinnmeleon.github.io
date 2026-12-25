@@ -1,0 +1,170 @@
+// TIDAL FOREST / BOSQUE DE MAREAS
+// V5 — Live website edition: a different growing season each cycle.
+setcpm(118/4)
+
+// === SPECIES: independent organisms ===
+// These samples are part of Strudel's default sound bank.
+// Their clocks continue independently of the six habitats.
+let air = s("wind").slow(3).speed("<.76 .85 1.02 .78>")
+  .attack(.45).release(.65).lpf(1900)
+  .gain(perlin.range(.075,.16).slow(9)).room(.52)
+  .pan(perlin.range(.22,.78).slow(11))
+let insects = s("<[insect ~ insect ~] [~ insect ~ [insect insect]] [~ ~ insect ~]>")
+  .speed("<.8 1.18 1.4 .95>").gain(perlin.range(.10,.23).slow(13))
+  .degradeBy(.25).pan(perlin.range(.1,.9).slow(7)).room(.16)
+// The opening breath fades in; no bird call or vocal-like attack.
+let wetLeaves = s("<[~ wind ~ ~] [~ ~ wind ~] ~>").slow(2)
+  .speed("<1.28 .97 1.1>").lpf(1450).attack(.26).release(.6)
+  .gain(perlin.range(.04,.10).slow(21)).pan(perlin.range(.23,.77).slow(13))
+let drops = note("<[~ ~ f5 ~] [~ eb5 ~ ~] ~ [~ ~ ~ a4]>").slow(2)
+  .s("sine").attack(.015).decay(.075).sustain(0).release(.13)
+  .gain(.045).room(.42).pan("<.18 .83 .48>").degradeBy(.36)
+
+// A synthesized amphibian-like call, not a field recording.
+let frogs = note("<[~ d2 ~ ~] [~ ~ eb2 d2] [~ ~ ~ ~] [~ c2 ~ ~]>")
+  .s("sawtooth").lpf(310).attack(.025).decay(.12).sustain(.07)
+  .release(.12).gain(.13).room(.26).pan("<.23 .72 .46>")
+  .degradeBy(.18)
+
+// The seed's tiny musical DNA; it returns in different bodies.
+let seedCell = "<[a3 ~ [c4 d4] ~ ~ a3 ~ f4] [~ d4 ~ ~ eb4 ~ c4 ~] [a3 ~ f4 ~ ~ ~ d4 ~] [~ e4 ~ cs4 ~ ~ bb3 ~]>"
+
+// === I. SEED — underground, 8 bars ===
+// Almost nothing: the animal world comes before human rhythm.
+let seed = stack(
+  s("wind").slow(4).speed(.88).attack(.45).lpf(1500).gain(.10).room(.5),
+  s("insect ~ ~ insect").speed("<.8 1.3>").gain(.25).pan("<.12 .81>"),
+  note("d2").s("sine").slow(2).attack(.42).release(.66).gain(.23),
+  note(seedCell).s("gm_marimba").lpf(1400).gain(.28).room(.34)
+    .pan("<.26 .69 .41 .77>"),
+  s("lt ~ ~ ~").gain(.28).room(.34),
+  note("<[d3,eb3] ~ [a2,bb2] ~>").s("triangle")
+    .lpf(460).attack(.36).release(.6).gain(.045),
+  frogs
+)
+
+// === II. GERMINATION — 12 bars ===
+// A crooked Latin-jazz groove begins to sprout from the seed.
+let springChords = "<[f3,a3,c4,e4] [f3,g3,bb3,d4] [g3,bb3,d4,f4] [g3,bb3,cs4,e4]>"
+let springBass = "<[d2 ~ ~ a2 ~ c3 ~ d2] [eb2 ~ ~ bb2 ~ d3 ~ f2] [g2 ~ ~ d3 ~ f3 ~ g2] [a1 ~ ~ e2 ~ g2 bb2 ~]>"
+let germination = stack(
+  s("bd ~ [~ bd] ~").bank("RolandTR909").gain(.68),
+  s("~ rim ~ cp").gain(.28).room(.13),
+  s("~ hh ~ hh ~ hh [hh ~] hh").gain(".10 .16 .07 .15").pan(.58),
+  s("rim(3,8)").gain(.23).pan(.28).degradeBy(.12),
+  s("<[lt ~ mt ~ ~ ht ~ mt] [~ mt ~ ht lt ~ ~ rim]>")
+    .gain(.21).pan(.76),
+  note(springBass).s("gm_slap_bass_1").gain(.37).lpf(2400),
+  note("<d2 eb2 g2 a1>").s("sine").gain(.16).attack(.02).release(.13),
+  note(springChords).s("gm_epiano1:1").gain(.17).room(.24),
+  note(springChords).s("gm_electric_guitar_muted").struct("~ x ~ [x ~ x]")
+    .gain(.24).pan(.71).room(.21),
+  note(seedCell).s("gm_marimba").gain(.24).room(.29)
+    .pan("<.35 .67>").degradeBy(.28),
+  frogs
+)
+
+// === III. OVERGROWTH — 16 bars ===
+// The canopy suddenly thickens: drums, slap bass, guitar and insects.
+// This is the dense, darker dance section, not a speed-up.
+let wildBass = "<[d2 ~ d2 a2 ~ c3 [d3 c3] ~] [eb2 ~ eb2 bb2 ~ d3 f2 ~] [g2 ~ g2 d3 ~ f3 [g3 f3] ~] [a1 ~ a2 e2 ~ g2 [bb2 cs3] ~]>"
+let overgrowth = stack(
+  s("<[bd*4] [bd ~ ~ bd bd ~ ~ bd]>").bank("RolandTR909").gain(.75),
+  s("~ sd ~ sd").bank("RolandTR909").gain(.37).room(.13),
+  s("hh*8").bank("RolandTR909").gain(".10 .04 .16 .06"),
+  s("~ oh ~ oh").bank("RolandTR909").gain(.16),
+  s("rim(3,8)").gain(.31).pan(.22),
+  s("<[lt ~ mt ~ ~ ht ~ mt] [~ mt ~ ht lt ~ ht ~]>").gain(.29).pan(.76),
+  s("<[~ ~ ~ ~] [~ ~ ~ [lt mt ht rim]]>").gain(.31).room(.14),
+  note(wildBass).s("gm_slap_bass_1").gain(.41).lpf(2200).room(.09),
+  note("<d2 eb2 g2 a1>").s("sine").gain(.19).attack(.01).release(.13),
+  note(springChords).s("gm_electric_guitar_jazz").struct("~ x ~ [~ x]")
+    .gain(.24).room(.22).pan(.28),
+  note("<[a3 ~ c4 d4 ~ f4 ~ eb4] [bb3 ~ d4 f4 ~ e4 ~ d4] [d4 ~ f4 g4 ~ eb4 ~ d4] [e4 ~ cs4 ~ [bb3 a3] ~ g4 ~]>")
+    .s("gm_marimba").gain(.20).pan("<.62 .38>")
+    .room(.17).degradeBy(.20),
+  note("<[~ ~ d4 ~] [~ eb4 ~ ~] [~ ~ ~ [f4 eb4]] [~ ~ cs4 ~]>")
+    .s("gm_electric_guitar_muted").gain(.27).pan(.73).delay(.16),
+  s("insect*3").speed("<1.0 1.33 .7>").gain(.16).pan("<.1 .8 .4>"),
+  frogs
+)
+
+// === IV. DECAY — 12 bars ===
+// Abrupt change: the canopy collapses, the pulse becomes half-time.
+// Microbes and scavengers take over; the melody fractures.
+let decay = stack(
+  s("bd ~ ~ ~").bank("RolandTR909").gain(.76),
+  s("~ ~ sd ~").bank("RolandTR909").gain(.34).room(.38),
+  s("<[lt ~ ~ mt] [~ lt ~ [mt ht]]>").gain(.33).room(.29).pan("<.28 .69>"),
+  s("~ rim ~ ~ rim ~ ~ ~").gain(.20).pan(.72).degradeBy(.25),
+  note("<[d2 ~ ~ d2] [eb2 ~ ~ ~] [bb1 ~ ~ a1] [a1 ~ ~ ~]>")
+    .s("gm_slap_bass_1").lpf(520).gain(.38),
+  note("<d2 eb2 bb1 a1>").s("sine").attack(.11).release(.31).gain(.22),
+  note("<[d3,eb3,a3] [db3,d3,ab3] [bb2,b2,f3] [a2,bb2,e3]>")
+    .s("triangle").lpf(760).attack(.16).release(.42).gain(.09).room(.40),
+  note("<[a3 ~ ~ eb4] [~ ~ d4 ~] [~ c4 ~ ~] [~ ~ cs4 ~]>")
+    .s("gm_electric_guitar_muted").lpf(1250).gain(.26).room(.48).delay(.24),
+  s("wind").slow(2).speed(.82).attack(.32).lpf(1000).gain(.12).room(.52),
+  s("insect ~ [insect insect] ~").speed("<.56 .7 1.16>").gain(.22).room(.34),
+  frogs
+)
+
+// === V. DORMANCY — 8 bars ===
+// An almost complete rhythmic extinction. Wind, far calls, sub.
+// Silence is part of the piece.
+let winter = stack(
+  s("wind").slow(2).speed(.74).attack(.45).lpf(1200).gain(.14).room(.60),
+  s("bd ~ ~ ~").slow(2).bank("RolandTR909").lpf(220).gain(.36),
+  note("<[d2,eb2] [a1,bb1]>").slow(2).s("sine")
+    .attack(.6).release(.9).gain(.13),
+  note("<[~ ~ ~ a3] ~ [~ ~ eb4 ~] ~>").s("gm_marimba")
+    .lpf(1100).gain(.12).room(.66).delay(.30),
+  note("<~ [~ c2 ~ ~] ~ [~ ~ db2 ~]>").s("triangle")
+    .lpf(260).decay(.15).sustain(.02).gain(.16).room(.45),
+  frogs.gain(.09)
+)
+
+// === VI. REGENERATION — 8 bars ===
+// The seed returns transformed. A new groove emerges, then decomposes.
+let rebirth = stack(
+  s("<[bd ~ ~ bd] [bd ~ bd ~]>").bank("RolandTR909").gain(.64),
+  s("~ rim ~ cp").gain(.23).room(.16),
+  s("rim(3,8)").gain(.26).pan(.34),
+  s("<[lt ~ ~ ht ~ mt ~ rim] [~ lt ~ mt ~ ht ~ ~]>").gain(.22).pan(.71),
+  note("<[d2 ~ a2 ~ c3 ~ d2 ~] [bb1 ~ f2 ~ ~ a2 ~ ~] [eb2 ~ bb2 ~ d3 ~ ~ ~] [a1 ~ e2 ~ g2 ~ bb2 ~]>")
+    .s("gm_slap_bass_1").gain(.36).lpf(1450),
+  note("<[f3,a3,c4,e4] [f3,a3,bb3,d4] [g3,bb3,d4,f4] [g3,bb3,cs4,e4]>")
+    .s("gm_electric_guitar_jazz").struct("~ x ~ x").gain(.21).room(.35),
+  note(seedCell).s("gm_marimba").gain(.24).room(.34).pan("<.40 .66>"),
+  note("<[~ d5 ~ ~] [~ ~ ~ eb5] [~ ~ ~ ~] [~ ~ cs5 ~]>")
+    .s("triangle").attack(.006).decay(.11).sustain(.03).release(.20)
+    .gain(.09).room(.45).degradeBy(.27),
+  frogs
+)
+
+// A growing season is 64 bars. The first preserves the V5 form.
+// Later seasons change how long the forest stays active and which
+// species are heard. These draws are tied to musical time so a season
+// stays consistent while the scheduler queries portions of it.
+const ordinary = arrange([8,seed], [12,germination], [16,overgrowth],
+  [12,decay], [8,winter], [8,rebirth])
+const wet = arrange([8,seed], [8,germination], [24,overgrowth],
+  [8,decay], [8,winter], [8,rebirth])
+const dry = arrange([8,seed], [8,germination], [8,overgrowth],
+  [16,decay], [16,winter], [8,rebirth])
+const regrowing = arrange([8,seed], [16,germination], [12,overgrowth],
+  [8,decay], [8,winter], [12,rebirth])
+
+const weather = signal(t => {
+  const year = Math.floor(t)
+  if (year < 4) return year
+  const draw = Math.sin(year * 78.233) * 43758.5453
+  return 1 + Math.floor(3 * (draw - Math.floor(draw)))
+}).segment(1).slow(64)
+
+stack(
+  air,
+  weather.pick([insects, stack(insects, drops), wetLeaves, stack(insects, frogs)]),
+  wetLeaves,
+  weather.pick([ordinary, wet, dry, regrowing])
+)

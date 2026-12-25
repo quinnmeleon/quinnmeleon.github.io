@@ -179,6 +179,14 @@
     "en": "Open in {service}",
     "zh": "在 {service} 中打开"
   },
+  "loadingSound": {
+    "en": "Loading sound",
+    "zh": "正在加载声音"
+  },
+  "lostSound": {
+    "en": "Audio could not start. Try again.",
+    "zh": "声音未能播放，请重试。"
+  },
   "playSound": {
     "en": "Play",
     "zh": "播放"
