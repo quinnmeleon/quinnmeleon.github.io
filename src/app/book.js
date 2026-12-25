@@ -32,7 +32,7 @@ function paper() {
   return grain;
 }
 
-export default async function book(root, { go }) {
+export default async function book(root, { y }) {
   const { book: LIST, line: lineSrc, trace: cfg } = data(root),
     wrap = $('.bk', root),
     inner = $('.bk-in', root),
@@ -265,12 +265,16 @@ export default async function book(root, { go }) {
     inner.classList.remove('close');
     canvas.style.touchAction = '';
   };
+  /** The page is as long as the book has openings. A browser that does not know svh keeps the first of the two. */
+  const tall = () => {
+    for (const v of ['vh', 'svh']) wrap.style.height = `calc(100${v} + ${steps * len}px)`;
+  };
   /** Other views, the same place in the book. */
   function again(side) {
     const { k } = stops[Math.round(to)];
     plan();
     rule();
-    wrap.style.height = `calc(100svh + ${steps * len}px)`;
+    tall();
     let n = stops.findIndex(o => o.k === k);
     if (side > 0 && stops[n + 1]?.k === k) n++;
     s = to = n;
@@ -388,7 +392,7 @@ export default async function book(root, { go }) {
       plan();
       rule();
       len = Math.round(innerHeight * (narrow ? 0.3 : 0.42));
-      wrap.style.height = `calc(100svh + ${steps * len}px)`;
+      tall();
       if (scene.sized > 1) {
         const n = stops.findIndex(o => o.k === Math.min(k, leaves - 1));
         jump(n + (side > 0 && stops[n + 1]?.k === k ? 1 : 0));
@@ -726,9 +730,19 @@ export default async function book(root, { go }) {
   nextB.onclick = () => turn(1);
   addEventListener('scroll', scroll, { passive: true });
   addEventListener('keydown', key);
-  if (location.hash === '#trace') jump(steps);
+  // an address can name a page: the book opens one leaf before it and turns to it
+  const name = decodeURIComponent(location.hash.slice(1)),
+    goal = !name || y ? -1 : name === 'trace' ? steps : stops.findIndex((_, n) => at(n).some(p => p.e?.id === name));
+  if (goal >= 0) jump(goal);
+  else if (y) {
+    // coming back, or the same page in the other language: where one was, in the book or in the list below it
+    const n = Math.round((y - y0()) / len);
+    if (n <= steps) jump(n);
+    else scrollTo({ top: y, behavior: 'instant' });
+  }
   scroll();
   s = to = Math.round(to);
+  if (goal > 0 && name !== 'trace' && !calm) s = goal - 1;
   return {
     get view() {
       return { ...seenAt, whole, mine: !!mine, stops, page: at(Math.round(s)) };

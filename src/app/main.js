@@ -130,7 +130,11 @@ async function wake(root, how = {}) {
   for (const im of $$('img[src]', root)) if (im.complete && im.currentSrc && !im.naturalWidth) im.dispatchEvent(new Event('error'));
   if (!get) return;
   try {
-    const p = await (await get()).default(root, { ...how, open, go });
+    const m = await Promise.resolve(get()).catch(e => {
+      window.__anew?.(); // the site may have been updated since this page was opened
+      throw e;
+    });
+    const p = await m.default(root, { ...how, open, go });
     if (me !== turn) p?.leave?.();
     else part = p;
   } catch (e) {
@@ -191,9 +195,10 @@ async function go(url, { push = true, y = 0, flight = null, back = false, keep =
     $('.skip').textContent = word('skip');
     const to = keep ? y / Math.max(1, HTML.scrollHeight - innerHeight || 1) : 0;
     void to;
-    waking = wake(root, { flight, back });
+    waking = wake(root, { flight, back, y });
     scrollTo({ top: y, behavior: 'instant' });
-    if (anchor) document.getElementById(anchor)?.scrollIntoView();
+    const goal = anchor && document.getElementById(anchor);
+    if (goal) goal.scrollIntoView();
     else if (!back && !keep) (($('h1', root) ?? root).setAttribute('tabindex', '-1'), ($('h1', root) ?? root).focus({ preventScroll: true }));
     if (from) {
       const im = $('.wk-pics img', root);
@@ -374,6 +379,14 @@ document.addEventListener(
 // the addresses in the head are written in full, because the page they were written for changes
 for (const l of $$('link[rel~=icon],link[rel=manifest],link[rel=apple-touch-icon]', document.head)) l.href = String(l.href);
 
+// a page that came in place of an outdated one (see anew() in tools/pages.mjs) gets its plain address back, and the outdated copy is replaced
+if (new URLSearchParams(location.search).has('fresh')) {
+  const u = new URL(location.href);
+  u.searchParams.delete('fresh');
+  history.replaceState(history.state, '', u);
+  fetch(u, { cache: 'reload' }).catch(() => {});
+}
+
 // start
 const opening = HTML.classList.contains('opening');
 let begun;
@@ -390,7 +403,7 @@ if (PREVIEW) {
 } else {
   path = pathOf(new URL(location.href));
   if (path === '' && store.get('lang') === 'zh' && !document.referrer.startsWith(HERE.href)) location.replace(new URL('zh/', HERE));
-  begun = wake($('#main'), { back: !!history.state?.y });
+  begun = wake($('#main'), { back: !!history.state?.y, y: history.state?.y });
   if (history.state?.y) scrollTo({ top: history.state.y, behavior: 'instant' });
 }
 if (opening) import('./arrive.js').then(m => m.default(begun)).catch(() => HTML.classList.remove('opening'));

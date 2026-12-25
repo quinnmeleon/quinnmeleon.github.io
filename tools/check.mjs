@@ -37,7 +37,12 @@ const files = await walk(out),
   away = new Map(),
   ids = new Map();
 const texts = new Map(await Promise.all(html.map(async f => [f, await readFile(f, 'utf8')])));
-for (const [f, t] of texts) ids.set(f, new Set([...t.matchAll(/\sid="([^"]+)"/g)].map(x => x[1])));
+for (const [f, t] of texts) {
+  const own = [...t.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
+  // an address can also name a page of the sketchbook; the book opens there
+  const inBook = JSON.parse(/<script type="application\/json" class="data">([\s\S]*?)<\/script>/.exec(t)?.[1] ?? '{}').book ?? [];
+  ids.set(f, new Set([...own, ...inBook.map(e => e.id)]));
+}
 for (const [f, t] of texts) {
   const base = /<base href="([^"]+)"/.exec(t)?.[1];
   const refs = [

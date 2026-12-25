@@ -67,6 +67,9 @@ export function pages(ctx) {
     return `<a class="w" href="${workHref(w)}" data-id="${w.id}" style="--a:${(im.web.w / im.web.h).toFixed(4)}"><span class="pic">${picture(im, sizes, { eager })}</span><span class="cap"><b>${esc(T(w.title))}</b><span>${esc(join([T(w.date)]))}</span>${more ? `<span>${esc(cap(more))}</span>` : ''}</span></a>`;
   };
 
+  /** The sketchbook, open at this page. */
+  const inBook = w => L('sketchbook/') + (ctx.preview ? '' : '#' + w.id);
+
   const list = [];
   const add = (path, title, desc, body, extra = {}) => list.push({ path, title, desc: desc || T(m.site.description), body, ...extra });
 
@@ -76,7 +79,7 @@ export function pages(ctx) {
     w: d.size[0],
     h: d.size[1],
     cat: T(d.w.category.title),
-    href: d.w.category.id === 'sketchbook' ? L('sketchbook/') : catHref(d.w.category),
+    href: d.w.category.id === 'sketchbook' ? inBook(d.w) : catHref(d.w.category),
     id: d.w.category.id,
     title: T(d.w.title),
     date: T(d.w.date),
@@ -245,7 +248,7 @@ export function pages(ctx) {
       )
       .join('');
     const S = w.series,
-      place = `<p class="crumb"><a href="${sk ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a>${S?.title ? `<a href="${sk ? L('sketchbook/') : catHref(c)}${ctx.preview ? '' : '#' + S.id}">${esc([S.parent && T(S.parent), T(S.title)].filter(Boolean).join(zh ? '：' : ': '))}</a>` : ''}</p>`;
+      place = `<p class="crumb"><a href="${sk ? inBook(w) : catHref(c)}">${esc(T(c.title))}</a>${S?.title ? `<a href="${sk ? L('sketchbook/') : catHref(c)}${ctx.preview ? '' : '#' + S.id}">${esc([S.parent && T(S.parent), T(S.title)].filter(Boolean).join(zh ? '：' : ': '))}</a>` : ''}</p>`;
     const fact = (k, v) => (v ? `<div><dt>${W(k)}</dt><dd>${esc(v)}</dd></div>` : '');
     const facts =
       fact('medium', T(w.medium) || T(S?.medium)) +
@@ -385,6 +388,12 @@ const way = (ctx, p) =>
   ctx.preview || p.path === '' || p.path === 'about/'
     ? `var s;try{s=sessionStorage.arrived;sessionStorage.arrived=1}catch(e){}if(!s&&${ctx.preview ? '/^(#(en|zh)?(--about)?)?$/.test(location.hash)&&' : ''}!matchMedia('(prefers-reduced-motion:reduce)').matches){d.classList.add('opening');setTimeout(function(){d.classList.remove('opening')},4000)}`
     : '';
+/**
+ * Some apps (WeChat above all) keep a page for a long time and show it again after the site has been updated. The scripts it asks for have another
+ * address by then. If they do not come, this looks whether there is a newer page, and goes to it once. Otherwise the page stays, without movement.
+ */
+const anew = app =>
+  `window.__anew=function(){var u=new URL(location.href),q=u.searchParams,off=function(){d.classList.remove('js','opening')};if(q.has('fresh')||!window.fetch)return off();q.set('fresh',Date.now().toString(36));fetch(u.href,{cache:'no-store'}).then(function(r){return r.ok?r.text():'${app}'}).then(function(t){if(t.indexOf('${app}')>=0)return off();if(d.classList.contains('opening'))sessionStorage.removeItem('arrived');location.replace(u.href)}).catch(off)};`;
 export function document(p, ctx) {
   const { m, asset, url } = ctx,
     zh = p.lang === 'zh',
@@ -412,15 +421,15 @@ ${m.site.url && !ctx.preview && !p.noindex ? `<link rel="canonical" href="${here
 <link rel="icon" href="${asset('icon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${asset('apple-touch-icon.png')}">
 ${ctx.preview ? '' : `<link rel="manifest" href="${asset('site.webmanifest')}">\n`}<link rel="preload" href="${asset(ctx.fonts.latin)}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${asset(ctx.css)}">
-${way(ctx, p) ? `<link rel="preload" href="${asset('art/arrive-tree.webp')}" as="image">\n` : ''}<script>(function(d){d.classList.add('js');window.__late=setTimeout(function(){d.classList.remove('js','opening')},8000);${way(ctx, p)}})(document.documentElement)</script>
+${way(ctx, p) ? `<link rel="preload" href="${asset('art/arrive-tree.webp')}" as="image">\n` : ''}<script>(function(d){d.classList.add('js');[].at||Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i]}});${ctx.preview ? '' : anew(ctx.js)}window.__late=setTimeout(function(){d.classList.remove('js','opening')},8000);${way(ctx, p)}})(document.documentElement)</script>
+<link rel="stylesheet" href="${asset(ctx.css)}"${ctx.preview ? '' : ' onerror="__anew()"'}>
 </head>
 <body>
 <a class="skip" href="#main">${esc(t(m.words.skip, p.lang))}</a>
 ${p.header}
 ${p.body}
 ${p.footer}
-<script type="module" src="${asset(ctx.js)}" onerror="document.documentElement.classList.remove('js','opening')"></script>
+<script type="module" src="${asset(ctx.js)}" onerror="${ctx.preview ? "document.documentElement.classList.remove('js','opening')" : '__anew()'}"></script>
 </body>
 </html>
 `;

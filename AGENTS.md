@@ -54,6 +54,9 @@ Quinnmeleon is the personal website and archive of the artist Quinn. Quinn owns 
 - Every page has to work without JavaScript, without WebGL and with “reduce motion”.
 - A click that moves a few pixels still counts as a click (see `main.js`). Browsers would otherwise treat it as dragging the link.
 - The strange people on other pages keep away from what the visitor reads (`visit.js`).
+- WeChat keeps a page for a long time and shows it again after an update, when its scripts have a new address. `anew()` in `pages.mjs` then fetches the new page. Do not remove it, nor the small `app/<old>/main.js` files written by `build.mjs`.
+- WeChat's browser can be some years old. The build writes `vh` before every `svh` and `dvh` in the style sheet. In scripts, set a `vh` value first.
+- `sketchbook/#<id>` opens the book at that page. Drawings thrown out of the drum on the home page use it.
 - Visitors' traces are stored in Quinn's Cloudflare account, never in this repository. Updating the site does not touch them.
 
 ## Handing over

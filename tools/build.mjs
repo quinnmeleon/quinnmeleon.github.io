@@ -104,6 +104,16 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
   const app = `app/${sha(Buffer.concat([...code, Buffer.from(words)]))}`;
   await mkdir(path.join(tmp, app), { recursive: true });
   await Promise.all([...files.map((f, i) => writeFile(path.join(tmp, app, f), code[i])), writeFile(path.join(tmp, app, 'words.js'), words)]);
+  // The first pages that went online could not find their way to a newer one by themselves (see anew() in pages.mjs). Where they are still kept
+  // somewhere, they ask for the scripts of that time. Those now only send them on.
+  if (!preview)
+    for (const old of ['6573d987', '07b1e905', 'b1a5e128', 'c8e8bf1e']) {
+      await mkdir(path.join(tmp, 'app', old), { recursive: true });
+      await writeFile(
+        path.join(tmp, 'app', old, 'main.js'),
+        `const u = new URL(location.href),\n  c = document.documentElement.classList;\nif (u.searchParams.has('fresh')) c.remove('js', 'opening');\nelse {\n  if (c.contains('opening')) sessionStorage.removeItem('arrived');\n  u.searchParams.set('fresh', Date.now().toString(36));\n  location.replace(u.href);\n}\n`,
+      );
+    }
 
   // pages first with stand-in font names, to learn which characters are used
   const base = preview ? '' : m.site.url ? new URL(m.site.url).pathname.replace(/\/?$/, '/') : '/',
@@ -176,7 +186,10 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
   }
   await copyFile(path.join(SRC, 'fonts', 'OFL-Instrument-Sans.txt'), path.join(tmp, 'fonts', 'OFL-Instrument-Sans.txt'));
   await copyFile(path.join(SRC, 'fonts', 'OFL-Noto-Sans-SC.txt'), path.join(tmp, 'fonts', 'OFL-Noto-Sans-SC.txt'));
-  const style = (await readFile(path.join(SRC, 'style.css'), 'utf8')).replace(/\{\{font:(\w+)\}\}/g, (_, k) => fonts[k]),
+  const style = (await readFile(path.join(SRC, 'style.css'), 'utf8'))
+      .replace(/\{\{font:(\w+)\}\}/g, (_, k) => fonts[k])
+      // browsers inside apps are often a few years old and do not know svh and dvh: they get vh
+      .replace(/([;{]\s*)([\w-]+:[^;{}]*?\d[sd]vh\b[^;{}]*;)/g, (_, a, rule) => a + rule.replace(/(\d)[sd]vh\b/g, '$1vh') + ' ' + rule),
     cssName = `style.${sha(style)}.css`;
   await writeFile(path.join(tmp, cssName), style);
 
