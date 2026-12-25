@@ -57,6 +57,7 @@ Quinnmeleon is the personal website and archive of the artist Quinn. Quinn owns 
 - WeChat keeps a page for a long time and shows it again after an update, when its scripts have a new address. `anew()` in `pages.mjs` then fetches the new page. Do not remove it, nor the small `app/<old>/main.js` files written by `build.mjs`.
 - WeChat's browser can be some years old. The build writes `vh` before every `svh` and `dvh` in the style sheet. In scripts, set a `vh` value first.
 - `sketchbook/#<id>` opens the book at that page. Drawings thrown out of the drum on the home page use it.
+- Pressing “Listen” lets a small pod grow out of the word and spit out three small eyes (`sprout.js`). Quinn chose it: keep it small, at the word, and never over the card. The song it starts is `live` in `content/music.json`, a score played by `forest.js`; recorded songs go into `tracks`.
 - Visitors' traces are stored in Quinn's Cloudflare account, never in this repository. Updating the site does not touch them.
 
 ## Handing over

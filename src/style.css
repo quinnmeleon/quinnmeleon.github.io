@@ -358,6 +358,7 @@ html[lang='en'] .tongue {
 }
 #foot .listen {
   margin-inline-start: auto;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ---- home ---- */
@@ -1641,27 +1642,29 @@ dialog::backdrop {
 
 /* ---- listening ---- */
 .ear {
+  --side: max(var(--m), var(--beside, 0px));
   position: fixed;
   z-index: 9;
-  left: var(--m);
-  bottom: 22px;
+  left: var(--side);
+  bottom: max(22px, var(--up, 0px));
+  transition: bottom 0.6s cubic-bezier(0.5, 0, 0.2, 1);
   background: var(--bg);
   border: 1px solid var(--ink);
   padding: 14px 16px 12px;
   font-size: var(--small);
   line-height: 1.4;
   width: max-content;
-  max-width: min(300px, calc(100vw - var(--m) * 2));
+  max-width: min(300px, calc(100vw - var(--m) - var(--side)));
   display: grid;
   gap: 2px;
 }
 .ear.right {
   left: auto;
-  right: var(--m);
+  right: var(--side);
 }
 /* the official player has to be at least 200 px high and stay in sight */
 .ear.plays {
-  width: min(388px, calc(100vw - var(--m) * 2));
+  width: min(388px, calc(100vw - var(--m) - var(--side)));
   max-width: none;
 }
 .ear iframe {
@@ -1693,6 +1696,15 @@ dialog::backdrop {
 .ear .x {
   text-decoration: none;
   color: var(--soft);
+}
+
+/* the plant that comes out of the word */
+.sprout {
+  position: fixed;
+  z-index: 8;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
 }
 
 /* ---- text over dark pictures ---- */

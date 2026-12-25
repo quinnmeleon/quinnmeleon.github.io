@@ -65,7 +65,7 @@ For developers and other AI tools. The editor writes these same files.
 
 `tools/build.mjs` 读 `content/`（`content.mjs`），把图片做成 480 / 1080 / 2200 三种宽度的 WebP（`images.mjs`），用模板写出每一页的完整 HTML（`pages.mjs`）。英文在根目录，中文在 `/zh/`。没有框架，浏览器直接运行 `src/app/` 里的模块。
 
-- 每一页关掉 JavaScript 也能读、能点。互动是后来加上去的：`main.js` 接管链接和换页，`drum.js` 首页，`rope.js` 类别页的线，`book.js` `trace.js` 速写本，`about.js` About 的下探，`pet.js` 光标，`crack.js` 导航字裂开，`skin.js` 蓝绿紫的配色，`zoom.js` 放大，`arrive.js` 第一次进站的动画（树长出来、人钻出来、吐出眼睛）。`people.js` 是首页的小人，`visit.js` 是其他页偶尔探出来的小人：想让它们来得多一点或少一点，改 `visit.js` 开头的 `FIRST` 和 `NEXT`（秒数），首页的在 `people.js` 里 `due =` 那一行。
+- 每一页关掉 JavaScript 也能读、能点。互动是后来加上去的：`main.js` 接管链接和换页，`drum.js` 首页，`rope.js` 类别页的线，`book.js` `trace.js` 速写本，`about.js` About 的下探，`pet.js` 光标，`crack.js` 导航字裂开，`skin.js` 蓝绿紫的配色，`ear.js` 点“听”打开的卡片，`sprout.js` 这时从字里长出来的花苞和它吐出的小虫（几只、多久，看文件里 `plan` 那张时间表），`zoom.js` 放大，`arrive.js` 第一次进站的动画（树长出来、人钻出来、吐出眼睛）。`people.js` 是首页的小人，`visit.js` 是其他页偶尔探出来的小人：想让它们来得多一点或少一点，改 `visit.js` 开头的 `FIRST` 和 `NEXT`（秒数），首页的在 `people.js` 里 `due =` 那一行。
 - About 里线条的扭动由 `tools/squirm.mjs` 在生成网站时从画本身算出来，换了 Clues to Myself 的图会自动重算。扭动的幅度是 `about.js` 里 `alive` 那一行的 `0.0062`。
 - 所有地址都是相对的，所以放在 `/`、`/quinnmeleon/` 或别的域名都能用。
 - 系统设置了“减少动态效果”时，互动变成静止或直接完成。

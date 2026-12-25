@@ -259,8 +259,8 @@ document.addEventListener('click', e => {
   if (a.classList.contains('listen')) {
     e.preventDefault();
     if (a.hasAttribute('data-live') && !$('.ear')) unlockForestAudio().catch(() => {});
-    import('./ear.js')
-      .then(m => m.ear(a))
+    Promise.all([import('./ear.js'), calm ? null : import('./sprout.js').catch(() => null)])
+      .then(([m, plant]) => m.ear(a, plant))
       .catch(() => {
         window.open(a.href, '_blank', 'noopener');
       });

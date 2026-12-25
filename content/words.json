@@ -231,6 +231,10 @@
     "en": "Previous",
     "zh": "上一张"
   },
+  "nextSong": {
+    "en": "Next",
+    "zh": "下一首"
+  },
   "next1": {
     "en": "Next",
     "zh": "下一张"
