@@ -29,7 +29,7 @@ let frogs = note("<[~ d2 ~ ~] [~ ~ eb2 d2] [~ ~ ~ ~] [~ c2 ~ ~]>")
 // The seed's tiny musical DNA; it returns in different bodies.
 let seedCell = "<[a3 ~ [c4 d4] ~ ~ a3 ~ f4] [~ d4 ~ ~ eb4 ~ c4 ~] [a3 ~ f4 ~ ~ ~ d4 ~] [~ e4 ~ cs4 ~ ~ bb3 ~]>"
 
-// === I. SEED — underground, 8 bars ===
+// === I. SEED — underground, 6 bars ===
 // Almost nothing: the animal world comes before human rhythm.
 let seed = stack(
   s("wind").slow(4).speed(.88).attack(.45).lpf(1500).gain(.10).room(.5),
@@ -43,7 +43,7 @@ let seed = stack(
   frogs
 )
 
-// === II. GERMINATION — 12 bars ===
+// === II. GERMINATION — 14 bars in the first season ===
 // A crooked Latin-jazz groove begins to sprout from the seed.
 let springChords = "<[f3,a3,c4,e4] [f3,g3,bb3,d4] [g3,bb3,d4,f4] [g3,bb3,cs4,e4]>"
 let springBass = "<[d2 ~ ~ a2 ~ c3 ~ d2] [eb2 ~ ~ bb2 ~ d3 ~ f2] [g2 ~ ~ d3 ~ f3 ~ g2] [a1 ~ ~ e2 ~ g2 bb2 ~]>"
@@ -142,17 +142,17 @@ let rebirth = stack(
   frogs
 )
 
-// A growing season is 64 bars. The first preserves the V5 form.
+// A growing season is 64 bars. The seed emerges in six bars.
 // Later seasons change how long the forest stays active and which
 // species are heard. These draws are tied to musical time so a season
 // stays consistent while the scheduler queries portions of it.
-const ordinary = arrange([8,seed], [12,germination], [16,overgrowth],
+const ordinary = arrange([6,seed], [14,germination], [16,overgrowth],
   [12,decay], [8,winter], [8,rebirth])
-const wet = arrange([8,seed], [8,germination], [24,overgrowth],
+const wet = arrange([6,seed], [10,germination], [24,overgrowth],
   [8,decay], [8,winter], [8,rebirth])
-const dry = arrange([8,seed], [8,germination], [8,overgrowth],
+const dry = arrange([6,seed], [10,germination], [8,overgrowth],
   [16,decay], [16,winter], [8,rebirth])
-const regrowing = arrange([8,seed], [16,germination], [12,overgrowth],
+const regrowing = arrange([6,seed], [18,germination], [12,overgrowth],
   [8,decay], [8,winter], [12,rebirth])
 
 const weather = signal(t => {

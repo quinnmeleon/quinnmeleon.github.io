@@ -1,10 +1,12 @@
 // Something to listen to. The word in the corner opens a small card and starts what is in it, because it was asked to; nothing ever plays by itself.
 // Quinn's own tracks (content/music.json, "tracks") come first. Without any, the card holds the official player of the album, and without that a link.
-// The card stays while other pages are opened, and closing it stops the sound. It opens beside the word, where a small plant comes up meanwhile (sprout.js).
+// The live score stays open across navigation. Its controls can fold away while the score plays.
 import { $, HERE, HTML, W as word, el, lang } from './core.js';
 import { music } from './words.js';
 import { playForest, muteForest, pauseForest, stopForest } from './forest.js';
-const ROOM = 260; // the card is at least this wide; the player of the album may not be narrower than 200 px
+const ROOM = 260; // the room to leave for the full-size player
+const FOLD_DELAY = 5000;
+
 let box = null,
   plant = null,
   sound = null,
@@ -12,6 +14,7 @@ let box = null,
 const said = v => (typeof v === 'object' && v ? v[lang()] : v) ?? '';
 /** Beside the word if that is at the bottom of the window. If there is no room beside it, over the plant until the plant is gone. */
 function place(up = 0) {
+  if (box.live) return box.placeLive();
   const r = $('.listen')?.getBoundingClientRect(),
     seen = r?.width && r.top < innerHeight && r.bottom > innerHeight - 90,
     right = seen ? (r.left + r.right) / 2 > innerWidth / 2 : box.classList.contains('right'),
@@ -24,13 +27,13 @@ function place(up = 0) {
 }
 /** `grow` is the module of the plant, if there is to be one. */
 export function ear(a, grow) {
-  if (box) return shut();
+  if (box) return box.live ? box.togglePanel() : shut();
   const back = document.activeElement,
     title = el('b'),
     by = el('span'),
     keys = el('div'),
     key = f => el('button', { type: 'button', onclick: f }),
-    x = key(shut),
+    x = key(() => (live ? showPanel(false, true) : shut())),
     out = el('a', { target: '_blank', rel: 'noopener' }),
     live = a.hasAttribute('data-live'),
     own = live || music.length > 0,
@@ -42,17 +45,25 @@ export function ear(a, grow) {
     playing = false,
     loading = false,
     muted = false,
-    failed = false;
-  let panel;
+    failed = false,
+    showing = true;
+  let panel, foldTimer, hovering = false;
   const label = () => {
     const now = $('.listen') ?? a; // the footer is a new one on every page, and in the other language
-    box.setAttribute('aria-label', word('listen'));
-    title.textContent = own && !live ? said(music[n].title) : now.dataset.title;
+    box.setAttribute('aria-label', live ? now.dataset.title : word('listen'));
+    title.textContent = live ? word('forestShortTitle') : own ? said(music[n].title) : now.dataset.title;
     by.textContent = own && !live ? said(music[n].artist) : now.dataset.by;
     x.textContent = word('close');
     out.textContent = now.dataset.open ?? '';
     if (live) {
-      play.textContent = word(playing ? 'pause' : 'playSound');
+      now.setAttribute('aria-controls', panel.id);
+      now.setAttribute('aria-expanded', String(showing));
+      play.textContent = playing ? 'Ⅱ' : '▶';
+      play.title = word(playing ? 'pause' : 'playSound');
+      play.setAttribute('aria-label', play.title);
+      x.textContent = '×';
+      x.title = word('close');
+      x.setAttribute('aria-label', x.title);
       play.disabled = loading;
       quiet.textContent = word(muted ? 'unmute' : 'mute');
       status.textContent = loading ? word('loadingSound') : failed ? word('lostSound') : '';
@@ -64,6 +75,34 @@ export function ear(a, grow) {
     quiet.textContent = word(sound.muted ? 'unmute' : 'mute');
     next.textContent = word('nextSong');
   };
+  function armFold() {
+    clearTimeout(foldTimer);
+    if (!live || !showing || !playing || hovering) return;
+    foldTimer = setTimeout(() => {
+      if (box === panel && !panel.querySelector(':focus-visible')) showPanel(false);
+    }, FOLD_DELAY);
+  }
+  function showPanel(value, focus = false) {
+    showing = value;
+    panel.hidden = !value;
+    if (!value) hovering = false;
+    label();
+    if (value) place();
+    if (focus) ($('.listen') ?? a).focus({ preventScroll: true });
+    armFold();
+  }
+  function placeLive() {
+    if (!showing) return;
+    const r = ($('.listen') ?? a).getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= innerHeight || !r.width) {
+      showPanel(false);
+      return;
+    }
+    const gap = 8, edge = 10, w = panel.offsetWidth;
+    const left = (r.left + r.right) / 2 > innerWidth / 2 ? r.right - w : r.left;
+    panel.style.setProperty('--listen-left', Math.max(edge, Math.min(innerWidth - w - edge, left)) + 'px');
+    panel.style.setProperty('--listen-bottom', Math.max(gap, innerHeight - r.top + gap) + 'px');
+  }
   const begin = async () => {
     loading = true;
     failed = false;
@@ -76,9 +115,8 @@ export function ear(a, grow) {
       loading = false;
       if (panel === box) {
         label();
-        if (document.activeElement === document.body) {
-          play.focus({ preventScroll: true });
-        }
+        place();
+        armFold();
       }
     }
   };
@@ -88,11 +126,13 @@ export function ear(a, grow) {
       pauseForest();
       playing = false;
       label();
+      armFold();
     });
     quiet = key(() => {
       muted = !muted;
       if (playing) muteForest(muted);
       label();
+      armFold();
     });
     status = el('span');
     status.setAttribute('role', 'status');
@@ -119,6 +159,23 @@ export function ear(a, grow) {
   keys.append(x);
   box = panel = el('aside', { className: 'ear' });
   box.live = live;
+  if (live) {
+    box.classList.add('live');
+    box.id = 'site-listening';
+    box.togglePanel = () => showPanel(!showing);
+    box.placeLive = placeLive;
+    panel.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      hovering = true;
+      armFold();
+    });
+    panel.addEventListener('pointerleave', () => {
+      hovering = false;
+      armFold();
+    });
+    panel.addEventListener('focusout', () => queueMicrotask(armFold));
+    box.clearFold = () => clearTimeout(foldTimer);
+  }
   if (player) {
     box.classList.add('plays');
     box.append(
@@ -130,11 +187,14 @@ export function ear(a, grow) {
       }),
     );
   }
-  box.append(title, by, ...(status ? [status] : []), keys);
+  box.append(title, ...(live ? [status, keys] : [by, keys]));
   label();
   box.back = back;
   box.key = e => {
-    if (e.key === 'Escape' && !$('dialog[open]')) shut();
+    if (e.key !== 'Escape' || $('dialog[open]')) return;
+    if (live) {
+      if (showing) showPanel(false, panel.contains(document.activeElement));
+    } else shut();
   };
   document.addEventListener('keydown', box.key);
   box.tongue = new MutationObserver(label);
@@ -143,25 +203,30 @@ export function ear(a, grow) {
   let foot = $('#foot');
   box.page = new MutationObserver(() => {
     if (foot === (foot = $('#foot'))) return;
-    place();
+    if (live) showPanel(false);
+    else place();
   });
   box.page.observe(document.body, { childList: true });
   box.size = () => place();
   addEventListener('resize', box.size);
+  if (live) addEventListener('scroll', box.size, { passive: true });
   plant = grow;
-  place(plant?.HEIGHT);
   document.body.append(box);
+  place(plant?.HEIGHT);
   const mine = box;
   plant?.sprout(a, () => box === mine && box.style.setProperty('--up', '0px'));
-  (live ? x : own ? play : player ? x : out).focus({ preventScroll: true });
+  if (!live) (own ? play : player ? x : out).focus({ preventScroll: true });
   if (live) void begin();
 }
 export function shut() {
   if (!box) return;
-  if (box.live) stopForest();
-  else sound?.pause();
+  if (box.live) {
+    box.clearFold();
+    stopForest();
+  } else sound?.pause();
   document.removeEventListener('keydown', box.key);
   removeEventListener('resize', box.size);
+  removeEventListener('scroll', box.size);
   box.tongue.disconnect();
   box.page.disconnect();
   box.remove();

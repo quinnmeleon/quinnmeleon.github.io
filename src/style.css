@@ -1698,6 +1698,43 @@ dialog::backdrop {
   color: var(--soft);
 }
 
+.ear.live {
+  left: var(--listen-left, var(--m));
+  bottom: var(--listen-bottom, 22px);
+  right: auto;
+  max-width: min(230px, calc(100vw - 20px));
+  padding: 0 5px 0 10px;
+  grid-template-columns: minmax(0, max-content) max-content;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 0;
+  transition: none;
+}
+.ear.live b {
+  font-size: var(--small);
+  font-weight: 500;
+}
+.ear.live div {
+  margin: 0;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.ear.live button {
+  min-width: 32px;
+  min-height: 40px;
+  padding: 0 4px;
+  text-align: center;
+  text-decoration: none;
+}
+.ear.live button:hover {
+  text-decoration: underline;
+}
+.ear.live [role='status'] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-bottom: 5px;
+}
+
 /* the plant that comes out of the word */
 .sprout {
   position: fixed;
