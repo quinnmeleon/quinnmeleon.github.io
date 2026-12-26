@@ -1,10 +1,10 @@
 // The top of the index. One root grows out of the word that was pressed, forks behind the works and ends in the names of the categories: every category has
 // its own roots, and they hold on to the works that belong to it. On a work or a name, those roots take on the colours of the skin. Near the pointer they
 // tremble a little. The works and the names are ordinary links; without this file only the roots are missing.
-import { $, $$, calm, clamp, el, phone } from './core.js';
-import { pencil } from './rope.js';
+import { graphite, trace } from './branch.js';
+import { $, $$, calm, el } from './core.js';
 import { coat } from './skin.js';
-import { lay as laid, trace } from './veins.js';
+import { lay as laid } from './veins.js';
 
 let been = false; // the roots are quicker the second time
 
@@ -58,7 +58,7 @@ export default function roots(root, { back } = {}) {
     canvas.height = Math.round(H * D);
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
-    ink = pencil(g);
+    ink = graphite(g, D);
     skins = [];
     g.lineCap = g.lineJoin = 'round';
     const grown = L.map(l => l.n / l.p.length);
@@ -131,7 +131,7 @@ export default function roots(root, { back } = {}) {
 
   // growing -------------------------------------------------------------------------------------------------------
   function grow(dt) {
-    const line = scrollY - root.offsetTop + innerHeight * (phone ? 1.05 : 0.94);
+    const line = scrollY - root.offsetTop + innerHeight * 1.05; /* never to be seen waiting */
     let more = false;
     for (const l of L) {
       const n = l.p.length;
@@ -192,7 +192,7 @@ export default function roots(root, { back } = {}) {
     const w = works.indexOf(a),
       ends = new Map(),
       on = (l, from, top, kids = []) => ends.set(l, Object.assign([from, from], { top, kids }));
-    skins = coat().map(c => pencil(g, rgb(c)));
+    skins = coat().map(c => graphite(g, D, rgb(c)));
     // the arms of the work, or of all works of the category and its name; then everything above them, up to the word
     for (const l of L)
       if (!l.hair && (w >= 0 ? l.work === w || (l.name && l.k === a.dataset.cat) : l.k && l.k === a.dataset.cat)) {

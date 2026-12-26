@@ -1,11 +1,12 @@
-// Where the lines of the index run, and how they are drawn. One place after the other is joined to the nearest part of what is there already. The lines may pass
-// behind the works, their loose ends come out again on another side, and each is a few strokes of a pen that presses now more and now less.
+// Where the branches of the index run (branch.js draws them). One place after the other is joined to the nearest part of what is there already. They may pass
+// behind the works, their loose ends come out again on another side. They are few, and there is paper between them.
+import { gnarl, hook } from './branch.js';
 import { clamp } from './core.js';
 import { dice, thread } from './rope.js';
 
 /**
  * from: where the first one begins; R: works { x, y, w, h, k, i }; T: names { x, y, w, h, k }; list: the names stand under each other.
- * Every line: p points, d thickness at each, from/at where on another line it begins, k category, work it leads to, name it ends in, hair.
+ * Every line: p points, d thickness at each, from/at where on another line it begins, k category, work it leads to, name it ends in.
  */
 function veins({ from, R, T, list, narrow, W, H, rnd }) {
   const S = W / (narrow ? 48 : 100), // everything goes by the width, so that a wider window shows the same roots
@@ -34,7 +35,7 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       return (v[o] * (1 - u) + v[o + 1] * u) * (1 - q) + (v[o + w] * (1 - u) + v[o + w + 1] * u) * q;
     };
   })();
-  for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++) cost[y * X + x] = 0.35 + 2.4 * soft(x, y) ** 1.6 + (x < 1 || x > X - 3 ? 1 : 0);
+  for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++) cost[y * X + x] = 0.35 + 2.4 * soft(x, y) ** 1.6 + (x < 2 || x > X - 4 ? 1.4 : 0);
   const over = (x0, y0, x1, y1, f) => {
     for (let y = Math.max(0, Math.round(y0 / S)); y <= Math.min(Y - 1, Math.round(y1 / S)); y++)
       for (let x = Math.max(0, Math.round(x0 / S)); x <= Math.min(X - 1, Math.round(x1 / S)); x++) cost[y * X + x] = f(cost[y * X + x]);
@@ -125,19 +126,15 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
     return { l: L[own[end] >> 12], at: own[end] & 4095, P };
   }
   function add(l) {
-    if (l.hair && l.p.length > 4) {
-      // a loose one does not run across a name
-      const cut = l.p.findIndex(([x, y], i) => i > 3 && T.some(t => x > t.x - 8 && x < t.x + t.w + 8 && y > t.y - 2 && y < t.y + t.h + 2));
-      if (cut > 0) {
-        l.p.length = cut;
-        l.d = l.d.map((d, i) => d * (1 - (i / cut) ** 2 * 0.8));
-      }
-    }
-    // no corners
-    for (let n = l.hair ? 5 : 9, p = l.p; n; n--)
+    const end = l.end && l.p[l.end];
+    for (let n = 4, p = l.p; n; n--)
       for (let i = 1; i < p.length - 1; i++) p[i] = [(p[i - 1][0] + 2 * p[i][0] + p[i + 1][0]) / 4, (p[i - 1][1] + 2 * p[i][1] + p[i + 1][1]) / 4];
+    l.p = gnarl(l.p, step, narrow ? 11 : 17, rnd, l.keep ?? 1);
+    if (l.from && !l.name) hook(l.p, step, (narrow ? 26 : 38) * (0.6 + rnd() * 0.9), rnd);
+    // nothing else is joined to a loose end
+    if (end)
+      l.end = l.p.reduce((b, q, i) => (Math.hypot(q[0] - end[0], q[1] - end[1]) < Math.hypot(l.p[b][0] - end[0], l.p[b][1] - end[1]) ? i : b), 0) + 1;
     const o = L.push(l) - 1;
-    if (l.hair) return l;
     l.base = l.from ? l.from.base + l.at : 0;
     l.p.forEach(([x, y], i) => {
       const c = cell(x, y);
@@ -187,9 +184,12 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       bend = same < 0.75 && start0 < at ? Math.min(p.length - 1, at - start0 + 18) : 0;
     // and where it turns off sharply, it does so in a wide curve
     for (let n = 0; n < 60; n++) for (let i = 1; i < bend; i++) for (const a of [0, 1]) p[i][a] = (p[i - 1][a] + 2 * p[i][a] + p[i + 1][a]) / 4;
-    // nothing else is joined to a loose end
-    if (more.loose) more.end = p.findIndex(q => Math.hypot(q[0] - x, q[1] - y) < step) + 2;
-    return add({ p, from: m, at: start0, f: rnd() * 6, own: 1, ...more });
+    if (more.loose)
+      more.end = Math.max(
+        1,
+        p.findIndex(q => Math.hypot(q[0] - x, q[1] - y) < step),
+      );
+    return add({ p, from: m, at: start0, f: rnd() * 6, own: 1, keep: Math.max(1, at - start0 + 3), ...more });
   }
 
   {
@@ -223,14 +223,17 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       x = r.x + r.w * (0.5 + s * (0.08 + rnd() * 0.24)),
       y = r.y + Math.min(r.h * 0.4, narrow ? 40 : 90),
       far = r.w * (0.3 + rnd() * 0.3),
-      down = narrow ? 22 + rnd() * 30 : 50 + rnd() * 70;
+      down = narrow ? 26 + rnd() * 30 : 50 + rnd() * 70,
+      small = r.w < W * 0.2; // of small ones that hang side by side, only some have an end that comes out again
     join(
       [x, y],
-      [
-        [x - s * far * 0.5, r.y + r.h * 0.75],
-        [x - s * far * 0.8, r.y + r.h + down * 0.4],
-        [x - s * far * (0.9 + rnd() * 0.3), r.y + r.h + down],
-      ],
+      small && narrow && rnd() < 0.6
+        ? []
+        : [
+            [x - s * far * 0.5, r.y + r.h * 0.75],
+            [x - s * far * 0.8, r.y + r.h + down * 0.4],
+            [x - s * far * (0.9 + rnd() * 0.3), r.y + r.h + down],
+          ],
       { k: r.k, work: r.i, own: 1.1, loose: true },
     );
   }
@@ -258,7 +261,7 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
   }
   // and the empty places, the emptiest first
   const low = T.length ? T[0].y - (narrow ? 30 : 60) : H,
-    many = Math.round((W * low) / (narrow ? 30000 : 90000));
+    many = Math.round((W * low) / (narrow ? 120000 : 240000));
   for (let n = 0; n < many; n++) {
     let best = 0,
       to = null;
@@ -270,7 +273,7 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       for (const l of L) for (let i = 0; i < l.p.length; i += 4) d = Math.min(d, (l.p[i][0] - x) ** 2 + (l.p[i][1] - y) ** 2);
       if (d > best) [best, to] = [d, [x, y]];
     }
-    if (best > (narrow ? 300 : 2600)) join(to, [], { k: '', own: 0.22 + rnd() * 0.3 });
+    if (best > (narrow ? 1200 : 4000)) join(to, [[to[0] + (rnd() - 0.5) * 50, to[1] + 30 + rnd() * 30]], { k: '', own: 0.5 + rnd() * 0.5 });
   }
 
   // thickness: what a line carries at each of its points
@@ -292,91 +295,17 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
     }
     // no steps where something branches off, and a fine end
     for (let j = 1; j < n; j++) l.d[j] = Math.max(l.d[j], l.d[j - 1] * (l.from ? 0.955 : 0.85));
-    const end = l.name ? 0.35 : 0.75;
+    const end = l.name ? 0.5 : 0.85;
     for (let j = 0; j < n; j++) l.d[j] *= 1 - end * clamp((j - n * 0.45) / (n * 0.55)) ** 1.5 * (l.kids?.some(c => c.at > j) ? 0 : 1);
   }
   L[0].d.forEach((d, i) => (L[0].d[i] = d * (0.45 + 0.55 * clamp(i / 14)))); // out of the word it comes thin
-  const bones = L.slice(1);
-
-  // Thinner ones go with them, loosely, now on this side and now on the other. Round a work they are more, and hang on below it.
-  const beside = (m, i0, i1, wide, w, tail) => {
-    const p = [],
-      n = i1 - i0,
-      f = [rnd() * 6, rnd() * 6],
-      s = rnd() < 0.5 ? -1 : 1,
-      long = 0.05 + rnd() * 0.05;
-    for (let i = 0; i <= n; i++) {
-      const [x, y] = m.p[i0 + i],
-        [ax, ay] = m.p[Math.max(0, i0 + i - 3)],
-        [bx, by] = m.p[Math.min(m.p.length - 1, i0 + i + 3)],
-        q = Math.hypot(bx - ax, by - ay) || 1,
-        o = s * wide * (0.35 + Math.sin(i * long + f[0]) + 0.35 * Math.sin(i * long * 2.7 + f[1])) * Math.min(1, i / 12, tail ? 1 : (n - i) / 12);
-      p.push([x - ((by - ay) / q) * o, y + ((bx - ax) / q) * o]);
-    }
-    if (tail) {
-      let [x, y] = p.at(-1),
-        a = Math.atan2(y - p.at(-4)[1], x - p.at(-4)[0]),
-        b = (rnd() - 0.5) * 0.1;
-      for (let q = 0; q < tail; q++) {
-        b = b * 0.95 + (rnd() - 0.5) * 0.06;
-        a += b + 0.07 * Math.cos(a); // falls
-        p.push([(x += Math.cos(a) * step), (y += Math.sin(a) * step)]);
-      }
-    }
-    const e = p.length - 1;
-    return add({ p, d: Float32Array.from(p, (_, i) => w * (1 - 0.6 * (i / e) ** 2)), from: m, at: i0, f: rnd() * 6, k: m.k, hair: true, v: 3 });
-  };
-  const loose = [];
-  for (const m of bones) {
-    const n = m.p.length;
-    if (n < 16) continue;
-    const many = (m.sum > 4 ? 2 : 1) + (narrow ? 1 : 0);
-    for (let q = 0; q < many; q++)
-      loose.push(
-        beside(
-          m,
-          Math.floor(rnd() * n * 0.45),
-          n - 1 - Math.floor(rnd() * n * 0.25),
-          (narrow ? 6 : 9) + rnd() * (narrow ? 26 : 26),
-          0.5 + rnd() * 0.7,
-          m.name ? 0 : Math.floor(rnd() * (narrow ? 24 : 22)),
-        ),
-      );
-  }
-  // Few tendrils, some of them very long. They leave almost along the line, swing out and curl at the end.
-  const twig = (m, at, s, n, w, deep) => {
-    let [x, y] = m.p[at];
-    const [ax, ay] = m.p[Math.max(0, at - 2)],
-      [bx, by] = m.p[Math.min(m.p.length - 1, at + 2)],
-      p = [[x, y]],
-      out = 0.5 + rnd() * 0.6, // how far it swings away from the line
-      curl = rnd() < 0.6 ? s : -s;
-    let a = Math.atan2(by - ay, bx - ax) + s * 0.12;
-    for (let q = 0; q < n; q++) {
-      const t = q / n;
-      a += t < 0.4 ? (s * out) / (n * 0.4) : (curl * (0.25 + 2.6 * (t - 0.4) ** 2) * 2.2) / n + (rnd() - 0.5) * 0.08;
-      p.push([(x += Math.cos(a) * step * 0.85), (y += Math.sin(a) * step * 0.85)]);
-    }
-    const l = add({ p, d: Float32Array.from(p, (_, i) => w * (1 - 0.85 * (i / n) ** 1.3)), from: m, at, f: rnd() * 6, k: m.k, hair: true });
-    n = p.length;
-    if (deep && n > 12) twig(l, Math.floor(n * (0.25 + rnd() * 0.3)), -s, Math.floor(n * (0.4 + rnd() * 0.4)), w * 0.7, deep - 1);
-  };
-  for (const m of [...bones, ...loose]) {
-    let s = rnd() < 0.5 ? -1 : 1;
-    for (let i = 8 + Math.floor(rnd() * 22); i < m.p.length - 4; i += Math.floor((narrow ? 11 : 18) + rnd() * (narrow ? 26 : 44))) {
-      if (m.p[i][1] < from[1] + 34) continue;
-      twig(m, i, s, Math.floor(9 + rnd() ** (narrow ? 1.5 : 2.2) * (narrow ? 34 : 46)), 0.6 + rnd() * 0.5, rnd() < 0.4 ? 1 : 0);
-      if (rnd() < 0.7) s = -s;
-    }
-  }
   return L;
 }
 
 /** How awkward they came out: hooks, loops and ways that climb, thick ones above all. */
 function knots(L) {
   let sum = 0;
-  for (const { p, d, hair } of L) {
-    if (hair) continue;
+  for (const { p, d } of L) {
     let up = 0;
     for (let i = 5; i < p.length - 5; i++) {
       const [x, y] = p[i],
@@ -407,64 +336,4 @@ export function lay(o) {
     }
   }
   return best;
-}
-
-const wave = (t, f) => 0.5 + 0.28 * Math.sin(t + f) + 0.22 * Math.sin(t * 2.3 + f * 1.7); // 0 … 1
-
-/**
- * Draws a line from one of its points to another. A line is a few loose strokes of the pen that part and meet again, press hard and nearly lift off, with a
- * little soft pencil under the strong ones, as in Quinn's drawing of the machine. `ink`: the pencil; `pens`: the colours when it is touched.
- */
-export function trace(g, D, l, a, b, ink, pens, shift = (x, y) => [x, y]) {
-  const { p, d, f } = l,
-    n = p.length;
-  if (b <= a) return;
-  if (pens && b - a > 9) {
-    for (let i = a; i < b; i += 8) trace(g, D, l, i, Math.min(b, i + 8), ink, pens, shift);
-    return;
-  }
-  l.pens ??= l.hair ? 1 : clamp(Math.round(1.2 + Math.max(...d) * 0.8), 2, 5);
-  const C = [];
-  for (let j = a; j <= b; j++) {
-    const [x, y] = shift(...p[j], f),
-      [ax, ay] = p[Math.max(0, j - 1)],
-      [bx, by] = p[Math.min(n - 1, j + 1)],
-      q = Math.hypot(bx - ax, by - ay) || 1;
-    C.push([x, y, -(by - ay) / q, (bx - ax) / q, d[j], j]);
-  }
-  const shape = (off, wide) => {
-    const A = [],
-      B = [];
-    for (const [x, y, nx, ny, d, j] of C) {
-      const o = off(d, j),
-        w = wide(d, j) / 2;
-      A.push([x + nx * (o + w), y + ny * (o + w)]);
-      B.push([x + nx * (o - w), y + ny * (o - w)]);
-    }
-    g.beginPath();
-    for (const [x, y] of A.concat(B.reverse())) g.lineTo(x * D, y * D);
-    g.fill();
-  };
-  if (!pens && !l.hair && d[a] > 1.1) {
-    g.fillStyle = ink;
-    g.globalAlpha = 0.2;
-    shape(
-      (d, j) => d * 1.6 * (wave(j * 0.13, f * 2) - 0.5),
-      (d, j) => d * (0.6 + 3.4 * wave(j * 0.17, f + 1) ** 2),
-    );
-  }
-  g.globalAlpha = l.hair ? 0.82 : 0.92;
-  g.fillStyle = pens ? pens[Math.min(pens.length - 1, Math.floor((0.5 + 0.5 * Math.sin(a * 0.045 + f)) * pens.length))] : '#131313';
-  for (let k = 0; k < l.pens; k++) {
-    const side = k - (l.pens - 1) / 2,
-      F = f + k * 2.17;
-    shape(
-      (d, j) => d * (side * (0.35 + 1.9 * wave(j * 0.11, f * 3) ** 2) + 1.1 * (wave(j * 0.16, F) - 0.5)) * Math.min(1, j / 8),
-      (d, j) => {
-        const press = Math.max(l.name && !k ? 0.5 : 0, clamp(wave(j * 0.24, F * 1.3) * 1.6 - 0.32));
-        return (k ? 0.2 + d * 0.3 : 0.32 + d * 0.42) * (k ? press : 0.16 + 0.9 * press) * (1 + 0.25 * Math.sin(j * 1.9 + F)) + (pens ? 0.5 : 0);
-      },
-    );
-  }
-  g.globalAlpha = 1;
 }

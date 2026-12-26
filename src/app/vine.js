@@ -1,9 +1,9 @@
 // The first page: what the drum throws out does not stay. After a while a line grows out of the word “Index”, winds itself round the thing and pulls it in, a jerk
 // at a time. Small, it hangs under the word with the others; when there is no room left, the oldest goes into the word. So everybody sees where the works are kept.
+import { gnarl, graphite, hook, trace } from './branch.js';
 import { $, calm, clamp, el } from './core.js';
-import { dice, jerk, pencil, thread } from './rope.js';
+import { dice, jerk, thread } from './rope.js';
 import { coat } from './skin.js';
-import { trace } from './veins.js';
 
 // In hundredths of the room at the right, seen from its corner under the word: the branch, and where things hang: the middle of their upper edge, width, height.
 // In a wide window that room begins where the drawing ends, so that nothing covers it; `tight`: there is none, and one thing is enough.
@@ -17,7 +17,7 @@ const PLAN = {
       [47, 15],
       [67, 11],
       [86, 13],
-      [102, 19],
+      [97, 18],
     ],
     places: [
       [17, 23, 26, 27],
@@ -36,7 +36,7 @@ const PLAN = {
       [52, 11],
       [72, 14],
       [90, 12],
-      [103, 19],
+      [97, 18],
     ],
     places: [
       [15, 26, 26, 31],
@@ -56,7 +56,7 @@ const PLAN = {
       [47, 13],
       [67, 11],
       [86, 13],
-      [102, 18],
+      [97, 17],
     ],
     places: [[86, 20, 21, 26]],
     order: [0],
@@ -109,38 +109,40 @@ export default function vine({ canvas, S, light, back }) {
     const now = [x0, y0, u, ox, D, plan.places.length].map(v => Math.round(v * 10)).join();
     if (now === was) return;
     was = now;
-    const rnd = dice(7),
-      line = (P, d0, d1, f, more) => {
-        const p = thread(P, 4, 1.1, rnd);
-        for (let n = 0; n < 6; n++) for (let i = 1; i < p.length - 1; i++) p[i] = p[i].map((v, a) => (p[i - 1][a] + 2 * v + p[i + 1][a]) / 4);
-        return { p, d: p.map((_, i) => d0 + ((d1 - d0) * i) / p.length), f, n: 0, ...more };
+    const rnd = dice(23),
+      bough = (P, wide, d0, end, more) => {
+        const p = gnarl(thread(P, 4, 0.6, rnd), 4, wide, rnd, 3);
+        hook(p, 4, end, rnd);
+        return { p, d: p.map((_, i) => d0 * (1 - 0.88 * (i / p.length) ** 0.8)), f: rnd() * 6, ...more };
       };
-    branch = line(
+    branch = bough(
       plan.branch.map(([x, y], i) => [x0 + x * u + (i > 1 ? ox : 0), y0 + y * u]),
-      3.1,
-      1,
-      1.3,
+      narrow ? 4.6 : 5.6,
+      narrow ? 4.6 : 5,
+      narrow ? 14 : 20,
+      { n: 0 },
     );
-    // a few loose ends
-    twigs = [0.2, 0.34, 0.5, 0.66, 0.78, 0.9].map((t, i) => {
+    // a few loose ends, downwards, where nothing hangs
+    twigs = [0.4, 0.68, 0.86].map((t, i) => {
       const at = Math.floor(branch.p.length * t),
         [x, y] = branch.p[at],
-        [ax, ay] = branch.p[at - 3],
-        up = i % 2 ? 1 : -1,
-        P = [[x, y]],
-        long = (narrow ? 9 : 12) + rnd() * 12;
-      let a = Math.atan2(y - ay, x - ax),
-        [px, py] = P[0];
-      for (let q = 0; q < long; q++) {
-        a += up * (q < long * 0.4 ? 0.13 : 0.02 + 0.2 * (q / long - 0.4));
-        P.push([(px += Math.cos(a) * 4), (py += Math.sin(a) * 4)]);
-      }
-      return { p: P, d: P.map((_, j) => 1.1 * (1 - 0.8 * (j / long))), f: rnd() * 6, n: 0, at, hair: true };
+        long = (narrow ? 11 : 16) * (1 + rnd());
+      return bough(
+        [
+          [x, y],
+          [x + long * 0.5, y + long * 0.3 * (i === 2 ? -1 : 1)],
+          [x + long * 0.9, y + long * (i === 2 ? -0.5 : 1)],
+        ],
+        4,
+        1.3,
+        10 + rnd() * 10,
+        { at },
+      );
     });
     box = [Math.max(0, x0 - 40), Math.max(0, y0 - 4), right + pad - Math.max(0, x0 - 40), (plan === PLAN.tight ? 60 : 100) * u + 14];
     sheet.width = Math.ceil(box[2] * D);
     sheet.height = Math.ceil(box[3] * D);
-    ink = pencil(s);
+    ink = graphite(s, D);
     // fewer places than before: only one thing on each
     const all = [...kept, ...busy].filter(k => k.place >= 0);
     for (const k of all) k.place = Math.min(k.place, plan.places.length - 1);
@@ -159,8 +161,7 @@ export default function vine({ canvas, S, light, back }) {
         branch.p.findIndex(p => p[0] > x && p[1] > y0 + 5 * u),
       );
     },
-    // how far the branch has to be there
-    need = () => Math.min(branch.p.length, Math.max(0, ...[...kept, ...busy].filter(k => k.place >= 0).map(k => needs(k.place))) + 16);
+    need = () => (kept.length + busy.size ? branch.p.length : 0); // how far the branch has to be there
 
   /** Where a thing hangs: its middle, and its size. */
   function spot(k) {
@@ -196,8 +197,9 @@ export default function vine({ canvas, S, light, back }) {
         m = 1 - t;
       p.push([0, 1].map(v => m * m * m * [ax, ay][v] + 3 * m * m * t * c1[v] + 3 * m * t * t * c2[v] + t * t * t * [tx, ty][v]));
     }
-    const thick = 1 + clamp(q.h / 260) * 1.5,
-      line = { p, d: p.map((_, i) => thick * (1 - 0.35 * (i / n))), f: k.f },
+    const thick = 1.2 + clamp(q.h / 260) * 1.5,
+      w = gnarl(p, 5, 3 + clamp(far / 300) * 5, dice(k.n + 3), 2),
+      line = { p: w, d: w.map((_, i) => thick * (1.25 - 0.6 * (i / w.length))), f: k.f },
       round = [],
       N = Math.round(turns * 22);
     for (let i = 0, run = null, side = 0; i <= N; i++) {
@@ -217,7 +219,11 @@ export default function vine({ canvas, S, light, back }) {
     }
     return { line, round };
   }
-  const draw = (g, l, n = l.p.length - 1, c = null) => trace(g, D, l, 0, Math.min(l.p.length - 1, Math.floor(n)), ink, c);
+  // whatever is still growing is thin at its end
+  const draw = (g, l, n = l.p.length - 1, c = null) => {
+    l.tip = n < l.p.length - 1 ? n + 1 : 0;
+    trace(g, D, l, 0, Math.min(l.p.length - 1, Math.floor(n)), ink, c);
+  };
   const thing = (g, k, q, kind) => {
     g.save();
     g.translate(q.x * D, q.y * D);
@@ -400,8 +406,9 @@ export default function vine({ canvas, S, light, back }) {
       if (!!on === !!pens) return;
       pens = on
         ? coat().map(c =>
-            pencil(
+            graphite(
               s,
+              D,
               [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)),
             ),
           )

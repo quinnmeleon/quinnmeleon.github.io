@@ -28,6 +28,7 @@ export default async function drum(root, { open }) {
   let around,
     ring,
     under,
+    left, // a few more lines at its left side, from its right side
     crown,
     scene,
     live = true;
@@ -48,7 +49,7 @@ export default async function drum(root, { open }) {
   P ??= people(ui);
   P.ui = ui;
   const machine = Promise.all(
-    ['around', 'ring', 'under', ...(phone || innerWidth < innerHeight ? ['crown'] : [])].map(k => tries(() => img(art(`d_${k}.webp`)))),
+    ['around', 'ring', 'under', 'left', ...(phone || innerWidth < innerHeight ? ['crown'] : [])].map(k => tries(() => img(art(`d_${k}.webp`)))),
   );
   if (!queue) {
     // the machine turns as soon as a few things are in it; the rest drop in while it is turning, and the people come last
@@ -72,7 +73,7 @@ export default async function drum(root, { open }) {
     });
     queue = items.map((_, i) => i).slice(IN);
   }
-  [around, ring, under, crown] = await machine;
+  [around, ring, under, left, crown] = await machine;
   if (!live || !root.isConnected)
     return {
       leave() {
@@ -206,6 +207,7 @@ export default async function drum(root, { open }) {
         whole(under);
         x.globalAlpha = 1;
         whole(around);
+        x.drawImage(left, 0, h - (1798 - 440) * q, 320 * q, 800 * q);
         if (above) x.drawImage(crown, 400 * q, 0, 1280 * q, 420 * q);
       });
       const r = Math.min(ring.width, ((2 * R * 820) / 814) * 1.5);
