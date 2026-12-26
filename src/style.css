@@ -232,6 +232,15 @@ main {
 .js #top:has(~ [data-page='index'].atop) {
   background: none;
 }
+/* on the first page a branch comes out of the word “Index” (vine.js); in a wide window the drawing reaches behind the words */
+@media (max-aspect-ratio: 1/1) {
+  #top:has(~ [data-page='home']) a {
+    background-clip: content-box;
+  }
+  #top:has(~ [data-page='home']) nav a:first-child {
+    background: none;
+  }
+}
 #top nav {
   display: flex;
   gap: 26px;
@@ -328,6 +337,22 @@ html[lang='en'] .tongue {
   content: '';
   position: absolute;
   inset: -17px -6px;
+}
+/* something has been pulled into the word “Index” (vine.js) */
+#top .word.gulp {
+  color: transparent;
+  background: linear-gradient(90deg, var(--a), var(--b) 55%, var(--c));
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gulp 0.5s steps(5, end);
+}
+@keyframes gulp {
+  35% {
+    transform: scale(1.14, 0.9);
+  }
+  70% {
+    transform: scale(0.95, 1.08);
+  }
 }
 #top nav a.going .word {
   text-decoration: underline;
@@ -439,35 +464,6 @@ html[lang='en'] .tongue {
   width: 100%;
   height: 100%;
   touch-action: none;
-}
-.lead {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.lead canvas {
-  display: block;
-}
-/* small works on the roots under the word “Index” */
-.lead img {
-  position: absolute;
-  max-width: none;
-  object-fit: cover;
-  transform: scale(0);
-  transform-origin: 50% 0;
-  pointer-events: auto;
-}
-.lead img.in {
-  transform: none;
-  transition: transform 0.7s steps(7, end);
-}
-.lead img.in:nth-child(even) {
-  transform: rotate(-1.4deg);
-}
-.lead img[hidden] {
-  display: none;
 }
 .js .home-list {
   position: absolute;
@@ -1033,7 +1029,7 @@ figcaption .fig-t {
 }
 
 /* ---- index ---- */
-/* works in one root system; tools/roots.mjs says where they hang, src/app/roots.js draws the roots under them */
+/* works on the lines of the index; tools/roots.mjs says where they hang, src/app/roots.js draws the lines under them */
 [data-page='index'] {
   position: relative;
 }
@@ -1072,6 +1068,7 @@ figcaption .fig-t {
 .f .cap > * {
   padding-inline: 5px 8px;
   margin-inline-start: -5px;
+  box-shadow: 0 2px 6px 3px var(--bg); /* the lines fade out before the words */
 }
 .f .cap span {
   font-size: var(--small);

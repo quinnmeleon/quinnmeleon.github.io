@@ -1,5 +1,5 @@
-// Where the roots of the index run. They are laid the way blood vessels are: one place after the other is joined to the nearest part of what is there
-// already, round the works and not through them, and a vessel is as thick as everything that it feeds. So nothing runs side by side in a bundle.
+// Where the lines of the index run, and how they are drawn. One place after the other is joined to the nearest part of what is there already. The lines may pass
+// behind the works, their loose ends come out again on another side, and each is a few strokes of a pen that presses now more and now less.
 import { clamp } from './core.js';
 import { dice, thread } from './rope.js';
 
@@ -40,21 +40,20 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       for (let x = Math.max(0, Math.round(x0 / S)); x <= Math.min(X - 1, Math.round(x1 / S)); x++) cost[y * X + x] = f(cost[y * X + x]);
   };
   for (const r of R) {
-    over(r.x - S, r.y - S, r.x + r.w + S, r.y + r.h + S, c => c * 0.6);
     over(r.x, r.y + r.h, r.x + Math.min(r.w, 190), r.y + r.h + (narrow ? 44 : 56), c => c + 2.5); // the caption
   }
-  for (const r of R) over(r.x + S * 0.4, r.y + S * 0.4, r.x + r.w - S * 0.4, r.y + r.h - S * 0.4, () => 14);
+  // Lines go on behind a work and come out somewhere else. Only along its sides nothing runs: that would look like a frame.
+  for (const r of R) {
+    over(r.x + S * 0.4, r.y, r.x + r.w - S * 0.4, r.y + r.h, c => 0.5 + c * (narrow ? 0.7 : 1.2));
+    for (const x of [r.x, r.x + r.w]) over(x - S * 1.2, r.y + S, x + S * 1.2, r.y + r.h - S, c => c + 2.2);
+  }
 
   if (list) for (const t of T) over(t.x + S * 0.5, t.y - S, t.x + t.w, t.y + t.h + S, () => 40);
-  const free = from[1] + (narrow ? 14 : 24); // nothing runs behind the menu: the first fork comes under it
-  over(0, 0, W, free - S * 0.5, () => 14);
+  // One line comes out of the word and goes some way before anything leaves it, on a telephone until it is behind the first work.
+  const free = narrow ? (R[0]?.y ?? from[1]) + 24 : from[1] + 58;
+  over(0, 0, W, from[1] + (narrow ? 14 : 24), () => 14);
 
-  const cell = (x, y) => clamp(Math.round(y / S), 0, Y - 1) * X + clamp(Math.round(x / S), 0, X - 1),
-    outside = (x, y, pad) => {
-      for (const r of R)
-        if (y > r.y - 3 && y < r.y + r.h + 3 && x > r.x - pad && x < r.x + r.w + pad) x = x < r.x + r.w / 2 ? r.x - pad : r.x + r.w + pad;
-      return clamp(x, 5, W - 5);
-    };
+  const cell = (x, y) => clamp(Math.round(y / S), 0, Y - 1) * X + clamp(Math.round(x / S), 0, X - 1);
 
   // the cheapest way from a place to anything that is already there
   const heap = [];
@@ -126,12 +125,23 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
     return { l: L[own[end] >> 12], at: own[end] & 4095, P };
   }
   function add(l) {
+    if (l.hair && l.p.length > 4) {
+      // a loose one does not run across a name
+      const cut = l.p.findIndex(([x, y], i) => i > 3 && T.some(t => x > t.x - 8 && x < t.x + t.w + 8 && y > t.y - 2 && y < t.y + t.h + 2));
+      if (cut > 0) {
+        l.p.length = cut;
+        l.d = l.d.map((d, i) => d * (1 - (i / cut) ** 2 * 0.8));
+      }
+    }
+    // no corners
+    for (let n = l.hair ? 5 : 9, p = l.p; n; n--)
+      for (let i = 1; i < p.length - 1; i++) p[i] = [(p[i - 1][0] + 2 * p[i][0] + p[i + 1][0]) / 4, (p[i - 1][1] + 2 * p[i][1] + p[i + 1][1]) / 4];
     const o = L.push(l) - 1;
     if (l.hair) return l;
     l.base = l.from ? l.from.base + l.at : 0;
     l.p.forEach(([x, y], i) => {
       const c = cell(x, y);
-      if (own[c] >= 0 || (!l.from && y < free)) return;
+      if (own[c] >= 0 || (!l.from && y < free) || i >= (l.end ?? 1e9)) return;
       own[c] = (o << 12) | i;
       // the next one keeps its distance
       for (let v = -2; v < 3; v++)
@@ -152,96 +162,115 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       go = (a, b) => [b[0] - a[0], b[1] - a[1]],
       [ux, uy] = go(m.p[Math.max(0, w.at - 3)], m.p[Math.min(m.p.length - 1, w.at + 3)]),
       [vx, vy] = w.P.length > 1 ? go(w.P[0], w.P[Math.min(4, w.P.length - 1)]) : [ux, uy],
-      lean = ux * vx + uy * vy < 0 || !m.from ? 0 : Math.min(w.at, Math.round((narrow ? 4 : 5) + rnd() * 3)),
+      same = (ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy) || 1),
+      lean = same < 0.25 ? 0 : Math.min(w.at, Math.round((narrow ? 4 : 5) + rnd() * 3)),
       at = w.at - lean,
-      pad = () => (narrow ? 4 + rnd() * 4 : 7 + rnd() * 8),
       P = [m.p[at]],
-      every = narrow ? 6 : 5;
+      every = narrow ? 5 : 6;
     // the steps of the grid are ironed out
     const Q = w.P.map(p => [...p]);
-    for (let n = 0; n < 4; n++)
+    for (let n = 0; n < 14; n++)
       for (let i = 1; i < Q.length - 1; i++) for (const a of [0, 1]) Q[i][a] = (Q[i - 1][a] + 2 * Q[i][a] + Q[i + 1][a]) / 4;
     if (lean > 3) {
       const [ax, ay] = m.p[Math.min(at + 2, m.p.length - 1)],
         [bx, by] = Q[Math.min(2, Q.length - 1)] ?? [x, y];
       P.push([ax + clamp((bx - ax) * 0.12, -4, 4), ay + clamp((by - ay) * 0.12, -4, 4)]);
     }
-    for (let i = 3; i < Q.length - 3; i += every) P.push([outside(Q[i][0] + (rnd() - 0.5) * S * 0.7, Q[i][1], pad()), Q[i][1]]);
+    for (let i = 3; i < Q.length - 3; i += every) P.push([clamp(Q[i][0] + (rnd() - 0.5) * S, 4, W - 4), Q[i][1]]);
     P.push([x, y]);
     // what comes from below stops there: turning round would make a hook
     const z = Q[Math.max(0, Q.length - 4)] ?? [x, y];
-    if (tail.length && (x - z[0]) * (tail[0][0] - x) + (y - z[1]) * (tail[0][1] - y) >= -1) P.push(...tail);
-    return add({ p: thread(P, step, narrow ? 1.6 : 3.4, rnd), from: m, at, f: rnd() * 6, own: 1, ...more });
+    if (tail.length && (more.name || (x - z[0]) * (tail[0][0] - x) + (y - z[1]) * (tail[0][1] - y) >= -1)) P.push(...tail);
+    // it runs along the other line for a little while before it leaves
+    const start0 = lean ? Math.max(0, at - 5) : same > -0.35 ? Math.max(0, at - 10) : at,
+      p = [...m.p.slice(start0, at).map(q => [...q]), ...thread(P, step, narrow ? 2.6 : 4.4, rnd)],
+      bend = same < 0.75 && start0 < at ? Math.min(p.length - 1, at - start0 + 18) : 0;
+    // and where it turns off sharply, it does so in a wide curve
+    for (let n = 0; n < 60; n++) for (let i = 1; i < bend; i++) for (const a of [0, 1]) p[i][a] = (p[i - 1][a] + 2 * p[i][a] + p[i + 1][a]) / 4;
+    // nothing else is joined to a loose end
+    if (more.loose) more.end = p.findIndex(q => Math.hypot(q[0] - x, q[1] - y) < step) + 2;
+    return add({ p, from: m, at: start0, f: rnd() * 6, own: 1, ...more });
   }
 
-  add({
-    p: thread([from, [from[0] + 2, from[1] + (narrow ? 11 : 17)], [from[0] - 2, from[1] + (narrow ? 26 : 42)]], step * 0.5, 0, rnd),
-    from: null,
-    at: 0,
-    f: 1,
-    own: 0,
-    k: '',
-  });
+  {
+    const [x, y] = from,
+      s = x > W / 2 ? -1 : 1,
+      u = narrow ? 0.62 : 1,
+      down = Math.max(free + 26 - y, 84);
+    add({
+      p: thread(
+        [
+          [x, y],
+          [x - s * 5 * u, y + down * 0.4],
+          [x + s * 2 * u, y + down],
+        ],
+        step * 0.6,
+        narrow ? 1 : 2,
+        rnd,
+      ),
+      from: null,
+      at: 0,
+      f: 1,
+      own: 0,
+      k: '',
+    });
+  }
 
-  // two arms for every work: down its sides and in under it
+  // One line for every work. It goes in behind it, and its loose end comes out again on another side.
   const top = [...R].sort((a, b) => a.y - b.y || a.x - b.x);
   for (const r of top) {
-    const gap = narrow ? 5 : 9,
-      small = r.w < W * 0.16,
-      sides = [-1, 1].sort((a, b) => Math.abs(r.x + (a > 0 ? r.w : 0) - from[0]) - Math.abs(r.x + (b > 0 ? r.w : 0) - from[0]));
-    if (small && rnd() < 0.55) sides.pop();
-    sides.forEach((s, n) => {
-      const x = clamp(s < 0 ? r.x - gap - rnd() * 4 : r.x + r.w + gap + rnd() * 4, 3, W - 3),
-        y = r.y + r.h * (0.5 + rnd() * 0.3),
-        under = r.y + r.h + 7 + rnd() * 10,
-        inn = r.w * (0.1 + rnd() * 0.2);
-      join(
-        [x, y],
-        [
-          [x + s * rnd() * 3, r.y + r.h - 8],
-          [x - s * inn * 0.45, under],
-          [x - s * inn, under + 12 + rnd() * 16],
-        ],
-        { k: r.k, work: r.i, own: n ? 0.8 : 1.3 },
-      );
-    });
+    const s = r.x + r.w / 2 < from[0] ? 1 : -1, // where it comes from
+      x = r.x + r.w * (0.5 + s * (0.08 + rnd() * 0.24)),
+      y = r.y + Math.min(r.h * 0.4, narrow ? 40 : 90),
+      far = r.w * (0.3 + rnd() * 0.3),
+      down = narrow ? 22 + rnd() * 30 : 50 + rnd() * 70;
+    join(
+      [x, y],
+      [
+        [x - s * far * 0.5, r.y + r.h * 0.75],
+        [x - s * far * 0.8, r.y + r.h + down * 0.4],
+        [x - s * far * (0.9 + rnd() * 0.3), r.y + r.h + down],
+      ],
+      { k: r.k, work: r.i, own: 1.1, loose: true },
+    );
   }
   // the names
   for (const t of T) {
     const [x, y] = list ? [t.x - 5, t.y + t.h / 2 + 1] : [t.x + t.w / 2, t.y + 5];
     join(
-      list ? [x - 30 - rnd() * 16, y - 12] : [x + (rnd() - 0.5) * 16, y - 34],
+      list ? [x - 30 - rnd() * 16, y - 12] : [clamp(x + (rnd() - 0.5) * 70, 20, W - 20), y - 64 - rnd() * 80],
       list
         ? [
             [x - 12, y - 1],
             [x, y],
           ]
         : [
-            [x + 1, y - 14],
+            [x + (rnd() - 0.5) * 6, y - 24],
             [x, y],
           ],
       {
         k: t.k,
         name: true,
+        loose: true,
         own: 0.5 + rnd() * 1.6,
       },
     );
   }
   // and the empty places, the emptiest first
   const low = T.length ? T[0].y - (narrow ? 30 : 60) : H,
-    many = Math.round((W * low) / (narrow ? 62000 : 90000));
+    many = Math.round((W * low) / (narrow ? 30000 : 90000));
   for (let n = 0; n < many; n++) {
     let best = 0,
       to = null;
     for (let q = 0; q < 16; q++) {
       const x = 8 + rnd() * (W - 16),
         y = from[1] + 50 + rnd() * (low - from[1] - 50);
-      if (cost[cell(x, y)] > 9) continue;
+      if (cost[cell(x, y)] > 9 || R.some(r => x > r.x - 8 && x < r.x + r.w + 8 && y > r.y - 8 && y < r.y + r.h + 40)) continue;
       let d = 1e9;
       for (const l of L) for (let i = 0; i < l.p.length; i += 4) d = Math.min(d, (l.p[i][0] - x) ** 2 + (l.p[i][1] - y) ** 2);
       if (d > best) [best, to] = [d, [x, y]];
     }
-    if (best > (narrow ? 500 : 2600)) join(to, [], { k: '', own: 0.22 + rnd() * 0.3 });
+    if (best > (narrow ? 300 : 2600)) join(to, [], { k: '', own: 0.22 + rnd() * 0.3 });
   }
 
   // thickness: what a line carries at each of its points
@@ -262,11 +291,11 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       l.d[j] = (narrow ? 0.92 : 1.3) * f ** 0.5;
     }
     // no steps where something branches off, and a fine end
-    for (let j = 1; j < n; j++) l.d[j] = Math.max(l.d[j], l.d[j - 1] * 0.955);
+    for (let j = 1; j < n; j++) l.d[j] = Math.max(l.d[j], l.d[j - 1] * (l.from ? 0.955 : 0.85));
     const end = l.name ? 0.35 : 0.75;
     for (let j = 0; j < n; j++) l.d[j] *= 1 - end * clamp((j - n * 0.45) / (n * 0.55)) ** 1.5 * (l.kids?.some(c => c.at > j) ? 0 : 1);
   }
-  L[0].d.forEach((d, i) => (L[0].d[i] = d * (0.4 + 0.6 * clamp(i / L[0].d.length)))); // out of the word it comes thin
+  L[0].d.forEach((d, i) => (L[0].d[i] = d * (0.45 + 0.55 * clamp(i / 14)))); // out of the word it comes thin
   const bones = L.slice(1);
 
   // Thinner ones go with them, loosely, now on this side and now on the other. Round a work they are more, and hang on below it.
@@ -300,73 +329,44 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
   const loose = [];
   for (const m of bones) {
     const n = m.p.length;
-    if (n < 14) continue;
-    if (m.work !== undefined)
-      for (let q = 0; q < (narrow ? 2 : 3); q++)
-        loose.push(
-          beside(
-            m,
-            Math.floor(rnd() * n * 0.35),
-            n - 3 - Math.floor(rnd() * n * 0.15),
-            (narrow ? 3 : 6) + rnd() * (narrow ? 5 : 12),
-            0.8 + rnd() * 0.8,
-            Math.floor(5 + rnd() * (narrow ? 14 : 24)),
-          ),
-        );
-    else if (n > 24)
+    if (n < 16) continue;
+    const many = (m.sum > 4 ? 2 : 1) + (narrow ? 1 : 0);
+    for (let q = 0; q < many; q++)
       loose.push(
         beside(
           m,
-          Math.floor(rnd() * n * 0.3),
-          n - 1 - Math.floor(rnd() * n * 0.2),
-          (narrow ? 4 : 7) + rnd() * (narrow ? 5 : 12),
-          0.8 + rnd() * 0.7,
-          0,
+          Math.floor(rnd() * n * 0.45),
+          n - 1 - Math.floor(rnd() * n * 0.25),
+          (narrow ? 6 : 9) + rnd() * (narrow ? 26 : 26),
+          0.5 + rnd() * 0.7,
+          m.name ? 0 : Math.floor(rnd() * (narrow ? 24 : 22)),
         ),
       );
-    if (m.sum > 6) loose.push(beside(m, Math.floor(rnd() * n * 0.4), n - 1, (narrow ? 5 : 9) + rnd() * (narrow ? 5 : 10), 1 + rnd() * 0.8, 0));
   }
-  // capillaries leave in the direction of the flow and fork once or twice
-  const twig = (m, at, a, n, w, bend, deep) => {
+  // Few tendrils, some of them very long. They leave almost along the line, swing out and curl at the end.
+  const twig = (m, at, s, n, w, deep) => {
     let [x, y] = m.p[at];
-    const p = [[x, y]];
-    let b = bend;
+    const [ax, ay] = m.p[Math.max(0, at - 2)],
+      [bx, by] = m.p[Math.min(m.p.length - 1, at + 2)],
+      p = [[x, y]],
+      out = 0.5 + rnd() * 0.6, // how far it swings away from the line
+      curl = rnd() < 0.6 ? s : -s;
+    let a = Math.atan2(by - ay, bx - ax) + s * 0.12;
     for (let q = 0; q < n; q++) {
-      b = b * 0.97 + (rnd() - 0.5) * 0.05;
-      a += b;
-      p.push([(x += Math.cos(a) * step * 0.8), (y += Math.sin(a) * step * 0.8)]);
+      const t = q / n;
+      a += t < 0.4 ? (s * out) / (n * 0.4) : (curl * (0.25 + 2.6 * (t - 0.4) ** 2) * 2.2) / n + (rnd() - 0.5) * 0.08;
+      p.push([(x += Math.cos(a) * step * 0.85), (y += Math.sin(a) * step * 0.85)]);
     }
-    const l = add({ p, d: Float32Array.from(p, (_, i) => Math.max(0.4, w * (1 - (0.65 * i) / n))), from: m, at, f: rnd() * 6, k: m.k, hair: true });
-    if (deep && n > 6) {
-      const q = Math.floor(n * (0.3 + rnd() * 0.3)),
-        s = bend > 0 ? -1 : 1;
-      twig(
-        l,
-        q,
-        Math.atan2(p[q + 1][1] - p[q][1], p[q + 1][0] - p[q][0]) + s * (0.35 + rnd() * 0.35),
-        Math.floor(n * (0.45 + rnd() * 0.3)),
-        w * 0.75,
-        s * 0.03,
-        deep - 1,
-      );
-    }
+    const l = add({ p, d: Float32Array.from(p, (_, i) => w * (1 - 0.85 * (i / n) ** 1.3)), from: m, at, f: rnd() * 6, k: m.k, hair: true });
+    n = p.length;
+    if (deep && n > 12) twig(l, Math.floor(n * (0.25 + rnd() * 0.3)), -s, Math.floor(n * (0.4 + rnd() * 0.4)), w * 0.7, deep - 1);
   };
   for (const m of [...bones, ...loose]) {
     let s = rnd() < 0.5 ? -1 : 1;
-    for (let i = 6 + Math.floor(rnd() * 16); i < m.p.length - 3; i += Math.floor((narrow ? 13 : 12) + rnd() * 22)) {
-      if (m.p[i][1] < from[1] + 40) continue;
-      const [ax, ay] = m.p[i - 1],
-        [bx, by] = m.p[i + 1];
-      twig(
-        m,
-        i,
-        Math.atan2(by - ay, bx - ax) + s * (0.4 + rnd() * 0.4),
-        Math.floor((narrow ? 5 : 8) + rnd() * (narrow ? 13 : 22)),
-        0.75 + rnd() * 0.45,
-        s * (rnd() - 0.35) * 0.09,
-        rnd() < 0.6 ? 2 : 1,
-      );
-      if (rnd() < 0.75) s = -s;
+    for (let i = 8 + Math.floor(rnd() * 22); i < m.p.length - 4; i += Math.floor((narrow ? 11 : 18) + rnd() * (narrow ? 26 : 44))) {
+      if (m.p[i][1] < from[1] + 34) continue;
+      twig(m, i, s, Math.floor(9 + rnd() ** (narrow ? 1.5 : 2.2) * (narrow ? 34 : 46)), 0.6 + rnd() * 0.5, rnd() < 0.4 ? 1 : 0);
+      if (rnd() < 0.7) s = -s;
     }
   }
   return L;
@@ -394,56 +394,77 @@ function knots(L) {
 
 /** Every window is another ground: of a few ways to lay them, the first without knots, or the one with the fewest. */
 export function lay(o) {
-  let best = null,
+  let best = [],
     least = 1e9;
   for (const seed of [4, 1, 9]) {
-    const l = veins({ ...o, rnd: dice(seed) }),
-      k = knots(l);
-    if (k < least) [least, best] = [k, l];
-    if (k < 14) break;
+    try {
+      const l = veins({ ...o, rnd: dice(seed) }),
+        k = knots(l);
+      if (k < least) [least, best] = [k, l];
+      if (k < 14) break;
+    } catch (e) {
+      console.warn(e);
+    }
   }
   return best;
 }
 
-/** Draws a line from one of its points to another, in pencil or in the colours of `pens`. */
+const wave = (t, f) => 0.5 + 0.28 * Math.sin(t + f) + 0.22 * Math.sin(t * 2.3 + f * 1.7); // 0 … 1
+
+/**
+ * Draws a line from one of its points to another. A line is a few loose strokes of the pen that part and meet again, press hard and nearly lift off, with a
+ * little soft pencil under the strong ones, as in Quinn's drawing of the machine. `ink`: the pencil; `pens`: the colours when it is touched.
+ */
 export function trace(g, D, l, a, b, ink, pens, shift = (x, y) => [x, y]) {
-  for (let i = a; i < b; i += 4) {
-    const e = Math.min(b, i + 4),
-      q = 0.5 + 0.5 * Math.sin(i * 0.17 + l.f),
-      w = l.d[i];
-    g.fillStyle = g.strokeStyle = pens ? pens[Math.min(pens.length - 1, Math.floor((0.5 + 0.5 * Math.sin(i * 0.045 + l.f)) * pens.length))] : ink;
-    g.globalAlpha = w > 2.2 ? 0.94 : (0.42 + 0.55 * q) * (l.hair ? 0.8 : 1);
-    if (w > 2.2) {
-      // a thick one is a shape with two uneven sides, a thin one a line
-      const A = [],
-        B = [];
-      for (let j = i; j <= e; j++) {
-        const [x, y] = shift(...l.p[j], l.f),
-          [ax, ay] = shift(...l.p[Math.max(0, j - 1)], l.f),
-          [bx, by] = shift(...l.p[Math.min(l.p.length - 1, j + 1)], l.f),
-          d = Math.hypot(bx - ax, by - ay) || 1,
-          nx = -(by - ay) / d,
-          ny = (bx - ax) / d,
-          r = l.d[j] * 0.5 + (pens ? 0.3 : 0),
-          u = r * (1 + 0.16 * Math.sin(j * 0.9 + l.f) + 0.1 * Math.sin(j * 2.3)),
-          v = r * (1 + 0.16 * Math.sin(j * 0.7 + l.f * 2) + 0.1 * Math.sin(j * 2.9));
-        A.push([(x + nx * u) * D, (y + ny * u) * D]);
-        B.unshift([(x - nx * v) * D, (y - ny * v) * D]);
-      }
-      g.beginPath();
-      for (const p of A.concat(B)) g.lineTo(...p);
-      g.fill();
-      continue;
+  const { p, d, f } = l,
+    n = p.length;
+  if (b <= a) return;
+  if (pens && b - a > 9) {
+    for (let i = a; i < b; i += 8) trace(g, D, l, i, Math.min(b, i + 8), ink, pens, shift);
+    return;
+  }
+  l.pens ??= l.hair ? 1 : clamp(Math.round(1.2 + Math.max(...d) * 0.8), 2, 5);
+  const C = [];
+  for (let j = a; j <= b; j++) {
+    const [x, y] = shift(...p[j], f),
+      [ax, ay] = p[Math.max(0, j - 1)],
+      [bx, by] = p[Math.min(n - 1, j + 1)],
+      q = Math.hypot(bx - ax, by - ay) || 1;
+    C.push([x, y, -(by - ay) / q, (bx - ax) / q, d[j], j]);
+  }
+  const shape = (off, wide) => {
+    const A = [],
+      B = [];
+    for (const [x, y, nx, ny, d, j] of C) {
+      const o = off(d, j),
+        w = wide(d, j) / 2;
+      A.push([x + nx * (o + w), y + ny * (o + w)]);
+      B.push([x + nx * (o - w), y + ny * (o - w)]);
     }
-    g.lineWidth = Math.max(0.45, w * (0.72 + 0.5 * q) + (pens ? 0.55 : 0)) * D;
     g.beginPath();
-    let [x, y] = shift(...l.p[i], l.f);
-    g.moveTo(x * D, y * D);
-    for (let j = i + 1; j <= e; j++) {
-      [x, y] = shift(...l.p[j], l.f);
-      g.lineTo(x * D, y * D);
-    }
-    g.stroke();
+    for (const [x, y] of A.concat(B.reverse())) g.lineTo(x * D, y * D);
+    g.fill();
+  };
+  if (!pens && !l.hair && d[a] > 1.1) {
+    g.fillStyle = ink;
+    g.globalAlpha = 0.2;
+    shape(
+      (d, j) => d * 1.6 * (wave(j * 0.13, f * 2) - 0.5),
+      (d, j) => d * (0.6 + 3.4 * wave(j * 0.17, f + 1) ** 2),
+    );
+  }
+  g.globalAlpha = l.hair ? 0.82 : 0.92;
+  g.fillStyle = pens ? pens[Math.min(pens.length - 1, Math.floor((0.5 + 0.5 * Math.sin(a * 0.045 + f)) * pens.length))] : '#131313';
+  for (let k = 0; k < l.pens; k++) {
+    const side = k - (l.pens - 1) / 2,
+      F = f + k * 2.17;
+    shape(
+      (d, j) => d * (side * (0.35 + 1.9 * wave(j * 0.11, f * 3) ** 2) + 1.1 * (wave(j * 0.16, F) - 0.5)) * Math.min(1, j / 8),
+      (d, j) => {
+        const press = Math.max(l.name && !k ? 0.5 : 0, clamp(wave(j * 0.24, F * 1.3) * 1.6 - 0.32));
+        return (k ? 0.2 + d * 0.3 : 0.32 + d * 0.42) * (k ? press : 0.16 + 0.9 * press) * (1 + 0.25 * Math.sin(j * 1.9 + F)) + (pens ? 0.5 : 0);
+      },
+    );
   }
   g.globalAlpha = 1;
 }

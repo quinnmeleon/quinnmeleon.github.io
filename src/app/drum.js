@@ -2,11 +2,14 @@
 // What is out stays out while the visitor looks around the site and comes back.
 import { $, W as word, art, calm, clamp, data, ease, el, img, phone, stage, tries } from './core.js';
 import { people } from './people.js';
+import vine from './vine.js';
 
 const GROUND = '#e9e9e9',
   IN = 11,
   SHRINK = 0.6,
-  UNDER = 0.5; // things inside at once, their size, how strongly the original drawing shows underneath
+  UNDER = 0.5, // things inside at once, their size, how strongly the original drawing shows underneath
+  STAY = 5.5, // seconds until the word “Index” fetches what was thrown out
+  IDLE = 9;
 const S = {};
 let B = [],
   out = [],
@@ -18,20 +21,21 @@ let B = [],
   H = 1; // kept between visits
 
 export default async function drum(root, { open }) {
-  const { drum: items, lead: first } = data(root),
+  const { drum: items } = data(root),
     hint = $('.hint', root),
     holder = $('.stage', root),
     canvas = el('canvas');
   let around,
     ring,
     under,
+    crown,
     scene,
     live = true;
   // written in full: on the next page, a folder deeper, the short addresses would lead nowhere
   for (const it of items) it.src = new URL(phone ? it.small : it.src, document.baseURI).href;
   const ui = {
     hint: t => {
-      if (live) hint.textContent = t;
+      if (live) hint.textContent = small() && out.some(o => o.i) ? '' : t; // on a phone a work and its name may be there
     },
   };
   const load = i =>
@@ -43,7 +47,9 @@ export default async function drum(root, { open }) {
         });
   P ??= people(ui);
   P.ui = ui;
-  const machine = Promise.all(['around', 'ring', 'under'].map(k => tries(() => img(art(`d_${k}.webp`)))));
+  const machine = Promise.all(
+    ['around', 'ring', 'under', ...(phone || innerWidth < innerHeight ? ['crown'] : [])].map(k => tries(() => img(art(`d_${k}.webp`)))),
+  );
   if (!queue) {
     // the machine turns as soon as a few things are in it; the rest drop in while it is turning, and the people come last
     const first = items.slice(0, IN + 2).map((_, i) => i);
@@ -66,7 +72,7 @@ export default async function drum(root, { open }) {
     });
     queue = items.map((_, i) => i).slice(IN);
   }
-  [around, ring, under] = await machine;
+  [around, ring, under, crown] = await machine;
   if (!live || !root.isConnected)
     return {
       leave() {
@@ -93,6 +99,7 @@ export default async function drum(root, { open }) {
     over = null,
     pane = null, // the drawing around the drum with the original under it, at the size of this window
     rim = null, // the turning ring, the same
+    above = 0,
     cut = new Map(); // the things, each no larger than it is shown
   function put(n, x, y, an) {
     return { n, s: items[n].in * SHRINK, x, y, vx: 0, vy: 0, an, va: 0, seen: 0 };
@@ -176,19 +183,9 @@ export default async function drum(root, { open }) {
     }
   };
   const g = canvas.getContext('2d');
-  /** Somebody who has played for a while is shown where to go on: small works grow out of the word “Index”. What was thrown out makes room. */
-  const way = { timer: 0, end: null, low: 0 };
-  const lead = s => {
-    if (way.end) return;
-    clearTimeout(way.timer);
-    way.timer = setTimeout(async () => {
-      const m = await import('./lead.js').catch(() => null);
-      if (!m || !live || way.end) return;
-      way.end = await m.default(root, first);
-      way.low = 1;
-      if (!live) way.end();
-    }, s * 1000);
-  };
+  // What was thrown out is fetched by the word “Index” after a while (vine.js). On a computer what lies at the right makes room for what hangs there.
+  const way = { low: 0, idle: 0 },
+    index = vine({ canvas, S, light, back: n => queue.push(n) });
 
   scene = {
     size(w0, h0, d) {
@@ -199,11 +196,17 @@ export default async function drum(root, { open }) {
       R = small() ? Math.min(W * 0.361, H * 0.3) : Math.min(H * 0.428, W * 0.34);
       C = [W * 0.5 - (small() ? R * 0.064 : 0), small() ? H * 0.5 : H * 0.5 - R * 0.115];
       cut.clear();
-      pane = sheet((R * 2122) / 790, (R * 1798) / 790, (x, w, h) => {
+      const q = R / 790;
+      // In the drawing the machine touches the upper edge of the paper. Where there is room above it, it gets hair: lines from under the machine, turned round.
+      above = crown && small() ? 250 * q : 0;
+      pane = sheet(2122 * q, 1798 * q + above, (x, w, h) => {
+        const off = above ? 1 - 10 / 1798 : 1; // without the upper edge of the paper
+        const whole = im => x.drawImage(im, 0, im.height * (1 - off), im.width, im.height * off, 0, h - 1798 * q * off, w, 1798 * q * off);
         x.globalAlpha = UNDER;
-        x.drawImage(under, 0, 0, w, h);
+        whole(under);
         x.globalAlpha = 1;
-        x.drawImage(around, 0, 0, w, h);
+        whole(around);
+        if (above) x.drawImage(crown, 400 * q, 0, 1280 * q, 420 * q);
       });
       const r = Math.min(ring.width, ((2 * R * 820) / 814) * 1.5);
       rim = sheet(r, r, (x, w, h) => x.drawImage(ring, 0, 0, w, h));
@@ -215,6 +218,8 @@ export default async function drum(root, { open }) {
         o.t = 1;
         o.tw = 0;
       }
+      index.size(W, H, D, C[0] + (R * 1110) / 790);
+      way.low = index.any && !small() ? 1 : 0;
       P.size(W, H, D, C, R);
     },
     spin(v) {
@@ -252,8 +257,10 @@ export default async function drum(root, { open }) {
       y *= D;
       const p = P.hit(x, y),
         o = p ? null : scene.hit(x, y);
-      hold = { x, y, t: performance.now(), m: 0, o, p, b: o || p ? null : scene.inside(x, y) };
-      if (!o && !p) armed = true;
+      const k = o || p ? null : index.hit(x, y);
+      hold = { x, y, t: performance.now(), m: 0, o, p, k, b: o || p || k ? null : scene.inside(x, y) };
+      if (!o && !p && !k) armed = true;
+      way.idle = 0;
       canvas.style.cursor = 'grabbing';
     },
     move(x, y) {
@@ -262,10 +269,13 @@ export default async function drum(root, { open }) {
       if (!hold) {
         const p = P.over(x, y),
           o = !p && scene.hit(x, y),
-          b = !p && !o && scene.inside(x, y);
+          k = !p && !o && index.hit(x, y),
+          b = !p && !o && !k && scene.inside(x, y);
         for (const q of out) q.tag.classList.toggle('on', q === o);
-        canvas.style.cursor = p || o || b ? 'pointer' : 'grab';
-        keen(o ? items[o.n].tone : b ? items[b.n].tone : p ? '#111111' : null);
+        way.over = o;
+        index.light(k);
+        canvas.style.cursor = p || o || k || b ? 'pointer' : 'grab';
+        keen(o || k ? items[(o || k).n].tone : b ? items[b.n].tone : p ? '#111111' : null);
         return;
       }
       const now = performance.now(),
@@ -277,7 +287,8 @@ export default async function drum(root, { open }) {
         hold.o.x += dx;
         hold.o.y += dy;
         hold.o.held = hold.o.moved = 1;
-      } else if (!hold.p && hold.m > 8 * D) {
+        if (hold.o.k) index.lose(hold.o);
+      } else if (!hold.p && !hold.k && hold.m > 8 * D) {
         const A = (u, v) => Math.atan2(v - C[1], u - C[0]);
         let d = A(x, y) - A(hold.x, hold.y);
         d = Math.atan2(Math.sin(d), Math.cos(d));
@@ -288,6 +299,8 @@ export default async function drum(root, { open }) {
       Object.assign(hold, { x, y, t: now });
     },
     away() {
+      way.over = null;
+      index.light(null);
       keen(null);
     },
     up(x) {
@@ -300,6 +313,7 @@ export default async function drum(root, { open }) {
       if (h.m < 8 * D) {
         if (h.p) return P.swap(h.p, h.x, h.y);
         if (h.o) return enter(h.o);
+        if (h.k) return open(items[h.k.n].href, { src: items[h.k.n].src, ...index.rect(h.k) });
         if (h.b) return scene.toss(h.b);
         return;
       }
@@ -320,12 +334,12 @@ export default async function drum(root, { open }) {
       B.splice(B.indexOf(b), 1);
       const next = queue.findIndex(n => S[n]);
       if (next >= 0 && B.length < IN) B.push(put(queue.splice(next, 1)[0], (Math.random() - 0.5) * 0.4, -0.2, Math.random() * 6));
-      const here = out.filter(o => !o.fall),
+      const here = out.filter(o => !o.fall && !o.k?.quick),
         used = here.map(o => o.i),
         want = b.x * (small() ? 0 : 1) >= 0 ? 1 : 0,
         i = used.length > 1 ? here[0].i : used.includes(count % 2) ? 1 - (count % 2) : used.length ? count % 2 : want;
       const old = here.find(o => o.i === i);
-      if (old) {
+      if (old && !index.fetch(old, true)) {
         old.fall = 1;
         old.tag.remove();
       }
@@ -363,7 +377,6 @@ export default async function drum(root, { open }) {
         ui.hint('');
       }
       P.wait(count === 1 ? 2.4 : 0);
-      if (count > 1) lead(1.5);
     },
     step(dt) {
       if (!hold || hold.o || hold.p) w = ease(w, Math.sign(w || 1) * (calm ? 0 : 0.28), 0.55, dt);
@@ -432,7 +445,7 @@ export default async function drum(root, { open }) {
         jx = (Math.random() - 0.5) * j,
         jy = (Math.random() - 0.5) * j;
       // on whole pixels, so that the hand-drawn lines stay sharp
-      g.drawImage(pane, Math.round(C[0] + jx - (R * 1012) / 790), Math.round(C[1] + jy - (R * 784) / 790));
+      g.drawImage(pane, Math.round(C[0] + jx - (R * 1012) / 790), Math.round(C[1] + jy - (R * 784) / 790 - above));
       g.save();
       g.translate(C[0] + jx, C[1] + jy);
       for (const b of B) {
@@ -460,6 +473,7 @@ export default async function drum(root, { open }) {
           o.sw = o.sg * 0.2;
         } else {
           if (way.low && o.i && !o.moved && !o.fall && !small()) o.y += (slot(1)[1] - o.y) * Math.min(1, dt * 2.4);
+          if (small() && !o.moved && !o.fall) o.y += (o.ty - o.y) * Math.min(1, dt * 5);
           const k = (o.sw ? -o.sw * 62 : 0) - o.sv * 6.5;
           o.sv += k * dt;
           o.sw += o.sv * dt;
@@ -471,8 +485,13 @@ export default async function drum(root, { open }) {
           o.y += o.vy * dt;
           an += (o.vy / H) * 0.25 * o.sg;
         }
+        // when it has been looked at for a while; what the visitor has put somewhere stays there
+        if (o.t < 1 || o.held || o.moved || o.fall || way.over === o) o.rest = 0;
+        else if ((o.rest = (o.rest ?? 0) + dt) > STAY && !o.k) index.fetch(o);
+        index.behind(g, o);
         sprite(g, light(o.n, o.z1, 'out'), S[o.n].width * z, S[o.n].height * z, o.x, o.y, an);
-        const shown = o.t < 1 || o.held || o.fall ? 0 : 1;
+        index.over(g, o);
+        const shown = o.t < 1 || o.held || o.fall || o.k?.quick ? 0 : 1;
         if (shown !== o.shown) o.tag.style.opacity = o.shown = shown;
         // its words are measured when they appear and once more when their letters are surely here
         o.age = (o.age ?? 0) + dt;
@@ -480,6 +499,8 @@ export default async function drum(root, { open }) {
           o.tw = o.tag.offsetWidth;
           o.th = o.tag.offsetHeight;
           o.sure = o.age > 1.5;
+          // on a short phone its words need the room below it
+          if (small() && o.i) o.ty = Math.min(o.ty, H - (o.th + 14) * D - o.ph / 2);
         }
         const half = o.tw / 2,
           tx = clamp(o.x / D, half + 6, W / D - half - 6),
@@ -489,6 +510,12 @@ export default async function drum(root, { open }) {
       }
       for (const o of out) if (o.y > H + o.ph) queue.push(o.n);
       out = out.filter(o => o.y <= H + o.ph);
+      index.draw(g, dt, o => {
+        drop(o);
+        if (!small()) way.low = 1;
+      });
+      // nobody has touched anything yet: it throws the first one out by itself
+      if (!count && !calm && (way.idle += dt) > IDLE) scene.toss();
       P.draw(g, dt);
     },
     get state() {
@@ -502,7 +529,6 @@ export default async function drum(root, { open }) {
   holder.classList.add('on');
   ui.hint(said ? '' : word('spin'));
   P.wait(said ? 2 : 5);
-  lead(count > 1 ? 0.2 : 16);
   const key = e => {
     if (e.target.closest?.('a,button,input,dialog')) return;
     if (scene.key(e.key)) e.preventDefault();
@@ -516,8 +542,7 @@ export default async function drum(root, { open }) {
     scene,
     leave() {
       live = false;
-      clearTimeout(way.timer);
-      way.end?.();
+      index.leave();
       st.stop();
       removeEventListener('keydown', key);
       out = out.filter(o => !o.fall);

@@ -74,12 +74,6 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
     d.small = await put(await little(f, 0.55), `art/drum/s/${path.parse(d.image).name}.webp`);
     d.size = [i.width, i.height];
   }
-  // the first works of the index, very small: on the front page they hang on roots under the word “Index” (lead.js)
-  m.lead = [];
-  for (const { works } of m.front.slice(0, 5)) {
-    const im = works[0].images[0];
-    m.lead.push({ src: await put(await little(im.path, 220 / im.web.w), `art/lead/${works[0].id}.webp`), w: im.web.w, h: im.web.h });
-  }
   // how the lines of the two drawings on the About page can move
   m.bends = [
     await put(await bend(path.join(SRC, 'art', 'about', 'whole-666.webp')), 'art/about/bend-moth.webp'),

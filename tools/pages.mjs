@@ -99,7 +99,7 @@ export function pages(ctx) {
     null,
     main(
       'home',
-      `<h1 class="sr">${esc(m.site.name)}</h1><p class="sr">${esc(T(m.site.description))}</p><div class="stage"><picture><source media="(max-width:759px)" srcset="${asset('art/s/drum-still.webp')}"><img class="stage-still" src="${asset('art/drum-still.webp')}" width="1400" height="1186" alt="${zh ? '手绘的洗衣机滚筒' : 'Hand-drawn washing machine drum'}" fetchpriority="high"></picture></div><nav class="home-list" aria-label="${W('categories')}"><ul>${m.categories.map(c => `<li><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></li>`).join('')}</ul></nav><p class="hint" aria-hidden="true"></p><script type="application/json" class="data">${json({ drum, lead: m.lead.map(l => ({ ...l, src: asset(l.src) })) })}</script>`,
+      `<h1 class="sr">${esc(m.site.name)}</h1><p class="sr">${esc(T(m.site.description))}</p><div class="stage"><picture><source media="(max-width:759px)" srcset="${asset('art/s/drum-still.webp')}"><img class="stage-still" src="${asset('art/drum-still.webp')}" width="1400" height="1186" alt="${zh ? '手绘的洗衣机滚筒' : 'Hand-drawn washing machine drum'}" fetchpriority="high"></picture></div><nav class="home-list" aria-label="${W('categories')}"><ul>${m.categories.map(c => `<li><a href="${c.id === 'sketchbook' ? L('sketchbook/') : catHref(c)}">${esc(T(c.title))}</a></li>`).join('')}</ul></nav><p class="hint" aria-hidden="true"></p><script type="application/json" class="data">${json({ drum })}</script>`,
     ),
   );
 
