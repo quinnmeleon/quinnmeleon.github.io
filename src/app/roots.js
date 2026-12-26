@@ -24,7 +24,7 @@ export default function roots(root, { back } = {}) {
   let W = 1,
     H = 1,
     D = 1,
-    was = '',
+    was = [], // where everything was when the lines were laid
     L = [], // every line, see veins.js; n: how far it has grown
     ink = null,
     skins = [],
@@ -42,14 +42,23 @@ export default function roots(root, { back } = {}) {
         const r = e.getBoundingClientRect();
         return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
       },
+      // the words under a work, as far as they reach
+      words = w => {
+        const rows = [...$('.cap', w).children].map(rect).filter(r => r.w);
+        if (!rows.length) return { x: 0, y: 0, w: 0, h: 0, rows };
+        const x = Math.min(...rows.map(r => r.x)),
+          y = Math.min(...rows.map(r => r.y));
+        return { x, y, w: Math.max(...rows.map(r => r.x + r.w)) - x, h: Math.max(...rows.map(r => r.y + r.h)) - y, rows };
+      },
       word = $('#top nav a[aria-current=page]') ?? $('#top nav a'),
       r = word.getBoundingClientRect(),
       narrow = innerWidth < 760,
       from = [r.left - o.left + r.width / 2, r.bottom - o.top - 3 - Math.max(0, r.top - o.top - 60)],
       R = pics.map(rect),
+      C = works.map(words),
       T = names.map(rect),
-      now = JSON.stringify([from, R, T].flat(2).map(v => (typeof v === 'number' ? Math.round(v) : Object.values(v).map(Math.round))));
-    if (now === was) return;
+      now = [from, R, C, T].flat(2).flatMap(v => (typeof v === 'number' ? v : [v.x, v.y, v.w, v.h]));
+    if (now.length === was.length && now.every((v, i) => Math.abs(v - was[i]) < 2.5)) return;
     was = now;
     W = root.clientWidth;
     H = Math.ceil(T.at(-1).y + T.at(-1).h + 12);
@@ -62,17 +71,17 @@ export default function roots(root, { back } = {}) {
     skins = [];
     g.lineCap = g.lineJoin = 'round';
     const grown = L.map(l => l.n / l.p.length);
-    lay(from, R, T, narrow);
+    lay(from, R, C, T, narrow);
     L.forEach((l, i) => (l.n = whole ? l.p.length : Math.floor((grown[i] ?? 0) * l.p.length)));
     paint();
   }
 
   /** Where all the roots run. */
-  function lay(from, R, T, narrow) {
+  function lay(from, R, C, T, narrow) {
     const list = T.at(1) && T[1].y > T[0].y + T[0].h * 0.6 && Math.abs(T[1].x - T[0].x) < 4; // the names stand under each other
     R.forEach((r, i) => Object.assign(r, { i, k: works[i].dataset.cat }));
     T.forEach((t, i) => (t.k = names[i].dataset.cat));
-    L = laid({ from, R, T, list, narrow, W, H });
+    L = laid({ from, R, C, T, list, narrow, W, H });
     for (const l of L) {
       let x0 = 1e9,
         y0 = 1e9,

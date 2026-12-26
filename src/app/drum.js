@@ -208,7 +208,7 @@ export default async function drum(root, { open }) {
         x.globalAlpha = 1;
         whole(around);
         x.drawImage(left, 0, h - (1798 - 440) * q, 320 * q, 800 * q);
-        if (above) x.drawImage(crown, 400 * q, 0, 1280 * q, 420 * q);
+        if (above) x.drawImage(crown, 400 * q, 0, 1320 * q, 420 * q);
       });
       const r = Math.min(ring.width, ((2 * R * 820) / 814) * 1.5);
       rim = sheet(r, r, (x, w, h) => x.drawImage(ring, 0, 0, w, h));

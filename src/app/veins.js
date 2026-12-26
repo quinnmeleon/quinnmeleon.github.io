@@ -5,10 +5,11 @@ import { clamp } from './core.js';
 import { dice, thread } from './rope.js';
 
 /**
- * from: where the first one begins; R: works { x, y, w, h, k, i }; T: names { x, y, w, h, k }; list: the names stand under each other.
+ * from: where the first one begins; R: works { x, y, w, h, k, i }; C: the words under them { x, y, w, h, rows }; T: names { x, y, w, h, k };
+ * list: the names stand under each other.
  * Every line: p points, d thickness at each, from/at where on another line it begins, k category, work it leads to, name it ends in.
  */
-function veins({ from, R, T, list, narrow, W, H, rnd }) {
+function veins({ from, R, C, T, list, narrow, W, H, rnd }) {
   const S = W / (narrow ? 48 : 100), // everything goes by the width, so that a wider window shows the same roots
     FAR = narrow ? 0.12 : 0.42,
     step = S * (narrow ? 0.86 : 0.6),
@@ -57,43 +58,52 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
   const cell = (x, y) => clamp(Math.round(y / S), 0, Y - 1) * X + clamp(Math.round(x / S), 0, X - 1);
 
   // the cheapest way from a place to anything that is already there
-  const heap = [];
+  let many = 0;
+  const key = new Float64Array(X * Y * 8), // a heap: how far, and which cell
+    val = new Int32Array(X * Y * 8);
   const push = (c, d) => {
-    let i = heap.push([d, c]) - 1;
+    let i = many++;
     while (i) {
       const u = (i - 1) >> 1;
-      if (heap[u][0] <= heap[i][0]) break;
-      [heap[u], heap[i]] = [heap[i], heap[u]];
+      if (key[u] <= d) break;
+      key[i] = key[u];
+      val[i] = val[u];
       i = u;
     }
+    key[i] = d;
+    val[i] = c;
   };
+  /** The nearest one goes; its cell. */
   const pop = () => {
-    const top = heap[0],
-      last = heap.pop();
-    if (heap.length) {
-      heap[0] = last;
-      for (let i = 0; ;) {
-        let c = 2 * i + 1;
-        if (c >= heap.length) break;
-        if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++;
-        if (heap[i][0] <= heap[c][0]) break;
-        [heap[c], heap[i]] = [heap[i], heap[c]];
-        i = c;
-      }
+    const top = val[0],
+      d = key[--many],
+      v = val[many];
+    let i = 0;
+    for (;;) {
+      let c = 2 * i + 1;
+      if (c >= many) break;
+      if (c + 1 < many && key[c + 1] < key[c]) c++;
+      if (d <= key[c]) break;
+      key[i] = key[c];
+      val[i] = val[c];
+      i = c;
     }
+    key[i] = d;
+    val[i] = v;
     return top;
   };
   function way(x, y, k) {
     far.fill(1e9);
-    heap.length = 0;
+    many = 0;
     const start = cell(x, y);
     far[start] = 0;
     back[start] = -1;
     push(start, 0);
     let best = 1e9,
       end = -1;
-    while (heap.length) {
-      const [d, c] = pop();
+    while (many) {
+      const d = key[0],
+        c = pop();
       if (d >= best) break;
       if (d > far[c]) continue;
       if (own[c] >= 0) {
@@ -113,7 +123,7 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
           const n = ny * X + nx,
             // blood runs down: a way that has to climb is a long way
             t = d + (u && v ? 1.41 : 1) * cost[n] * (v > 0 ? 2.6 : v ? 1 : 1.25);
-          if (t < far[n]) {
+          if (t < far[n] && t < best) {
             far[n] = t;
             back[n] = c;
             push(n, t);
@@ -224,15 +234,17 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
       y = r.y + Math.min(r.h * 0.4, narrow ? 40 : 90),
       far = r.w * (0.3 + rnd() * 0.3),
       down = narrow ? 26 + rnd() * 30 : 50 + rnd() * 70,
-      small = r.w < W * 0.2; // of small ones that hang side by side, only some have an end that comes out again
+      small = r.w < W * 0.2, // of small ones that hang side by side, only some have an end that comes out again
+      c = C[r.i],
+      past = v => (c.w > 0 && v > c.x - 14 && v < c.x + c.w + 14 ? Math.min(c.x + c.w + 18 + far * 0.25, r.x + r.w - 8) : v); // beside the words, not through them
     join(
       [x, y],
-      small && narrow && rnd() < 0.6
+      small && narrow && rnd() < 0.35
         ? []
         : [
-            [x - s * far * 0.5, r.y + r.h * 0.75],
-            [x - s * far * 0.8, r.y + r.h + down * 0.4],
-            [x - s * far * (0.9 + rnd() * 0.3), r.y + r.h + down],
+            [past(x - s * far * 0.5), r.y + r.h * 0.75],
+            [past(x - s * far * 0.8), r.y + r.h + down * 0.4],
+            [past(x - s * far * (0.9 + rnd() * 0.3)), r.y + r.h + down],
           ],
       { k: r.k, work: r.i, own: 1.1, loose: true },
     );
@@ -261,19 +273,33 @@ function veins({ from, R, T, list, narrow, W, H, rnd }) {
   }
   // and the empty places, the emptiest first
   const low = T.length ? T[0].y - (narrow ? 30 : 60) : H,
-    many = Math.round((W * low) / (narrow ? 120000 : 240000));
-  for (let n = 0; n < many; n++) {
+    some = Math.round((W * low) / (narrow ? 52000 : 150000));
+  for (let n = 0; n < some; n++) {
     let best = 0,
       to = null;
-    for (let q = 0; q < 16; q++) {
+    for (let q = 0; q < 24; q++) {
       const x = 8 + rnd() * (W - 16),
         y = from[1] + 50 + rnd() * (low - from[1] - 50);
       if (cost[cell(x, y)] > 9 || R.some(r => x > r.x - 8 && x < r.x + r.w + 8 && y > r.y - 8 && y < r.y + r.h + 40)) continue;
+      if (C.some(c => x < c.x + c.w + 44 && x > c.x - 20 && y > c.y - 20 && y < c.y + c.h + 20)) continue;
       let d = 1e9;
       for (const l of L) for (let i = 0; i < l.p.length; i += 4) d = Math.min(d, (l.p[i][0] - x) ** 2 + (l.p[i][1] - y) ** 2);
       if (d > best) [best, to] = [d, [x, y]];
     }
-    if (best > (narrow ? 1200 : 4000)) join(to, [[to[0] + (rnd() - 0.5) * 50, to[1] + 30 + rnd() * 30]], { k: '', own: 0.5 + rnd() * 0.5 });
+    if (best > (narrow ? 800 : 4000)) join(to, [[to[0] + (rnd() - 0.5) * 50, to[1] + 30 + rnd() * 30]], { k: '', own: 0.5 + rnd() * 0.5 });
+  }
+
+  // Nothing runs through the end of the words under a work: what would, is moved to the side, with everything that is joined to it there.
+  for (const c of C.flatMap(c => c.rows)) {
+    const end = c.x + c.w + (narrow ? 11 : 16),
+      a = end - Math.min(70, c.w * 0.6),
+      b = end + 90;
+    for (const l of L)
+      for (const q of l.p) {
+        if (q[0] <= a || q[0] >= b) continue;
+        const v = clamp((Math.min(q[1] - c.y, c.y + c.h - q[1]) + 42) / 40);
+        q[0] += (end + ((q[0] - a) / (b - a)) * (b - end) - q[0]) * v * v * (3 - 2 * v);
+      }
   }
 
   // thickness: what a line carries at each of its points
