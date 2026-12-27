@@ -4,7 +4,7 @@
 const { World, phenotype, G, W, H, CW, CH, BS, BW, BH, YEAR, DIALS, ODD, WHEN, THEN, DOOM, clamp } = Life, $ = i => document.getElementById(i);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = $('world'), cx = cv.getContext('2d'), river = $('tree'), rx = river.getContext('2d');
-let world, speed = 1, tool = '', sel = 0, follow = false, hiSp = 0, cam = { x: W / 2, y: H / 2, z: 1 }, view = { w: 1, h: 1, d: 1 }, frame = 0, ready = false, bornAt = Date.now();
+let world, speed = 1, tool = '', sel = 0, follow = false, hiSp = 0, cam = { x: W / 2, y: H / 2, z: 1 }, view = { w: 1, h: 1, d: 1 }, frame = 0, ready = false;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
 let thing = null;
 let rules = World.rules(store.get('alife-rules'));
@@ -297,17 +297,64 @@ river.addEventListener('click', e => { const y = e.clientY - river.getBoundingCl
   const c = world.creatures.find(c => !c.dead && c.sp === b.id); open('card'); if (c) { sel = c.id; lastSel = c; } else { sel = 0; lastSel = { id: -1, sp: b.id, g: b.ref, p: phenotype(b.ref), gen: '？', age: 0, kids: 0, kills: 0 }; } hiSp = b.id; card(); if (!c) facts($('cText'), [...describe(lastSel), ['结局', `一共出现过 ${b.total} 只，已经灭绝`]]); drawRiver(); });
 
 /* ---------- 新世界、存档 ---------- */
-function start(w) { world = w; plate = job = null; grounded = -999; drawn = 0; sel = 0; lastSel = null; chainFor = 0; hiSp = 0; follow = false; shownLog = 0; shownDoom = w.event; ditchKey = ''; bornAt = Date.now(); $('wname').textContent = `${w.seed.toString(36).toUpperCase()} 号世界`; $('news').textContent = '点虫、植物或地面，看它是什么。'; if (world.log.length) shownLog = world.log[world.log.length - 1]; open(''); cam = { x: W / 2, y: H / 2, z: Math.max(minZ(), 1.12) }; fixCam(); text(); drawRiver(); }
-function keep() { if (ready && !window.__paused && (window.__resume || Date.now() - bornAt > 45000)) { spCols(); store.set('alife-last2', world.save()); } }
+function start(w) { world = w; plate = job = null; grounded = -999; drawn = 0; sel = 0; lastSel = null; chainFor = 0; hiSp = 0; follow = false; shownLog = 0; shownDoom = w.event; ditchKey = ''; $('wname').textContent = `${w.seed.toString(36).toUpperCase()} 号世界`; $('news').textContent = '点虫、植物或地面，看它是什么。'; if (world.log.length) shownLog = world.log[world.log.length - 1]; open(''); cam = { x: W / 2, y: H / 2, z: Math.max(minZ(), 1.12) }; fixCam(); text(); drawRiver(); }
+const snap = () => { spCols(); return JSON.parse(JSON.stringify(world.save())); };
+// 现在这个世界一直自动记着，下次打开接着活
+function keep() { if (!ready || window.__paused) return; store.set('alife-last2', snap()); }
 const fresh = () => new World(Math.random() * 2 ** 31 | 0, rules);
 let jump = 0;
 $('bSkip').onclick = () => { // 快进 10 代，边算边记
   if (jump) { jump = 0; return; } const w = world, to = w.pages[w.pages.length - 1].g + 10, t0 = w.t; jump = 1; $('bSkip').textContent = '停下';
   const go = () => { if (!jump || world !== w || w.pages[w.pages.length - 1].g >= to || w.t - t0 > 15 * YEAR) { jump = 0; $('bSkip').textContent = '快进 10 代'; logs(); drawRiver(); $('all').scrollTop = 1e9; return; } const s = performance.now(); while (performance.now() - s < 40) w.step(); setTimeout(go, 0); }; go(); };
 $('bFirst').onclick = () => { $('all').scrollTop = $('all').scrollTop > 40 ? 0 : 1e9; };
-$('bNew').onclick = () => { bornAt = 0; keep(); start(fresh()); $('bPrev').hidden = !store.get('alife-last2'); };
-$('bPrev').onclick = () => { const o = store.get('alife-last2'); if (o) { start(World.load(o)); rules = world.rules; $('bPrev').hidden = true; } };
-setInterval(keep, 30000); addEventListener('pagehide', keep);
+// 自己存的档放在 IndexedDB 里；id 0 是换世界时自动留下的那一个
+let base = null;
+const vault = (mode, f) => new Promise((ok, no) => {
+  const go = () => { const tx = base.transaction('saves', mode), q = f(tx.objectStore('saves')); tx.oncomplete = () => ok(q.result); tx.onerror = tx.onabort = () => no(tx.error); };
+  if (base) { try { go(); } catch (e) { base = null; no(e); } return; }
+  const r = indexedDB.open('alife', 1); r.onupgradeneeded = () => r.result.createObjectStore('saves', { keyPath: 'id' }); r.onerror = r.onblocked = () => no(r.error);
+  r.onsuccess = () => { base = r.result; base.onclose = base.onversionchange = () => { if (base) base.close(); base = null; }; try { go(); } catch (e) { no(e); } };
+});
+const pack = (id, name) => ({ id, name, at: Date.now(), year: Math.floor(world.t / YEAR) + 1, alive: world.creatures.filter(c => !c.dead).length, world: snap() });
+const title = () => `${world.seed.toString(36).toUpperCase()} 号世界`;
+const told = t => { $('sNote').textContent = t; };
+const NOPE = '这个浏览器不让网页存东西（无痕模式会这样）。请用“存成文件”。';
+// 换到另一个世界之前，先把现在这个留下
+async function swap(w) { const old = pack(0, title()); start(w); rules = world.rules; keep(); try { await vault('readwrite', t => t.put(old)); return true; } catch { return false; } }
+$('bNew').onclick = async () => { const n = title(), ok = await swap(fresh()); $('news').textContent = ok ? `${n}收进“存档”了，随时能回去。` : '新世界开始了。'; };
+$('bSaves').onclick = () => { if (!$('saves').hidden) { open(''); return; } open('saves'); told(''); $('sName').value = ''; $('sName').placeholder = title(); shelf(); };
+$('sForm').onsubmit = async e => { e.preventDefault(); const o = pack(Date.now(), $('sName').value.trim().slice(0, 30) || title()); try { await vault('readwrite', t => t.put(o)); $('sName').value = ''; $('sName').blur(); told(`存好了：${o.name}`); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch { told(NOPE); } shelf(); };
+const stamp = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1} 月 ${d.getDate()} 日 ${p(d.getHours())}:${p(d.getMinutes())}`; };
+async function shelf() {
+  let all = []; try { all = await vault('readonly', t => t.getAll()); } catch { told(NOPE); }
+  all.sort((a, b) => (a.id === 0) - (b.id === 0) || b.at - a.at); $('sNone').hidden = all.length > 0;
+  $('sList').replaceChildren(...all.map(o => {
+    const li = document.createElement('li'), h = document.createElement('h3'), p = document.createElement('p'), btn = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => f(b); return b; };
+    h.textContent = o.id === 0 ? `上一个：${o.name}` : o.name; p.className = 'dim'; p.textContent = `第 ${o.year} 年，${o.alive} 只活着。${stamp(o.at)}${o.id === 0 ? '自动留下' : '存的'}`;
+    li.append(h, p, btn('读回来', () => enter(o.world, o.name)), btn('存成文件', () => toFile(o)), btn('删掉', b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '真的删掉？'; setTimeout(() => { delete b.dataset.sure; b.textContent = '删掉'; }, 4000); return; } vault('readwrite', t => t.delete(o.id)).then(shelf, () => told(NOPE)); }));
+    return li;
+  }));
+}
+// 文件可能是别人给的：去掉能混进网页的符号，先空跑几步，坏的不让进
+const clean = v => typeof v === 'string' ? v.replace(/[<>&"'`]/g, '').slice(0, 20000) : Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => /^[\w-]{1,40}$/.test(k) && k !== '__proto__').map(([k, x]) => [k, clean(x)])) : v;
+function sound(o) {
+  const like = new World(1), num = Number.isFinite;
+  for (const k of ['T0', 'M0', 'L0', 'dT', 'dM', 'dL', 'N']) if (!Array.isArray(o[k]) || o[k].length !== like[k].length || !o[k].every(num)) throw Error(k);
+  if (o.block.length !== like.block.length || !num(o.t) || !num(o.seed) || o.creatures.length > 5000 || o.plants.length > 9000) throw Error('size');
+  for (const c of [...o.creatures, ...o.plants]) if (!num(c.x) || !num(c.y)) throw Error('place');
+  for (const c of o.creatures) if (!num(c.a) || !num(c.e) || !Array.isArray(c.g) || !c.g.every(num) || !o.species.some(s => s.id === c.sp)) throw Error('creature');
+  const w = World.load(JSON.parse(JSON.stringify(o))); for (let i = 0; i < 20; i++) w.step(); w.save(); return World.load(o);
+}
+async function enter(o, name) { let w; try { w = sound(o); } catch { told('这份存档读不出来，可能不完整。现在的世界没有动。'); return false; } await swap(w); $('news').textContent = `回到${name}了。刚才那个世界也留在“存档”里。`; return true; }
+async function toFile(o) {
+  const f = new File([JSON.stringify({ life: 1, name: o.name, at: o.at, world: o.world })], `${o.name.replace(/[\\/:*?"<>|\s]+/g, '-')}-第${o.year}年.json`, { type: 'application/json' });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); told('文件给你了。'); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  told(/MicroMessenger/i.test(navigator.userAgent) ? '微信里存不了文件，请点右上角，用浏览器打开再存。' : `文件在“下载”里：${f.name}`);
+}
+$('sFile').onclick = () => toFile(pack(0, title()));
+$('sPick').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let o = null; try { if (f.size < 2e7) o = clean(JSON.parse(await f.text())); } catch {} if (!o || !o.world) { told('这不是这个世界的存档文件。'); return; } enter(o.world, String(o.name || '那个世界').slice(0, 30)); };
+setInterval(keep, 30000); addEventListener('pagehide', keep); document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
 
 /* ---------- 时钟：藏到后台也继续活 ---------- */
 let last = 0, acc = 0, hidAt = Date.now();
@@ -324,7 +371,7 @@ setInterval(() => { if (window.__paused || !document.hidden || !ready || !speed)
 
 bar(); addEventListener('resize', resize);
 function go(d) {
-  textures(); Body.load(k => $('load').textContent = `正在孵化 ${Math.round(k * 100)}%`).then(() => { resize(); const old = store.get('alife-last2'); const same = window.__resume || (d && d.resume); start(same && old ? World.load(old) : fresh()); $('bPrev').hidden = !old || !!same; ready = true; $('load').hidden = true; if (!store.get('alife-seen')) { store.set('alife-seen', 1); open('help'); } new ResizeObserver(resize).observe($('stage')); requestAnimationFrame(t => { last = t; loop(t); }); },
+  textures(); Body.load(k => $('load').textContent = `正在孵化 ${Math.round(k * 100)}%`).then(() => { resize(); let w = null; const old = store.get('alife-last2'); if (old) try { w = World.load(old); } catch {} start(w || fresh()); if (w) { rules = w.rules; $('news').textContent = '接着上次的世界。'; } ready = true; $('load').hidden = true; if (!store.get('alife-seen')) { store.set('alife-seen', 1); open('help'); } new ResizeObserver(resize).observe($('stage')); requestAnimationFrame(t => { last = t; loop(t); }); },
     src => $('load').textContent = `没载到 ${src}，刷新再试`);
 }
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => { keep(); return { resume: 1 }; }); if (hot && hot.ready) hot.ready(go); else go(hot && hot.data);
