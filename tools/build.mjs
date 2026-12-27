@@ -113,6 +113,8 @@ export async function build({ preview = false, out = path.join(ROOT, preview ? '
     async f => copyFile(await little(path.join(SRC, 'art', 'about', f), 0.8, 60), path.join(tmp, 'art', 'about', f)),
   );
   await cp(path.join(SRC, 'brand'), tmp, { recursive: true });
+  // a small world of its own at /life/, not part of the pages and not linked from them (see AGENTS.md)
+  if (!preview && existsSync(path.join(ROOT, 'life'))) await cp(path.join(ROOT, 'life'), path.join(tmp, 'life'), { recursive: true });
 
   // scripts, all in one folder whose name changes when anything in it changes
   const files = (await readdir(path.join(SRC, 'app'))).filter(f => f.endsWith('.js')),
