@@ -24,6 +24,7 @@ Quinnmeleon is the personal website and archive of the artist Quinn. Quinn owns 
 - `content/`: every word, picture and order on the site. JSON plus JPG. The format is in [docs/4-content-files.md](docs/4-content-files.md). Most requests only need this folder.
 - `src/style.css`, `src/app/*.js`: the look and the interactions. What each script does is in the same guide.
 - `tools/pages.mjs`: the HTML of every page. `tools/build.mjs`, `images.mjs`, `content.mjs`: the build. `tools/check.mjs`: the checks. `tools/editor*`: the editor.
+- `life/`: “人工生命世界”, a toy of its own (plain JavaScript, Chinese only, no build). The build copies it to `/life/` as it is. It is not one of the works: do not link it from the site or add it to the sitemap unless Quinn asks.
 - `local-only/`: hidden works and the source drawings of the loading picture. Git leaves it out. It exists only on Quinn's computer; a fresh clone builds without it.
 - `trace-backend/`: Cloudflare Worker and D1 database for “Leave a trace”. Its state is in `content/trace.json`: an empty `endpoint` means it is not online, and the page says so.
 
