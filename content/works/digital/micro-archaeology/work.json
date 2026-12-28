@@ -1,0 +1,73 @@
+{
+  "id": "micro-archaeology",
+  "title": {
+    "en": "Micro-Archaeology",
+    "zh": "微观考古"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Generative creatures from photographs, browser",
+    "zh": "由照片生成的生物，网页"
+  },
+  "text": {
+    "en": "Every photograph is treated as ground that can be entered. The closer one looks, the stranger the terrain, and a circled piece of it grows into a creature. Its legs are cracks from that piece and its skin is made of the same pixels; nothing is drawn in addition. The creature was not hidden in the picture. It comes from the attention paid to one small spot.",
+    "zh": "把每张照片当作一片可以走进去的地面。放得越大，地形越陌生，圈下的一小块会长成一只生物。足是那一块里的裂纹，表皮是同一块的像素，没有另外画的零件。生物并不是原先藏在照片里的，它来自对一小块地方的注视。"
+  },
+  "how": {
+    "en": "Zoom into a photograph and draw a circle. A round, a long or a cracked piece each grows differently. The finds drop into one shared world, where they crawl, fly, pile up and are slowly buried. Lay one on another and a new one appears. When the world is full, it can itself be used as ground and dug into again.",
+    "zh": "放大一张照片，圈出一块。圈得圆、圈得长、圈到裂缝，长出来的都不一样。标本掉进同一个世界，会爬，会飞，会堆积，早来的慢慢被土埋住。把一只放到另一只身上，会长出新的一只。世界堆满以后，它自己又可以当作新的地面，再往里挖。"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
+      },
+      "url": "https://quinnmeleon.github.io/tools/micro-archaeology/"
+    }
+  ],
+  "hidden": false,
+  "tags": [],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "First version",
+        "zh": "第一版"
+      },
+      "text": {
+        "en": "The finds were named and kept in a catalogue. A catalogue only collects; nothing happened between the specimens.",
+        "zh": "标本只是起名、收进册子。册子只能收藏，标本与标本之间什么也不会发生。"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Second version",
+        "zh": "第二版"
+      },
+      "text": {
+        "en": "The specimens were given a place to live. The number of body plans grew to eleven, and age, crowding and mixture entered with the world.",
+        "zh": "标本有了可以生活的地方。身体的结构增加到十一种，年代、拥挤与混合也随着这个世界一起出现。"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-world.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Beetles, shells, feathers and jellyfish lying on stony ground",
+        "zh": "甲虫、贝壳、羽枝和水母，落在石头地面上"
+      }
+    },
+    {
+      "file": "02-beetles.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Four rows of beetles grown from four photographs",
+        "zh": "四排甲虫，各由一张照片长成"
+      }
+    }
+  ]
+}
