@@ -365,7 +365,7 @@ export function pages(ctx) {
           .join('')}</div></details>`
       : '';
     const how = w.how ? `<div class="wk-how"><h2>${W('how')}</h2><div class="text">${paras(w.how)}</div></div>` : '';
-    const isTool = c.id === 'digital' && w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
+    const isTool = c.id === 'digital' && w.id !== 'living-brush' && w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
     const open = w.links.length
       ? `<p class="wk-open${isTool ? ' wk-tool' : ''}">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
       : '';

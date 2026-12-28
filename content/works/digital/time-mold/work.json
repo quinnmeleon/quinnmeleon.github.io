@@ -10,8 +10,8 @@
     "zh": "影像工具，网页"
   },
   "text": {
-    "en": "Time Mold lets earlier frames spread across a live image. Plant a colony and watch it hold, replay or leave traces of the footage as it grows.",
-    "zh": "时间霉菌让过去的画面在当前影像上蔓延。种下一块霉，它生长时会停留在某一帧、倒放或留下残影。"
+    "en": "Use Time Mold to let older moments seep into a moving image, then capture the resulting texture as a still or clip.",
+    "zh": "用时间霉菌让旧画面渗回正在播放的影像，再把形成的纹理存成静图或短片。"
   },
   "how": {
     "en": "Load a video or photo, or open the camera. Click to plant, then feed or cut the growth. Save a PNG of the whole frame or just the mould on a transparent background, or record up to one minute.",
@@ -78,16 +78,49 @@
       "full": true
     },
     {
-      "file": "22-source-frame.jpg",
-      "kind": "view",
+      "file": "31-seed.jpg",
+      "kind": "process",
+      "part": "using-tool",
       "caption": {
-        "en": "Input frame · You Can Never Stop These Birds Singing",
-        "zh": "输入帧 · 《你永远无法阻止这些鸟歌唱》"
+        "en": "Click to seed a patch",
+        "zh": "点击画面种下一块霉"
       },
       "alt": {
-        "en": "A frame from a pan and zoom across the sketchbook drawing",
-        "zh": "平移、放大速写本画面所录测试视频中的一帧"
+        "en": "Click to seed a patch",
+        "zh": "点击画面种下一块霉"
       }
+    },
+    {
+      "file": "32-spread.jpg",
+      "kind": "process",
+      "part": "using-tool",
+      "caption": {
+        "en": "Let older frames spread",
+        "zh": "等待旧画面扩散"
+      },
+      "alt": {
+        "en": "Let older frames spread",
+        "zh": "等待旧画面扩散"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "using-tool",
+      "title": {
+        "en": "Using the tool",
+        "zh": "实际使用"
+      },
+      "text": {
+        "en": "Load the clip made by moving across You Can Never Stop These Birds Singing. Click the picture to seed a patch. Add more seeds and wait for the older frames to spread.",
+        "zh": "导入由《你永远无法阻止这些鸟歌唱》制成的平移短片。在画面上点一下种霉，再点几处，等旧画面沿着纹理扩散。"
+      },
+      "rows": [
+        [
+          "31-seed.jpg",
+          "32-spread.jpg"
+        ]
+      ]
     }
   ]
 }

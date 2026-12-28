@@ -10,18 +10,18 @@
     "zh": "实验绘画工具，网页"
   },
   "text": {
-    "en": "Living Brush makes a drawing move. Brush over it to pull, split or erode the marks, raise thorns, or fold the whole image into a new shape.",
-    "zh": "活体画笔让一张画动起来。可以拉扯、分裂或侵蚀笔迹，让轮廓长刺，也可以把整张画折成新的形状。"
+    "en": "An experimental drawing tool built on chance. Distortion and decay recur in my drawings, where each change is made by hand. Here they move into the image itself: a finished drawing sways, divides, rots and recovers under certain conditions, without direct control, as an organism does.",
+    "zh": "带有随机性的实验绘画工具。扭曲与腐烂在我的画里反复出现，在纸上，它们由手一笔一笔完成。这里，变化移入图像内部：一张完成的画在一定条件下自行晃动、分裂、腐烂、复原，不受直接控制，如同有机体。"
   },
   "how": {
-    "en": "Add an image to the local library or start on blank paper. Choose a brush, adjust the pace, or move the crease as the image folds. Return to the original at any time. Save a PNG, then choose whether to save the changes as a video too.",
-    "zh": "在本地图库放入一张画，也可以从白纸开始。选一支笔、调节变化速度，或移动折线。随时可以恢复原画。存成 PNG 后，还可选择把变化过程存成视频。"
+    "en": "Every visitor has a library of their own: put in drawings or photographs, or start on a blank page. The pictures stay in the browser and are not uploaded. Five brushes act on it: draw, thorn, divide, pull, rot. The whole can be folded into a face or opened into a flower, and the fold can be moved. Random sets everything at once. The original always returns. The result can be kept as a picture, or as a film of its changes.",
+    "zh": "每个人有自己的图库，放入自己的画或照片，也可以从白纸开始；图片只留在自己的浏览器里，不会上传。五种画笔作用于它：画、刺、分、抽、烂。整张画可以对折成一张脸，或展开成一朵花，折线的位置可以移动；“随便来一张”一次决定全部。原画总会恢复。结果可以存成图片，也可以连变化的过程一起存成影片。"
   },
   "links": [
     {
       "title": {
-        "en": "Open tool (Chinese interface)",
-        "zh": "打开工具"
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/living-brush/"
     }
@@ -80,38 +80,12 @@
   ],
   "images": [
     {
-      "file": "21-folded-test.jpg",
-      "kind": "work",
-      "caption": {
-        "en": "Folded drawing",
-        "zh": "对折后的画面"
-      },
-      "alt": {
-        "en": "A pen drawing of a fish folded into a pair of mirrored heads",
-        "zh": "鱼形笔画对折成两个镜像头部"
-      },
-      "full": true
-    },
-    {
-      "file": "22-cold-fish.jpg",
-      "kind": "view",
-      "caption": {
-        "en": "Input · Cold Fish",
-        "zh": "原画 · 《冰冷热带鱼》"
-      },
-      "alt": {
-        "en": "The full sketch of a fish-like body with a walking leg",
-        "zh": "长着一条行走的腿的鱼形速写"
-      }
-    },
-    {
       "file": "01-folded.jpg",
       "kind": "work",
       "alt": {
         "en": "A drawing of a fish with arms, folded into a symmetrical face covered with thorns",
         "zh": "一条长着手臂的鱼，对折成一张长满刺的脸"
-      },
-      "part": "video-example"
+      }
     },
     {
       "file": "02-bloom.jpg",
@@ -181,17 +155,7 @@
       "small": "brush-small.mp4",
       "still": "01-folded.jpg",
       "length": "0:11",
-      "ratio": 1.7778,
-      "part": "video-example"
-    }
-  ],
-  "parts": [
-    {
-      "id": "video-example",
-      "title": {
-        "en": "In motion",
-        "zh": "动态示范"
-      }
+      "ratio": 1.7778
     }
   ]
 }

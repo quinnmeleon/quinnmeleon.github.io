@@ -10,8 +10,8 @@
     "zh": "相机，网页"
   },
   "text": {
-    "en": "Other Senses is a video camera with eight filters that react over time. Some reveal what moves or what has left the frame. Others delay colours, repeat fragments or make the image flow.",
-    "zh": "异种感官相机有八种会随时间变化的滤镜。有的只显出正在移动或已经离开的东西，有的会延迟颜色、复制局部，或让画面流动。"
+    "en": "Use Other Senses to turn a clip or camera feed into footage with delayed colours, traces of movement or a compound-eye view. Export a short clip or a single still.",
+    "zh": "用异种感官相机处理视频或摄像头画面，得到颜色延迟、动作残影或复眼效果，再导出短片或静帧。"
   },
   "how": {
     "en": "Open the camera or load a clip. Choose a mode, or combine one visibility mode with one form mode. Hold the image to see the source. Save a still as JPG or transparent PNG, or record up to thirty seconds.",
@@ -67,16 +67,49 @@
       "full": true
     },
     {
-      "file": "22-source-frame.jpg",
-      "kind": "view",
+      "file": "31-compound-controls.jpg",
+      "kind": "process",
+      "part": "using-tool",
       "caption": {
-        "en": "Input frame · The Sun Scorches My Eyes",
-        "zh": "输入帧 · 《阳光灼痛我的眼睛》"
+        "en": "Select Compound Eye below the video",
+        "zh": "在视频下方选择“复眼”"
       },
       "alt": {
-        "en": "A frame from a pan and zoom across the sketchbook drawing",
-        "zh": "平移、放大速写本画面所录测试视频中的一帧"
+        "en": "Select Compound Eye below the video",
+        "zh": "在视频下方选择“复眼”"
       }
+    },
+    {
+      "file": "32-late-mode.jpg",
+      "kind": "process",
+      "part": "using-tool",
+      "caption": {
+        "en": "Switch to Late to separate colours in motion",
+        "zh": "切换到“迟到”，看运动中的颜色错位"
+      },
+      "alt": {
+        "en": "Switch to Late to separate colours in motion",
+        "zh": "切换到“迟到”，看运动中的颜色错位"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "using-tool",
+      "title": {
+        "en": "Using the tool",
+        "zh": "实际使用"
+      },
+      "text": {
+        "en": "Load a moving crop of The Sun Scorches My Eyes. Select Compound Eye to repeat fragments across small cells, then switch to Late to offset the colour channels as the clip moves.",
+        "zh": "导入由《阳光灼痛我的眼睛》制成的移动短片。先选“复眼”，让局部在小格中重复，再切到“迟到”，看不同颜色在运动中错开。"
+      },
+      "rows": [
+        [
+          "31-compound-controls.jpg",
+          "32-late-mode.jpg"
+        ]
+      ]
     }
   ]
 }

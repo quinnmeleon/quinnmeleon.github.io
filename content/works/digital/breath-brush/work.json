@@ -10,8 +10,8 @@
     "zh": "以声音作画，网页"
   },
   "text": {
-    "en": "Breath Brush turns sound into strokes. Louder sounds can thicken the marks. A change in pitch or rhythm bends their path, and an image can guide them along its contours.",
-    "zh": "呼吸画笔让声音变成笔迹。声音变大时线条可以变粗，音高和节奏的变化会带动线条转向。放一张底图，线还可以沿着图里的轮廓走。"
+    "en": "Use Breath Brush to draw from sound or to grow an extra layer of marks along an existing drawing. The new marks can be exported separately for collage.",
+    "zh": "用呼吸画笔把声音变成笔迹，也可以沿着已有的画再长出一层线。新长出的线能单独导出，用于拼贴。"
   },
   "how": {
     "en": "Add a drawing, turn on the microphone or load an audio file. Hold Space to draw without sound. Press the canvas to gather the strokes. Save a PNG with optional layers or a transparent background, or export a silent video of the drawing.",
@@ -67,16 +67,35 @@
       "full": true
     },
     {
-      "file": "11-before.jpg",
-      "kind": "view",
+      "file": "31-strokes-only.jpg",
+      "kind": "process",
+      "part": "using-tool",
       "caption": {
-        "en": "Input · Turbo Chook",
-        "zh": "原画 · 《Turbo Chook》"
+        "en": "Export only the newly drawn strokes",
+        "zh": "单独导出新画出来的线"
       },
       "alt": {
-        "en": "Turbo Chook sketchbook drawing",
-        "zh": "《Turbo Chook》的速写本原画"
+        "en": "Export only the newly drawn strokes",
+        "zh": "单独导出新画出来的线"
       }
+    }
+  ],
+  "parts": [
+    {
+      "id": "using-tool",
+      "title": {
+        "en": "Using the tool",
+        "zh": "实际使用"
+      },
+      "text": {
+        "en": "Add Turbo Chook as the backing image. Hold Space to draw without a microphone and press the canvas to gather the strokes. In the save menu, uncheck the photo and traced outline to isolate what the brush drew.",
+        "zh": "把《Turbo Chook》放成底图。按住空格触发画笔，再按住画面让线聚过去。存图时取消“带照片”和“带线描”，就能单独看到画笔新增的线。"
+      },
+      "rows": [
+        [
+          "31-strokes-only.jpg"
+        ]
+      ]
     }
   ]
 }
