@@ -340,7 +340,7 @@ export function pages(ctx) {
     const sections = w.parts
       .map(p => {
         const own = shown.filter(im => im.part === p.id);
-        if (p.rows) return `<section class="wk-part" id="${p.id}"><h2>${esc(T(p.title))}</h2>${p.text ? `<div class="text">${paras(p.text)}</div>` : ''}${rows(p.rows, own)}</section>`;
+        if (p.rows) return `<section class="wk-part" id="${p.id}"><h2>${esc(T(p.title))}</h2>${p.text ? `<div class="text">${paras(p.text)}</div>` : ''}${films(w.films.filter(f => f.part === p.id))}${rows(p.rows, own)}</section>`;
         return `<section class="wk-part" id="${p.id}"><h2>${esc(T(p.title))}</h2>${p.text ? `<div class="text">${paras(p.text)}</div>` : ''}${films(w.films.filter(f => f.part === p.id))}${strips(
           own.filter(im => im.kind !== 'process'),
           'even',
