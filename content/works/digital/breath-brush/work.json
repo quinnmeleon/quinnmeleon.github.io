@@ -1,0 +1,73 @@
+{
+  "id": "breath-brush",
+  "title": {
+    "en": "Breath Brush",
+    "zh": "呼吸画笔"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Drawing with sound, browser",
+    "zh": "以声音作画，网页"
+  },
+  "text": {
+    "en": "A brush without a hand. It listens, and any sound sets it drawing: humming, music, rain, a light breath. The lines are twisted from several pencil strands, like the branches of this website. The brush remembers what it has heard and grows tired of it, so that the same sound does not always lead to the same line.",
+    "zh": "一支不用手的画笔。它听见声音就画：哼唱、音乐、雨声、轻轻一口气。线条由几股铅笔线绞成，与这个网站里的树枝同出一处。它会记住听过的声音，也会听腻，因此同样的声音，不一定得到同样的线。"
+  },
+  "how": {
+    "en": "Turn on the microphone and make a sound. A low sound lets the line sink, a high one makes it climb, a beat throws it off course. After some seconds of silence it begins to grow by itself. Press on the picture and the lines gather there. A photograph can be laid underneath: it becomes a line drawing, and the sound grows along its contours. Sound is only measured, never recorded.",
+    "zh": "打开麦克风，发出声音。声音低，线往下沉；声音高，线往上爬；鼓点会让它猛地拐弯。安静几秒，它便自己生长。按住画面，四周的线会往那里聚。还可以垫一张照片，照片变成线描，声音沿着它的轮廓长。声音只用来测量，不会录下。"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
+      },
+      "url": "https://quinnmeleon.github.io/tools/breath-brush/"
+    }
+  ],
+  "hidden": false,
+  "tags": [],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "First version",
+        "zh": "第一版"
+      },
+      "text": {
+        "en": "Only breath counted, and a long breath gave a short line. The effort was out of proportion to the drawing. It now accepts any sound and adjusts to the volume it is given.",
+        "zh": "只认呼吸，吹很长一口气，只得到短短一截线，力气与画面不成比例。于是改为接受任何声音，并自行适应音量的大小。"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Second version",
+        "zh": "第二版"
+      },
+      "text": {
+        "en": "A photograph underneath tended to vanish beneath a tangle. The lines were therefore tied to its contours and become finer wherever something has already been drawn, so that the picture stays recognisable.",
+        "zh": "垫在下面的照片，容易被缠成一团的线盖住。因此让线沿着照片的轮廓走，画过的地方，后来的线越来越细，原来的图像始终认得出来。"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-sketch.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A page of my sketchbook, Turbo Chook, with pencil lines growing along its contours",
+        "zh": "速写本里的 Turbo Chook，铅笔线沿着轮廓生长"
+      }
+    },
+    {
+      "file": "02-lines.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Twisted lines in several colours radiating from one point",
+        "zh": "几种颜色的绞线，从一处散开"
+      }
+    }
+  ]
+}

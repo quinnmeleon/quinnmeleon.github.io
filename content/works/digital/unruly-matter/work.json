@@ -1,0 +1,65 @@
+{
+  "id": "unruly-matter",
+  "title": {
+    "en": "Unruly Matter",
+    "zh": "无法驯服的材料"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Laboratory of digital materials, browser",
+    "zh": "数字材料实验室，网页"
+  },
+  "text": {
+    "en": "A table with materials that have a will of their own. Clay remembers its shape and creeps back to it, two paints refuse to touch, a dry film cracks further than it was torn, and a parasite can live only on the edge of paint. In painting, the resistance of a material often decides more than intention does. This table gives that resistance to a digital surface.",
+    "zh": "一张台面，上面的材料各有脾气。黏土记得自己的形状，会慢慢退回去；两种颜料合不来，中间总留一道缝；干膜一扯就裂，裂缝自己往前跑；寄生的东西只能活在颜料边上。画画时，材料的抵抗往往比意图更能决定结果，这张台面把这种抵抗还给了数字表面。"
+  },
+  "how": {
+    "en": "Spread a material, then push, pour, cut or wipe it. Put several together and wait, since some reactions occur only where they meet. Each new table has a different temper and different colours. An image can be turned into any of the materials, two images can collide, and the result can be saved on a transparent ground for collage.",
+    "zh": "涂上一种材料，再推、倒、切、擦。把几种放在一起，等一会儿，有些反应只在它们相遇的地方发生。每一块新台面，脾气和颜色都不同。一张图可以变成其中任何一种材料，两张图也可以撞在一起；结果能存成透明底，用于拼贴。"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
+      },
+      "url": "https://quinnmeleon.github.io/tools/unruly-matter/"
+    }
+  ],
+  "hidden": false,
+  "tags": [],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "First version",
+        "zh": "第一版"
+      },
+      "text": {
+        "en": "Clay, paint, film and parasite were each given one simple rule. What makes the table hard to predict is not a complicated rule but the meeting of several plain ones.",
+        "zh": "黏土、颜料、干膜、寄生，各自只有一条简单的规则。台面难以预料，不是因为规则复杂，而是因为几条简单的规则碰到了一起。"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Second version",
+        "zh": "第二版"
+      },
+      "text": {
+        "en": "Paint could be pushed but had no weight. Pouring was added, and it now runs down in strands. The cracks became cleaner, and the parasite slower, so that its growth can be followed.",
+        "zh": "颜料推得动，却没有重量，于是加入“倒”，让它一缕缕往下流。裂口变得干净，寄生长得更慢，生长的过程因此看得清楚。"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-table.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Dark and grey material with cracked white film, red paint and a mint-coloured parasite between them",
+        "zh": "深色与灰色的材料，之间是裂开的白膜、红色颜料和薄荷色的寄生"
+      }
+    }
+  ]
+}
