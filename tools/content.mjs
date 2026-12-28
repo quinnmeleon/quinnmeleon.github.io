@@ -104,6 +104,12 @@ export async function loadContent() {
       for (const p of w.parts) {
         if (!/^[a-z][a-z0-9-]*$/.test(p.id ?? '') || ['main', 'top', 'foot'].includes(p.id) || w.parts.filter(x => x.id === p.id).length > 1)
           bad(`${where}：parts 的 id “${p.id}” 不能用，要小写英文，不能重复。Use a lower-case id once.`);
+        if (p.rows) {
+          const laid = p.rows.flat(2),
+            own = w.images.filter(im => im.part === p.id).map(im => im.file);
+          for (const f of laid) if (!own.includes(f)) bad(`${where}：${p.id} 的 rows 里有 “${f}”，但这一段没有这张图。Not a picture of this part.`);
+          for (const f of own) if (laid.filter(x => x === f).length !== 1) bad(`${where}：${f} 要在 ${p.id} 的 rows 里正好出现一次。Lay each picture once.`);
+        }
         for (const f of ['title', 'text']) for (const l of LANGS) if (p[f] && !t(p[f], l)) note(`${where}：${p.id} 的 ${f} 缺 ${l}。Missing ${l}.`);
       }
       for (const x of [...w.images, ...(w.films ?? [])])

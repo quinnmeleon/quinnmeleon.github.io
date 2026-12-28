@@ -28,6 +28,63 @@
   ],
   "hidden": false,
   "tags": [],
+  "parts": [
+    {
+      "id": "run",
+      "title": {
+        "en": "One world, sixty-three years",
+        "zh": "一个世界的六十三年"
+      },
+      "text": {
+        "en": "A single run, from seven kinds of small soft worm. No one intervened. All pictures, numbers and events come from this one world: its ground, its log and its tree of life.",
+        "zh": "一局完整的演化，从七种又小又软的虫开始，中途没有任何干预。画面、数字和事件都来自同一个世界：它的地面、日志和生命树。"
+      },
+      "rows": [
+        [
+          "40-year1.jpg",
+          "41-log-first.jpg"
+        ],
+        [
+          "42-worms.jpg",
+          "43-shells.jpg"
+        ],
+        [
+          "44-ice.jpg"
+        ],
+        [
+          "45-two.jpg",
+          "46-log-ice.jpg"
+        ],
+        [
+          "47-peak.jpg"
+        ],
+        [
+          "48-tree.jpg"
+        ],
+        [
+          "49-crowd.jpg",
+          "50-log-ash.jpg"
+        ],
+        [
+          "51-ash.jpg",
+          "52-seven.jpg"
+        ],
+        [
+          "53-lines.jpg"
+        ],
+        [
+          "54-year63.jpg"
+        ]
+      ]
+    },
+    {
+      "id": "desktop",
+      "title": {
+        "en": "The desktop creature",
+        "zh": "桌面生物"
+      }
+    }
+  ],
   "steps": [
     {
       "id": "one",
@@ -79,8 +136,8 @@
       "file": "01-world.jpg",
       "kind": "work",
       "alt": {
-        "en": "Red animals and dark insects among large red and purple flowers",
-        "zh": "红色的动物和深色的虫，在大朵的红花与紫花之间"
+        "en": "A small planet grown over with flowers; shelled, winged and many-eyed creatures walk on it, a few fly in the dark around it",
+        "zh": "一颗长满花的小星球，有壳、有翅膀、多眼的生物爬在上面，几只飞在周围的黑暗里"
       }
     },
     {
@@ -92,11 +149,250 @@
       }
     },
     {
-      "file": "25-tree.jpg",
+      "file": "40-year1.jpg",
       "kind": "work",
       "alt": {
-        "en": "A tree of life with living and extinct species",
-        "zh": "一棵生命树，有活着的和灭绝的物种"
+        "en": "The whole ground in the first year: scattered plants, small worms",
+        "zh": "第一年的整片地面：零散的植物和小虫"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Year 1",
+        "zh": "第 1 年"
+      },
+      "text": {
+        "en": "120 animals of 7 species, small and soft.",
+        "zh": "120 只，7 个种，都是又小又软的虫。"
+      }
+    },
+    {
+      "file": "41-log-first.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The log of the first two generations, with portraits and counts",
+        "zh": "前两代的日志，有每个种的样子和数量"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Growth log",
+        "zh": "生长日志"
+      },
+      "text": {
+        "en": "By the second generation: a first kill, two species that profit from each other, first wings.",
+        "zh": "到第二代，已有第一次捕食、第一对互利共生的物种、第一双翅膀。"
+      }
+    },
+    {
+      "file": "42-worms.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Segmented worms among flowers, close",
+        "zh": "花丛间一节一节的虫，近景"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Year 4",
+        "zh": "第 4 年"
+      },
+      "text": {
+        "en": "81 animals of 3 species. Bodies are longer and divided into rings.",
+        "zh": "81 只，3 个种。身体变长，分成一节一节。"
+      }
+    },
+    {
+      "file": "43-shells.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Small shelled animals behind two large striped ones",
+        "zh": "带壳的小动物跟在两只有条纹的大虫后面"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Year 18",
+        "zh": "第 18 年"
+      },
+      "text": {
+        "en": "Shells, necks and thick legs. Small animals follow the large ones.",
+        "zh": "壳、脖子和粗腿都已出现，小的跟在大的后面。"
+      }
+    },
+    {
+      "file": "44-ice.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The same ground under frost, almost empty",
+        "zh": "同一片地面，结了霜，几乎空了"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Year 19, ice age",
+        "zh": "第 19 年，冰期"
+      },
+      "text": {
+        "en": "Frost covers the ground and the plants withdraw.",
+        "zh": "霜盖住地面，植物退去。"
+      }
+    },
+    {
+      "file": "45-two.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Two shelled animals facing each other on frozen ground",
+        "zh": "冻住的地面上，两只带壳的动物面对面"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Of 95, 14 remain",
+        "zh": "95 只剩 14 只"
+      }
+    },
+    {
+      "file": "46-log-ice.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The log before and after the ice age; extinct species drawn as skeletons",
+        "zh": "冰期前后的日志，灭绝的种画成骨架"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Growth log",
+        "zh": "生长日志"
+      },
+      "text": {
+        "en": "What has died out is kept in the log as a skeleton.",
+        "zh": "灭绝的种，以骨架的样子留在日志里。"
+      }
+    },
+    {
+      "file": "47-peak.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The ground crowded with many kinds of animals and plants",
+        "zh": "地面上挤满各种动物和植物"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Year 43",
+        "zh": "第 43 年"
+      },
+      "text": {
+        "en": "178 animals of 21 species, the most varied this world has been.",
+        "zh": "178 只，21 个种，这个世界物种最多的时刻。"
+      }
+    },
+    {
+      "file": "48-tree.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A tree of life branching from one red worm into many species",
+        "zh": "从一种红色的虫分出许多物种的生命树"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Tree of life, year 43",
+        "zh": "生命树，第 43 年"
+      },
+      "text": {
+        "en": "Every species alive at this point descends from one red worm of the first year.",
+        "zh": "此时活着的所有物种，都来自第 1 年的同一种红色软虫。"
+      }
+    },
+    {
+      "file": "49-crowd.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Winged, shelled and tentacled animals crowded around green plants",
+        "zh": "有翅膀、有壳、有触手的动物，挤在绿色植物周围"
+      },
+      "part": "run",
+      "caption": {
+        "en": "The descendants of one worm",
+        "zh": "同一种虫的后代"
+      }
+    },
+    {
+      "file": "50-log-ash.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The log before and after the volcanic ash",
+        "zh": "火山灰前后的日志"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Growth log",
+        "zh": "生长日志"
+      },
+      "text": {
+        "en": "From 211 animals to 6 in little more than a year, the heaviest loss in this world.",
+        "zh": "从 211 只到 6 只，相隔一年多，这是这个世界损失最重的一次。"
+      }
+    },
+    {
+      "file": "51-ash.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A few winged and shelled animals on dark, bare ground",
+        "zh": "昏暗的空地上，几只有翅膀和有壳的动物"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Under the ash",
+        "zh": "火山灰之下"
+      },
+      "text": {
+        "en": "The sky is dark and nothing grows.",
+        "zh": "天黑了，植物不再生长。"
+      }
+    },
+    {
+      "file": "52-seven.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The ground almost without animals",
+        "zh": "几乎没有动物的地面"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Year 44",
+        "zh": "第 44 年"
+      },
+      "text": {
+        "en": "Seven animals. Eggs buried in the ground begin to hatch.",
+        "zh": "剩下七只。埋在土里的卵开始孵化。"
+      }
+    },
+    {
+      "file": "53-lines.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Coloured lines branching and ending over time, crossed by five grey bands",
+        "zh": "随时间分叉、中断的彩色线条，五道灰色竖带穿过"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Sixty-three years",
+        "zh": "六十三年"
+      },
+      "text": {
+        "en": "Each line is a species, its width the number alive. The grey bands are the five extinctions.",
+        "zh": "每条线是一个种，粗细是活着的数量。灰色的竖带是五次灭绝。"
+      }
+    },
+    {
+      "file": "54-year63.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Large purple and red flowers, few animals",
+        "zh": "大片紫色和红色的花，动物很少"
+      },
+      "part": "run",
+      "caption": {
+        "en": "Year 63",
+        "zh": "第 63 年"
+      },
+      "text": {
+        "en": "20 animals. With few left to graze, flowers cover the empty ground.",
+        "zh": "只剩 20 只动物。吃草的少了，花占满空出来的地面。"
       }
     },
     {
@@ -105,7 +401,8 @@
       "alt": {
         "en": "The desktop worm in four positions",
         "zh": "桌面上的长虫，四个动作"
-      }
+      },
+      "part": "desktop"
     },
     {
       "file": "10-first-world.jpg",
@@ -185,7 +482,7 @@
       "file": "world.mp4",
       "small": "world-small.mp4",
       "still": "01-world.jpg",
-      "length": "0:11",
+      "length": "0:16",
       "ratio": 1.7778
     }
   ]

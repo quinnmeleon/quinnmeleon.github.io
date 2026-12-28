@@ -320,9 +320,27 @@ export function pages(ctx) {
         )
         .join('') + (laid === groups ? '' : strips(pictures.slice(1), 'lead', 2.6));
     const films = list => (list.length ? `<div class="films n${Math.min(list.length, 3)}">${list.map(f => filmBlock(w, f)).join('')}</div>` : '');
+    // Rows laid by hand (`rows` in a part): large and small next to each other, all of one height. A list inside a row is a column.
+    const rows = (list, own) => {
+      const find = f => own.find(im => im.file === f),
+        wide = x => (Array.isArray(x) ? 1 / x.reduce((s, f) => s + 1 / ratio(find(f)), 0) : ratio(find(x)));
+      return list
+        .map(row => {
+          const s = row.reduce((n, x) => n + wide(x), 0),
+            sizes = x => `(max-width:759px) ${s > 2.2 ? 94 : Math.ceil((94 * wide(x)) / s)}vw, ${Math.ceil((66 * wide(x)) / s)}vw`;
+          return `<div class="run${s > 2.2 ? ' far' : ''}">${row
+            .map(x => {
+              const share = `--w:${wide(x).toFixed(4)}`;
+              return Array.isArray(x) ? `<div class="run-col" style="${share}">${x.map(f => figure(find(f), sizes(x))).join('')}</div>` : figure(find(x), sizes(x), share);
+            })
+            .join('')}</div>`;
+        })
+        .join('');
+    };
     const sections = w.parts
       .map(p => {
         const own = shown.filter(im => im.part === p.id);
+        if (p.rows) return `<section class="wk-part" id="${p.id}"><h2>${esc(T(p.title))}</h2>${p.text ? `<div class="text">${paras(p.text)}</div>` : ''}${rows(p.rows, own)}</section>`;
         return `<section class="wk-part" id="${p.id}"><h2>${esc(T(p.title))}</h2>${p.text ? `<div class="text">${paras(p.text)}</div>` : ''}${films(w.films.filter(f => f.part === p.id))}${strips(
           own.filter(im => im.kind !== 'process'),
           'even',
