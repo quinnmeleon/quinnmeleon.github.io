@@ -159,7 +159,27 @@ const spCols = () => { for (const s of world.species.values()) if (s.col) Object
 /* ---------- 文字 ---------- */
 const when = t => `第 ${(t / YEAR | 0) + 1} 年${'春夏秋冬'[(t % YEAR) / YEAR * 4 | 0]}`;
 let shownLog = 0;
+const TIP = {
+  starve: '最近饿死的虫比较多。食物不够了：选下面的“弄湿”或“照亮”涂在植物附近让它长快点，或者点“改规则”把“饿得多快”调低。',
+  climate: '最近被气候熬死的虫比较多。这块地对它们太极端了：用加热/降温/弄湿/晒干把地调回温和一点，或者点地面看看哪里待着舒服。',
+  eaten: '最近被吃掉的虫比较多。捕食者占上风了：可以“挖沟”把两边隔开，或者什么都不做，等猎物自己长出刺和壳。',
+  doom: '灾难正在发生，死得多是正常的。活下来的会占满空地，长成新的样子，先看着就好。',
+  rule: '最近有虫死于你定的规则。点“改规则”看看那条，太狠就关掉或改轻一点。',
+  old: '最近多半是老死的，这是正常换代，不用管。'
+};
+let tipOff = '', tipUntil = 0;
+$('tipX').onclick = () => { tipOff = $('tipText').dataset.k || ''; tipUntil = world.t + YEAR; $('tip').classList.remove('show'); };
+function deathTip() {
+  const counts = {}; let total = 0;
+  for (const [t, w] of world.deathLog) if (t > world.t - 600) { counts[w] = (counts[w] || 0) + 1; total++; }
+  const alive = world.creatures.filter(c => !c.dead).length;
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  const show = top && total >= Math.max(16, alive * .35) && top[1] / total >= .45 && TIP[top[0]] && !(tipOff === top[0] && world.t < tipUntil);
+  $('tip').classList.toggle('show', !!show);
+  if (show && $('tipText').dataset.k !== top[0]) { $('tipText').dataset.k = top[0]; $('tipText').textContent = TIP[top[0]]; }
+}
 function text() {
+  deathTip();
   const n = world.creatures.filter(c => !c.dead).length, k = [...world.species.values()].filter(s => s.n >= 3).length;
   $('stat').textContent = `${when(world.t)}，${n} 只活着，${k} 个种`;
   const l = world.log[world.log.length - 1]; if (l && l !== shownLog) { shownLog = l; $('news').textContent = l.text; } if (!$('all').hidden && world.pages.length !== drawn) logs(); if (frame % 60 === 0) atlas();
@@ -329,6 +349,10 @@ function dooms() {
 let shownDoom = null;
 $('bEnds').onclick = () => { goneN = -1; open($('ends').hidden ? 'ends' : ''); dooms(); };
 $('bHelp').onclick = () => open($('help').hidden ? 'help' : '');
+document.querySelectorAll('#chNav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#chNav button').forEach(q => q.setAttribute('aria-pressed', String(q === b)));
+  document.querySelectorAll('.chapter').forEach(c => c.classList.toggle('on', c.dataset.ch === b.dataset.ch));
+});
 $('bFold').onclick = () => { const f = $('help').classList.toggle('folded'); $('bFold').textContent = f ? '▸ 展开' : '▾ 收起'; $('bFold').setAttribute('aria-expanded', String(!f)); };
 $('bRules').onclick = () => { if ($('rules').hidden) { panel(); open('rules'); } else open(''); };
 $('bLog').onclick = () => open($('all').hidden ? 'all' : ''); $('bFollow').onclick = () => { follow = !follow; if (follow && cam.z < 2) cam.z = 2; card(); };
@@ -434,7 +458,7 @@ setInterval(() => { if (window.__paused || !document.hidden || !ready || !speed)
 
 bar(); addEventListener('resize', resize);
 function go(d) {
-  textures(); Body.load(k => $('load').textContent = `正在孵化 ${Math.round(k * 100)}%`).then(() => { resize(); let w = null; const old = store.get('alife-last2'); if (old) try { w = World.load(old); } catch {} start(w || fresh()); if (w) { rules = w.rules; $('news').textContent = '接着上次的世界。'; } ready = true; $('load').hidden = true; open('help'); new ResizeObserver(resize).observe($('stage')); requestAnimationFrame(t => { last = t; loop(t); }); },
+  textures(); Body.load(k => $('load').textContent = `正在孵化 ${Math.round(k * 100)}%`).then(() => { resize(); let w = null; const old = store.get('alife-last2'); if (old) try { w = World.load(old); } catch {} start(w || fresh()); if (w) { rules = w.rules; $('news').textContent = '接着上次的世界。'; } ready = true; $('load').hidden = true; if (!store.get('alife-manual-seen')) { store.set('alife-manual-seen', 1); open('help'); } new ResizeObserver(resize).observe($('stage')); requestAnimationFrame(t => { last = t; loop(t); }); },
     src => $('load').textContent = `没载到 ${src}，刷新再试`);
 }
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => { keep(); return { resume: 1 }; }); if (hot && hot.ready) hot.ready(go); else go(hot && hot.data);
