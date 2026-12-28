@@ -902,6 +902,30 @@ html[lang^='zh'] dl > div {
 .wk-part .figs.strip.f1 figure {
   width: 100%;
 }
+/* a part laid by hand: large and small pictures in rows of one height */
+.run {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.run > * {
+  flex: var(--w) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.run-col {
+  display: grid;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.run-col figure {
+  margin: 0;
+}
+@media (max-width: 759px) {
+  .run.far {
+    display: grid;
+    gap: 22px;
+  }
+}
 /* how a digital work came about: small, and folded away under the work itself */
 .wk-steps {
   border-top: 1px solid var(--line);
