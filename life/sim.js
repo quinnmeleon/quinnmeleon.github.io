@@ -45,19 +45,24 @@ function phenotype(g) {
     power: m * (.35 + 1.5 * g[10]) * (1 + .5 * be), armor: 1 + 1.6 * g[9] + 2.4 * sh + .5 * bl };
 }
 
-const HEAD = ['细','巨','刺','瞎','百足','无足','长尾','宽','钝','裸'];
-const BEAST = ['兽', '狸', '獾', '犀', '貘'], BLOOM = ['母', '伞', '铃', '海葵'];
-const TAIL = ['蛭','蠊','螈','蚧','蛾','蚰','鲵','蛹','蜱','蝓','蝎','虺'];
 const SKINWORD = ['蛾','谷','疯','雾','骨','炭','树','绒','影','瘢'];
-function nameOf(g, r) {
+// 名字 = 颜色 + 最显眼的一样东西：锈瓮是锈色带壳的，苔梳是绿色多腿的。活着的种之间尽量不共用一个字
+const TINT = ['潭黛蓝湖靛', '苔萍藓竹艾', '鸢茄堇葡桔', '紫藕莓苋梅', '朱赤椒枣柿', '锈姜铜栗茶', '沙蜡麻米纸', '灰铅烟铁霜'];
+const PART = { shell: '瓮钵盔瓦碗', beast: '蹄鬃犊獠角', bloom: '伞帘铃裙灯', wing: '扇帆翎蝶', many: '梳耙帚篦', none: '舌绳肠带', spike: '刺芒针棘', eyes: '珠盏瞳镜', blind: '芋薯茧', jaw: '钳锯剪斧', tail: '鞭穗须', big: '墩缸鼓', small: '籽豆粒芽', thin: '杆藤线', other: '皮团梭囊袋' };
+function traits(g) {
   const p = phenotype(g), t = [];
-  if (p.sh > .1) t.push('壳', '壳'); if (p.be > .1) t.push('四足', '四足'); if (p.bl > .1) t.push('花', '垂须');
-  if (p.legs === 0) t.push('无足'); if (p.legs >= 5) t.push('百足');
-  if (g[9] > .68) t.push('刺'); if (g[8] < .2) t.push('瞎'); if (g[8] > .8) t.push('多眼');
-  if (g[11] > .75) t.push('拖尾'); if (p.L > 64) t.push('长'); if (p.m > 2.4) t.push('巨'); if (g[15] > .72) t.push('群'); if (g[15] < .2) t.push('独'); if (g[29] > .7) t.push('翅'); if (p.m < .5) t.push('小');
-  if (g[10] > .72) t.push('大颚'); if (g[1] < .25) t.push('细'); if (g[22] > .75) t.push('附');
-  if (!t.length) t.push(HEAD[8 + (r() * 2 | 0)]);
-  return t[r() * t.length | 0] + SKINWORD[Math.min(9, g[25] * 10 | 0)] + (T => T[r() * T.length | 0])(p.bl > .1 && p.bl > p.be ? BLOOM : p.be > .1 ? BEAST : TAIL);
+  if (p.sh > .1) t.push('shell'); if (p.be > .1) t.push('beast'); if (p.bl > .1) t.push('bloom'); if (g[29] > .6) t.push('wing');
+  if (g[9] > .6) t.push('spike'); if (g[10] > .68) t.push('jaw'); if (p.legs >= 5) t.push('many'); if (!p.legs && p.bl < .1) t.push('none');
+  if (p.m > 2.4) t.push('big'); if (g[8] > .75) t.push('eyes'); if (g[11] > .72) t.push('tail'); if (p.m < .5) t.push('small'); if (g[8] < .2) t.push('blind'); if (p.L / p.w > 4.4) t.push('thin');
+  return t.concat('other');
+}
+function nameOf(g, par, all, seed) {
+  const names = new Set(all.map(s => s.name)), busy = new Set(all.filter(s => s.n > 0).flatMap(s => [...s.name])), old = par ? traits(par) : [], T = traits(g);
+  let k = seed | 0; const from = str => { const n = (k = Math.imul(k ^ 0x5bd1e995, 0x27d4eb2d) >>> 0) % str.length; return [...str.slice(n) + str.slice(0, n)]; };
+  const own = T.filter(t => t !== 'other' && !old.includes(t)), order = [...own, ...T.filter(t => !own.includes(t))], A = from(TINT[Math.round(g[28] * 7)]), B = order.flatMap(t => from(PART[t]));
+  for (const free of [2, 1, 0]) for (const b of B) for (const a of A) if (!names.has(a + b) && !busy.has(a) + !busy.has(b) >= free) return a + b;
+  for (const b of B) for (const c of B) for (const a of A) if (b !== c && !names.has(a + b + c)) return a + b + c;
+  return A[0] + B[0] + all.length;
 }
 
 class World {
@@ -193,8 +198,7 @@ class World {
     for (const s of this.species.values()) if (s.n > 0) { const d = distance(g, s.ref); if (d < bd) { bd = d; best = s.id; } }
     if (best) return best;
     const id = this.nsp++;
-    let name, k = 0; const used = new Set([...this.species.values()].map(s => s.name));
-    do name = nameOf(g, () => this.r()); while (used.has(name) && k++ < 12);
+    const name = nameOf(g, p && p.ref, [...this.species.values()], this.seed + id * 7919);
     this.species.set(id, { id, name, ref: Float32Array.from(g), par: parSp, born: this.t, died: 0, n: 0, peak: 0, total: 0, told: parSp ? 0 : 1 });
     return id;
   }
@@ -473,7 +477,7 @@ class World {
   }
   save() {
     const f = a => Array.from(a, v => Math.round(v * 1000) / 1000);
-    return { v: 2, craters: this.craters, event: this.event, dooms: this.dooms, next: this.next, rules: this.rules, seed: this.seed, rs: this.rs, t: this.t, nid: this.nid, nsp: this.nsp, log: this.log, firsts: this.firsts, hist: this.hist, histStep: this.histStep,
+    return { v: 2, names: 2, craters: this.craters, event: this.event, dooms: this.dooms, next: this.next, rules: this.rules, seed: this.seed, rs: this.rs, t: this.t, nid: this.nid, nsp: this.nsp, log: this.log, firsts: this.firsts, hist: this.hist, histStep: this.histStep,
       T0: f(this.T0), M0: f(this.M0), L0: f(this.L0), dT: f(this.dT), dM: f(this.dM), dL: f(this.dL), N: f(this.N), block: Array.from(this.block).join(''),
       plants: this.plants.map(p => ({ ...p, x: Math.round(p.x), y: Math.round(p.y), e: +p.e.toFixed(3), t: +p.t.toFixed(3), w: +p.w.toFixed(3), chem: +p.chem.toFixed(3), form: +p.form.toFixed(3), max: +p.max.toFixed(3) })), pages: this.pages.map(p => ({ ...p, tops: p.tops.map(q => ({ ...q, g: f(q.g) })) })), bank: this.bank.slice(-20).map(f), species: [...this.species.values()].map(s => ({ ...s, ref: f(s.ref) })),
       creatures: this.creatures.filter(c => !c.dead).map(c => ({ id: c.id, g: f(c.g), x: Math.round(c.x), y: Math.round(c.y), a: +c.a.toFixed(2), e: +c.e.toFixed(2), age: c.age, gen: c.gen, sp: c.sp, kids: c.kids, kills: c.kills, rest: c.rest })) };
@@ -485,6 +489,11 @@ class World {
     w.pages = o.pages.map(p => ({ ...p, tops: p.tops.map(q => ({ ...q, g: Float32Array.from(q.g) })) }));
     w.block = Uint8Array.from(o.block, Number); w.bank = o.bank.map(a => Float32Array.from(a));
     w.species = new Map(o.species.map(s => [s.id, { ...s, ref: Float32Array.from(s.ref) }]));
+    if (o.names !== 2) { // 旧存档：名字太像，换成新的，日志里也一起换
+      const swap = [], done = []; for (const s of w.species.values()) { const n = nameOf(s.ref, s.par && w.species.get(s.par) && w.species.get(s.par).ref, done, w.seed + s.id * 7919); swap.push([s.name, n]); s.name = n; done.push(s); }
+      swap.sort((a, b) => b[0].length - a[0].length); const re = t => { for (const [a, b] of swap) t = t.split(a).join(b); return t; };
+      w.log = w.log.map(l => ({ ...l, text: re(l.text) })); w.pages = w.pages.map(p => ({ ...p, ev: p.ev.map(e => ({ ...e, text: re(e.text) })), text: p.text && re(p.text), tops: p.tops.map(q => ({ ...q, name: w.species.has(q.sp) ? w.species.get(q.sp).name : q.name })) }));
+    }
     w.creatures = o.creatures.map(c => { const g = Float32Array.from({ length: GENES.length }, (_, i) => c.g[i] || 0); return { v: 0, state: '闲走', tx: 0, ty: 0, want: c.a, prey: 0, mate: 0, host: 0, riders: 0, hurt: 0, crowd: 0, ...c, g, p: phenotype(g) }; });
     w.byId = new Map(w.creatures.map(c => [c.id, c])); w.corpses = []; w.hc = null; w.recent = []; w.climate(0);
     return w;
