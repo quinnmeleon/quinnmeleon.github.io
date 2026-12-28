@@ -10,18 +10,18 @@
     "zh": "由照片生成的生物，网页"
   },
   "text": {
-    "en": "Every photograph is treated as ground that can be entered. The closer one looks, the stranger the terrain, and a circled piece of it grows into a creature. Its legs are cracks from that piece and its skin is made of the same pixels; nothing is drawn in addition. The creature was not hidden in the picture. It comes from the attention paid to one small spot.",
-    "zh": "把每张照片当作一片可以走进去的地面。放得越大，地形越陌生，圈下的一小块会长成一只生物。足是那一块里的裂纹，表皮是同一块的像素，没有另外画的零件。生物并不是原先藏在照片里的，它来自对一小块地方的注视。"
+    "en": "Micro-Archaeology makes specimens from small patches of an image. The patch supplies the texture; the outline and grain help shape what grows. Collected specimens can move, combine and become ground for another excavation.",
+    "zh": "微观考古把图像的一小块变成标本。原图提供纹理，选区的形状和笔触参与决定它长成什么。收下的标本会在同一个世界里活动、组合，也可以成为下一轮挖掘的地面。"
   },
   "how": {
-    "en": "Zoom into a photograph and draw a circle. A round, a long or a cracked piece each grows differently. The finds drop into one shared world, where they crawl, fly, pile up and are slowly buried. Lay one on another and a new one appears. When the world is full, it can itself be used as ground and dug into again.",
-    "zh": "放大一张照片，圈出一块。圈得圆、圈得长、圈到裂缝，长出来的都不一样。标本掉进同一个世界，会爬，会飞，会堆积，早来的慢慢被土埋住。把一只放到另一只身上，会长出新的一只。世界堆满以后，它自己又可以当作新的地面，再往里挖。"
+    "en": "Load a picture, zoom in and circle an area. Keep the result in the specimen book or let it grow again. Save an individual specimen with or without a background, the whole book, or a picture of the world as PNG.",
+    "zh": "导入图片，放大并圈出一块。可以收进标本册，也可以换个长法。可把单件标本存成带底或透明底 PNG，也可存整册或世界的画面。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
-        "zh": "打开玩"
+        "en": "Open tool (Chinese interface)",
+        "zh": "打开工具"
       },
       "url": "https://quinnmeleon.github.io/tools/micro-archaeology/"
     }
@@ -54,19 +54,28 @@
   ],
   "images": [
     {
-      "file": "01-world.jpg",
+      "file": "21-specimen.jpg",
       "kind": "work",
+      "caption": {
+        "en": "A specimen grown from pencil marks",
+        "zh": "从铅笔纹理中长出的标本"
+      },
       "alt": {
-        "en": "Beetles, shells, feathers and jellyfish lying on stony ground",
-        "zh": "甲虫、贝壳、羽枝和水母，落在石头地面上"
-      }
+        "en": "A segmented insect-like form with long fine limbs and pencil texture",
+        "zh": "带铅笔纹理和纤长触足的分节标本"
+      },
+      "full": true
     },
     {
-      "file": "02-beetles.jpg",
-      "kind": "work",
+      "file": "11-before.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Input · Laundromat Sketch",
+        "zh": "原画 · 《自助洗衣店速写》"
+      },
       "alt": {
-        "en": "Four rows of beetles grown from four photographs",
-        "zh": "四排甲虫，各由一张照片长成"
+        "en": "Laundromat Sketch sketchbook drawing",
+        "zh": "《自助洗衣店速写》的速写本原画"
       }
     }
   ]

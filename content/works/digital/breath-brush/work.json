@@ -10,18 +10,18 @@
     "zh": "以声音作画，网页"
   },
   "text": {
-    "en": "A brush without a hand. It listens, and any sound sets it drawing: humming, music, rain, a light breath. The lines are twisted from several pencil strands, like the branches of this website. The brush remembers what it has heard and grows tired of it, so that the same sound does not always lead to the same line.",
-    "zh": "一支不用手的画笔。它听见声音就画：哼唱、音乐、雨声、轻轻一口气。线条由几股铅笔线绞成，与这个网站里的树枝同出一处。它会记住听过的声音，也会听腻，因此同样的声音，不一定得到同样的线。"
+    "en": "Breath Brush turns sound into strokes. Louder sounds can thicken the marks. A change in pitch or rhythm bends their path, and an image can guide them along its contours.",
+    "zh": "呼吸画笔让声音变成笔迹。声音变大时线条可以变粗，音高和节奏的变化会带动线条转向。放一张底图，线还可以沿着图里的轮廓走。"
   },
   "how": {
-    "en": "Turn on the microphone and make a sound. A low sound lets the line sink, a high one makes it climb, a beat throws it off course. After some seconds of silence it begins to grow by itself. Press on the picture and the lines gather there. A photograph can be laid underneath: it becomes a line drawing, and the sound grows along its contours. Sound is only measured, never recorded.",
-    "zh": "打开麦克风，发出声音。声音低，线往下沉；声音高，线往上爬；鼓点会让它猛地拐弯。安静几秒，它便自己生长。按住画面，四周的线会往那里聚。还可以垫一张照片，照片变成线描，声音沿着它的轮廓长。声音只用来测量，不会录下。"
+    "en": "Add a drawing, turn on the microphone or load an audio file. Hold Space to draw without sound. Press the canvas to gather the strokes. Save a PNG with optional layers or a transparent background, or export a silent video of the drawing.",
+    "zh": "放入一张画，再打开麦克风或导入音频。没有声音输入时可以按住空格。按住画面会让线聚过来。可选择图层和透明底存成 PNG，也可导出绘画过程的无声视频。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
-        "zh": "打开玩"
+        "en": "Open tool (Chinese interface)",
+        "zh": "打开工具"
       },
       "url": "https://quinnmeleon.github.io/tools/breath-brush/"
     }
@@ -54,19 +54,28 @@
   ],
   "images": [
     {
-      "file": "01-sketch.jpg",
+      "file": "21-drawn.jpg",
       "kind": "work",
+      "caption": {
+        "en": "Strokes following the underlying drawing",
+        "zh": "笔迹顺着底图轮廓生长"
+      },
       "alt": {
-        "en": "A page of my sketchbook, Turbo Chook, with pencil lines growing along its contours",
-        "zh": "速写本里的 Turbo Chook，铅笔线沿着轮廓生长"
-      }
+        "en": "Fine strokes follow the lines of a green bird and its surroundings",
+        "zh": "细线沿绿色鸟和周围图形的轮廓延伸"
+      },
+      "full": true
     },
     {
-      "file": "02-lines.jpg",
-      "kind": "work",
+      "file": "11-before.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Input · Turbo Chook",
+        "zh": "原画 · 《Turbo Chook》"
+      },
       "alt": {
-        "en": "Twisted lines in several colours radiating from one point",
-        "zh": "几种颜色的绞线，从一处散开"
+        "en": "Turbo Chook sketchbook drawing",
+        "zh": "《Turbo Chook》的速写本原画"
       }
     }
   ]

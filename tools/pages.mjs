@@ -352,8 +352,8 @@ export function pages(ctx) {
         )}</section>`;
       })
       .join('');
-    // How a digital work came about, version by version. The work itself comes first; this is folded away under it.
-    const steps = w.steps.length
+    const showSteps = c.id !== 'digital' || w.id === 'living-brush';
+    const steps = showSteps && w.steps.length
       ? `<details class="wk-steps"><summary><h2>${W('steps')}</h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6"/></svg></summary><div class="wk-made">${w.steps
           .map(s => {
             const own = w.images.filter(im => im.step === s.id);
@@ -365,8 +365,9 @@ export function pages(ctx) {
           .join('')}</div></details>`
       : '';
     const how = w.how ? `<div class="wk-how"><h2>${W('how')}</h2><div class="text">${paras(w.how)}</div></div>` : '';
+    const isTool = c.id === 'digital' && w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
     const open = w.links.length
-      ? `<p class="wk-open">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
+      ? `<p class="wk-open${isTool ? ' wk-tool' : ''}">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
       : '';
     const jump =
       w.parts.length > 2 && !ctx.preview
@@ -400,13 +401,16 @@ export function pages(ctx) {
         : '';
     const credit = T(w.credits) || (S?.credits && !w.credits ? T(S.credits) : '');
     const cham = w.id === 'the-chameleon' ? `<button type="button" class="let-out js-only">${W('letOut')}</button>` : '';
+    const summary = w.text ? `<div class="text">${paras(w.text)}</div>` : '';
+    const metadata = facts ? `<dl>${facts}</dl>` : '';
+    const info = isTool ? open + summary + how + metadata : w.steps.length && summary ? summary + how + open + metadata : metadata + summary + (w.steps.length ? '' : open);
     add(
       `works/${w.id}/`,
       T(w.title),
       T(w.text) || join([T(w.title), T(w.medium), T(w.date)]),
       main(
         'work',
-        `<article class="wk"><div class="wk-side"><header>${place}<h1>${esc(T(w.title))}</h1><p class="wk-date">${esc(T(w.date))}</p></header><div class="wk-info">${w.steps.length && w.text ? `<div class="text">${paras(w.text)}</div>${how}${open}` : ''}${facts ? `<dl>${facts}</dl>` : ''}${!w.steps.length && w.text ? `<div class="text">${paras(w.text)}</div>` : ''}${w.steps.length ? '' : open}${jump}${cham}${step}</div>${credit ? `<p class="credits">${esc(credit)}</p>` : ''}</div><div class="wk-pics">${video}${pics}${sections}${steps}</div></article>${more}${cham ? `<script type="application/json" class="data">${json({ chameleon: m.chameleon.map(asset), creature: asset('art/creature.webp') })}</script>` : ''}`,
+        `<article class="wk"><div class="wk-side"><header>${place}<h1>${esc(T(w.title))}</h1><p class="wk-date">${esc(T(w.date))}</p></header><div class="wk-info">${info}${jump}${cham}${step}</div>${credit ? `<p class="credits">${esc(credit)}</p>` : ''}</div><div class="wk-pics">${video}${pics}${sections}${steps}</div></article>${more}${cham ? `<script type="application/json" class="data">${json({ chameleon: m.chameleon.map(asset), creature: asset('art/creature.webp') })}</script>` : ''}`,
         { id: w.id, cat: c.id, film: film ? '1' : '' },
       ),
       { image: w.images[0], type: 'article' },

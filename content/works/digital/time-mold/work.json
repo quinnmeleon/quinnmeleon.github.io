@@ -10,18 +10,18 @@
     "zh": "影像工具，网页"
   },
   "text": {
-    "en": "A mould that feeds on video. Wherever it settles, the picture stops belonging to the present: inside the mould runs the past, outside it the film goes on. Decay usually shows how much time has gone by. Here it holds on to time and releases it in rings, lamellae and cells.",
-    "zh": "一种以影像为食的霉菌。它落在哪里，哪里的画面就不再属于此刻：霉的里面是过去，外面仍是正在播放的现在。腐坏通常只让人看见时间已经流走，这里，它把时间留住，再以菌褶、年轮和细胞的形状一层层放出来。"
+    "en": "Time Mold lets earlier frames spread across a live image. Plant a colony and watch it hold, replay or leave traces of the footage as it grows.",
+    "zh": "时间霉菌让过去的画面在当前影像上蔓延。种下一块霉，它生长时会停留在某一帧、倒放或留下残影。"
   },
   "how": {
-    "en": "Play a video or turn on the camera, then plant, feed and cut. Patterns can be chosen; how a colony treats time cannot. Some stand still, some run backwards, some keep only shadows. Whatever moves through the mould carries part of it away, and an old colony rots from the middle until the present shows through the hole. A change of video does not kill it: the previous one stays in its body for a while.",
-    "zh": "播放一段视频，或打开摄像头，然后种、喂、切。花纹可以选，它怎样对待时间却不能选：有的停住，有的倒流，有的只留下影子。画面里移动的东西会把霉带走；霉老了从中间烂开，现在又从洞里露出来。换一段视频，它也不会死，上一段影像还会在它体内留一阵子。"
+    "en": "Load a video or photo, or open the camera. Click to plant, then feed or cut the growth. Save a PNG of the whole frame or just the mould on a transparent background, or record up to one minute.",
+    "zh": "导入视频或图片，也可以打开摄像头。点一下种霉，再喂养或切开。可存整幅 PNG、只存透明底的霉，或录制最长一分钟的影像。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
-        "zh": "打开玩"
+        "en": "Open tool (Chinese interface)",
+        "zh": "打开工具"
       },
       "url": "https://quinnmeleon.github.io/tools/time-mold/"
     }
@@ -65,27 +65,28 @@
   ],
   "images": [
     {
-      "file": "01-flower.jpg",
+      "file": "21-grown.jpg",
       "kind": "work",
+      "caption": {
+        "en": "Earlier frames spreading over the drawing",
+        "zh": "过去的画面爬上原画"
+      },
       "alt": {
-        "en": "A red flower, its petals partly overgrown by fine lamellae of mould",
-        "zh": "一朵红花，花瓣上长着细密的霉纹"
-      }
+        "en": "A grey-blue colony spreads across red and orange brush marks",
+        "zh": "蓝灰色霉斑蔓延过红橙笔触"
+      },
+      "full": true
     },
     {
-      "file": "02-jellyfish.jpg",
-      "kind": "work",
+      "file": "22-source-frame.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Input frame · You Can Never Stop These Birds Singing",
+        "zh": "输入帧 · 《你永远无法阻止这些鸟歌唱》"
+      },
       "alt": {
-        "en": "Jellyfish in dark water with contour-like patches of mould",
-        "zh": "深水里的水母，身边是等高线一样的霉"
-      }
-    },
-    {
-      "file": "03-shadow.jpg",
-      "kind": "work",
-      "alt": {
-        "en": "Shadows of leaves and moths on a wall, overgrown in several patterns",
-        "zh": "墙上叶子和蛾子的影子，长着几种花纹的霉"
+        "en": "A frame from a pan and zoom across the sketchbook drawing",
+        "zh": "平移、放大速写本画面所录测试视频中的一帧"
       }
     }
   ]

@@ -1008,6 +1008,17 @@ html[lang^='zh'] dl > div {
   text-underline-offset: 5px;
   text-decoration-thickness: 1px;
 }
+.wk-tool a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  text-decoration: none;
+}
+.wk-tool a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
 .wk-jump {
   display: flex;
   flex-wrap: wrap;
