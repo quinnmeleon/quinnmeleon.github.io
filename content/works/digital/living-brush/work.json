@@ -14,8 +14,8 @@
     "zh": "带有随机性的实验绘画工具。扭曲与腐烂在我的画里反复出现，在纸上，它们由手一笔一笔完成。这里，变化移入图像内部：一张完成的画在一定条件下自行晃动、分裂、腐烂、复原，不受直接控制，如同有机体。"
   },
   "how": {
-    "en": "Put in a drawing or a photograph, or start on a blank page. Five brushes act on it: draw, thorn, divide, pull, rot. The whole can be folded into a face or opened into a flower, and the fold can be moved. Random sets everything at once. The original always returns. The result can be kept as a picture, or as a film of its changes.",
-    "zh": "放入一张画或照片，也可以从白纸开始。五种画笔作用于它：画、刺、分、抽、烂。整张画可以对折成一张脸，或展开成一朵花，折线的位置可以移动；“随便来一张”一次决定全部。原画总会恢复。结果可以存成图片，也可以连变化的过程一起存成影片。"
+    "en": "Every visitor has a library of their own: put in drawings or photographs, or start on a blank page. The pictures stay in the browser and are not uploaded. Five brushes act on it: draw, thorn, divide, pull, rot. The whole can be folded into a face or opened into a flower, and the fold can be moved. Random sets everything at once. The original always returns. The result can be kept as a picture, or as a film of its changes.",
+    "zh": "每个人有自己的图库，放入自己的画或照片，也可以从白纸开始；图片只留在自己的浏览器里，不会上传。五种画笔作用于它：画、刺、分、抽、烂。整张画可以对折成一张脸，或展开成一朵花，折线的位置可以移动；“随便来一张”一次决定全部。原画总会恢复。结果可以存成图片，也可以连变化的过程一起存成影片。"
   },
   "links": [
     {
@@ -61,6 +61,21 @@
         "en": "Division became one continuous deformation, as in a cell, and decay was lowered to grey-green and grey-violet. Thorns, folding and blooming were kept by one criterion: whether the picture gains a form it did not have.",
         "zh": "分裂改为一次连续的变形，如同细胞；腐烂降到灰绿与灰紫。尖刺、对折与开花得以保留，标准只有一个：画面是否因此获得原来没有的形态。"
       }
+    },
+    {
+      "id": "four",
+      "title": {
+        "en": "Public version",
+        "zh": "公开版"
+      },
+      "text": {
+        "en": "With my finished works built in, everyone who opened the tool was changing my pictures instead of their own. They were taken out. One sketch, Cold Fish, remains as an example, and each visitor now has a library for their own pictures.",
+        "zh": "工具里原本带着我的正式作品，别人打开后，改动的始终是我的画，而不是自己的。这些作品因此全部撤出，只留速写《冰冷热带鱼》作为示例，每个人改用自己的图库。"
+      },
+      "date": {
+        "en": "28 December 2026",
+        "zh": "2026 年 12 月 28 日"
+      }
     }
   ],
   "images": [
@@ -68,24 +83,24 @@
       "file": "01-folded.jpg",
       "kind": "work",
       "alt": {
-        "en": "A black drawing folded into a symmetrical face covered with thorns",
-        "zh": "对折成一张长满刺的脸的黑色素描"
+        "en": "A drawing of a fish with arms, folded into a symmetrical face covered with thorns",
+        "zh": "一条长着手臂的鱼，对折成一张长满刺的脸"
       }
     },
     {
       "file": "02-bloom.jpg",
       "kind": "work",
       "alt": {
-        "en": "The same drawing opened into a flower",
-        "zh": "同一张画展开成一朵花"
+        "en": "The same drawing opened into a flower of eyes and arms",
+        "zh": "同一张画展开成一朵由眼睛和手臂组成的花"
       }
     },
     {
-      "file": "03-colour.jpg",
+      "file": "03-thorns.jpg",
       "kind": "work",
       "alt": {
-        "en": "A painting folded along its middle",
-        "zh": "沿中线对折的一幅彩色画"
+        "en": "The same drawing with thorns along its outlines",
+        "zh": "同一张画，沿着轮廓长满了刺"
       }
     },
     {
@@ -110,17 +125,8 @@
       "file": "20-second.jpg",
       "kind": "process",
       "alt": {
-        "en": "A figure drawing being stretched",
-        "zh": "被拉长的人体素描"
-      },
-      "step": "two"
-    },
-    {
-      "file": "21-second-colour.jpg",
-      "kind": "process",
-      "alt": {
-        "en": "A coloured drawing with curling strokes",
-        "zh": "笔触卷起来的彩色画"
+        "en": "The fish in the second version, its head pulled upwards",
+        "zh": "第二版里的鱼，头被向上拉长"
       },
       "step": "two"
     },
@@ -128,10 +134,19 @@
       "file": "30-third.jpg",
       "kind": "process",
       "alt": {
-        "en": "Another folded face with two eyes",
-        "zh": "另一张对折的脸，有两只眼睛"
+        "en": "The fish folded and covered with thorns, with the controls below",
+        "zh": "对折并长满刺的鱼，下方是工具栏"
       },
       "step": "three"
+    },
+    {
+      "file": "40-library.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The library of the public version, with one sketch in it",
+        "zh": "公开版的图库，里面只有一张速写"
+      },
+      "step": "four"
     }
   ],
   "films": [
@@ -139,8 +154,8 @@
       "file": "brush.mp4",
       "small": "brush-small.mp4",
       "still": "01-folded.jpg",
-      "length": "0:12",
-      "ratio": 1.6
+      "length": "0:11",
+      "ratio": 1.7778
     }
   ]
 }
