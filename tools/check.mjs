@@ -27,6 +27,7 @@ const show = f => path.relative(ROOT, f).replaceAll('\\', '/');
 
 const { m, pages, out } = await build(),
   HOME = m.site.url ? new URL(m.site.url).pathname.replace(/\/?$/, '/') : '/'; // where the site lives at its address: "/" or "/name/"
+const BESIDE = ['tools']; // folders at the same address that come from other repositories: links to them count as links to other websites
 say(true, `内容可以建站 The content builds: ${m.works.length} 件 works，${pages.length} 页 pages`);
 say(true, `提醒 Notes: ${m.notes.length}`, m.notes);
 
@@ -51,7 +52,8 @@ for (const [f, t] of texts) {
   ];
   for (const raw of refs) {
     let u = raw.replaceAll('&amp;', '&');
-    if (m.site.url && u.startsWith(m.site.url + '/')) u = HOME + u.slice(m.site.url.length + 1); // its own full address, as in "canonical"
+    const beside = BESIDE.some(d => u.startsWith(`${m.site.url}/${d}/`));
+    if (m.site.url && !beside && u.startsWith(m.site.url + '/')) u = HOME + u.slice(m.site.url.length + 1); // its own full address, as in "canonical"
     if (/^https?:/.test(u)) {
       if (!away.has(u)) away.set(u, show(f));
       continue;
