@@ -1,0 +1,138 @@
+{
+  "id": "living-brush",
+  "title": {
+    "en": "Living Brush",
+    "zh": "活体画笔"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Experimental drawing tool, browser",
+    "zh": "实验绘画工具，网页"
+  },
+  "text": {
+    "en": "An experimental drawing tool built on chance. Distortion and decay recur in my drawings, where each change is made by hand. Here they move into the image itself: a finished drawing sways, divides, rots and recovers under certain conditions, without direct control, as an organism does.",
+    "zh": "带有随机性的实验绘画工具。扭曲与腐烂在我的画里反复出现，在纸上，它们由手一笔一笔完成。这里，变化移入图像内部：一张完成的画在一定条件下自行晃动、分裂、腐烂、复原，不受直接控制，如同有机体。"
+  },
+  "how": {
+    "en": "Put in a drawing or a photograph, or start on a blank page. Five brushes act on it: draw, thorn, divide, pull, rot. The whole can be folded into a face or opened into a flower, and the fold can be moved. Random sets everything at once. The original always returns. For now the tool is used in my own practice.",
+    "zh": "放入一张画或照片，也可以从白纸开始。五种画笔作用于它：画、刺、分、抽、烂。整张画可以对折成一张脸，或展开成一朵花，折线的位置可以移动；“随便来一张”一次决定全部。原画总会恢复。目前，这件工具用于我自己的创作。"
+  },
+  "links": [],
+  "hidden": false,
+  "tags": [],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "First version",
+        "zh": "第一版"
+      },
+      "text": {
+        "en": "New lines grew out of the drawing, soon covered it, and made pictures that had nothing in common look alike. What appeared was the habit of the program, not a property of the picture.",
+        "zh": "新的线从画里长出，很快盖住原画，也让原本毫无共同之处的图像越来越像。呈现出来的是程序的习惯，而不是画的特性。"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Second version",
+        "zh": "第二版"
+      },
+      "text": {
+        "en": "Nothing is added any more; only the existing marks change. Division still looked like a piece cut out and moved, and saturated decay looked decorative.",
+        "zh": "不再添加任何东西，只让已有的笔迹变化。分裂仍像剪下来再移开，饱和的颜色让腐烂近似装饰。"
+      }
+    },
+    {
+      "id": "three",
+      "title": {
+        "en": "Third version",
+        "zh": "第三版"
+      },
+      "text": {
+        "en": "Division became one continuous deformation, as in a cell, and decay was lowered to grey-green and grey-violet. Thorns, folding and blooming were kept by one criterion: whether the picture gains a form it did not have.",
+        "zh": "分裂改为一次连续的变形，如同细胞；腐烂降到灰绿与灰紫。尖刺、对折与开花得以保留，标准只有一个：画面是否因此获得原来没有的形态。"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-folded.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A black drawing folded into a symmetrical face covered with thorns",
+        "zh": "对折成一张长满刺的脸的黑色素描"
+      }
+    },
+    {
+      "file": "02-bloom.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The same drawing opened into a flower",
+        "zh": "同一张画展开成一朵花"
+      }
+    },
+    {
+      "file": "03-colour.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A painting folded along its middle",
+        "zh": "沿中线对折的一幅彩色画"
+      }
+    },
+    {
+      "file": "10-first.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A drawing of a chameleon",
+        "zh": "一张变色龙素描"
+      },
+      "step": "one"
+    },
+    {
+      "file": "11-first-grown.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The same chameleon with lines growing out of it",
+        "zh": "同一只变色龙，往外长满了线"
+      },
+      "step": "one"
+    },
+    {
+      "file": "20-second.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A figure drawing being stretched",
+        "zh": "被拉长的人体素描"
+      },
+      "step": "two"
+    },
+    {
+      "file": "21-second-colour.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A coloured drawing with curling strokes",
+        "zh": "笔触卷起来的彩色画"
+      },
+      "step": "two"
+    },
+    {
+      "file": "30-third.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Another folded face with two eyes",
+        "zh": "另一张对折的脸，有两只眼睛"
+      },
+      "step": "three"
+    }
+  ],
+  "films": [
+    {
+      "file": "brush.mp4",
+      "small": "brush-small.mp4",
+      "still": "01-folded.jpg",
+      "length": "0:12",
+      "ratio": 1.6
+    }
+  ]
+}

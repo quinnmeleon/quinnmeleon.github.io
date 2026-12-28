@@ -1,0 +1,151 @@
+{
+  "id": "fish-tank",
+  "title": {
+    "en": "Super Invincible Thunder Ocean Fleet Family",
+    "zh": "Super Invincible Thunder Ocean Fleet Family 鱼缸"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Shared 3D space, browser",
+    "zh": "共享三维空间，网页"
+  },
+  "text": {
+    "en": "A shared ocean in which every fish is made by a visitor and stands in for a person. The work is concerned with queer and LGBTQIA+ experience, with community and with inclusion: a place where no body has to be explained. A fish can be a donut, a flying saucer, a skewer of candied fruit or a rainbow with legs. There is no right way to be a fish.",
+    "zh": "一片共享的海，每条鱼都由访客创造，代替一个人存在。作品关注酷儿与 LGBTQIA+ 的经验，关注社群与包容：在这里，没有哪一种身体需要解释。鱼可以是甜甜圈、飞碟、糖葫芦，也可以是一道长着腿的彩虹。做一条鱼，没有标准的样子。"
+  },
+  "how": {
+    "en": "Enter as a guest, without an account. The rainbow fish at the entrance is mine and welcomes everyone. Make a fish with a face, a shape and colours of your own, then swim with the others: feed, chase, kiss, spin, play dead. The walls can be painted and the sea floor decorated. Rules against discrimination and harassment apply to all, and a finished fish can be locked so that nobody else can change it.",
+    "zh": "无需注册，以访客身份进入。门口迎接大家的那条彩虹鱼是我。用自己的脸、形状和颜色做一条鱼，然后和别人一起游：喂食、追逐、亲吻、旋转、装死。墙面可以画，海底可以布置。反歧视、反骚扰的守则对所有人有效；做好的鱼可以锁定，不被他人改动。"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Swim in the ocean",
+        "zh": "进入这片海"
+      },
+      "url": "https://bash.tv/quinnmeleon/quinn-oceanfleetfamily12138"
+    },
+    {
+      "title": {
+        "en": "Original: facefish template by beandog",
+        "zh": "原型：beandog 的 facefish template"
+      },
+      "url": "https://bash.tv/beandog/facefish-template"
+    }
+  ],
+  "hidden": false,
+  "tags": [],
+  "credits": {
+    "en": "Developed from the facefish template by beandog on Bash.tv.",
+    "zh": "在 Bash.tv 上 beandog 的 facefish template 基础上发展而成。"
+  },
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "A joke among friends",
+        "zh": "朋友间的玩笑"
+      },
+      "text": {
+        "en": "It started with friends who found the template irresistibly funny: a tank of fish wearing our faces. Chasing, fighting and kissing gave the fish relationships, and the tank soon became crowded.",
+        "zh": "起初只是我和朋友们觉得这个模板特别好玩：一缸戴着我们的脸的鱼。加入追逐、打架和亲吻之后，鱼与鱼之间有了关系，鱼缸也很快变得拥挤。"
+      },
+      "date": {
+        "en": "November 2026",
+        "zh": "2026 年 11 月"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "From tank to place",
+        "zh": "从鱼缸到场所"
+      },
+      "text": {
+        "en": "I then began to ask how more people could join. A camera that moves freely, zooms and follows a single fish turned a picture into a space with room for others.",
+        "zh": "之后我开始考虑怎样让更多人加入。可以自由移动、缩放、跟随单条鱼的镜头，把一幅画面变成了容得下别人的空间。"
+      }
+    },
+    {
+      "id": "three",
+      "title": {
+        "en": "Bodies",
+        "zh": "身体"
+      },
+      "text": {
+        "en": "At the time I was volunteering at the Melbourne Queer Film Festival. Making a fish came to be a way of expressing oneself, and the choice of bodies was opened far beyond the fish. Rules against discrimination, a lock on one’s own appearance and the rainbow in the sea followed from the same thought: whoever enters decides how they are seen.",
+        "zh": "那时我正在墨尔本酷儿电影节（Melbourne Queer Film Festival）做志愿者。创作一条鱼，逐渐成为表达自己的方式，可选的身体也远远超出了鱼的形状。反歧视的守则、对自己外形的锁定，以及海里的彩虹，都出自同一个想法：进来的人，自己决定以什么样子被看见。"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-welcome.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A rainbow fish with the word Welcome and long legs greets visitors in a pastel sea",
+        "zh": "写着 WELCOME 的彩虹鱼，长着长腿，在粉彩色的海里迎接访客"
+      }
+    },
+    {
+      "file": "02-left.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Fish in many shapes before walls painted with rainbows and hearts; other people’s faces covered",
+        "zh": "各种形状的鱼，墙上画着彩虹和爱心；其他人的脸已遮盖"
+      }
+    },
+    {
+      "file": "03-right.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The other side of the sea, with crystals, jellyfish and a spiral fish; other people’s faces covered",
+        "zh": "海的另一侧，有水晶、水母和螺旋形的鱼；其他人的脸已遮盖"
+      }
+    },
+    {
+      "file": "10-crowded.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Early tank, crowded with fish; names and faces covered",
+        "zh": "早期鱼缸，鱼挤在一起；名字和人脸已遮盖"
+      },
+      "step": "one"
+    },
+    {
+      "file": "20-top.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The tank from above; names covered",
+        "zh": "俯视的鱼缸；名字已遮盖"
+      },
+      "step": "two"
+    },
+    {
+      "file": "50-sea.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The sea seen from one corner; faces covered",
+        "zh": "从一角望去的海；人脸已遮盖"
+      },
+      "step": "two"
+    },
+    {
+      "file": "30-bodies.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The menu of bodies and colours",
+        "zh": "身体与颜色的选择菜单"
+      },
+      "step": "three"
+    }
+  ],
+  "films": [
+    {
+      "file": "welcome.mp4",
+      "still": "01-welcome.jpg",
+      "length": "0:08",
+      "ratio": 1.7778
+    }
+  ]
+}

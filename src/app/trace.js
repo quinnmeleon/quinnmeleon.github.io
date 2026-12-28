@@ -23,14 +23,14 @@ export default function trace(holder, cfg, { redraw }) {
     landing = null,
     busy = false,
     typing = null,
-    awake = false,
     raf = 0;
   const pad = el('canvas', { className: 'tr-pad own-pointer' }),
     g = pad.getContext('2d'),
     say = el('p', { className: 'tr-say' }),
     left = el('div', { className: 'tr-left' }),
     tools = el('div', { className: 'tr-tools' }),
-    root = el('div', { className: 'tr', hidden: true }, pad, left, tools, say);
+    acts = el('div', { className: 'tr-acts' }),
+    root = el('div', { className: 'tr', hidden: true }, pad, left, tools, acts, say);
   say.setAttribute('role', 'status');
   tools.setAttribute('role', 'toolbar');
   tools.setAttribute('aria-label', word('trTools'));
@@ -40,6 +40,22 @@ export default function trace(holder, cfg, { redraw }) {
 
   // ---- tools
   const button = (label, on, extra = {}) => el('button', { type: 'button', textContent: label, onclick: on, ...extra });
+  // the three things one can do here, large and with a name
+  const ICON = {
+    pen: '<path d="M4 20l1.300-5L16.500 3.800l3.700 3.700L9 18.700z"/><path d="M14 6.300l3.700 3.700"/>',
+    type: '<path d="M5 7V4.500h14V7M12 4.500v15M9 19.500h6"/>',
+    rub: '<path d="M8.500 19.500L3.500 14.500 13.500 4.500l7 7-8 8zM8.500 9.500l7 7M8 19.500h12"/>',
+  };
+  const kind = (id, label, on) => {
+    const b = button('', on, { className: 'tr-kind' });
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg><span></span>`;
+    b.lastChild.textContent = label;
+    return b;
+  };
+  const pen = kind('pen', word('trPen'), () => {
+    tool = 'pen';
+    state();
+  });
   const inks = INKS.map((c, i) => {
     const b = button(
       '',
@@ -67,12 +83,13 @@ export default function trace(holder, cfg, { redraw }) {
     b.setAttribute('aria-label', word('trNib') + ' ' + (i + 1));
     return b;
   });
-  const rub = button(word('trRub'), () => {
-      tool = tool === 'rub' ? 'pen' : 'rub';
+  const rub = kind('rub', word('trRub'), () => {
+      tool = 'rub';
       state();
     }),
-    type = button(word('trType'), e => {
-      tool = tool === 'type' ? 'pen' : 'type';
+    type = kind('type', word('trType'), e => {
+      tool = 'type';
+      nib ||= 1; // the thinnest line would be a very small hand
       state();
       // from the keyboard there is no place to point at: the words start on the next free line
       if (tool === 'type' && !e.detail && !typing) {
@@ -94,12 +111,8 @@ export default function trace(holder, cfg, { redraw }) {
       }
     }),
     send = button(word('trLeave'), leave, { className: 'go' });
-  tools.append(
-    el('div', { className: 'inks' }, ...inks),
-    el('div', { className: 'nibs' }, ...nibs),
-    el('div', { className: 'acts' }, rub, type, undo, wipe),
-    send,
-  );
+  tools.append(el('div', { className: 'tr-kinds' }, pen, type, rub), el('div', { className: 'inks' }, ...inks), el('div', { className: 'nibs' }, ...nibs));
+  acts.append(undo, wipe, send);
   const older = button(word('trOlder'), () => turnTo(at - 1)),
     newer = button(word('trNewer'), () => turnTo(at + 1)),
     where = el('span', { className: 'soft' });
@@ -107,6 +120,7 @@ export default function trace(holder, cfg, { redraw }) {
   function state() {
     inks.forEach((b, i) => b.setAttribute('aria-pressed', i === ink && tool !== 'rub'));
     nibs.forEach((b, i) => b.setAttribute('aria-pressed', i === nib));
+    pen.setAttribute('aria-pressed', tool === 'pen');
     rub.setAttribute('aria-pressed', tool === 'rub');
     type.setAttribute('aria-pressed', tool === 'type');
     undo.disabled = !past.length;
@@ -117,9 +131,9 @@ export default function trace(holder, cfg, { redraw }) {
     where.textContent = last > 1 ? word('trPage').replace('{n}', at) : '';
     pad.dataset.tool = tool;
   }
-  const tell = (t, act) => {
+  const tell = (t, act, name = 'retry') => {
     say.replaceChildren(t ?? '');
-    if (act) say.append(' ', button(word('retry'), act, { className: 'u' }));
+    if (act) say.append(' ', button(word(name), act, { className: 'u' }));
   };
 
   // ---- the visitor's page
@@ -194,16 +208,10 @@ export default function trace(holder, cfg, { redraw }) {
     }
     return hit;
   }
-  let pid = null,
-    touchY = 0;
+  let pid = null;
   pad.addEventListener('pointerdown', e => {
     if (pid != null || busy || e.button || typing) {
       typing?.done();
-      return;
-    }
-    if (e.pointerType === 'touch' && !awake) {
-      touchY = scrollY;
-      pid = 'wake';
       return;
     }
     pid = e.pointerId;
@@ -239,14 +247,6 @@ export default function trace(holder, cfg, { redraw }) {
     paintPad();
   });
   const end = e => {
-    if (pid === 'wake') {
-      pid = null;
-      if (e.type === 'pointerup' && Math.abs(scrollY - touchY) < 8) {
-        awake = true;
-        root.classList.add('awake');
-      }
-      return;
-    }
     if (e.pointerId !== pid) return;
     pid = null;
     if (now) {
@@ -388,6 +388,7 @@ export default function trace(holder, cfg, { redraw }) {
     state();
     tell(word('trSending'));
     try {
+      const page0 = D;
       const t = await net.leave(data, Math.round(performance.now() - started));
       t.data = data;
       mine.add({ id: t.id, page: t.page, slot: t.slot, data });
@@ -406,10 +407,9 @@ export default function trace(holder, cfg, { redraw }) {
       if (landing) land();
       changed();
       redraw('others');
-      tell(word(net.here ? 'trHere' : t.state === 'waiting' ? 'trWaiting' : 'trThanks'));
+      if (net.here) tell(word('trHere'), () => hand(page0), 'trHand');
+      else tell(word(t.state === 'waiting' ? 'trWaiting' : 'trThanks'));
       started = 0;
-      awake = false;
-      root.classList.remove('awake');
     } catch (e) {
       console.info(e.message);
       tell(word(e.status === 429 ? 'trEnough' : e.status === 400 ? 'trRefused' : e.status === 423 ? 'trClosed' : 'trKept'), e.status ? null : leave);
@@ -417,6 +417,25 @@ export default function trace(holder, cfg, { redraw }) {
       busy = false;
       state();
     }
+  }
+  /** The page as a picture: on a phone it can be passed on at once, on a computer it is saved. */
+  async function hand(data) {
+    const c = el('canvas', { width: PW, height: PH }),
+      x = c.getContext('2d');
+    x.fillStyle = '#fff';
+    x.fillRect(0, 0, PW, PH);
+    x.lineCap = x.lineJoin = 'round';
+    for (const q of data.s) stroke(x, q);
+    for (const q of data.x) text(x, q);
+    const file = new File([await new Promise(ok => c.toBlob(ok, 'image/png'))], 'quinnmeleon-trace.png', { type: 'image/png' });
+    try {
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] });
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+    const a = el('a', { href: URL.createObjectURL(file), download: file.name });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
   // what was left is drawn again on the shared page, line after line
   function land() {
@@ -446,11 +465,11 @@ export default function trace(holder, cfg, { redraw }) {
               console.info(e.message);
             }
       } else if (!D.s.length && !D.x.length && !now && !typing) {
-        x.fillStyle = '#8b8b89';
+        x.fillStyle = '#6b6b69';
         x.textAlign = 'center';
         x.textBaseline = 'middle';
         const zh = document.documentElement.lang.startsWith('zh'),
-          L = ['Leave a trace.', '留下一点痕迹。'];
+          L = ['Draw or write here.', '在这里画画，或者写字。'];
         (zh ? L.reverse() : L).forEach((t, i) => {
           x.font = `400 ${i ? 34 : 44}px Inst,Han,"PingFang SC","Microsoft YaHei",sans-serif`;
           x.fillText(t, PW / 2, PH * 0.45 + i * 66);

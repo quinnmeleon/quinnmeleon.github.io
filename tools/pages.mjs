@@ -65,7 +65,7 @@ export function pages(ctx) {
   const card = (w, sizes, eager) => {
     const im = w.images[0],
       more = contents(w);
-    return `<a class="w" href="${workHref(w)}" data-id="${w.id}" style="--a:${(im.web.w / im.web.h).toFixed(4)}"><span class="pic">${picture(im, sizes, { eager })}</span><span class="cap"><b>${esc(T(w.title))}</b><span>${esc(join([T(w.date)]))}</span>${more ? `<span>${esc(cap(more))}</span>` : ''}</span></a>`;
+    return `<a class="w" href="${workHref(w)}" data-id="${w.id}" style="--a:${(im.web.w / im.web.h).toFixed(4)}"><span class="pic">${picture(im, sizes, { eager })}</span><span class="cap"><b>${esc(T(w.title))}</b><span>${esc(join([T(w.date)]))}</span>${more ? `<span>${esc(cap(more))}</span>` : ''}${w.steps.length && w.text ? `<span class="brief">${esc(T(w.text))}</span>` : ''}</span></a>`;
   };
 
   /** The sketchbook, open at this page. */
@@ -216,7 +216,7 @@ export function pages(ctx) {
       sk = c.id === 'sketchbook',
       film = c.id === 'moving-image' || w.films.length,
       // a picture that stands for a film is not shown a second time under it
-      shown = w.images.filter(im => !w.films.some(f => f.still === im.file)),
+      shown = w.images.filter(im => !im.step && !w.films.some(f => f.still === im.file)),
       pictures = shown.filter(im => !im.part);
     const kindName = im => {
       const u = KINDS[im.kind];
@@ -334,6 +334,22 @@ export function pages(ctx) {
         )}</section>`;
       })
       .join('');
+    // How a digital work came about, version by version. The work itself comes first; this is folded away under it.
+    const steps = w.steps.length
+      ? `<details class="wk-steps"><summary><h2>${W('steps')}</h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6"/></svg></summary><div class="wk-made">${w.steps
+          .map(s => {
+            const own = w.images.filter(im => im.step === s.id);
+            return `<div class="wk-step"><p class="when">${[T(s.title), T(s.date)]
+              .filter(Boolean)
+              .map(x => `<span>${esc(x)}</span>`)
+              .join('')}</p><p class="story">${esc(T(s.text))}</p>${own.length ? `<div class="wk-small">${own.map(im => figure(im, '(max-width:759px) 44vw, 240px')).join('')}</div>` : ''}</div>`;
+          })
+          .join('')}</div></details>`
+      : '';
+    const how = w.how ? `<div class="wk-how"><h2>${W('how')}</h2><div class="text">${paras(w.how)}</div></div>` : '';
+    const open = w.links.length
+      ? `<p class="wk-open">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
+      : '';
     const jump =
       w.parts.length > 2 && !ctx.preview
         ? `<nav class="wk-jump" aria-label="${W('onThisPage')}">${w.parts.map(p => `<a href="#${p.id}">${esc(T(p.title))}</a>`).join('')}</nav>`
@@ -372,7 +388,7 @@ export function pages(ctx) {
       T(w.text) || join([T(w.title), T(w.medium), T(w.date)]),
       main(
         'work',
-        `<article class="wk"><div class="wk-side"><header>${place}<h1>${esc(T(w.title))}</h1><p class="wk-date">${esc(T(w.date))}</p></header><div class="wk-info">${facts ? `<dl>${facts}</dl>` : ''}${w.text ? `<div class="text">${paras(w.text)}</div>` : ''}${jump}${cham}${step}</div>${credit ? `<p class="credits">${esc(credit)}</p>` : ''}</div><div class="wk-pics">${video}${pics}${sections}</div></article>${more}${cham ? `<script type="application/json" class="data">${json({ chameleon: m.chameleon.map(asset), creature: asset('art/creature.webp') })}</script>` : ''}`,
+        `<article class="wk"><div class="wk-side"><header>${place}<h1>${esc(T(w.title))}</h1><p class="wk-date">${esc(T(w.date))}</p></header><div class="wk-info">${w.steps.length && w.text ? `<div class="text">${paras(w.text)}</div>${how}${open}` : ''}${facts ? `<dl>${facts}</dl>` : ''}${!w.steps.length && w.text ? `<div class="text">${paras(w.text)}</div>` : ''}${w.steps.length ? '' : open}${jump}${cham}${step}</div>${credit ? `<p class="credits">${esc(credit)}</p>` : ''}</div><div class="wk-pics">${video}${pics}${sections}${steps}</div></article>${more}${cham ? `<script type="application/json" class="data">${json({ chameleon: m.chameleon.map(asset), creature: asset('art/creature.webp') })}</script>` : ''}`,
         { id: w.id, cat: c.id, film: film ? '1' : '' },
       ),
       { image: w.images[0], type: 'article' },

@@ -305,6 +305,34 @@
       ]
     },
     {
+      "id": "digital",
+      "title": {
+        "en": "Digital",
+        "zh": "数字作品"
+      },
+      "series": [
+        {
+          "works": [
+            "quinnmeleon-website",
+            "tangyuan-lab",
+            "roots",
+            "artificial-life",
+            "fish-tank"
+          ]
+        },
+        {
+          "id": "experimental-tools",
+          "title": {
+            "en": "Experimental Tools",
+            "zh": "实验工具"
+          },
+          "works": [
+            "living-brush"
+          ]
+        }
+      ]
+    },
+    {
       "id": "sketchbook",
       "title": {
         "en": "Sketchbook",

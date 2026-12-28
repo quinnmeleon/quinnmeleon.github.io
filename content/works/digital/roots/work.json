@@ -1,0 +1,205 @@
+{
+  "id": "roots",
+  "title": {
+    "en": "ROOTS",
+    "zh": "ROOTS"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Digital archive and generative ecology, private use",
+    "zh": "数字档案与生成式生态，私人使用"
+  },
+  "text": {
+    "en": "A private system in which a diary grows into an ecosystem that can be read, traced and corrected. Everything lit in the picture has a source: one entry becomes one plant, its species follows the main topic, its height the length of the text. The system offers hypotheses about a person; the decision about them stays with the person. All pictures use invented sample entries.",
+    "zh": "一个私人系统：日记在其中长成一片可以阅读、追溯和修正的生态。画面中发亮的事物都有来源：一篇日记长成一株植物，种类取决于主要主题，高矮取决于篇幅。系统对人提出假设，判断仍属于人。此处画面均使用虚构的示例内容。"
+  },
+  "how": {
+    "en": "Write in the journal, where each day is a brick in the level of an old handheld game. In the ecology, nine organs under the ground light up when their topics are written about, and roots lead back to the entry a reading rests on. Readings state how much evidence they have and can be rewritten. A timeline replays the growth. The system itself is not public, because it holds a real diary.",
+    "zh": "在日记本里书写，每一天是旧掌机关卡里的一块砖。写到相应主题时，生态图谱地下的九个器官会亮起，根须通向每条解读所依据的日记。解读标明依据的多少，也可以改写；时间轴重现整片生态的生长。系统保存着真实的日记，因此不公开。"
+  },
+  "links": [],
+  "hidden": false,
+  "tags": [],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "Version 0.1",
+        "zh": "0.1 版"
+      },
+      "text": {
+        "en": "All three pages worked, but the network and the library described the project itself. The subject of the research had been replaced by its tool. The content was rebuilt around the person who writes.",
+        "zh": "三个页面都能操作，图谱与档案记录的却是项目自身，研究的对象被工具替换了。内容重新以书写的人为中心。"
+      },
+      "date": {
+        "en": "25 October 2026",
+        "zh": "2026 年 10 月 25 日"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Versions 0.2 and 0.3",
+        "zh": "0.2 与 0.3 版"
+      },
+      "text": {
+        "en": "A research index of nine fields and 54 topics and the first large tree arrived together with slogans and explanations. These were removed, so that writing came before interpretation.",
+        "zh": "由九个领域、54 个主题构成的研究索引和第一棵完整的树出现了，页面也充满标语与说明。它们随后被删去，使书写先于解释。"
+      },
+      "date": {
+        "en": "25–27 October 2026",
+        "zh": "2026 年 10 月 25 至 27 日"
+      }
+    },
+    {
+      "id": "four",
+      "title": {
+        "en": "Version 0.4",
+        "zh": "0.4 版"
+      },
+      "text": {
+        "en": "The tree became far more detailed, which exposed the real problem: its form had no relation to the diary. However finely drawn, it remained an illustration.",
+        "zh": "树画得细致了许多，真正的问题也因此显露：它的形态与日记没有任何关系。画得再精细，也只是一张插图。"
+      },
+      "date": {
+        "en": "27 December 2026",
+        "zh": "2026 年 12 月 27 日"
+      }
+    },
+    {
+      "id": "five",
+      "title": {
+        "en": "Versions 0.5 and 0.6",
+        "zh": "0.5 与 0.6 版"
+      },
+      "text": {
+        "en": "From here on, rules came before drawing. Plants, fruits and roots each received a source in the text; hard days are not drawn as withered. The 54 topics then entered the picture as nine organs, and one numbering connects ecology, analysis and library.",
+        "zh": "从这里起，先定规则，再画图。植物、果实和根都在文字中有了来源，难过的日子不会被画成枯萎。54 个主题随后以九个器官的形式进入画面，同一套编号贯穿生态、分析与档案。"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-ecology.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A spiral-leaved tree at night, jellyfish in the sky, nine organs among the roots",
+        "zh": "夜里长满卷须的树，天上有水母，根须之间有九个器官"
+      }
+    },
+    {
+      "file": "62-journal.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The journal as a game level, with a sample entry",
+        "zh": "关卡形式的日记本，内容为示例"
+      }
+    },
+    {
+      "file": "60-portrait.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Overview with sample readings",
+        "zh": "使用示例内容的总览"
+      }
+    },
+    {
+      "file": "61-archive.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The library as a grid of specimens",
+        "zh": "标本格式的档案馆"
+      }
+    },
+    {
+      "file": "10-first-journal.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.1, journal page in pale green",
+        "zh": "0.1 版，浅绿色的日记页"
+      },
+      "step": "one"
+    },
+    {
+      "file": "11-first-atlas.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.1, a network of nodes about the project itself",
+        "zh": "0.1 版，描述项目自身的节点网络"
+      },
+      "step": "one"
+    },
+    {
+      "file": "20-second-journal.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.2, writing windows and slogans",
+        "zh": "0.2 版，书写窗口与标语"
+      },
+      "step": "two"
+    },
+    {
+      "file": "21-second-tree.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.2, a thin tree on black",
+        "zh": "0.2 版，黑底上的细线树"
+      },
+      "step": "two"
+    },
+    {
+      "file": "30-notebook.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.3, a plain notebook with folded sample entries",
+        "zh": "0.3 版，简化的日记本，示例日记已折叠"
+      },
+      "step": "two"
+    },
+    {
+      "file": "40-window.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.4, an olive window with ferns",
+        "zh": "0.4 版，橄榄色窗口与蕨叶"
+      },
+      "step": "four"
+    },
+    {
+      "file": "41-fibre-tree.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.4, a tree drawn in black fibres",
+        "zh": "0.4 版，黑色纤维画成的树"
+      },
+      "step": "four"
+    },
+    {
+      "file": "42-drawers.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.4, the library as drawers",
+        "zh": "0.4 版，抽屉式档案馆"
+      },
+      "step": "four"
+    },
+    {
+      "file": "50-level.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.5, a game level with one brick for each day",
+        "zh": "0.5 版，一块砖代表一天的关卡"
+      },
+      "step": "five"
+    },
+    {
+      "file": "51-night.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Version 0.5, the first ecology grown from entries",
+        "zh": "0.5 版，第一片由日记长成的生态"
+      },
+      "step": "five"
+    }
+  ]
+}

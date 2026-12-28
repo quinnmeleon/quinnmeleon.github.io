@@ -272,8 +272,8 @@
     "zh": "橡皮"
   },
   "trType": {
-    "en": "Type",
-    "zh": "打字"
+    "en": "Write",
+    "zh": "写字"
   },
   "trUndo": {
     "en": "Undo",
@@ -366,5 +366,21 @@
   "bookEdge": {
     "en": "Pages of the sketchbook",
     "zh": "速写本的页"
+  },
+  "steps": {
+    "en": "Process",
+    "zh": "发展过程"
+  },
+  "how": {
+    "en": "How it works",
+    "zh": "如何体验"
+  },
+  "trPen": {
+    "en": "Draw",
+    "zh": "画笔"
+  },
+  "trHand": {
+    "en": "Save it as a picture to send to Quinn",
+    "zh": "存成图片，发给 Quinn"
   }
 }
