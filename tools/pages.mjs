@@ -352,8 +352,8 @@ export function pages(ctx) {
         )}</section>`;
       })
       .join('');
-    const showSteps = c.id !== 'digital' || w.id === 'living-brush';
-    const steps = showSteps && w.steps.length
+    const isTool = c.id === 'digital' && w.id !== 'living-brush' && w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
+    const steps = !isTool && w.steps.length
       ? `<details class="wk-steps"><summary><h2>${W('steps')}</h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6"/></svg></summary><div class="wk-made">${w.steps
           .map(s => {
             const own = w.images.filter(im => im.step === s.id);
@@ -365,7 +365,6 @@ export function pages(ctx) {
           .join('')}</div></details>`
       : '';
     const how = w.how ? `<div class="wk-how"><h2>${W('how')}</h2><div class="text">${paras(w.how)}</div></div>` : '';
-    const isTool = c.id === 'digital' && w.id !== 'living-brush' && w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
     const open = w.links.length
       ? `<p class="wk-open${isTool ? ' wk-tool' : ''}">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
       : '';
