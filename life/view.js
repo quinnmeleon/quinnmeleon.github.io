@@ -120,7 +120,7 @@ function render() {
   if (plate) { const k = z / plate.z, pw = plate.w * k, ph = plate.h * k, px = plate.x * z + ox - pw / 2, py = plate.y * z + oy - ph / 2; if (px > 0 || py > 0 || px + pw < w || py + ph < h) cx.drawImage(clim, ox, oy, W * z, H * z); if (k === 1) cx.drawImage(plate.cv, Math.round(px * d) / d, Math.round(py * d) / d, pw, ph); else cx.drawImage(plate.cv, px, py, pw, ph); }
   for (const q of world.corpses) { if (q.age > 260) continue; const c = q.c; if (!c.pts) pose(c); if (!on(q.x, q.y, 80 * z)) continue; cx.globalAlpha = 1 - q.age / 260; Body.draw(cx, q.g, c.p, spriteOf(c), screen(c, 0), z * q.size, c.ph, { far: c.p.L * z * d < 90 }); cx.globalAlpha = 1; }
   const paint = c => {
-    pose(c); if (!on(c.x, c.y, 90 * z)) return; const sz = world.size(c), s = z * sz, b = screen(c, c.p.w * .16 * sz * (c.p.legs < 2 ? 2.4 : 1));
+    if (!on(c.x, c.y, 90 * z)) return; pose(c); const sz = world.size(c), s = z * sz, b = screen(c, c.p.w * .16 * sz * (c.p.legs < 2 ? 2.4 : 1));
     if (hiSp && c.sp !== hiSp) cx.globalAlpha = .16;
     if (z > 1.6 && quality < 2) { cx.save(); cx.globalAlpha *= .13; cx.strokeStyle = '#111'; cx.lineWidth = c.p.w * .42 * s; cx.lineCap = cx.lineJoin = 'round'; cx.beginPath(); for (let i = 1; i < 7; i++) cx.lineTo(b[i * 2] + 2.4 * s, b[i * 2 + 1] + 3.4 * s); cx.stroke(); cx.restore(); }
     Body.draw(cx, c.g, c.p, spriteOf(c), b, s, c.ph, { eat: c.eating > world.t - 20, far: c.p.L * s * d < 90 }); cx.globalAlpha = 1;
@@ -329,6 +329,7 @@ function dooms() {
 let shownDoom = null;
 $('bEnds').onclick = () => { goneN = -1; open($('ends').hidden ? 'ends' : ''); dooms(); };
 $('bHelp').onclick = () => open($('help').hidden ? 'help' : '');
+$('bFold').onclick = () => { const f = $('help').classList.toggle('folded'); $('bFold').textContent = f ? '▸ 展开' : '▾ 收起'; $('bFold').setAttribute('aria-expanded', String(!f)); };
 $('bRules').onclick = () => { if ($('rules').hidden) { panel(); open('rules'); } else open(''); };
 $('bLog').onclick = () => open($('all').hidden ? 'all' : ''); $('bFollow').onclick = () => { follow = !follow; if (follow && cam.z < 2) cam.z = 2; card(); };
 
@@ -416,24 +417,24 @@ async function toFile(o) {
 }
 $('sFile').onclick = () => toFile(pack(0, title()));
 $('sPick').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let o = null; try { if (f.size < 2e7) o = clean(JSON.parse(await f.text())); } catch {} if (!o || !o.world) { told('这不是这个世界的存档文件。'); return; } enter(o.world, String(o.name || '那个世界').slice(0, 30)); };
-setInterval(keep, 30000); addEventListener('pagehide', keep); document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
+setInterval(keep, 60000); addEventListener('pagehide', keep); document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
 
 /* ---------- 时钟：藏到后台也继续活 ---------- */
 let last = 0, acc = 0, hidAt = Date.now();
 // 跟不上就自动降清晰度，再不行就隔一帧画一次
-let sum = 0, cnt = 0, odd = false; quality = +store.get('alife-q') || 0;
-function slow(ms) { if (ms > 400) return; sum += ms; if (++cnt < 90) return; const a = sum / cnt; sum = cnt = 0; if (a > 27 && quality < 2) { quality++; store.set('alife-q', quality); resize(); } }
+let sum = 0, cnt = 0, odd = false; quality = store.get('alife-q') ?? (matchMedia('(pointer:coarse)').matches || innerWidth < 700 ? 1 : 0);
+function slow(ms) { if (ms > 400) return; sum += ms; if (++cnt < 60) return; const a = sum / cnt; sum = cnt = 0; if (a > 23 && quality < 2) { quality++; store.set('alife-q', quality); resize(); } }
 function loop(now) {
   requestAnimationFrame(loop); if (window.__paused || view.w < 40 || view.h < 40) { last = now; hidAt = Date.now(); return; } const raw = now - last, dt = Math.min(50, raw); last = now; hidAt = Date.now(); if (holding && tool && brushAt && tool !== 'ditch' && tool !== 'fill') dab(brushAt);
   acc += dt * .06 * speed; const t0 = performance.now(); while (acc >= 1) { world.step(); acc--; if (performance.now() - t0 > 9) { acc = 0; break; } }
   slow(raw); if (quality > 1 && (odd = !odd) && raw < 40) return;
-  render(); if (frame % 15 === 0) { text(); tell(); hits(); dooms(); } if (frame % (world.t < YEAR ? 60 : 240) === 0) drawRiver(); if (!$('card').hidden && frame % 2 === 0) { if (lastSel && lastSel.id > 0) card(); else if (lastSel) Body.portrait($('face'), lastSel.g, still ? 0 : frame * .06); }
+  render(); if (frame % 30 === 0) { text(); tell(); hits(); dooms(); } if (frame % (world.t < YEAR ? 120 : 480) === 0) drawRiver(); if (!$('card').hidden && frame % 2 === 0) { if (lastSel && lastSel.id > 0) card(); else if (lastSel) Body.portrait($('face'), lastSel.g, still ? 0 : frame * .06); }
 }
 setInterval(() => { if (window.__paused || !document.hidden || !ready || !speed) return; const n = Date.now(), owe = Math.min(36000, (n - hidAt) * .06 * speed); hidAt = n; const t0 = performance.now(); for (let i = 0; i < owe && performance.now() - t0 < 1500; i++) world.step(); }, 1000);
 
 bar(); addEventListener('resize', resize);
 function go(d) {
-  textures(); Body.load(k => $('load').textContent = `正在孵化 ${Math.round(k * 100)}%`).then(() => { resize(); let w = null; const old = store.get('alife-last2'); if (old) try { w = World.load(old); } catch {} start(w || fresh()); if (w) { rules = w.rules; $('news').textContent = '接着上次的世界。'; } ready = true; $('load').hidden = true; if (!store.get('alife-seen')) { store.set('alife-seen', 1); open('help'); } new ResizeObserver(resize).observe($('stage')); requestAnimationFrame(t => { last = t; loop(t); }); },
+  textures(); Body.load(k => $('load').textContent = `正在孵化 ${Math.round(k * 100)}%`).then(() => { resize(); let w = null; const old = store.get('alife-last2'); if (old) try { w = World.load(old); } catch {} start(w || fresh()); if (w) { rules = w.rules; $('news').textContent = '接着上次的世界。'; } ready = true; $('load').hidden = true; open('help'); new ResizeObserver(resize).observe($('stage')); requestAnimationFrame(t => { last = t; loop(t); }); },
     src => $('load').textContent = `没载到 ${src}，刷新再试`);
 }
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => { keep(); return { resume: 1 }; }); if (hot && hot.ready) hot.ready(go); else go(hot && hot.data);

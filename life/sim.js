@@ -25,6 +25,15 @@ const DOOM = {
   ash: { name: '火山灰', T: -.14, M: 0, L: -.62, note: '天黑了，植物不长' }, plague: { name: '瘟疫', T: 0, M: 0, L: 0, note: '专找数量最多的种' },
   meteor: { name: '陨石', T: -.1, M: 0, L: -.4, note: '砸中的地方什么都不剩' } };
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const CAUSE = { starve: '饿死', climate: '被气候熬死', eaten: '被吃掉', old: '老死', doom: '死于灾难', rule: '死于你定的规则', root: '扎根变成植物' };
+function causeText(deaths) {
+  if (!deaths) return '';
+  const rows = Object.entries(deaths).filter(([k]) => CAUSE[k]).sort((a, b) => b[1] - a[1]);
+  const total = rows.reduce((a, r) => a + r[1], 0);
+  if (!total) return '';
+  const top = rows.slice(0, 2).map(([k, v]) => `${CAUSE[k]} ${Math.round(v / total * 100)}%`);
+  return `（死因多半是${top.join('、')}）`;
+}
 
 function distance(a, b) {
   let s = 0;
@@ -71,23 +80,28 @@ class World {
     this.seed = seed >>> 0; this.rs = this.seed || 1;
     this.t = 0; this.nid = 1; this.nsp = 1;
     this.creatures = []; this.plants = []; this.corpses = []; this.species = new Map(); this.byId = new Map();
-    this.bank = []; this.log = []; this.firsts = {}; this.hist = []; this.histStep = 300;
+    this.bank = []; this.log = []; this.firsts = {}; this.hist = []; this.histStep = 300; this.deathLog = [];
     this.block = new Uint8Array(BW * BH);
     this.recent = [];
     const n = CW * CH, F = () => new Float32Array(n);
     this.T0 = F(); this.M0 = F(); this.L0 = F(); this.dT = F(); this.dM = F(); this.dL = F();
     this.T = F(); this.M = F(); this.Lt = F(); this.N = F().fill(.7);
-    this.noise(this.T0, .5, .52); this.noise(this.M0, .5, .6); this.noise(this.L0, .62, .45);
+    // 世界性格：每个种子先抽一副脾气——偏冷还是偏热、偏旱还是偏湿、亮还是暗，
+    // 植物的味道往哪边偏、祖先更爱吃肉还是更爱扎堆。不同玩家的世界从第一天就不一样。
+    const bias = a => (this.r() + this.r() - 1) * a;
+    this.char = { T: bias(.2), M: bias(.2), L: bias(.16), chem: this.r(), diet: bias(.22), hunt: bias(.25), social: bias(.3), size: bias(.18), mut: .8 + this.r() * .55, doom: .7 + this.r() * .8 };
+    this.noise(this.T0, .5 + this.char.T, .52); this.noise(this.M0, .5 + this.char.M, .6); this.noise(this.L0, .62 + this.char.L, .45);
     this.climate(1);
     // 植物成片长：先撒十几丛，每丛是同一种的亲戚
     for (let i = 0; i < 17; i++) {
-      const x = W * (.05 + .9 * this.r()), y = H * (.05 + .9 * this.r()); this.addPlant(x, y, null, .4); const mom = this.plants[this.plants.length - 1]; mom.chem = (i * .37 + this.r() * .1) % 1;
+      const x = W * (.05 + .9 * this.r()), y = H * (.05 + .9 * this.r()); this.addPlant(x, y, null, .4); const mom = this.plants[this.plants.length - 1]; mom.chem = (this.char.chem + i * .37 + this.r() * .1) % 1;
       for (let k = 0, n = 3 + this.r() * 9; k < n; k++) { const a = this.r() * 6.283, d = 40 + this.r() * 150, X = clamp(x + Math.cos(a) * d, 20, W - 20), Y = clamp(y + Math.sin(a) * d, 20, H - 20); if (this.room(X, Y, .5)) this.addPlant(X, Y, mom, .3); }
     }
     for (const p of this.plants) { p.e = p.max * (.4 + .6 * this.r()); p.age = this.r() * 20000 | 0; }
     for (let s = 0; s < 7; s++) {
       const g = Float32Array.from(GENES, () => this.r());
-      g[G.legs] = this.r(); g[G.diet] = s === 6 ? .74 : this.r() * .4; g[G.hunt] = s === 6 ? .8 : this.r() * .6;
+      g[G.legs] = this.r(); g[G.diet] = s === 6 ? .74 : clamp(this.r() * .4 + this.char.diet); g[G.hunt] = s === 6 ? .8 : clamp(this.r() * .6 + this.char.hunt);
+      g[G.social] = clamp(g[G.social] + this.char.social); g[G.len] = clamp(g[G.len] + this.char.size);
       g[G.jaw] = s === 6 ? .7 : this.r() * .6; g[G.len] = s === 6 ? .5 + this.r() * .3 : this.r() * .75; g[G.speed] = .2 + this.r() * .6;
       if (s === 5) { g[G.len] = .05; g[G.wid] = .5; g[G.cling] = .9; }
       g[G.skin] = (s + this.r()) / 7; g[G.hue] = (s + this.r() * .8) / 7;
@@ -101,7 +115,7 @@ class World {
         c.age = this.r() * 2500; c.e = c.p.cap * .6;
       }
     }
-    this.event = null; this.dooms = 0; this.craters = []; this.next = YEAR * (7 + 6 * this.r()); this.pages = []; this.sample(); this.page(1);
+    this.event = null; this.dooms = 0; this.craters = []; this.next = YEAR * (7 + 6 * this.r()) * this.char.doom; this.pages = []; this.sample(); this.page(1);
   }
   static rules(o) {
     o = o || {};
@@ -168,7 +182,7 @@ class World {
   }
   room(x, y, max) { let ok = true; for (const q of this.plants) if (Math.hypot(q.x - x, q.y - y) < 12 + 24 * (Math.sqrt(max) + Math.sqrt(q.max)) * .8) { ok = false; break; } return ok; }
   mutate(g, k = 1) {
-    k *= this.rules.d.mut;
+    k *= this.rules.d.mut * (this.char ? this.char.mut : 1);
     const o = Float32Array.from(g);
     for (let i = 0; i < o.length; i++) {
       const q = this.r();
@@ -320,7 +334,9 @@ class World {
   kill(c, why, by) {
     if (c.dead) return; c.dead = 1; this.byId.delete(c.id);
     const s = this.species.get(c.sp); s.n--;
-    if (s.n === 0) { s.died = this.t; if (s.peak >= 8 || !s.par) this.say(`最后一只${s.name}死了`, s.id, 'end'); }
+    (s.deaths ||= {})[why] = (s.deaths[why] || 0) + 1;
+    this.deathLog.push([this.t, why]); if (this.deathLog.length > 600) this.deathLog.splice(0, 200);
+    if (s.n === 0) { s.died = this.t; if (s.peak >= 8 || !s.par) this.say(`最后一只${s.name}死了${causeText(s.deaths)}`, s.id, 'end'); }
     const d = { id: c.id, x: c.x, y: c.y, a: c.a, g: c.g, sp: c.sp, size: this.size(c), e: c.p.m * 34 * this.size(c) + Math.max(0, c.e) * .5, age: 0, c };
     d.e0 = d.e; this.corpses.push(d);
   }
@@ -412,7 +428,7 @@ class World {
       if (c.helpT > t - 5) { stress *= 1 - .75 * c.helped; cost *= 1 - .2 * c.helped; } else if (c.riders) c.riders = 0;
       c.e -= cost + stress; c.stress = stress / p.q;
       if (c.e > p.cap) c.e = p.cap;
-      if (c.e <= 0) { this.kill(c, 'starve'); continue; }
+      if (c.e <= 0) { this.kill(c, stress > cost ? 'climate' : 'starve'); continue; }
       if (this.rules.lines.length && (t + c.id) % 30 === 0) { this.speak(c); if (c.dead) continue; }
       if (c.age > p.life * D.life && this.r() < .0012) { this.kill(c, 'old'); continue; }
       if (O.swap && c.other !== 0 && (t + c.id) % 120 === 0) {
@@ -442,7 +458,8 @@ class World {
     this.hist.push([this.t, row]);
     this.recent.push(n); if (this.recent.length > 8) this.recent.shift();
     const hi = Math.max(...this.recent);
-    if (hi > 50 && n < hi * .45) { this.say(`大灭绝：${hi} 只只剩 ${n} 只`, 0, 'end'); this.recent = [n]; }
+    if (hi > 50 && n < hi * .45) { const recent = {}; for (const [t, w] of this.deathLog) if (t > this.t - YEAR / 2) recent[w] = (recent[w] || 0) + 1;
+      this.say(`种群崩了：${hi} 只只剩 ${n} 只${causeText(recent)}`, 0, 'end'); this.recent = [n]; }
     if (this.hist.length > 320) { this.hist = this.hist.filter((_, i) => i % 2 === 0); this.histStep *= 2; }
     // 只活过一两只、又没有后代的种不留档
     if (this.species.size > 260) {
@@ -459,7 +476,7 @@ class World {
     return true;
   }
   endDoom() {
-    const E = this.event; this.event = null; this.next = this.t + YEAR * (8 + 7 * this.r()); const n = this.creatures.filter(c => !c.dead).length, gone = E.sp.map(i => this.species.get(i)).filter(s => s && s.n === 0), last = this.pages[this.pages.length - 1];
+    const E = this.event; this.event = null; this.next = this.t + YEAR * (8 + 7 * this.r()) * (this.char ? this.char.doom : 1); const n = this.creatures.filter(c => !c.dead).length, gone = E.sp.map(i => this.species.get(i)).filter(s => s && s.n === 0), last = this.pages[this.pages.length - 1];
     const text = `${DOOM[E.kind].name}过去了。${E.before} 只剩 ${n} 只，${gone.length ? `${gone.length} 个种没了` : '没有种灭绝'}`; this.say(text, 0, 'doom');
     this.pages.push({ g: last.g, t: this.t, n, k: [...this.species.values()].filter(s => s.n > 2).length, m: last.m, doom: `第 ${this.dooms} 次灭绝：${DOOM[E.kind].name}`, text, tops: gone.slice(0, 8).map(s => ({ sp: s.id, name: s.name, n: 0, g: Float32Array.from(s.ref) })), ev: [] });
   }

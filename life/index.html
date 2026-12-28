@@ -88,11 +88,13 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
 #load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);z-index:3}
 #load[hidden]{display:none}
 @media(max-width:900px){#head{flex-wrap:wrap;padding:4px 14px 6px}#top{order:-1;width:100%;margin:0 -9px}#news{flex-basis:100%;order:3}#all li{grid-template-columns:minmax(0,1fr)}.when{display:flex;gap:12px;align-items:baseline}}
-@media(max-width:640px){.sheet:not(#all,#atlas){top:auto;left:0;width:auto;height:74%;border-left:0;border-top:1px solid var(--line)}#river{height:78px}body.full #river,body.full #bar{display:none}#face{height:140px}button{min-height:44px}#top button{min-height:38px}}
+#help.folded{height:auto;bottom:auto;overflow:hidden}
+#help.folded #helpBody{display:none}
+@media(max-width:640px){.sheet:not(#all,#atlas){top:auto;left:0;width:auto;height:68%;border-left:0;border-top:1px solid var(--line)}#help.folded{height:auto}#river{height:64px}body.full #river,body.full #bar{display:none}#face{height:140px}button{min-height:44px}#top{overflow-x:auto;scrollbar-width:none}#top button{min-height:38px;padding:0 7px}#head{gap:0 10px}#stat{font-size:13px}#news{font-size:13px}#bar button{padding:0 7px}.sheet h2{font-size:21px}}
 </style>
 </head>
 <body>
-<div id="head"><h1 id="wname">人工生命世界</h1><p id="stat"></p><p id="news" aria-live="polite"></p><div id="top"><button id="bHelp">怎么玩</button><button id="bRules">改规则</button><button id="bLog">日志</button><button id="bAtlas">图鉴</button><button id="bEnds">灭绝</button><button id="bSaves">存档</button><button id="bNew">新世界</button></div></div>
+<div id="head"><h1 id="wname">人工生命世界</h1><p id="stat"></p><p id="news" aria-live="polite"></p><div id="top"><button id="bHelp">怎么玩</button><button id="bRules">改规则</button><button id="bLog">日志</button><button id="bAtlas">图鉴</button><button id="bEnds">灾难·灭绝名录</button><button id="bSaves">存档</button><button id="bNew">新世界</button></div></div>
 <div id="stage">
   <canvas id="world" aria-label="世界：点一只动物看它，选一样工具后在地上涂"></canvas>
   <section class="sheet" id="card" hidden aria-label="这一只"><header><span class="dim" id="cState"></span><button data-close>关</button></header>
@@ -100,16 +102,29 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
     <h3 id="chainT">它从哪来</h3><div id="chain"></div></section>
   <section class="sheet" id="thing" hidden aria-label="这是什么"><header><h2 id="tName"></h2><button data-close>关</button></header>
     <canvas id="tPic"></canvas><p id="tText"></p><p class="dim" id="tLand"></p></section>
-  <section class="sheet" id="help" hidden aria-label="怎么玩"><header><h2>怎么玩</h2><button data-close>关</button></header>
-    <p>你是这个世界的老天，不是虫的主人。你指挥不了虫，只能改它们住的地方和自然法则，然后看它们变成什么。</p>
-    <h3>进化是怎么来的</h3><p>没有剧本。每只虫身上有 35 个数，定它多大、几条腿、吃什么、怕不怕冷。孩子从父母那里拿来这些数，每次都随机改一点。改坏的饿死或被吃，改好的活下来多生。变得够不一样了，就算一个新种，图鉴里多一页。</p><p>零件是固定的：壳、粗腿、翅膀、触手都是做好的。谁会长、什么时候长、最后剩下谁，每个世界都不同。</p>
-    <h3>动环境</h3><p>选下面的“降温”，在有虫的地方按住涂。怕冷的走开或死掉，耐冷的留下来生孩子，几代以后那里的虫就变样了。“挖沟”能把一群虫隔成两边，各变各的。</p>
-    <h3>动规则</h3><p>规则是这个世界的自然法则。点“改规则”，选一个例子试试。规则在哪只虫身上发生了，那只虫会闪一个紫圈。</p>
-    <h3>看它变</h3><p>右下角调到 16 倍，再点“图鉴”看谁变成了谁，点“日志”看每一代。</p>
-    <h3>认东西</h3><p>点动物、植物、尸体、地面，都会说明那是什么，滚轮可以放大。植物的颜色是它的味道，每种动物只吃得惯几种颜色。地面旱了开裂，湿了洇开，冷了结霜，热了起砂。底下那排横线，一条是一个种，越粗数量越多，断了就是灭绝。</p></section>
-  <section class="sheet" id="ends" hidden aria-label="灭绝"><header><h2>灭绝</h2><button data-close>关</button></header>
-    <p>每隔几年，世界会自己来一次灾难，躲不开。活下来的几种会占满空地，长成新的样子。</p><p class="dim" id="dNow"></p>
-    <h3>现在就来一次</h3><div id="kinds"></div>
+  <section class="sheet" id="help" hidden aria-label="怎么玩"><header><h2>怎么玩</h2><span><button id="bFold" aria-expanded="true">▾ 收起</button><button data-close>关</button></span></header>
+    <div id="helpBody">
+    <p><b>一句话：你指挥不了虫，你只能改它们住的地方和自然法则，然后看它们变成什么。</b>没有输赢，世界自己活着，你是看它、偶尔推它一把的人。什么都不做，它也会自己演化、繁荣、崩掉、再长回来。</p>
+    <h3>先看懂画面</h3>
+    <p>地上爬的是虫，成片的是植物。顶上一行字是现在第几年、活着多少只、几个种，旁边那句是最近发生的大事（谁灭绝了、谁长出翅膀了），灭绝那句会带上死因。底下那排横线是谱系：一条线是一个种，越粗数量越多，线断了就是这个种灭绝了，点一条线能看那个种。</p>
+    <p>点任何一只虫、植物、尸体或地面，都会弹出说明：它吃什么、怕什么、现在在干什么。拖动画面可以挪动视角，滚轮放大缩小；<b>手机上用双指捏合放大缩小，单指拖动挪视角，点一下看说明</b>。</p>
+    <h3>进化是怎么来的</h3>
+    <p>没有剧本。每只虫身上有 35 个数，定它多大、几条腿、吃什么、怕不怕冷。孩子从父母那里拿来这些数，每次都随机改一点。改坏的饿死、被吃掉或被气候熬死，改好的活下来多生。变得够不一样了，就算一个新种，图鉴里多一页，名字是按它的颜色和最显眼的零件起的。</p>
+    <p>零件是固定的：壳、粗腿、翅膀、触手都是做好的，要几代才长得出来。每个世界开局的脾气也不一样——有的偏冷、有的偏旱、有的祖先更爱吃肉——所以你和朋友的世界最后长成的样子不会一样。</p>
+    <h3>你能做的事一：动环境</h3>
+    <p>最下面一排是工具：加热、降温、弄湿、晒干、照亮、遮暗、挖沟、填平。选一个工具，在地上按住涂（手机上按住拖）。比如选“降温”涂在有虫的地方：怕冷的走开或死掉，耐冷的留下来生孩子，几代以后那里的虫就变样了。“挖沟”能把一群虫隔成两边，各变各的；植物的种子能飘过沟，虫过不去。</p>
+    <h3>你能做的事二：动规则</h3>
+    <p>点顶上的“改规则”，定这个世界的自然法则，比如“被咬就裂成两只”“饿了就扎根变成植物”。规则对所有虫都算数，改了马上生效；哪只虫身上发生了，会闪一个紫圈。里面也有现成的例子和滑杆（变异多快、饿得多快、灭绝来得多勤），随便试，改坏了点“全部恢复原样”。</p>
+    <h3>时间怎么走</h3>
+    <p>右下角是速度：停、1 倍、4 倍、16 倍。想快点看到变化就调到 16 倍。顶上“日志”按代数记着每一代的样子和大事，还能快进 10 代；“图鉴”看谁变成了谁、每个种的介绍。关掉网页也没关系，世界会自动存好，下次打开接着活；藏到后台它也会继续。</p>
+    <h3>灾难和灭绝</h3>
+    <p>每隔几年世界会自己来一次灾难（冰期、大旱、火山灰、瘟疫、陨石），躲不开，活下来的会占满空地长成新样子。顶上“灾难·灭绝名录”里可以提前引发一次，也可以看已经灭绝的种——点那个按钮本身不会让谁灭绝。种群突然崩掉时，顶上那句会写清多半是怎么死的：饿死、被吃掉、被气候熬死，还是老死。</p>
+    <h3>认东西的小窍门</h3>
+    <p>植物的颜色是它的味道，每种虫只吃得惯几种颜色。地面旱了开裂，湿了洇开，冷了结霜，热了起砂，看地面就知道那块地冷热干湿。尸体会烂进土里让植物长得更快，也会被爱吃肉的虫吃掉。</p>
+    </div></section>
+  <section class="sheet" id="ends" hidden aria-label="灾难与灭绝名录"><header><h2>灾难与灭绝名录</h2><button data-close>关</button></header>
+    <p>每隔几年，世界会自己来一次灾难，躲不开。活下来的几种会占满空地，长成新的样子。下面可以提前引发一次，也可以只看已经灭绝的种——点这个按钮本身不会让谁灭绝。</p><p class="dim" id="dNow"></p>
+    <h3>现在就引发一次灾难</h3><div id="kinds"></div>
     <h3 id="goneT">灭绝名录</h3><div id="gone"></div></section>
   <section class="sheet" id="rules" hidden aria-label="规则"><header><h2>规则</h2><button data-close>关</button></header>
     <p>这里定的是这个世界的自然法则，对所有虫都算数，改了马上生效。哪只虫中了，会闪一个紫圈。</p>
@@ -138,8 +153,8 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
 </div>
 <div id="bar"><span id="tools" style="display:contents"></span><span class="gap"></span><i></i><span id="speeds" style="display:contents"></span></div>
 <div id="river"><canvas id="tree" aria-label="谱系：每条线是一个物种，越粗数量越多"></canvas></div>
-<script src="sim.js?v=3"></script>
-<script src="body.js?v=3"></script>
-<script src="view.js?v=3"></script>
+<script src="sim.js?v=4"></script>
+<script src="body.js?v=4"></script>
+<script src="view.js?v=4"></script>
 </body>
 </html>
