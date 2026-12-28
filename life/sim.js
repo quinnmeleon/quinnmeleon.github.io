@@ -33,7 +33,7 @@ const BIOMES = {
   tundra: { name: '寒原', desc: '冷、亮、长得慢，活下来的都耐冻', T: -.3, M: -.02, L: .1, plants: 13 },
   isles: { name: '湖岛', desc: '几座湿润的岛被旱地隔开，各岛各演化', T: .04, M: -.12, L: .06, plants: 16, isles: 5 },
   mixed: { name: '杂地', desc: '冷热干湿都有，哪里都能试试', T: 0, M: 0, L: 0, plants: 17 } };
-// 大小事件：small 每 1-3 年一次看得见的变化，big 每 5-9 年一次翻天覆地
+// 大小事件（Quinn 校准：慢而重）：small 每 5-10 年一次可感知变化，big 每 10-20 年一次翻天覆地
 const EVENTS = {
   rain: { name: '雨季来了', size: 'small', omen: '云层压得很低，空气里全是水汽' },
   dryyear: { name: '旱年', size: 'small', omen: '风里带上了土腥味，叶子开始卷边' },
@@ -164,9 +164,9 @@ class World {
         c.age = this.r() * 2500; c.e = c.p.cap * .6;
       }
     }
-    this.event = null; this.dooms = 0; this.craters = []; this.next = YEAR * (5.5 + 4 * this.r()) * this.char.doom;
+    this.event = null; this.dooms = 0; this.craters = []; this.next = YEAR * (12 + 10 * this.r() * this.r()) * this.char.doom;
     this.chronicle = [{ t: 0, title: `开局：${B.name}`, text: B.desc }]; this.era = { name: B.name + '纪', since: 0, n: 1 };
-    this.nextEvent = YEAR * (1 + 1.4 * this.r()); this.nextBig = YEAR * (4.5 + 3.5 * this.r()); this.omenFor = null; this.fx = []; this.flash = null; this.epoch = 0; this.evCount = 0;
+    this.nextEvent = YEAR * (3 + 5 * this.r()); this.nextBig = YEAR * (9 + 9 * this.r()); this.omenFor = null; this.fx = []; this.flash = null; this.epoch = 0; this.evCount = 0;
     this.say(`这个世界开局是${B.name}：${B.desc}`, 0, 'era');
     this.pages = []; this.sample(); this.page(1);
   }
@@ -523,8 +523,8 @@ class World {
     // 征兆：大事件前约一季
     const soon = Math.min(this.nextBig, D.doom ? this.next : 1e18);
     if (!this.omenFor && t > soon - YEAR * .28 && t < soon && t > YEAR) { this.omenFor = soon; const kinds = Object.values(EVENTS).filter(e => e.size === 'big'); this.say(`征兆：${kinds[this.r() * kinds.length | 0].omen}，要出大事了`, 0, 'omen'); }
-    if (t >= this.nextEvent) { this.nextEvent = t + YEAR * (1.1 + 1.9 * this.r()) / Math.max(.3, D.doom); this.fireEvent('small'); }
-    if (t >= this.nextBig) { this.nextBig = t + YEAR * (5 + 4 * this.r()) / Math.max(.3, D.doom); this.omenFor = null; if (!this.event) this.fireEvent('big'); }
+    if (t >= this.nextEvent) { this.nextEvent = t + YEAR * (5 + 5 * (this.r() + this.r()) / 2) / Math.max(.3, D.doom); this.fireEvent('small'); }
+    if (t >= this.nextBig) { this.nextBig = t + YEAR * (10 + 10 * (this.r() * .6 + this.r() * .4)) / Math.max(.3, D.doom); this.omenFor = null; if (!this.event) this.fireEvent('big'); }
     if (this.fx.length) this.fx = this.fx.filter(f => t - f.t < YEAR * 1.5);
   }
   fireEvent(size) {
@@ -595,7 +595,7 @@ class World {
     return true;
   }
   endDoom() {
-    const E = this.event; this.event = null; this.next = this.t + YEAR * (8 + 7 * this.r()) * (this.char ? this.char.doom : 1); const n = this.creatures.filter(c => !c.dead).length, gone = E.sp.map(i => this.species.get(i)).filter(s => s && s.n === 0), last = this.pages[this.pages.length - 1];
+    const E = this.event; this.event = null; this.next = this.t + YEAR * (12 + 10 * this.r()) * (this.char ? this.char.doom : 1); const n = this.creatures.filter(c => !c.dead).length, gone = E.sp.map(i => this.species.get(i)).filter(s => s && s.n === 0), last = this.pages[this.pages.length - 1];
     const text = `${DOOM[E.kind].name}过去了。${E.before} 只剩 ${n} 只，${gone.length ? `${gone.length} 个种没了` : '没有种灭绝'}`; this.say(text, 0, 'doom');
     this.newEra(`${DOOM[E.kind].name}过去，活下来的占满空地`);
     this.pages.push({ g: last.g, t: this.t, n, k: [...this.species.values()].filter(s => s.n > 2).length, m: last.m, doom: `第 ${this.dooms} 次灭绝：${DOOM[E.kind].name}`, text, tops: gone.slice(0, 8).map(s => ({ sp: s.id, name: s.name, n: 0, g: Float32Array.from(s.ref) })), ev: [] });
@@ -623,7 +623,7 @@ class World {
     const w = new World(o.seed, o.rules);
     for (const k of ['craters', 'event', 'dooms', 'next', 'rs', 't', 'nid', 'nsp', 'log', 'firsts', 'hist', 'histStep', 'plants']) w[k] = o[k];
     if (o.biome) { w.biome = o.biome; w.chronicle = o.chronicle || w.chronicle; w.era = o.era || w.era; w.nextEvent = o.nextEvent ?? w.t + YEAR; w.nextBig = o.nextBig ?? w.t + YEAR * 5; w.evCount = o.evCount || 0; w.migA = o.migA; }
-    else { w.nextEvent = w.t + YEAR * .8; w.nextBig = w.t + YEAR * 4; w.chronicle = [{ t: w.t, title: '旧世界续上', text: '从这一年起，世界开始有大事件和编年史' }]; }
+    else { w.nextEvent = w.t + YEAR * (3 + 4 * w.r()); w.nextBig = w.t + YEAR * (8 + 8 * w.r()); w.chronicle = [{ t: w.t, title: '旧世界续上', text: '从这一年起，世界开始有大事件和编年史' }]; }
     for (const k of ['T0', 'M0', 'L0', 'dT', 'dM', 'dL', 'N']) w[k] = Float32Array.from(o[k]);
     w.pages = o.pages.map(p => ({ ...p, tops: p.tops.map(q => ({ ...q, g: Float32Array.from(q.g) })) }));
     w.block = Uint8Array.from(o.block, Number); w.bank = o.bank.map(a => Float32Array.from(a));
