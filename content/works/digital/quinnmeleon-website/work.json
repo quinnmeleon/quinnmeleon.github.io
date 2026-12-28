@@ -1,0 +1,204 @@
+{
+  "id": "quinnmeleon-website",
+  "title": {
+    "en": "Quinnmeleon, the Website",
+    "zh": "Quinnmeleon 个人网站"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Website",
+    "zh": "网站"
+  },
+  "text": {
+    "en": "A personal archive across drawing, photography, moving image, performance and books, entered through a washing machine taken from my own drawing. Chance and search exist side by side: the drum throws works out, the index keeps them. The site is treated as a work in itself and continues to change.",
+    "zh": "收录绘画、摄影、影像、行为与书籍的个人作品档案，以一台取自本人速写的洗衣机为入口。偶遇与查找在这里并存：滚筒把作品甩出，索引把它们留住。网站本身也被当作一件作品，持续变化。"
+  },
+  "how": {
+    "en": "Turn the drum. At speed it throws out one work at a time, and each can be opened. Branches grow out of the word Index, take hold of what has been thrown out and carry it there. About follows the feelers of a painted insect downwards, and the last page of the sketchbook is left empty for visitors.",
+    "zh": "转动滚筒，速度够快时，它一次甩出一件作品，每一件都可以打开。树枝从“作品索引”几个字里长出，接住被甩出的作品，带回索引。“关于我”顺着一只虫的触须向下；速写本的最后一页留给访客。"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Open the site",
+        "zh": "打开网站"
+      },
+      "url": "https://quinnmeleon.github.io/"
+    }
+  ],
+  "hidden": false,
+  "tags": [],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "Two drafts",
+        "zh": "前两稿"
+      },
+      "text": {
+        "en": "The first draft set up the bilingual index and tested 3D creatures, an aquarium and flying heads, none of them made from the original works. The second joined three paintings into one scrolling path, but the effects laid over them did not share the language of the brushwork. The index was kept; image and interaction were redesigned.",
+        "zh": "第一稿建立了双语索引，并试验 3D 生物、水族箱和飞行的头，这些形象都不来自原作。第二稿把三幅画连成一条滚动路径，叠加的效果与笔触却不是同一种语言。索引保留，画面与交互重新设计。"
+      },
+      "date": {
+        "en": "October to December 2026",
+        "zh": "2026 年 10 月至 12 月"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Six prototypes",
+        "zh": "六个原型"
+      },
+      "text": {
+        "en": "Lines and figures were extracted from my own work and developed, with AI, into six working prototypes. The chameleon was the more complete picture, but the washing machine made the hand want to move. Its rotation is already part of the drawing and needs no explanation. Cloth, water and droplets were considered for the inside and dropped, since each would have placed a second material beside a drawn line.",
+        "zh": "从自己的作品中提取线条与形体，借助 AI 完成六个可操作的原型。变色龙的画面更完整，洗衣机却更能引起动手的愿望：旋转本来就在画里，不需要解释。滚筒内部曾考虑布料、水和水珠，但它们都会在手绘线条旁引入另一种材料，因此放弃。"
+      }
+    },
+    {
+      "id": "three",
+      "title": {
+        "en": "Online",
+        "zh": "上线"
+      },
+      "text": {
+        "en": "Rotation became a way of drawing works out of the archive. Dissection, first planned as the entrance, moved to the page about me and turned into a descent along the feelers.",
+        "zh": "旋转成为抽取作品的方式。原本设想为入口的“解剖”移到“关于我”一页，改为顺着触须向下。"
+      },
+      "date": {
+        "en": "25 December 2026",
+        "zh": "2026 年 12 月 25 日"
+      }
+    },
+    {
+      "id": "four",
+      "title": {
+        "en": "Branches",
+        "zh": "树枝"
+      },
+      "text": {
+        "en": "What the drum threw out used to disappear, and nothing led from chance to search. The branches connect the two: an accidental meeting can be found again in the index.",
+        "zh": "滚筒甩出的作品原本会消失，偶遇与查找之间没有联系。树枝把两者接了起来：偶然遇见的作品，可以在索引里再次找到。"
+      },
+      "date": {
+        "en": "26 December 2026",
+        "zh": "2026 年 12 月 26 日"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-home.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The hand-drawn washing machine, with works thrown out beside it",
+        "zh": "手绘的洗衣机，旁边是被甩出的作品"
+      }
+    },
+    {
+      "file": "40-index.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Works held by pencil branches",
+        "zh": "被铅笔树枝接住的作品"
+      }
+    },
+    {
+      "file": "50-sketchbook.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A black sketchbook with a chameleon on the cover",
+        "zh": "封面画着变色龙的黑色速写本"
+      }
+    },
+    {
+      "file": "31-further-in.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The page about Quinn, among the feelers of a painted insect",
+        "zh": "“关于我”一页，虫的触须之间"
+      }
+    },
+    {
+      "file": "04-structure.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Early wireframes of the opening, the index and a work page",
+        "zh": "开篇、索引和作品页的早期线框"
+      },
+      "step": "one"
+    },
+    {
+      "file": "10-washing.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A drum with one figure inside",
+        "zh": "滚筒里的一个人物"
+      },
+      "step": "two"
+    },
+    {
+      "file": "14-chameleon.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A chameleon hiding in a painting",
+        "zh": "藏在画里的变色龙"
+      },
+      "step": "two"
+    },
+    {
+      "file": "11-dissection.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A painted insect opened down the middle",
+        "zh": "从中间剖开的虫子"
+      },
+      "step": "two"
+    },
+    {
+      "file": "13-growth.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Lines growing out of a figure drawing",
+        "zh": "从人体素描里长出的线"
+      },
+      "step": "two"
+    },
+    {
+      "file": "12-corpse.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Three figures put together from parts of different drawings",
+        "zh": "三个由不同画拼成的人物"
+      },
+      "step": "two"
+    },
+    {
+      "file": "20-first-drum.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The first full-screen drum",
+        "zh": "第一版占满屏幕的滚筒"
+      },
+      "step": "three"
+    },
+    {
+      "file": "30-into-the-chest.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Close view of green and blue painted feelers",
+        "zh": "蓝绿色触须的近景"
+      },
+      "step": "three"
+    }
+  ],
+  "films": [
+    {
+      "file": "home.mp4",
+      "small": "home-small.mp4",
+      "still": "01-home.jpg",
+      "length": "0:09",
+      "ratio": 1.6
+    }
+  ]
+}

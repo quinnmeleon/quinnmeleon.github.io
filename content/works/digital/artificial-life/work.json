@@ -1,0 +1,192 @@
+{
+  "id": "artificial-life",
+  "title": {
+    "en": "Artificial Life",
+    "zh": "人工生命世界"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Generative ecology, browser; desktop creature",
+    "zh": "生成式生态，网页；桌面生物"
+  },
+  "text": {
+    "en": "An artificial ecology that runs on written rules: heredity, variation, feeding, predation, symbiosis, death. We live inside a set of rules that cannot be fully seen; here a limited set is written first, and the forms that follow are left to appear. Nothing in this world has a goal, and no two worlds develop alike.",
+    "zh": "依照既定规则持续运行的人工生态：遗传、变异、觅食、捕食、共生、死亡。人生活在一套无法完全看清的规则之中，这里则先写下有限的条件，再等待形态从中出现。世界里没有任何预设的目标，也没有两个世界会走上相同的路。"
+  },
+  "how": {
+    "en": "Heat, cool, wet, darken or divide the ground, compose natural laws such as “when bitten, split in two”, or let a meteor fall. The animals cannot be commanded. Run time at up to sixteen times its speed, then follow in the atlas and the tree of life who came from whom. A second creature lives on the computer desktop and opens the world with a double click.",
+    "zh": "可以加热、降温、弄湿、遮暗或分隔地面，自己组合自然法则，例如“当被咬，就裂成两只”，也可以让陨石落下，但不能命令任何一只动物。把时间调快到十六倍，再从图鉴和生命树里看谁从谁而来。另有一只生物住在电脑桌面上，双击它就会打开这个世界。"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
+      },
+      "url": "https://quinnmeleon.github.io/life/"
+    }
+  ],
+  "hidden": false,
+  "tags": [],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "First version",
+        "zh": "第一版"
+      },
+      "text": {
+        "en": "The world ran, but one could not tell which law had produced which result. Animals affected by a law were therefore marked with a purple ring, and each law counted how often it had taken effect.",
+        "zh": "世界能够运行，却看不出哪条法则造成了哪种结果。于是，受法则影响的动物会闪现紫圈，每条法则累计生效的次数。"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "Second version",
+        "zh": "第二版"
+      },
+      "text": {
+        "en": "The first generation already looked like finished insects, and would have remained insects forever. The starting point was moved back to small soft worms; shells, four legs and tentacles may or may not appear. All creatures were redrawn in one manner, with my drawings remaining as the grain of their skin.",
+        "zh": "第一代已经像完整的昆虫，无论经过多少代都只会是虫。起点因此退回到微小的软虫，壳、四足和触手可能出现，也可能不出现。所有生物以同一种画法重绘，我的画作为皮肤的肌理保留。"
+      }
+    },
+    {
+      "id": "three",
+      "title": {
+        "en": "Third version",
+        "zh": "第三版"
+      },
+      "text": {
+        "en": "A world that vanished on closing could not have a history, so it gained saves. As generations grew, ancestry was lost among similar names; the atlas and the tree of life make it visible again.",
+        "zh": "关闭便消失的世界无法形成历史，因此加入存档。世代增多以后，祖先淹没在相近的名字里，图鉴与生命树使它重新可见。"
+      }
+    },
+    {
+      "id": "desk",
+      "title": {
+        "en": "Desktop creature",
+        "zh": "桌面生物"
+      },
+      "text": {
+        "en": "Early bodies were too glossy or too close to a cartoon to belong to the same world. The final form is a long worm with thin legs and spiral eyes, drawn in the manner of the small animals.",
+        "zh": "早期的身体或过于光滑，或过于卡通，与这个世界格格不入。最终的形态是一条长虫，细足、螺旋纹的眼睛，采用与小动物相同的画法。"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-world.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Red animals and dark insects among large red and purple flowers",
+        "zh": "红色的动物和深色的虫，在大朵的红花与紫花之间"
+      }
+    },
+    {
+      "file": "02-species.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Twelve species from three worlds: shells, wings, four legs, many eyes",
+        "zh": "来自三个世界的十二个物种：壳、翅膀、四足、许多眼睛"
+      }
+    },
+    {
+      "file": "25-tree.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A tree of life with living and extinct species",
+        "zh": "一棵生命树，有活着的和灭绝的物种"
+      }
+    },
+    {
+      "file": "34-moving.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The desktop worm in four positions",
+        "zh": "桌面上的长虫，四个动作"
+      }
+    },
+    {
+      "file": "10-first-world.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The first world: small dark insects on grey",
+        "zh": "第一个世界：灰底上的深色小虫"
+      },
+      "step": "one"
+    },
+    {
+      "file": "12-first-rules.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "First version, the panel where laws are composed",
+        "zh": "第一版，组合法则的面板"
+      },
+      "step": "one"
+    },
+    {
+      "file": "20-redrawn.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The world drawn again, in green and ochre",
+        "zh": "重绘后的世界，苔绿和赭色"
+      },
+      "step": "two"
+    },
+    {
+      "file": "21-growth-log.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "Later generations in the log, with new body forms",
+        "zh": "日志里后来的几代，出现了新的身体"
+      },
+      "step": "two"
+    },
+    {
+      "file": "30-face.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A worm with crooked teeth",
+        "zh": "歪牙的虫"
+      },
+      "step": "desk"
+    },
+    {
+      "file": "31-mouth.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A round creature holding the world in its mouth",
+        "zh": "用嘴含着世界的圆生物"
+      },
+      "step": "desk"
+    },
+    {
+      "file": "32-heart.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "A heart with roots, an eye flower and a head on a stalk",
+        "zh": "长着根、眼睛花和带柄的头的心脏"
+      },
+      "step": "desk"
+    },
+    {
+      "file": "33-long-worm.jpg",
+      "kind": "process",
+      "alt": {
+        "en": "The long worm in dark colours",
+        "zh": "深色的长虫"
+      },
+      "step": "desk"
+    }
+  ],
+  "films": [
+    {
+      "file": "world.mp4",
+      "small": "world-small.mp4",
+      "still": "01-world.jpg",
+      "length": "0:11",
+      "ratio": 1.7778
+    }
+  ]
+}

@@ -65,6 +65,8 @@ Quinnmeleon is the personal website and archive of the artist Quinn. Quinn owns 
 - `sketchbook/#<id>` opens the book at that page. Drawings thrown out of the drum on the home page use it.
 - Pressing “Listen” lets a small pod grow out of the word and spit out three small eyes (`sprout.js`). Quinn chose it: keep it small and at the word, and keep the box of buttons beside the word, never over it: the eyes walk along the upper edge of the box. The box can be dragged; its × closes it and stops the sound.
 - The song is `live` in `content/music.json`, a score played by `forest.js`. Phones play `recording` instead: an iPhone switched to silent mutes everything made by Web Audio, but not an `<audio>` file. The recording also steps in where the engine cannot be reached. When the score changes, `npm run check` prints a reminder: record it again (four seasons, 256 bars) and put the new score's code into `recordedFrom`. Finished songs go into `tracks`.
+- Digital works (`content/works/digital/`): the page shows the work as it is now, then a closed “Process” (`steps`) at the bottom. Quinn wants no pictures of talks with an AI, no production notes and no question-style openings. ROOTS holds a private diary: only pictures with invented entries. Other people's faces in the fish tank stay covered.
+- The drawing tools on the last sketchbook spread have names of their own (`tr-…` in `trace.js`): Quinn's friends did not find the small ones, so keep them large and labelled.
 - Visitors' traces are stored in Quinn's Cloudflare account, never in this repository. Updating the site does not touch them.
 
 ## Handing over

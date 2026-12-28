@@ -51,6 +51,10 @@ For developers and other AI tools. The editor writes these same files.
 - `parts`：一件作品内容多的时候分成几段，例如《交错呼吸》的“明暗与转动”“搭建与悬挂”“光与色”。
   `"parts": [{ "id": "light", "title": { "en": "…", "zh": "……" }, "text": { "en": "…", "zh": "……" } }]`，再在图片或影片里写 `"part": "light"`，它就排到那一段里。没有写 `part` 的在最上面。超过两段时，页面旁边自动出现可以点的目录。
 - `"kind": "process"` 的图排成一条小图。它们不算进作品的张数，也不会被洗衣机甩出来。文字只用 Quinn 自己写过的话，不替 Quinn 编。
+- 数字作品（`works/digital/`）多用三个字段，别的类别也能用：
+  - `how`：“如何体验”，一小段（`{ "en", "zh" }`），放在介绍下面。
+  - `links`：能打开的地址。没有公开地址就不写。
+  - `steps`：“发展过程”，按时间排，每一步是 `{ "id": "two", "title": { "en", "zh" }, "text": { "en", "zh" }, "date": { "en", "zh" } }`，图片写 `"step": "two"` 就排进那一步。它在页面最下面，默认收起来，点箭头打开；页面上方只放作品现在的样子。
 - 同名的“无题”靠 `id` 区分，例如 `untitled-2026-08-25`。
 
 ## 其他文件 The other files

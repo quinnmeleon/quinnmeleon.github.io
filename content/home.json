@@ -13,6 +13,12 @@
       "outside": 1
     },
     {
+      "image": "tangyuan-lab.webp",
+      "work": "tangyuan-lab",
+      "inside": 0.86,
+      "outside": 0.96
+    },
+    {
       "image": "turbo-chook.webp",
       "work": "turbo-chook",
       "inside": 0.82,
@@ -28,6 +34,12 @@
       "image": "ink-and-wash.webp",
       "work": "ink-and-wash",
       "inside": 0.9,
+      "outside": 1
+    },
+    {
+      "image": "fish-tank.webp",
+      "work": "fish-tank",
+      "inside": 0.98,
       "outside": 1
     },
     {
@@ -49,6 +61,12 @@
       "outside": 0.96
     },
     {
+      "image": "roots.webp",
+      "work": "roots",
+      "inside": 0.7,
+      "outside": 0.86
+    },
+    {
       "image": "mischief.webp",
       "work": "mischief",
       "inside": 1.0,
@@ -67,6 +85,12 @@
       "outside": 0.7
     },
     {
+      "image": "artificial-life.webp",
+      "work": "artificial-life",
+      "inside": 0.9,
+      "outside": 0.96
+    },
+    {
       "image": "untitled-2026-12-13.webp",
       "work": "untitled-2026-12-13",
       "inside": 0.96,
@@ -83,6 +107,12 @@
       "work": "visual-system",
       "inside": 0.66,
       "outside": 0.8
+    },
+    {
+      "image": "living-brush.webp",
+      "work": "living-brush",
+      "inside": 0.84,
+      "outside": 0.92
     },
     {
       "image": "ming-mei.webp",

@@ -1,0 +1,188 @@
+{
+  "id": "tangyuan-lab",
+  "title": {
+    "en": "Tangyuan Lab",
+    "zh": "汤圆 Lab"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Web design, desktop and mobile",
+    "zh": "网页设计，桌面与手机"
+  },
+  "text": {
+    "en": "Two web designs about food that is wrapped and filled. Tangyuan look almost identical from outside and can hold entirely different things. The project takes this as its subject: a soft outer form that leaves room for difference. The name and the figure come from two round, fluffy poodles, Tangyuan and Coco.",
+    "zh": "两件关于“包裹”与“内馅”的网页设计。汤圆外形相近，内里可以完全不同，项目以此为主题：柔软的外形，为差异留出空间。名称与形象来自两只毛茸茸、圆滚滚的贵宾犬，汤圆和 Coco。"
+  },
+  "links": [],
+  "hidden": false,
+  "tags": [],
+  "credits": {
+    "en": "Food photographs in the recipes were sourced online.",
+    "zh": "食谱中的食物照片来自网络。"
+  },
+  "parts": [
+    {
+      "id": "tangyuan",
+      "title": {
+        "en": "Tangyuan, one recipe",
+        "zh": "汤圆，一张食谱"
+      },
+      "text": {
+        "en": "A single page for black sesame tangyuan. Six fillings are shown together, and the chosen one is described inside the silhouette of the dog, so that the figure becomes a container as well. The steps are reduced to chains of verbs, press, fill, seal, roll, that can be followed while cooking.",
+        "zh": "一张黑芝麻汤圆的食谱网页。六种馅料并列出现，选中的一种写在小狗的剪影里，让这个形象本身也成为容器。步骤压缩成一串动词，按、填、封、搓，便于在操作时对照。"
+      }
+    },
+    {
+      "id": "cookbook",
+      "title": {
+        "en": "Winter Cookbook, the final work",
+        "zh": "Winter Cookbook，最终作品"
+      },
+      "text": {
+        "en": "The single page grows into a small site of three winter recipes: tangyuan, wonton soup and mushroom bun. They were chosen for their structure, a dough closed around a filling, and together make a meal. Each page asks the same question in its own words: what is inside?",
+        "zh": "单页扩展为一个小型网站，收录三道冬季食谱：汤圆、馄饨汤和香菇包。它们按结构选出，都是用面皮包住内馅，合起来又是一餐。每一页都以自己的方式问同一个问题：里面是什么？"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "one",
+      "title": {
+        "en": "Visual language",
+        "zh": "视觉语言"
+      },
+      "text": {
+        "en": "Dot-matrix lettering, drawings made of characters and mint over grey set food against the look of an early screen. From a distance the characters form a picture; up close they dissolve into marks. This is the line that runs through the pages: Seek inside, peek inside.",
+        "zh": "点阵字、字符画，以及灰底上的薄荷绿，把食物放进早期屏幕的质感里。字符远看成形，近看散成符号，对应贯穿页面的一句话：Seek inside, peek inside。"
+      },
+      "date": {
+        "en": "August 2026",
+        "zh": "2026 年 8 月"
+      }
+    },
+    {
+      "id": "two",
+      "title": {
+        "en": "From page to site",
+        "zh": "从单页到网站"
+      },
+      "text": {
+        "en": "With several recipes, a menu that pointed to sections of one page no longer told visitors where they were. It became home, recipes, about and more. All recipe pages share one order, and the finished dish comes first, because at that point recognition matters more than atmosphere.",
+        "zh": "食谱增加以后，指向页内段落的导航不再能说明访客身在何处，于是改为首页、食谱、关于和更多。各食谱页采用同一顺序，并先出现成品，因为此时辨认比气氛更重要。"
+      },
+      "date": {
+        "en": "September 2026",
+        "zh": "2026 年 9 月"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "01-cover.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Dot-matrix title Tangyuan Lab beside a tangyuan drawn in characters",
+        "zh": "点阵标题 Tangyuan Lab 与用字符画出的汤圆"
+      }
+    },
+    {
+      "file": "10-first-home.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The first page: title, introduction and quantities",
+        "zh": "第一张网页：标题、介绍与份量"
+      },
+      "part": "tangyuan"
+    },
+    {
+      "file": "11-fillings.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Six fillings and the grey silhouette of a dog holding a description",
+        "zh": "六种馅料，和写着说明的灰色小狗剪影"
+      },
+      "part": "tangyuan"
+    },
+    {
+      "file": "12-method.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Four method cards with photographs",
+        "zh": "四张带照片的步骤卡片"
+      },
+      "part": "tangyuan"
+    },
+    {
+      "file": "13-about.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A poodle drawn in green characters beside a text about the lab",
+        "zh": "用绿色字符画出的贵宾犬，旁边是介绍文字"
+      },
+      "part": "tangyuan"
+    },
+    {
+      "file": "14-phone.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Three parts of the mobile page",
+        "zh": "手机页面的三段"
+      },
+      "part": "tangyuan"
+    },
+    {
+      "file": "20-recipes.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Three recipe cards: black sesame tangyuan, wonton soup, mushroom bun",
+        "zh": "三张食谱卡片：黑芝麻汤圆、馄饨汤、香菇包"
+      },
+      "part": "cookbook"
+    },
+    {
+      "file": "21-tangyuan.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Recipe page for tangyuan",
+        "zh": "汤圆的食谱页"
+      },
+      "part": "cookbook"
+    },
+    {
+      "file": "22-wonton.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Recipe page for wonton soup",
+        "zh": "馄饨汤的食谱页"
+      },
+      "part": "cookbook"
+    },
+    {
+      "file": "23-bun.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Recipe page for mushroom buns",
+        "zh": "香菇包的食谱页"
+      },
+      "part": "cookbook"
+    },
+    {
+      "file": "24-inside.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The same question on three recipe pages, with different fillings",
+        "zh": "三个食谱页上的同一个提问，馅料各不相同"
+      },
+      "part": "cookbook"
+    },
+    {
+      "file": "25-phone.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Home page and a recipe page on a phone",
+        "zh": "手机上的首页与食谱页"
+      },
+      "part": "cookbook"
+    }
+  ]
+}

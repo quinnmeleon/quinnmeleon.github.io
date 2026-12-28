@@ -87,7 +87,7 @@ export async function loadContent() {
       if (w.id !== dir) bad(`${where}：id “${w.id}” 要和文件夹名一样。The id must match the folder name.`);
       if (!/^[a-z0-9][a-z0-9-]*$/.test(w.id ?? '')) bad(`${where}：id 只能用小写字母、数字和短横线。Use lower-case letters, digits and hyphens.`);
       if (works.has(w.id)) bad(`${where}：id “${w.id}” 用了两次。This id is used twice.`);
-      for (const f of ['title', 'date', 'medium', 'text', 'size', 'duration', 'credits']) {
+      for (const f of ['title', 'date', 'medium', 'text', 'size', 'duration', 'credits', 'how']) {
         const v = w[f];
         if (v && typeof v === 'object') for (const l of LANGS) if (!v[l]) note(`${where}：${f} 缺${l === 'en' ? '英文' : '中文'}。Missing ${l}.`);
       }
@@ -96,6 +96,11 @@ export async function loadContent() {
       w.tags ??= [];
       if (!w.images.length) (w.hidden ? note : bad)(`${where}：没有图片。No pictures.`);
       w.parts ??= [];
+      w.links ??= [];
+      w.steps ??= [];
+      for (const l of w.links) if (!/^https:\/\//.test(l.url ?? '')) bad(`${where}：links 的链接要以 https:// 开头。Links start with https://`);
+      for (const im of w.images) if (im.step && !w.steps.some(s => s.id === im.step)) bad(`${where}/${im.file}：没有 “${im.step}” 这一步。No such step.`);
+      for (const s of w.steps) for (const f of ['title', 'text']) for (const l of LANGS) if (s[f] && !t(s[f], l)) note(`${where}：${s.id} 的 ${f} 缺 ${l}。Missing ${l}.`);
       for (const p of w.parts) {
         if (!/^[a-z][a-z0-9-]*$/.test(p.id ?? '') || ['main', 'top', 'foot'].includes(p.id) || w.parts.filter(x => x.id === p.id).length > 1)
           bad(`${where}：parts 的 id “${p.id}” 不能用，要小写英文，不能重复。Use a lower-case id once.`);
