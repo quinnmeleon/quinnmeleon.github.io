@@ -10,18 +10,18 @@
     "zh": "相机，网页"
   },
   "text": {
-    "en": "A camera with senses that no animal is known to have. One goes blind to whatever it sees most often, one perceives a thing only after it has left, one sees nothing but change. An ordinary camera promises to show what is there. This one shows how much of what is there depends on who is looking.",
-    "zh": "一台带有陌生感官的相机，这些感官，没有哪种已知的动物拥有。有的看得越多的颜色越看不见，有的要等东西离开以后才看见它，有的只看得见变化。普通的相机承诺呈现眼前的一切，这一台呈现的是：眼前有什么，取决于谁在看。"
+    "en": "Other Senses is a video camera with eight filters that react over time. Some reveal what moves or what has left the frame. Others delay colours, repeat fragments or make the image flow.",
+    "zh": "异种感官相机有八种会随时间变化的滤镜。有的只显出正在移动或已经离开的东西，有的会延迟颜色、复制局部，或让画面流动。"
   },
   "how": {
-    "en": "Open the camera or play a film, choose a sense and stay on one place for a while. Press on the picture to see it with ordinary eyes. The senses share one memory, and colours are remembered from day to day, so the same street may look different tomorrow. Pictures can be saved on a transparent ground, films up to thirty seconds. Nothing leaves the device; only colours are remembered.",
-    "zh": "打开摄像头，或放一段影片，选一种感官，对着一个地方看一会儿。按住画面，可以暂时换回普通的眼睛。几种感官共用一份记忆，颜色会隔天记得，同一条街，明天看到的可能不一样。照片可以存成透明底，影片最长三十秒。画面不离开这台设备，被记住的只有颜色。"
+    "en": "Open the camera or load a clip. Choose a mode, or combine one visibility mode with one form mode. Hold the image to see the source. Save a still as JPG or transparent PNG, or record up to thirty seconds.",
+    "zh": "打开摄像头或导入短片。可以选一种模式，也可以把一种控制可见性的模式和一种改变形态的模式叠起来。按住画面可暂看原影像。可存 JPG、透明 PNG，或录制最长三十秒的短片。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
-        "zh": "打开玩"
+        "en": "Open tool (Chinese interface)",
+        "zh": "打开工具"
       },
       "url": "https://quinnmeleon.github.io/tools/other-senses/"
     }
@@ -54,11 +54,28 @@
   ],
   "images": [
     {
-      "file": "01-blind.jpg",
+      "file": "21-compound.jpg",
       "kind": "work",
+      "caption": {
+        "en": "Compound-eye view",
+        "zh": "复眼模式"
+      },
       "alt": {
-        "en": "A stone snail and a golden frog on a blue fern print, its blue beginning to disappear",
-        "zh": "蓝晒的蕨类上爬着石头蜗牛和金蛙，蓝色开始消失"
+        "en": "The eye from the drawing repeats across a field of small cells",
+        "zh": "原画中的眼睛在小格里反复出现"
+      },
+      "full": true
+    },
+    {
+      "file": "22-source-frame.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Input frame · The Sun Scorches My Eyes",
+        "zh": "输入帧 · 《阳光灼痛我的眼睛》"
+      },
+      "alt": {
+        "en": "A frame from a pan and zoom across the sketchbook drawing",
+        "zh": "平移、放大速写本画面所录测试视频中的一帧"
       }
     }
   ]

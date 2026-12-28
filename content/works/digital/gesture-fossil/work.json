@@ -10,18 +10,18 @@
     "zh": "影像转为物体，网页"
   },
   "text": {
-    "en": "A film pressed into a stone. Every frame becomes a thin slab; the beginning lies at the bottom, the end on top, and the sides show the time between them. Duration turns into thickness, and a movement that was over in seconds can be walked around, cut open and dug into.",
-    "zh": "把一段影片压成一块石头。每一格画面是一张薄片，开头在最底下，结尾在最上面，侧面是两者之间经过的时间。时长变成厚度，几秒钟就结束的动作，可以绕着看、切开，也可以往下挖。"
+    "en": "Gesture Fossil stacks the frames of a short video into a block. The newest frame is on top. Dig into it to uncover an earlier moment, or cut across the layers to put different moments in one picture.",
+    "zh": "动作化石把一小段视频逐帧叠成一块。最新的一帧在最上面，往下挖会露出更早的画面，斜切则能把几个时刻挤进同一张图。"
   },
   "how": {
-    "en": "Choose a few seconds of film or record ten with the camera, and press. A click digs into the block and uncovers an earlier picture; a slanting cut shows present and past on one surface. With the background removed, only what moved remains, and the path it took becomes its body. The stone can be kept as a picture, as line work or as a film of its growth.",
-    "zh": "选几秒影片，或用摄像头录十秒，压成石头。点一下，挖掉一块，露出更早的画面；斜着切一刀，同一个切面上一头是现在，一头是过去。去掉背景，只留下动过的东西，它走过的路就成了它的身体。石头可以存成图片、线稿，或一段它逐层长出来的影片。"
+    "en": "Load a clip or record up to ten seconds with the camera. Press it, drag to rotate, and click to dig. Export a flat view for collage, a PNG with or without a background, an SVG line drawing, or a silent video of the layers stacking and turning.",
+    "zh": "导入短片或用摄像头录最多十秒。压成块后拖动旋转，点一下往下挖。可以导出用于拼贴的平面切片、带底或透明底 PNG、SVG 线稿，也可以存成一段化石逐层长出并转动的无声视频。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
-        "zh": "打开玩"
+        "en": "Open tool (Chinese interface)",
+        "zh": "打开工具"
       },
       "url": "https://quinnmeleon.github.io/tools/gesture-fossil/"
     }
@@ -54,12 +54,95 @@
   ],
   "images": [
     {
-      "file": "01-stone.jpg",
+      "file": "21-fossil.jpg",
       "kind": "work",
+      "caption": {
+        "en": "Frames pressed into a block",
+        "zh": "逐帧压成的化石"
+      },
       "alt": {
-        "en": "A block of pressed film, grey marbling with blue seams",
-        "zh": "一块由影片压成的石头，灰色的纹理里夹着蓝色"
+        "en": "A tilted block whose top and sides carry layers of red, black and green faces",
+        "zh": "倾斜的化石块，顶部与侧面叠着红、黑、绿色人脸"
+      },
+      "full": true
+    },
+    {
+      "file": "22-source-frame.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Input frame · After Sedmikrásky (Daisies)",
+        "zh": "输入帧 · 《源自〈雏菊〉》"
+      },
+      "alt": {
+        "en": "A frame from a pan and zoom across the sketchbook drawing",
+        "zh": "平移、放大速写本画面所录测试视频中的一帧"
+      },
+      "part": "cut-example"
+    },
+    {
+      "file": "23-flat-cut.jpg",
+      "kind": "view",
+      "caption": {
+        "en": "Flat export after a diagonal cut",
+        "zh": "斜切后导出的平面图"
+      },
+      "alt": {
+        "en": "A flat cross-section combining different frames of the same drawing",
+        "zh": "平面切片把同一张画的不同时刻拼在一起"
+      },
+      "part": "cut-example"
+    },
+    {
+      "file": "24-growth.jpg",
+      "kind": "still",
+      "caption": {
+        "en": "Fossil growth and rotation",
+        "zh": "化石成形与转动"
+      },
+      "alt": {
+        "en": "Layers of the fossil sitting at an angle as the block turns",
+        "zh": "化石转动时露出的层面"
+      },
+      "part": "video-example"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cut-example",
+      "title": {
+        "en": "One clip, two moments",
+        "zh": "同一段视频，不同时刻"
+      },
+      "rows": [
+        [
+          "22-source-frame.jpg",
+          "23-flat-cut.jpg"
+        ]
+      ],
+      "text": {
+        "en": "Slide the diagonal cut across the stack and save the top view to make a collage fragment from several moments in the clip.",
+        "zh": "用“斜着切”切过不同图层，再存一张俯视图，就能把片段里的几个时刻留在同一张拼贴素材里。"
       }
+    },
+    {
+      "id": "video-example",
+      "title": {
+        "en": "Exported video",
+        "zh": "导出的视频"
+      },
+      "text": {
+        "en": "A silent clip exported by the tool. The layers appear in order as the block rotates.",
+        "zh": "工具实际导出的无声短片。化石转动时，图层按时间逐层显现。"
+      }
+    }
+  ],
+  "films": [
+    {
+      "file": "fossil-growth.mp4",
+      "still": "24-growth.jpg",
+      "ratio": 1,
+      "part": "video-example",
+      "length": "0:08"
     }
   ]
 }
