@@ -14,10 +14,18 @@
     "zh": "带有随机性的实验绘画工具。扭曲与腐烂在我的画里反复出现，在纸上，它们由手一笔一笔完成。这里，变化移入图像内部：一张完成的画在一定条件下自行晃动、分裂、腐烂、复原，不受直接控制，如同有机体。"
   },
   "how": {
-    "en": "Put in a drawing or a photograph, or start on a blank page. Five brushes act on it: draw, thorn, divide, pull, rot. The whole can be folded into a face or opened into a flower, and the fold can be moved. Random sets everything at once. The original always returns. For now the tool is used in my own practice.",
-    "zh": "放入一张画或照片，也可以从白纸开始。五种画笔作用于它：画、刺、分、抽、烂。整张画可以对折成一张脸，或展开成一朵花，折线的位置可以移动；“随便来一张”一次决定全部。原画总会恢复。目前，这件工具用于我自己的创作。"
+    "en": "Put in a drawing or a photograph, or start on a blank page. Five brushes act on it: draw, thorn, divide, pull, rot. The whole can be folded into a face or opened into a flower, and the fold can be moved. Random sets everything at once. The original always returns. The result can be kept as a picture, or as a film of its changes.",
+    "zh": "放入一张画或照片，也可以从白纸开始。五种画笔作用于它：画、刺、分、抽、烂。整张画可以对折成一张脸，或展开成一朵花，折线的位置可以移动；“随便来一张”一次决定全部。原画总会恢复。结果可以存成图片，也可以连变化的过程一起存成影片。"
   },
-  "links": [],
+  "links": [
+    {
+      "title": {
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
+      },
+      "url": "https://quinnmeleon.github.io/tools/living-brush/"
+    }
+  ],
   "hidden": false,
   "tags": [],
   "steps": [
