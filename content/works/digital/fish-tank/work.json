@@ -14,8 +14,8 @@
     "zh": "一片共享的海，每条鱼都由访客创造，代替一个人存在。作品关注酷儿与 LGBTQIA+ 的经验，关注社群与包容：在这里，没有哪一种身体需要解释。鱼可以是甜甜圈、飞碟、糖葫芦，也可以是一道长着腿的彩虹。做一条鱼，没有标准的样子。"
   },
   "how": {
-    "en": "Enter as a guest, without an account. The rainbow fish at the entrance is mine and welcomes everyone. Make a fish with a face, a shape and colours of your own, then swim with the others: feed, chase, kiss, spin, play dead. The walls can be painted and the sea floor decorated. Rules against discrimination and harassment apply to all, and a finished fish can be locked so that nobody else can change it.",
-    "zh": "无需注册，以访客身份进入。门口迎接大家的那条彩虹鱼是我。用自己的脸、形状和颜色做一条鱼，然后和别人一起游：喂食、追逐、亲吻、旋转、装死。墙面可以画，海底可以布置。反歧视、反骚扰的守则对所有人有效；做好的鱼可以锁定，不被他人改动。"
+    "en": "Enter as a guest, without an account. A welcome page and the community rules come first, and only after agreeing does a visitor dive in. The rainbow fish at the entrance is mine and welcomes everyone. Make a fish with a face, a shape and colours of your own, then swim with the others: feed, chase, kiss, spin, play dead. The walls can be painted and the sea floor decorated. Rules against discrimination and harassment apply to all, and a finished fish can be locked so that nobody else can change it.",
+    "zh": "无需注册，以访客身份进入。先读欢迎页和社区规则，同意之后才潜入海里。门口迎接大家的那条彩虹鱼是我。用自己的脸、形状和颜色做一条鱼，然后和别人一起游：喂食、追逐、亲吻、旋转、装死。墙面可以画，海底可以布置。反歧视、反骚扰的守则对所有人有效；做好的鱼可以锁定，不被他人改动。"
   },
   "links": [
     {
@@ -88,6 +88,22 @@
       }
     },
     {
+      "file": "04-entrance.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The entrance panel, Welcome to Our Ocean: everyone belongs here, whatever their identity, gender, sexuality, nationality or appearance",
+        "zh": "进入时的欢迎页：无论身份、性别、性取向、国籍或外貌，每个人都属于这里"
+      }
+    },
+    {
+      "file": "05-rules.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The community rules, first of all no discrimination, hate speech or harassment, above the button I Agree and Dive In",
+        "zh": "社区规则页，第一条是不歧视、不发表仇恨言论、不骚扰；下方是“同意并潜入”的按钮"
+      }
+    },
+    {
       "file": "02-left.jpg",
       "kind": "work",
       "alt": {
@@ -143,8 +159,9 @@
   "films": [
     {
       "file": "welcome.mp4",
+      "small": "welcome-small.mp4",
       "still": "01-welcome.jpg",
-      "length": "0:08",
+      "length": "0:14",
       "ratio": 1.7778
     }
   ]
