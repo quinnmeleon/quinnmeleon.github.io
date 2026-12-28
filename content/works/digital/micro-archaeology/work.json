@@ -10,8 +10,8 @@
     "zh": "由照片生成的生物，网页"
   },
   "text": {
-    "en": "Micro-Archaeology makes specimens from small patches of an image. The patch supplies the texture; the outline and grain help shape what grows. Collected specimens can move, combine and become ground for another excavation.",
-    "zh": "微观考古把图像的一小块变成标本。原图提供纹理，选区的形状和笔触参与决定它长成什么。收下的标本会在同一个世界里活动、组合，也可以成为下一轮挖掘的地面。"
+    "en": "Use Micro-Archaeology to turn textured fragments of a drawing into specimens you can collect or export for collage.",
+    "zh": "用微观考古把画里的局部纹理变成标本，可以收藏，也可以导出用于拼贴。"
   },
   "how": {
     "en": "Load a picture, zoom in and circle an area. Keep the result in the specimen book or let it grow again. Save an individual specimen with or without a background, the whole book, or a picture of the world as PNG.",
@@ -67,16 +67,49 @@
       "full": true
     },
     {
-      "file": "11-before.jpg",
-      "kind": "view",
+      "file": "31-circle.jpg",
+      "kind": "process",
+      "part": "using-tool",
       "caption": {
-        "en": "Input · Laundromat Sketch",
-        "zh": "原画 · 《自助洗衣店速写》"
+        "en": "Circle a patch of pencil texture",
+        "zh": "在铅笔纹理上圈出一块"
       },
       "alt": {
-        "en": "Laundromat Sketch sketchbook drawing",
-        "zh": "《自助洗衣店速写》的速写本原画"
+        "en": "Circle a patch of pencil texture",
+        "zh": "在铅笔纹理上圈出一块"
       }
+    },
+    {
+      "file": "32-specimen-inspection.jpg",
+      "kind": "process",
+      "part": "using-tool",
+      "caption": {
+        "en": "Inspect the specimen that grows from the patch",
+        "zh": "查看从选区长出的标本"
+      },
+      "alt": {
+        "en": "Inspect the specimen that grows from the patch",
+        "zh": "查看从选区长出的标本"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "using-tool",
+      "title": {
+        "en": "Using the tool",
+        "zh": "实际使用"
+      },
+      "text": {
+        "en": "Load Laundromat Sketch, zoom in and draw a loop around pencil marks. Release to grow a specimen from the selected patch, then choose whether to keep it in the world.",
+        "zh": "导入《自助洗衣店速写》，放大后在铅笔笔迹上画一圈，松手就会从那块纹理长出标本，再决定要不要放进“世界”。"
+      },
+      "rows": [
+        [
+          "31-circle.jpg",
+          "32-specimen-inspection.jpg"
+        ]
+      ]
     }
   ]
 }

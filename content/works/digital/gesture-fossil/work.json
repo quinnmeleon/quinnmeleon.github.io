@@ -10,8 +10,8 @@
     "zh": "影像转为物体，网页"
   },
   "text": {
-    "en": "Gesture Fossil stacks the frames of a short video into a block. The newest frame is on top. Dig into it to uncover an earlier moment, or cut across the layers to put different moments in one picture.",
-    "zh": "动作化石把一小段视频逐帧叠成一块。最新的一帧在最上面，往下挖会露出更早的画面，斜切则能把几个时刻挤进同一张图。"
+    "en": "Use Gesture Fossil to combine different moments of a clip into a collage fragment, or export an animation of the frames piling up.",
+    "zh": "用动作化石把短片里的几个时刻切进一张图，当作拼贴素材，也可以导出影像逐层堆叠的动画。"
   },
   "how": {
     "en": "Load a clip or record up to ten seconds with the camera. Press it, drag to rotate, and click to dig. Export a flat view for collage, a PNG with or without a background, an SVG line drawing, or a silent video of the layers stacking and turning.",
@@ -67,19 +67,6 @@
       "full": true
     },
     {
-      "file": "22-source-frame.jpg",
-      "kind": "view",
-      "caption": {
-        "en": "Input frame · After Sedmikrásky (Daisies)",
-        "zh": "输入帧 · 《源自〈雏菊〉》"
-      },
-      "alt": {
-        "en": "A frame from a pan and zoom across the sketchbook drawing",
-        "zh": "平移、放大速写本画面所录测试视频中的一帧"
-      },
-      "part": "cut-example"
-    },
-    {
       "file": "23-flat-cut.jpg",
       "kind": "view",
       "caption": {
@@ -90,7 +77,7 @@
         "en": "A flat cross-section combining different frames of the same drawing",
         "zh": "平面切片把同一张画的不同时刻拼在一起"
       },
-      "part": "cut-example"
+      "part": "using-tool"
     },
     {
       "file": "24-growth.jpg",
@@ -104,25 +91,38 @@
         "zh": "化石转动时露出的层面"
       },
       "part": "video-example"
+    },
+    {
+      "file": "31-cut-controls.jpg",
+      "kind": "process",
+      "part": "using-tool",
+      "caption": {
+        "en": "Turn and cut the block in the tool",
+        "zh": "在工具里旋转并切开化石"
+      },
+      "alt": {
+        "en": "Turn and cut the block in the tool",
+        "zh": "在工具里旋转并切开化石"
+      }
     }
   ],
   "parts": [
     {
-      "id": "cut-example",
+      "id": "using-tool",
       "title": {
-        "en": "One clip, two moments",
-        "zh": "同一段视频，不同时刻"
+        "en": "Using the tool",
+        "zh": "实际使用"
+      },
+      "text": {
+        "en": "Load the short clip made from After Sedmikrásky (Daisies), then press it into a block. Use the diagonal cut slider, then choose the flat view in the save menu.",
+        "zh": "导入用《源自〈雏菊〉》制作的短片，点“压成石头”。拉动“斜着切”，再在“存”菜单选“摊平成一张照片”。"
       },
       "rows": [
         [
-          "22-source-frame.jpg",
+          "31-cut-controls.jpg",
           "23-flat-cut.jpg"
         ]
-      ],
-      "text": {
-        "en": "Slide the diagonal cut across the stack and save the top view to make a collage fragment from several moments in the clip.",
-        "zh": "用“斜着切”切过不同图层，再存一张俯视图，就能把片段里的几个时刻留在同一张拼贴素材里。"
-      }
+      ]
     },
     {
       "id": "video-example",

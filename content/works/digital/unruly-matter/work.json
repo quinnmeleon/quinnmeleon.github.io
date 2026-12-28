@@ -10,8 +10,8 @@
     "zh": "数字材料实验室，网页"
   },
   "text": {
-    "en": "Unruly Matter turns an image into a material you can push, cut or wipe. Clay holds its shape, paint flows and dry film cracks. Materials also react where they touch.",
-    "zh": "无法驯服的材料把图像变成可以推、切、擦的材料。黏土会保持形状，颜料会流动，干膜会裂开，材料也会在接触处发生反应。"
+    "en": "Use Unruly Matter to deform a drawing like wet paint, clay or dry film and save the resulting shapes for collage.",
+    "zh": "用无法驯服的材料把画当作湿颜料、黏土或干膜来塑形，再把变形后的图存下来做拼贴。"
   },
   "how": {
     "en": "Load a drawing and choose a material for it. Drag across the table to move it, or add another material and watch what happens where they meet. Save a PNG with the table or a transparent background, or record the movement.",
@@ -67,16 +67,49 @@
       "full": true
     },
     {
-      "file": "11-before.jpg",
-      "kind": "view",
+      "file": "31-loaded-paint.jpg",
+      "kind": "process",
+      "part": "using-tool",
       "caption": {
-        "en": "Input · Three Happy Girls",
-        "zh": "原画 · 《三个快乐的女孩》"
+        "en": "Load the drawing as paint",
+        "zh": "把绘画载入为颜料"
       },
       "alt": {
-        "en": "Three Happy Girls sketchbook drawing",
-        "zh": "《三个快乐的女孩》的速写本原画"
+        "en": "Load the drawing as paint",
+        "zh": "把绘画载入为颜料"
       }
+    },
+    {
+      "file": "32-pushed-paint.jpg",
+      "kind": "process",
+      "part": "using-tool",
+      "caption": {
+        "en": "Push the paint across the table",
+        "zh": "在台面上推开颜料"
+      },
+      "alt": {
+        "en": "Push the paint across the table",
+        "zh": "在台面上推开颜料"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "using-tool",
+      "title": {
+        "en": "Using the tool",
+        "zh": "实际使用"
+      },
+      "text": {
+        "en": "Load Three Happy Girls, choose paint, then push through the colour on the table. The two views show the material just after loading and after it has been pushed.",
+        "zh": "导入《三个快乐的女孩》并选择“颜料”，再从台面上推过色块。下图分别是载入后和推开后的状态。"
+      },
+      "rows": [
+        [
+          "31-loaded-paint.jpg",
+          "32-pushed-paint.jpg"
+        ]
+      ]
     }
   ]
 }
