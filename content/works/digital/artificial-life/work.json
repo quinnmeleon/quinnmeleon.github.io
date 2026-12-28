@@ -82,7 +82,23 @@
       "title": {
         "en": "The desktop creature",
         "zh": "桌面生物"
-      }
+      },
+      "text": {
+        "en": "A long worm that lives on the computer desktop and wanders at its own pace. It turns its head towards the pointer, reacts to a click and can be carried from place to place. A right click opens a small menu: feed it, put it to sleep, call it over, let it rest. A double click opens the world in the browser. Behind the glass of its belly lies a picture of that world.",
+        "zh": "一条住在电脑桌面上的长虫，按自己的节奏慢慢爬行。它会把头转向鼠标，被点到时有反应，也可以拖到别处。右键是一张小菜单：喂它、哄它睡觉、叫它过来、让它停下。双击，浏览器里便打开整个世界；它玻璃般的肚子里，装着那个世界的一幅图景。"
+      },
+      "rows": [
+        [
+          "61-intro.jpg"
+        ],
+        [
+          "62-drag.jpg",
+          "63-menu.jpg"
+        ],
+        [
+          "34-moving.jpg"
+        ]
+      ]
     }
   ],
   "steps": [
@@ -396,6 +412,53 @@
       }
     },
     {
+      "file": "60-desktop.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The worm crawling across a schematic desktop with folders and a window",
+        "zh": "长虫在示意的桌面上爬行，旁边是文件夹和一个窗口"
+      }
+    },
+    {
+      "file": "61-intro.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The worm above the title The Worm on the Desktop and a line on how to use it",
+        "zh": "长虫，下方是标题“桌面上的虫”和一句用法"
+      },
+      "part": "desktop",
+      "caption": {
+        "en": "Drag it, click it, right-click it. A double click opens its world.",
+        "zh": "可以拖它、点它、右键它；双击，打开它的世界"
+      }
+    },
+    {
+      "file": "62-drag.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The worm carried by the pointer, head turned to the right",
+        "zh": "被鼠标拖着的长虫，头转向右边"
+      },
+      "part": "desktop",
+      "caption": {
+        "en": "Carried by the pointer, it looks where it is going",
+        "zh": "被拖着走时，头朝着去的方向"
+      }
+    },
+    {
+      "file": "63-menu.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The worm with a small menu open below it",
+        "zh": "长虫，下方打开一张小菜单"
+      },
+      "part": "desktop",
+      "caption": {
+        "en": "Right click: feed, sleep, call over, stop, size",
+        "zh": "右键：喂它、哄它睡觉、叫它过来、停下来、大小"
+      }
+    },
+    {
       "file": "34-moving.jpg",
       "kind": "work",
       "alt": {
@@ -484,6 +547,14 @@
       "still": "01-world.jpg",
       "length": "0:16",
       "ratio": 1.7778
+    },
+    {
+      "file": "desktop.mp4",
+      "small": "desktop-small.mp4",
+      "still": "60-desktop.jpg",
+      "length": "0:16",
+      "ratio": 1.7778,
+      "part": "desktop"
     }
   ]
 }
