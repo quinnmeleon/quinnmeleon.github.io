@@ -10,18 +10,18 @@
     "zh": "影像工具，网页"
   },
   "text": {
-    "en": "Use Time Mold to let older moments seep into a moving image, then capture the resulting texture as a still or clip.",
-    "zh": "用时间霉菌让旧画面渗回正在播放的影像，再把形成的纹理存成静图或短片。"
+    "en": "A mould that feeds on moving images. Decay usually shows that time has gone by; here it keeps time. Inside the mould an earlier picture goes on, outside it the present continues, and in one frame several moments lie side by side. As it ages it rots from the middle, and the present shows through the hole.",
+    "zh": "一种以影像为食的霉菌。腐坏通常说明时间已经流走，在这里，它把时间留了下来：霉的里面仍是先前的画面，外面继续播放现在，几个时刻因此并存于同一幅画面。霉老了会从中间烂开，现在又从洞里露出来。"
   },
   "how": {
-    "en": "Load a video or photo, or open the camera. Click to plant, then feed or cut the growth. Save a PNG of the whole frame or just the mould on a transparent background, or record up to one minute.",
-    "zh": "导入视频或图片，也可以打开摄像头。点一下种霉，再喂养或切开。可存整幅 PNG、只存透明底的霉，或录制最长一分钟的影像。"
+    "en": "Play a video or a photograph, or turn on the camera. A click plants the mould; it can then be fed, cut, or turned backwards and forwards by hand. Six patterns can be chosen, but not how a colony treats time: some stand still, some run backwards, some keep only shadows. The result is saved as a picture, as a film, or as the mould alone on a transparent ground.",
+    "zh": "放一段视频、一张照片，或打开摄像头。点一下，霉就从那里长出；之后可以喂它、切它，或用手把它的时间往前往后拨。花纹有六种可选，它怎样对待时间却不能选：有的停住，有的倒流，有的只留下影子。结果可以存成图片或录像，也可以只存霉，背景透明，用于拼贴。"
   },
   "links": [
     {
       "title": {
-        "en": "Open tool (Chinese interface)",
-        "zh": "打开工具"
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/time-mold/"
     }
@@ -65,62 +65,37 @@
   ],
   "images": [
     {
+      "file": "01-film.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Four sketches played one after another, still visible inside patches of mould",
+        "zh": "先后播放的几张速写，在一块块霉里同时可见"
+      }
+    },
+    {
+      "file": "02-cells.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Cells and lamellae of mould on a red drawing, with an earlier portrait inside them",
+        "zh": "红色的画上长出细胞和菌褶状的霉，里面是先前那张人像"
+      }
+    },
+    {
       "file": "21-grown.jpg",
       "kind": "work",
-      "caption": {
-        "en": "Earlier frames spreading over the drawing",
-        "zh": "过去的画面爬上原画"
-      },
       "alt": {
         "en": "A grey-blue colony spreads across red and orange brush marks",
         "zh": "蓝灰色霉斑蔓延过红橙笔触"
-      },
-      "full": true
-    },
-    {
-      "file": "31-seed.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Click to seed a patch",
-        "zh": "点击画面种下一块霉"
-      },
-      "alt": {
-        "en": "Click to seed a patch",
-        "zh": "点击画面种下一块霉"
-      }
-    },
-    {
-      "file": "32-spread.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Let older frames spread",
-        "zh": "等待旧画面扩散"
-      },
-      "alt": {
-        "en": "Let older frames spread",
-        "zh": "等待旧画面扩散"
       }
     }
   ],
-  "parts": [
+  "films": [
     {
-      "id": "using-tool",
-      "title": {
-        "en": "Using the tool",
-        "zh": "实际使用"
-      },
-      "text": {
-        "en": "Load the clip made by moving across You Can Never Stop These Birds Singing. Click the picture to seed a patch. Add more seeds and wait for the older frames to spread.",
-        "zh": "导入由《你永远无法阻止这些鸟歌唱》制成的平移短片。在画面上点一下种霉，再点几处，等旧画面沿着纹理扩散。"
-      },
-      "rows": [
-        [
-          "31-seed.jpg",
-          "32-spread.jpg"
-        ]
-      ]
+      "file": "use.mp4",
+      "small": "use-small.mp4",
+      "still": "01-film.jpg",
+      "length": "0:11",
+      "ratio": 1.7778
     }
   ]
 }

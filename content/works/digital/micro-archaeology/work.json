@@ -10,18 +10,18 @@
     "zh": "由照片生成的生物，网页"
   },
   "text": {
-    "en": "Use Micro-Archaeology to turn textured fragments of a drawing into specimens you can collect or export for collage.",
-    "zh": "用微观考古把画里的局部纹理变成标本，可以收藏，也可以导出用于拼贴。"
+    "en": "Every picture is treated as ground that can be dug. A circled piece grows into a creature: its lines become legs, its light and dark a shell, its pixels the skin. Nothing is drawn in addition. The creature was not hidden in the picture; it comes from the attention paid to one small spot.",
+    "zh": "把每张图当作可以挖掘的地面。圈下的一小块会长成一只生物：线条变成足，明暗变成壳，表皮就是那一块的像素，没有另外画的零件。它并不是原先藏在图里的，它来自对一小块地方的注视。"
   },
   "how": {
-    "en": "Load a picture, zoom in and circle an area. Keep the result in the specimen book or let it grow again. Save an individual specimen with or without a background, the whole book, or a picture of the world as PNG.",
-    "zh": "导入图片，放大并圈出一块。可以收进标本册，也可以换个长法。可把单件标本存成带底或透明底 PNG，也可存整册或世界的画面。"
+    "en": "Put in a picture, zoom in and draw a circle. A round, a long or a cracked piece each grows differently, with eleven body plans in all; the same piece can also grow another way. The finds drop into one world, where they crawl, fly and are slowly buried, glow in the dark, and mix when one is laid on another. The full world can be dug into again. Finds and world are saved as pictures.",
+    "zh": "放一张图，放大，圈出一块。圈得圆、圈得长、圈到裂缝，长出来的都不一样，骨架一共十一种；同一块也可以换个长法。标本掉进同一个世界，会爬，会飞，早来的慢慢被土埋住；天黑以后，它们自己发光；把一只放到另一只身上，会长出新的一只。世界堆满了，又可以当作新的地面继续挖。标本和世界都能存成图片。"
   },
   "links": [
     {
       "title": {
-        "en": "Open tool (Chinese interface)",
-        "zh": "打开工具"
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/micro-archaeology/"
     }
@@ -54,62 +54,37 @@
   ],
   "images": [
     {
-      "file": "21-specimen.jpg",
+      "file": "01-film.jpg",
       "kind": "work",
-      "caption": {
-        "en": "A specimen grown from pencil marks",
-        "zh": "从铅笔纹理中长出的标本"
-      },
       "alt": {
-        "en": "A segmented insect-like form with long fine limbs and pencil texture",
-        "zh": "带铅笔纹理和纤长触足的分节标本"
-      },
-      "full": true
-    },
-    {
-      "file": "31-circle.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Circle a patch of pencil texture",
-        "zh": "在铅笔纹理上圈出一块"
-      },
-      "alt": {
-        "en": "Circle a patch of pencil texture",
-        "zh": "在铅笔纹理上圈出一块"
+        "en": "A beetle with long thin legs grown from pencil lines",
+        "zh": "由铅笔线长成的甲虫，足又细又长"
       }
     },
     {
-      "file": "32-specimen-inspection.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Inspect the specimen that grows from the patch",
-        "zh": "查看从选区长出的标本"
-      },
+      "file": "02-world.jpg",
+      "kind": "work",
       "alt": {
-        "en": "Inspect the specimen that grows from the patch",
-        "zh": "查看从选区长出的标本"
+        "en": "Beetles, moths, feathers and shells on the pale sketch they were grown from",
+        "zh": "甲虫、蛾子、羽枝和贝壳，落在自己长出来的那张速写上"
+      }
+    },
+    {
+      "file": "03-dark.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The same world at night, the finds glowing blue, green and violet",
+        "zh": "同一个世界天黑以后，标本发出蓝、绿、紫色的光"
       }
     }
   ],
-  "parts": [
+  "films": [
     {
-      "id": "using-tool",
-      "title": {
-        "en": "Using the tool",
-        "zh": "实际使用"
-      },
-      "text": {
-        "en": "Load Laundromat Sketch, zoom in and draw a loop around pencil marks. Release to grow a specimen from the selected patch, then choose whether to keep it in the world.",
-        "zh": "导入《自助洗衣店速写》，放大后在铅笔笔迹上画一圈，松手就会从那块纹理长出标本，再决定要不要放进“世界”。"
-      },
-      "rows": [
-        [
-          "31-circle.jpg",
-          "32-specimen-inspection.jpg"
-        ]
-      ]
+      "file": "use.mp4",
+      "small": "use-small.mp4",
+      "still": "01-film.jpg",
+      "length": "0:12",
+      "ratio": 1.7778
     }
   ]
 }

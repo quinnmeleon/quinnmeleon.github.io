@@ -10,18 +10,18 @@
     "zh": "数字材料实验室，网页"
   },
   "text": {
-    "en": "Use Unruly Matter to deform a drawing like wet paint, clay or dry film and save the resulting shapes for collage.",
-    "zh": "用无法驯服的材料把画当作湿颜料、黏土或干膜来塑形，再把变形后的图存下来做拼贴。"
+    "en": "A table of materials with a will of their own. Clay remembers its shape and creeps back, two paints refuse to touch, dry film goes on cracking after it has been torn, a parasite lives only on the edge of paint. In painting, the resistance of a material often decides more than intention does. This table returns that resistance to a digital image.",
+    "zh": "一张台面，上面的材料各有脾气。黏土记得自己的形状，会慢慢退回去；两种颜料互不相碰，中间总留一道缝；干膜扯开以后，裂缝还会继续跑；寄生的东西只活在颜料边上。画画时，材料的抵抗往往比意图更能决定结果，这张台面把这种抵抗还给了数字图像。"
   },
   "how": {
-    "en": "Load a drawing and choose a material for it. Drag across the table to move it, or add another material and watch what happens where they meet. Save a PNG with the table or a transparent background, or record the movement.",
-    "zh": "导入一张画，选择把它变成哪种材料。在台面上拖动，也可以加入另一种材料，看它们相遇时怎么变。可存带台面或透明底的 PNG，也可录像。"
+    "en": "Put in a picture and choose what it becomes: clay, paint, dry film, or a host for the parasite. Then push, pour, cut or wipe, and add other materials; some reactions occur only where they meet. A piece of time glass shows the table as it was ten seconds ago. Every new table has a different temper. The result is saved with or without the ground, or recorded.",
+    "zh": "放一张图，选择它变成什么：黏土、颜料、干膜，或被寄生。然后推、倒、切、擦，再加进别的材料，有些反应只在它们相遇的地方发生。放一块“时间玻璃”，里面是台面大约十秒前的样子。每开一块新台面，脾气和颜色都不同。结果可以存成透明底，也可以录下变化的过程。"
   },
   "links": [
     {
       "title": {
-        "en": "Open tool (Chinese interface)",
-        "zh": "打开工具"
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/unruly-matter/"
     }
@@ -54,62 +54,37 @@
   ],
   "images": [
     {
-      "file": "01-effect.jpg",
+      "file": "01-film.jpg",
       "kind": "work",
-      "caption": {
-        "en": "Paint pushed across the table",
-        "zh": "在台面上推开的颜料"
-      },
       "alt": {
-        "en": "Green and violet shapes stretch into branching pale channels",
-        "zh": "绿紫色块被拉开，露出分叉的浅色纹路"
-      },
-      "full": true
-    },
-    {
-      "file": "31-loaded-paint.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Load the drawing as paint",
-        "zh": "把绘画载入为颜料"
-      },
-      "alt": {
-        "en": "Load the drawing as paint",
-        "zh": "把绘画载入为颜料"
+        "en": "A violet and green sketch as paint, drawn into long strands",
+        "zh": "紫色和绿色的速写化成颜料，被拉成长长的条"
       }
     },
     {
-      "file": "32-pushed-paint.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Push the paint across the table",
-        "zh": "在台面上推开颜料"
-      },
+      "file": "01-effect.jpg",
+      "kind": "work",
       "alt": {
-        "en": "Push the paint across the table",
-        "zh": "在台面上推开颜料"
+        "en": "A sketch turned into paint and pushed apart into strands and islands",
+        "zh": "速写变成颜料，被推开成一缕缕、一块块"
+      }
+    },
+    {
+      "file": "03-parasite.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Poured paint hanging in folds, crossed by a band of pale parasite",
+        "zh": "颜料倒下来，垂成一道道褶，中间横着一片浅色的寄生"
       }
     }
   ],
-  "parts": [
+  "films": [
     {
-      "id": "using-tool",
-      "title": {
-        "en": "Using the tool",
-        "zh": "实际使用"
-      },
-      "text": {
-        "en": "Load Three Happy Girls, choose paint, then push through the colour on the table. The two views show the material just after loading and after it has been pushed.",
-        "zh": "导入《三个快乐的女孩》并选择“颜料”，再从台面上推过色块。下图分别是载入后和推开后的状态。"
-      },
-      "rows": [
-        [
-          "31-loaded-paint.jpg",
-          "32-pushed-paint.jpg"
-        ]
-      ]
+      "file": "use.mp4",
+      "small": "use-small.mp4",
+      "still": "01-film.jpg",
+      "length": "0:11",
+      "ratio": 1.7778
     }
   ]
 }
