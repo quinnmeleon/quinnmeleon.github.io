@@ -1,0 +1,67 @@
+{
+  "id": "playground",
+  "title": {
+    "en": "Playground for Odd Things",
+    "zh": "怪东西游乐场"
+  },
+  "date": "2026",
+  "medium": {
+    "en": "Pixel world, browser",
+    "zh": "像素世界，网页"
+  },
+  "text": {
+    "en": "My tools were made one by one and knew nothing of each other. Here they live together in a park cut open like a piece of ground, each as a creature that eats and gives something back. A film becomes a stone, the stone a film again, the film grows mould: what one creature leaves behind is food for the next, and a picture ends up where no single tool would have taken it.",
+    "zh": "这些工具是一件一件做出来的，彼此并不认识。在这里，它们住进同一座像地层一样剖开的园区，各自成为一只会吃、会吐的怪东西。影片变成石头，石头又变回影片，影片再发霉：一只吐出来的，是下一只的食物，画面于是走到任何一件工具单独都到不了的地方。"
+  },
+  "how": {
+    "en": "Drop a picture, a film or a sound into the pool. Pick it up, and the creatures that can eat it open their mouths; the others go to sleep. Drag it to one of them and its tool opens with the piece already inside. Whatever is saved there returns to the park, to be kept in one of three layers of water: raw material, process, finished work. The two-headed worm mixes two pieces into a third, the moth suggests a way not yet taken, and every piece remembers where it came from. Everything stays in the browser; the whole pool can be taken along as one file.",
+    "zh": "把一张图、一段影片或声音放进水池。拿起它，吃得下的怪东西张开嘴，吃不下的闭眼睡觉。拖给其中一只，工具随即打开，素材已经在里面。在那里存下的东西会回到园区，留在三层水中的一层：原素材、过程、作品。双头虫把两份搅成第三份，飞虫指一条没走过的路，每件东西都记得自己从哪里来。素材只留在自己的浏览器里，整座池子可以打包成一个文件带走。"
+  },
+  "links": [
+    {
+      "title": {
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
+      },
+      "url": "https://quinnmeleon.github.io/tools/playground/"
+    }
+  ],
+  "hidden": false,
+  "tags": [],
+  "steps": [],
+  "images": [
+    {
+      "file": "01-park.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A pixel park cut open like ground: a haunted house with one eye, a bone roller coaster, mushrooms, a two-headed worm and a pool",
+        "zh": "像地层一样剖开的像素园区：独眼鬼屋、骨头过山车、蘑菇、双头虫和一座水池"
+      }
+    },
+    {
+      "file": "02-feeding.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "A drawing carried to the mushrooms, which open their mouth while other creatures sleep",
+        "zh": "把一张画送到蘑菇面前，它张开了嘴，别的怪东西闭着眼睡觉"
+      }
+    },
+    {
+      "file": "03-worm.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "Two drawings cut into strips and mixed into one face by the two-headed worm",
+        "zh": "双头虫把两张画切成条，搅成一张脸"
+      }
+    }
+  ],
+  "films": [
+    {
+      "file": "use.mp4",
+      "small": "use-small.mp4",
+      "still": "01-park.jpg",
+      "length": "0:23",
+      "ratio": 1.7778
+    }
+  ]
+}

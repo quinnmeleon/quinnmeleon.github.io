@@ -2,6 +2,9 @@
 import { t, count, parts, KINDS } from './content.mjs';
 import { arrange } from './roots.mjs';
 
+// A work that is a tool visitors can open and use.
+const playable = w => w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
+
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -65,7 +68,7 @@ export function pages(ctx) {
   const card = (w, sizes, eager) => {
     const im = w.images[0],
       more = contents(w);
-    return `<a class="w" href="${workHref(w)}" data-id="${w.id}" style="--a:${(im.web.w / im.web.h).toFixed(4)}"><span class="pic">${picture(im, sizes, { eager })}</span><span class="cap"><b>${esc(T(w.title))}</b><span>${esc(join([T(w.date)]))}</span>${more ? `<span>${esc(cap(more))}</span>` : ''}${w.steps.length && w.text ? `<span class="brief">${esc(T(w.text))}</span>` : ''}</span></a>`;
+    return `<a class="w" href="${workHref(w)}" data-id="${w.id}" style="--a:${(im.web.w / im.web.h).toFixed(4)}"><span class="pic">${picture(im, sizes, { eager })}</span><span class="cap"><b>${esc(T(w.title))}</b><span>${esc(join([T(w.date)]))}</span>${more ? `<span>${esc(cap(more))}</span>` : ''}${(w.steps.length || playable(w)) && w.text ? `<span class="brief">${esc(T(w.text))}</span>` : ''}</span></a>`;
   };
 
   /** The sketchbook, open at this page. */
@@ -353,7 +356,7 @@ export function pages(ctx) {
       })
       .join('');
     // The page of a tool is about using it, so its versions are not shown; Living Brush keeps them.
-    const isTool = c.id === 'digital' && w.id !== 'living-brush' && w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
+    const isTool = c.id === 'digital' && w.id !== 'living-brush' && playable(w);
     const steps = !isTool && w.steps.length
       ? `<details class="wk-steps"><summary><h2>${W('steps')}</h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6"/></svg></summary><div class="wk-made">${w.steps
           .map(s => {
@@ -403,7 +406,7 @@ export function pages(ctx) {
     const cham = w.id === 'the-chameleon' ? `<button type="button" class="let-out js-only">${W('letOut')}</button>` : '';
     const summary = w.text ? `<div class="text">${paras(w.text)}</div>` : '';
     const metadata = facts ? `<dl>${facts}</dl>` : '';
-    const info = w.steps.length && summary ? summary + how + open + metadata : metadata + summary + (w.steps.length ? '' : open);
+    const info = (w.steps.length || isTool) && summary ? summary + how + open + metadata : metadata + summary + (w.steps.length ? '' : open);
     add(
       `works/${w.id}/`,
       T(w.title),
