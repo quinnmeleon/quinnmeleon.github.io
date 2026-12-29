@@ -18,7 +18,7 @@ const oddT = { chimera: '吃谁像谁：咬死猎物的，身上长出猎物的�
 const dialT = { mut: '变异', split: '算新种的门槛', breed: '生得多快', life: '活多久', hunger: '饿得多快', grow: '植物长多快', hunt: '捕食冲动', climate: '气候多要命', season: '四季差别', crowd: '同类太多会病', rot: '尸体烂多快', pace: '走多快', doom: '灭绝来得多勤' };
 
 /* ---------- 尺寸与镜头 ---------- */
-function minZ() { return Math.max(view.w / W, view.h / H) * .52; } // 缩得更小看全貌
+function minZ() { return Math.max(view.w / W, view.h / H); } // 世界始终铺满画面，像壁纸一样，不留空边
 function fixCam() { cam.z = clamp(cam.z, minZ(), 15); const a = view.w / 2 / cam.z, b = view.h / 2 / cam.z; cam.x = a >= W / 2 ? W / 2 : clamp(cam.x, a, W - a); cam.y = b >= H / 2 ? H / 2 : clamp(cam.y, b, H - b); }
 function resize() {
   const s = $('stage'); view = { w: s.clientWidth, h: s.clientHeight, d: [Math.min(1.5, devicePixelRatio || 1), 1, .8][quality] };
@@ -122,7 +122,7 @@ function plates(fast) {
     if (!far && frame - lastJob < (speed > 4 ? 40 : 80) && !fast) return;
     if (frame - grounded > 200 || fast || !plate || world.epoch !== shownEpoch) { ground(); drawDitch(); grounded = frame; shownEpoch = world.epoch; }
     const L = layer(spare, cam.z, view.d), c = L.cv.getContext('2d'); spare = null; c.setTransform(L.d, 0, 0, L.d, 0, 0);
-    const ox = L.w / 2 - L.x * L.z, oy = L.h / 2 - L.y * L.z; c.fillStyle = '#cbd3c1'; c.fillRect(0, 0, L.w, L.h); c.imageSmoothingQuality = 'high'; c.drawImage(gnd, ox, oy, W * L.z, H * L.z); c.imageSmoothingQuality = 'low'; { const p = c.createPattern(grain, 'repeat'), u = L.z * .55; p.setTransform(new DOMMatrix([u, 0, 0, u, ox % (512 * u), oy % (512 * u)])); c.fillStyle = p; c.fillRect(0, 0, L.w, L.h); } if (ditched) c.drawImage(ditch, ox, oy, W * L.z, H * L.z);
+    const ox = L.w / 2 - L.x * L.z, oy = L.h / 2 - L.y * L.z; c.drawImage(clim, 0, 0, L.w, L.h); c.imageSmoothingQuality = 'high'; c.drawImage(gnd, ox, oy, W * L.z, H * L.z); c.imageSmoothingQuality = 'low'; { const p = c.createPattern(grain, 'repeat'), u = L.z * .55; p.setTransform(new DOMMatrix([u, 0, 0, u, ox % (512 * u), oy % (512 * u)])); c.fillStyle = p; c.fillRect(0, 0, L.w, L.h); } if (ditched) c.drawImage(ditch, ox, oy, W * L.z, H * L.z);
     job = { L, c, ox, oy, i: 0, list: world.plants.slice().sort((a, b) => a.max - b.max), dead: world.corpses.filter(q => q.age > 150) };
   }
   const { L, c, ox, oy, list, dead } = job, t0 = performance.now(), z = L.z, pk = clamp(Math.ceil(z * L.d), 1, 7), all = list.length + dead.length, max = plate ? 5 : 400;
@@ -139,7 +139,8 @@ function render() {
   plates(holding && tool);
   cx.setTransform(d, 0, 0, d, 0, 0); const ox = w / 2 - cam.x * z, oy = h / 2 - cam.y * z, on = (x, y, m) => { const X = x * z + ox, Y = y * z + oy; return X > -m && Y > -m && X < w + m && Y < h + m; };
   cx.imageSmoothingQuality = 'low';
-  if (plate) { const k = z / plate.z, pw = plate.w * k, ph = plate.h * k, px = plate.x * z + ox - pw / 2, py = plate.y * z + oy - ph / 2; if (px > 0 || py > 0 || px + pw < w || py + ph < h) cx.drawImage(clim, ox, oy, W * z, H * z); if (k === 1) cx.drawImage(plate.cv, Math.round(px * d) / d, Math.round(py * d) / d, pw, ph); else cx.drawImage(plate.cv, px, py, pw, ph); }
+  cx.drawImage(clim, 0, 0, w, h); cx.drawImage(gnd, ox, oy, W * z, H * z);
+  if (plate) { const k = z / plate.z, pw = plate.w * k, ph = plate.h * k, px = plate.x * z + ox - pw / 2, py = plate.y * z + oy - ph / 2; if (k === 1) cx.drawImage(plate.cv, Math.round(px * d) / d, Math.round(py * d) / d, pw, ph); else cx.drawImage(plate.cv, px, py, pw, ph); }
   for (const q of world.corpses) { if (q.age > 260) continue; const c = q.c; if (!c.pts) pose(c); if (!on(q.x, q.y, 80 * z)) continue; cx.globalAlpha = 1 - q.age / 260; Body.draw(cx, q.g, c.p, spriteOf(c), screen(c, 0), z * q.size, c.ph, { far: c.p.L * z * d < 90 }); cx.globalAlpha = 1; }
   const paint = c => {
     if (!on(c.x, c.y, 90 * z)) return; pose(c); const sz = world.size(c), s = z * sz, b = screen(c, c.p.w * .16 * sz * (c.p.legs < 2 ? 2.4 : 1));
@@ -317,10 +318,10 @@ $('pDown').onclick = () => {
   c.drawImage(pic, 150, 190, 1100, 560);
   c.fillStyle = '#2c2619'; c.font = '600 76px "Noto Serif SC", serif'; c.fillText(s.name, 700, 845);
   c.font = '30px "Noto Serif SC", serif'; c.fillStyle = '#5a4a32';
-  c.fillText(`${genusName(s)}${morphList(s).length > 1 ? ' · 变体 ' + morphList(s).join('、') : ''} · ${s.n ? '活着 ' + s.n + ' 只' : '已灭绝'} · 最多时 ${s.peak} 只`, 700, 900);
+  c.fillText(`${genusName(s)}${morphList(s).length > 1 ? ' · 变体 ' + morphList(s).join('、') : ''} · ${s.n ? '活着 ' + s.n + ' 只' : '已灭绝'} · 最多时 ${s.peak} 只`, 700, 900, 1080);
   c.font = '26px "Noto Serif SC", serif'; c.fillStyle = '#6d5f45';
   const rows = describe({ g: s.ref, p: phenotype(s.ref) }).map(r => r.join('：')).join('　');
-  c.fillText(rows.slice(0, 46), 700, 950);
+  c.fillText(rows.slice(0, 46), 640, 950, 1040);
   c.save(); c.translate(1240, 920); c.rotate(-.12); c.strokeStyle = '#9a3f42'; c.lineWidth = 3;
   c.beginPath(); c.arc(0, 0, 52, 0, 7); c.stroke(); c.fillStyle = '#9a3f42'; c.font = '600 30px "Noto Serif SC", serif';
   c.fillText('图鉴', 0, -2); c.font = '20px serif'; c.fillText('No.' + s.id, 0, 28); c.restore();
@@ -332,7 +333,7 @@ const genusName = s => { const gn = world.genera && world.genera.get(s.genus); r
 const morphList = s => Object.entries(s.morphs || {}).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => MORPH[k]);
 function atlas() {
   if ($('atlas').hidden) return; const every = [...world.species.values()].filter(s => s.n > 0 || s.peak >= 5), show = new Set();
-  for (const s of every) if (atlasAll || (s.n > 0 && (s.peak >= 3))) for (const q of atlasTree ? linesOf(s) : [s]) show.add(q);
+  for (const s of every) if (atlasAll || s.n > 0) for (const q of atlasTree ? linesOf(s) : [s]) show.add(q);
   const key = [atlasTree, atlasAll, ...[...show].map(s => s.id + (s.n ? '' : 'x'))].join(); for (const e of document.querySelectorAll('[data-n]')) { const s = world.species.get(+e.dataset.n); if (s && s.n) e.textContent = `活着 ${s.n} 只`; } if (key === atlasKey) return; atlasKey = key;
   $('aTree').setAttribute('aria-pressed', atlasTree); $('aList').setAttribute('aria-pressed', !atlasTree); $('aAll').checked = atlasAll; const live = every.filter(s => s.n > 0).length;
   const generaN = new Set(every.filter(s => s.n > 0).map(s => s.genus)).size;

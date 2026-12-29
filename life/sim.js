@@ -276,7 +276,8 @@ class World {
       gen: par ? par.gen + 1 : 1, sp: 0, state: '刚出来', tx: 0, ty: 0, want: 0, prey: 0, mate: 0, host: 0, riders: 0, hurt: 0, kids: 0, kills: 0, rest: 0, crowd: 0 };
     c.sp = this.classify(g, par ? par.sp : 0);
     const s = this.species.get(c.sp); s.n++; s.total++;
-    { const mk = Math.min(7, g[28] * 8 | 0); (s.morphs ||= {})[mk] = (s.morphs[mk] || 0) + 1; } // 变体：同种内的颜色型 if (s.n > s.peak) s.peak = s.n;
+    { const mk = Math.min(7, g[28] * 8 | 0); (s.morphs ||= {})[mk] = (s.morphs[mk] || 0) + 1; } // 变体：同种内的颜色型
+    if (s.n > s.peak) s.peak = s.n;
     if (!s.told && s.n >= 5 && s.par) { s.told = 1; const p = this.species.get(s.par); this.say(`${s.name}从${p ? p.name : '别处'}里分了出来`, s.id, 'new'); }
     this.creatures.push(c); this.byId.set(c.id, c);
     if (par) for (const [k, i, t] of [['sh', 32, '背上长出了壳'], ['be', 33, '有了脖子和粗腿，开始像兽'], ['bl', 34, '身子散开，长成一圈触手']]) if (!this.firsts[k] && c.p[k] > .12) { this.firsts[k] = 1; this.say(`第 ${c.gen} 代，第一次有东西${t}（${s.name}）`, c.sp, 'first'); }

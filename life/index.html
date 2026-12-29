@@ -15,7 +15,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--bg:#e8e6dc;--ink:#26231d;--dim:#6d675a;--line:#5a524036;--hot:#6a2ff0;--paper:#f4f1e8;--moss:#7a8a5f}
 body{background:radial-gradient(120% 90% at 20% 0%,#f0ecdd 0%,var(--bg) 55%,#ddd8c8 100%)}
@@ -24,7 +24,7 @@ body{background:radial-gradient(120% 90% at 20% 0%,#f0ecdd 0%,var(--bg) 55%,#ddd
 #head{border-bottom:1px solid var(--line)}
 #bar{border-top:1px solid var(--line)}
 .sheet{background:linear-gradient(160deg,#f7f4ec 0%,var(--paper) 45%,#ede9db 100%);border-left:1px solid var(--line);box-shadow:-12px 0 32px #4a42322a,inset 1px 0 0 #ffffffa0}
-.sheet header{background:linear-gradient(180deg,#f7f4ecf2,#f4f1e8e8);backdrop-filter:blur(3px)}
+.sheet header{background:linear-gradient(180deg,#f7f4ec,#f4f1e8)}
 dl,dt,dd,.try,.step,#sList li{border-color:var(--line)}
 .act{border:1px solid #5a524066;border-radius:999px;background:linear-gradient(180deg,#ffffff70,#00000008);box-shadow:inset 0 1px 0 #ffffffc0}
 .act:hover{border-color:var(--moss);color:var(--ink)}
@@ -49,7 +49,7 @@ dl,dt,dd,.try,.step,#sList li{border-color:var(--line)}
 .chapter dl{grid-template-columns:5.2em 1fr}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color:var(--ink);font:400 14px/1.6 "Instrument Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+body{margin:0;color:var(--ink);font:400 14px/1.65 "Noto Serif SC","Songti SC","STSongti-SC","STSong","SimSun","NSimSun",serif;overflow:hidden;display:flex;flex-direction:column}
 button,select,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0 9px;min-height:40px;flex:none;cursor:pointer;white-space:nowrap}
 button:hover{color:var(--hot)}
@@ -69,7 +69,7 @@ button[aria-pressed=true]{color:var(--hot);text-decoration:underline;text-underl
 #bar .gap{flex:1}
 #river{height:104px;flex:none;position:relative}
 #river canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.sheet{position:absolute;right:0;top:0;bottom:0;width:352px;max-width:100%;padding:0 18px 24px;overflow-y:auto;z-index:2}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:352px;max-width:100%;padding:0 18px 24px;overflow-y:auto;z-index:2;background-color:#f4f1e8}
 .sheet[hidden]{display:none}
 .sheet header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;margin:0 -9px 4px 0;z-index:1}
 .sheet h2,#omenT{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-weight:600}.sheet h2{font-size:24px;margin:12px 0 8px;line-height:1.25;letter-spacing:.02em}
@@ -107,7 +107,7 @@ select{font-size:16px;width:100%;min-height:40px;background:transparent;border:0
 #aBody{flex:1;overflow:auto;margin:6px -18px 0;padding:0 18px 24px;overscroll-behavior:contain}.canopy{position:relative}.canopy svg{position:absolute;inset:0}.canopy .node{position:absolute}
 .node{display:block;padding:0;min-height:0;text-align:left;white-space:normal;line-height:1.35;font-size:13px}.node .pic{width:104px;height:72px}.node span{display:block}.node b,.step b{display:block;font:600 16px/1.3 "Noto Serif SC","Songti SC",SimSun,serif}.node.gone .pic{opacity:.45}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px;align-content:start;grid-auto-rows:max-content}.pic{display:block}
-#spec{z-index:4}#pPic{width:100%;height:170px;display:block}#spec h2{display:flex;justify-content:space-between;align-items:center}#pRe{font:400 14px/1.6 "Instrument Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}#pForm{display:flex;gap:8px}#pForm[hidden]{display:none}#pForm input{flex:1;font-size:16px;background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0}#pForm .act{margin:0}
+#spec{z-index:4}#pPic{width:100%;height:170px;display:block}#spec h2{display:flex;justify-content:space-between;align-items:center}#pRe{font:400 14px/1.65 "Noto Serif SC","Songti SC","STSongti-SC","STSong","SimSun","NSimSun",serif;letter-spacing:0}#pForm{display:flex;gap:8px}#pForm[hidden]{display:none}#pForm input{flex:1;font-size:16px;background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0}#pForm .act{margin:0}
 .step{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;width:100%;padding:4px 0;text-align:left;white-space:normal;line-height:1.4;border-top:1px solid var(--line)}.step .pic{width:84px;height:58px}.step span span{display:block}.step.me b{color:var(--hot)}
 button:disabled{opacity:.4;cursor:default}
 #omen{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0;z-index:1}#omen[hidden]{display:none}#omen.go{animation:om 5s ease both}#omenT{font-size:clamp(56px,11vw,150px);line-height:1.1;letter-spacing:.08em;margin:0}#omenS{margin:0;font-size:16px}@keyframes om{0%{opacity:0;transform:translateY(14px)}14%,68%{opacity:1;transform:none}100%{opacity:0}}@media(prefers-reduced-motion:reduce){#omen.go{animation-timing-function:steps(1)}}#all li p{margin:0}
@@ -125,7 +125,7 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
 :root{--accent:#8a6a42}
 #head{border-bottom:3px double #5a4a3266}
 #bar{border-top:3px double #5a4a3266}
-.sheet{border-left:3px double #5a4a3255;background-image:radial-gradient(rgba(120,100,70,.06) 1px,transparent 1.4px);background-size:22px 22px}
+.sheet{border-left:3px double #5a4a3255;background-color:#f4f1e8;background-image:radial-gradient(rgba(120,100,70,.07) 1px,transparent 1.4px),linear-gradient(160deg,#f7f4ec 0%,#f4f1e8 45%,#ede9db 100%);background-size:22px 22px,100% 100%}
 .sheet h2{letter-spacing:.06em}
 .sheet header{border-bottom:1px solid var(--line)}
 #wname{font-family:"Noto Serif SC","Songti SC",serif;font-weight:600;letter-spacing:.08em}
