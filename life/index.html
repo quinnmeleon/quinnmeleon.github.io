@@ -120,6 +120,49 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
 #help.folded{height:auto;bottom:auto;overflow:hidden}
 #help.folded #helpBody{display:none}
 @media(max-width:640px){.sheet:not(#all,#atlas){top:auto;left:0;width:auto;height:68%;border-left:0;border-top:1px solid var(--line);box-shadow:0 -12px 32px #4a42322a,inset 0 1px 0 #ffffffa0}#help.folded{height:auto}#river{height:64px}body.full #river,body.full #bar{display:none}#face{height:140px}button{min-height:44px}#top{overflow-x:auto;scrollbar-width:none}#top button{min-height:38px;padding:0 7px}#head{gap:0 10px}#stat{font-size:13px}#news{font-size:13px}#bar button{padding:0 7px}.sheet h2{font-size:21px}}
+
+/* 复古自然史图鉴：双线边框、铜版角饰、印章感 */
+:root{--accent:#8a6a42}
+#head{border-bottom:3px double #5a4a3266}
+#bar{border-top:3px double #5a4a3266}
+.sheet{border-left:3px double #5a4a3255;background-image:radial-gradient(rgba(120,100,70,.06) 1px,transparent 1.4px);background-size:22px 22px}
+.sheet h2{letter-spacing:.06em}
+.sheet header{border-bottom:1px solid var(--line)}
+#wname{font-family:"Noto Serif SC","Songti SC",serif;font-weight:600;letter-spacing:.08em}
+#wname::before{content:"❦ ";color:var(--accent)}
+#bHelp{border-color:var(--accent);color:var(--accent)}
+.act{border-color:#5a4a3288}
+#river{border-top:3px double #5a4a3266}
+body[data-age=cyber] #head,body[data-age=cyber] #bar{background:linear-gradient(180deg,#141824,#10141f);color:#cfe8ff}
+body[data-age=cyber] button{color:#cfe8ff}
+body[data-age=macaron] #head,body[data-age=macaron] #bar{background:linear-gradient(180deg,#fdf0f4,#f7e3ec)}
+body[data-age=forest] #head,body[data-age=forest] #bar{background:linear-gradient(180deg,#eef2e2,#e2ead2)}
+body[data-age=glossy] #head,body[data-age=glossy] #bar{background:linear-gradient(180deg,#eef7f2,#dcefe6)}
+/* 全屏收起 */
+body.zen #head,body.zen #bar,body.zen #river,body.zen #tip{display:none}
+#zenBar{position:absolute;right:12px;bottom:12px;z-index:5;display:flex;gap:8px}
+#zenBar[hidden]{display:none}
+#zenBar button,#bZen{border:1px solid #5a4a3266;border-radius:999px;background:linear-gradient(180deg,#f8f4e8ee,#ece5d2ee);box-shadow:0 2px 10px #4a423233;padding:0 14px;font-size:13px}
+#bZen{margin:auto 4px}
+/* 分类图鉴 */
+.genera{overflow:auto}
+details.genus{border-top:1px solid var(--line);padding:6px 0}
+details.genus summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:4px 0}
+details.genus summary::-webkit-details-marker{display:none}
+details.genus summary::before{content:"▸";color:var(--accent)}
+details.genus[open] summary::before{content:"▾"}
+details.genus summary .pic{width:84px;height:54px}
+details.genus summary b{font:600 19px/1.3 "Noto Serif SC","Songti SC",serif;letter-spacing:.05em}
+details.genus .list{padding:8px 0 4px 18px}
+#pGenus{color:var(--accent);font-family:"Noto Serif SC",serif;letter-spacing:.05em;margin:-2px 0 4px}
+
+#treeBar{display:inline-flex;gap:2px;flex-wrap:wrap}
+#treeBar button{border:1px solid #5a4a3244;border-radius:999px;padding:0 10px;min-height:34px;font-size:13px;background:#ffffff55}
+.treeView{overflow:hidden;position:relative}
+.genusCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-top:1px solid var(--line);padding:10px 4px;white-space:normal}
+.genusCard .pic{width:96px;height:62px;flex:none}
+.genusCard b{font:600 20px/1.3 "Noto Serif SC","Songti SC",serif}
+.genusCard .arrow{margin-left:auto;font-size:22px;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -182,6 +225,13 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
       <p>每 10–20 年还有一次大事件：洪水、火山、地裂、外来物种入侵，极少数时候甚至有带着孢子的天外来客坠落，带来没见过的植物和虫。加上原有的冰期、大旱、火山灰、瘟疫、陨石。开 16 倍速看几十年，世界应该已经换了好几副样子——变化来得慢，但每次都翻天覆地。</p>
       <p>大事件前约一季会有征兆写在顶上（云层压低、地面发抖……）。事件发生时画面上会有光圈扩散，地面也会真的变样。每次大事件后世界进入一个新「纪」，以当时最兴旺的种命名，顶上状态栏能看到；点「日志」最上面是世界编年史，开局地貌和每件大事都记在里面，可以回看这个世界是怎么一步步变成现在这样的。</p>
       <p>群居的种还会跟着季节迁徙，半年往暖湿处挪、半年挪回来；四季的冷热明暗差别也看得见，地面会结霜、开裂、洇开。</p>
+      <h3>从一个细胞开始</h3>
+      <p>开局没有虫，只有细胞和藻团：圆圆的球，里面有核，靠鞭毛漂移、吃植物活着。腿、眼睛、颚、翅膀、触手、甲壳、发光、背上共生植物……这些结构要积累几十年才慢慢长出来，而且每个世界长出的组合不一样。第 1 年、第 20 年、第 50 年回头看，应该是完全不同的世界。演化很慢，多数变化只是变体；基因分化积累到明显程度，才算一个新种。</p>
+      <h3>分类：属 → 种 → 变体</h3>
+      <p>图鉴按分类学组织：基因相近的种归同一个属（同属共享词根，比如都姓「苔」），属下面分种，种里面还有颜色不同的变体。点「图鉴」切到名录，就能一层层展开看。每个种的详情页可以下载一张复古图鉴图版 PNG。</p>
+      <h3>画风会换代</h3>
+      <p>世界的外观有自己的时代：史前（岩画化石感）、森系（苔藓雾气）、马卡龙（粉彩圆润）、现代图鉴（干净克制）、赛博朋克（霓虹发光）、油光水滑（高光湿润）。顺序每个世界不同，换代要花几年慢慢渐变，前期慢、后期越来越快，像真实的人类世界。植物一直保持低饱和的底色，生物才是画面里鲜艳或隐蔽的主角——有的警戒色张扬，有的保护色低调。</p>
+      <p>底下功能区可以收起：点左下角「⤢ 全屏」（或按 F），世界全屏，右下角按钮展开回来。滚轮/双指捏合可以缩到看全貌，也可以放大到看清一只虫的纹理。</p>
     </div>
     <div class="chapter" data-ch="death">
       <h3>虫为什么会死</h3>
@@ -213,9 +263,9 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
     <h3>怪规则</h3><div id="odds"></div>
     <h3>轻重</h3><div id="dials"></div><button class="act" id="bReset">全部恢复原样</button></section>
   <section class="sheet" id="atlas" hidden aria-label="图鉴"><header><h2>图鉴</h2><button data-close>关</button></header>
-    <div id="aTop"><button id="aTree">生命树</button><button id="aList">名录</button><label><input type="checkbox" id="aAll">也看灭绝的</label></div><p class="dim" id="aSay"></p><div id="aBody"></div></section>
+    <div id="aTop"><button id="aTree">生命树</button><button id="aList">名录</button><span id="treeBar"><button id="tGenus">按属看</button><button id="tAll">全部展开</button><button id="tFit">适配全貌</button><button id="tOut" aria-label="缩小">－</button><button id="tIn" aria-label="放大">＋</button></span><label><input type="checkbox" id="aAll">也看灭绝的</label></div><p class="dim" id="aSay"></p><div id="aBody"></div></section>
   <section class="sheet" id="spec" hidden aria-label="这个种"><header><span class="dim" id="pState"></span><button data-close>关</button></header>
-    <canvas id="pPic"></canvas><h2><span id="pName"></span><button id="pRe">改名</button></h2><form id="pForm" hidden><input id="pNew" maxlength="8" autocomplete="off" aria-label="新名字"><button class="act">就叫这个</button></form>
+    <canvas id="pPic"></canvas><h2><span id="pName"></span><button id="pRe">改名</button></h2><p id="pGenus"></p><button class="act" id="pDown">⬇ 下载图鉴图版 PNG</button><form id="pForm" hidden><input id="pNew" maxlength="8" autocomplete="off" aria-label="新名字"><button class="act">就叫这个</button></form>
     <p id="pText"></p><button class="act" id="pSee">去看它</button><dl id="pFacts"></dl>
     <h3 id="pLineT">它是怎么变来的</h3><div id="pLine"></div>
     <h3 id="pWhyT">分出来前的一年里</h3><div id="pWhy"></div>
@@ -228,13 +278,14 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
     <h3>换手机、给朋友</h3><p>存成文件，到另一台设备打开这个网页，再从文件读回来。浏览器清理数据时上面的存档会没有，文件不会。</p>
     <button class="act" id="sFile">把现在存成文件</button><label class="act pick">从文件读回来<input type="file" id="sPick"></label></section>
   <section class="sheet" id="all" hidden aria-label="生长日志"><header><h2>编年史与生长日志</h2><span><button id="bSkip">快进 10 代</button><button id="bFirst">第一代 / 最新</button><button data-close>关</button></span></header><h3>世界编年史</h3><ul id="chronicle"></ul><h3>按代看</h3><ul id="logs"></ul></section>
+  <div id="zenBar" hidden><button id="bUnzen">⤡ 展开功能区</button></div>
   <div id="omen" hidden><p id="omenS"></p><p id="omenT"></p></div>
   <div id="load">正在孵化</div>
 </div>
-<div id="bar"><span id="tools" style="display:contents"></span><span class="gap"></span><i></i><span id="speeds" style="display:contents"></span></div>
+<div id="bar"><button id="bZen" title="收起功能区，全屏看世界（F）">⤢ 全屏</button><span id="tools" style="display:contents"></span><span class="gap"></span><i></i><span id="speeds" style="display:contents"></span></div>
 <div id="river"><canvas id="tree" aria-label="谱系：每条线是一个物种，越粗数量越多"></canvas></div>
-<script src="sim.js?v=5"></script>
-<script src="body.js?v=5"></script>
-<script src="view.js?v=5"></script>
+<script src="sim.js?v=6"></script>
+<script src="body.js?v=6"></script>
+<script src="view.js?v=6"></script>
 </body>
 </html>
