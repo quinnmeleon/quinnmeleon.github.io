@@ -327,6 +327,7 @@
             "zh": "实验工具"
           },
           "works": [
+            "playground",
             "living-brush",
             "time-mold",
             "gesture-fossil",
