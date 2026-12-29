@@ -352,6 +352,7 @@ export function pages(ctx) {
         )}</section>`;
       })
       .join('');
+    // The page of a tool is about using it, so its versions are not shown; Living Brush keeps them.
     const isTool = c.id === 'digital' && w.id !== 'living-brush' && w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
     const steps = !isTool && w.steps.length
       ? `<details class="wk-steps"><summary><h2>${W('steps')}</h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6"/></svg></summary><div class="wk-made">${w.steps
@@ -366,7 +367,7 @@ export function pages(ctx) {
       : '';
     const how = w.how ? `<div class="wk-how"><h2>${W('how')}</h2><div class="text">${paras(w.how)}</div></div>` : '';
     const open = w.links.length
-      ? `<p class="wk-open${isTool ? ' wk-tool' : ''}">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
+      ? `<p class="wk-open">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
       : '';
     const jump =
       w.parts.length > 2 && !ctx.preview
@@ -402,7 +403,7 @@ export function pages(ctx) {
     const cham = w.id === 'the-chameleon' ? `<button type="button" class="let-out js-only">${W('letOut')}</button>` : '';
     const summary = w.text ? `<div class="text">${paras(w.text)}</div>` : '';
     const metadata = facts ? `<dl>${facts}</dl>` : '';
-    const info = isTool ? open + summary + how + metadata : w.steps.length && summary ? summary + how + open + metadata : metadata + summary + (w.steps.length ? '' : open);
+    const info = w.steps.length && summary ? summary + how + open + metadata : metadata + summary + (w.steps.length ? '' : open);
     add(
       `works/${w.id}/`,
       T(w.title),

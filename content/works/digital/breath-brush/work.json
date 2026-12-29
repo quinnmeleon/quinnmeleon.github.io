@@ -10,18 +10,18 @@
     "zh": "以声音作画，网页"
   },
   "text": {
-    "en": "Use Breath Brush to draw from sound or to grow an extra layer of marks along an existing drawing. The new marks can be exported separately for collage.",
-    "zh": "用呼吸画笔把声音变成笔迹，也可以沿着已有的画再长出一层线。新长出的线能单独导出，用于拼贴。"
+    "en": "A brush without a hand. It draws when it hears something: humming, speech, music, a breath. The lines are twisted from several pencil strands, like the branches of this website. The brush remembers what it has heard and grows tired of it, so that the same sound does not always lead to the same line.",
+    "zh": "一支不用手的画笔。听见声音，它就画：哼唱、说话、音乐，或轻轻一口气。线条由几股铅笔线绞成，与这个网站里的树枝同出一处。它记得听过的声音，也会听腻，因此同样的声音不一定得到同样的线。"
   },
   "how": {
-    "en": "Add a drawing, turn on the microphone or load an audio file. Hold Space to draw without sound. Press the canvas to gather the strokes. Save a PNG with optional layers or a transparent background, or export a silent video of the drawing.",
-    "zh": "放入一张画，再打开麦克风或导入音频。没有声音输入时可以按住空格。按住画面会让线聚过来。可选择图层和透明底存成 PNG，也可导出绘画过程的无声视频。"
+    "en": "Turn on the microphone or play a song; the space bar also counts as a sound. High sounds climb, low ones sink, a beat throws the line off course, and in silence it grows by itself. A picture laid underneath becomes a line drawing, and the new lines follow its contours. Press, and they gather there. Sound is only measured, never recorded. The drawing is saved with or without the picture, or as a film of its growth.",
+    "zh": "打开麦克风，或放一首歌；没有声音时，按住空格也可以。声音高，线往上爬；声音低，线往下沉；鼓点会让它猛地拐弯；安静下来，它便自己生长。垫一张图，图会变成线描，新的线沿着轮廓走；按住画面，线往那里聚。声音只用来测量，不会录下。存图时可以带上底图，也可以只留线条，还能存下整个生长过程。"
   },
   "links": [
     {
       "title": {
-        "en": "Open tool (Chinese interface)",
-        "zh": "打开工具"
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/breath-brush/"
     }
@@ -54,48 +54,29 @@
   ],
   "images": [
     {
-      "file": "21-drawn.jpg",
+      "file": "01-film.jpg",
       "kind": "work",
-      "caption": {
-        "en": "Strokes following the underlying drawing",
-        "zh": "笔迹顺着底图轮廓生长"
-      },
       "alt": {
-        "en": "Fine strokes follow the lines of a green bird and its surroundings",
-        "zh": "细线沿绿色鸟和周围图形的轮廓延伸"
-      },
-      "full": true
+        "en": "The sketch Turbo Chook, pale, with coloured strands growing along its contours",
+        "zh": "速写 Turbo Chook 变淡，彩色的线沿着轮廓生长"
+      }
     },
     {
-      "file": "31-strokes-only.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Export only the newly drawn strokes",
-        "zh": "单独导出新画出来的线"
-      },
+      "file": "02-lines.jpg",
+      "kind": "work",
       "alt": {
-        "en": "Export only the newly drawn strokes",
-        "zh": "单独导出新画出来的线"
+        "en": "Only the new lines: twisted strands in many colours on an empty ground",
+        "zh": "只留下新长出的线：许多颜色绞在一起，底是空的"
       }
     }
   ],
-  "parts": [
+  "films": [
     {
-      "id": "using-tool",
-      "title": {
-        "en": "Using the tool",
-        "zh": "实际使用"
-      },
-      "text": {
-        "en": "Add Turbo Chook as the backing image. Hold Space to draw without a microphone and press the canvas to gather the strokes. In the save menu, uncheck the photo and traced outline to isolate what the brush drew.",
-        "zh": "把《Turbo Chook》放成底图。按住空格触发画笔，再按住画面让线聚过去。存图时取消“带照片”和“带线描”，就能单独看到画笔新增的线。"
-      },
-      "rows": [
-        [
-          "31-strokes-only.jpg"
-        ]
-      ]
+      "file": "use.mp4",
+      "small": "use-small.mp4",
+      "still": "01-film.jpg",
+      "length": "0:11",
+      "ratio": 1.4356
     }
   ]
 }

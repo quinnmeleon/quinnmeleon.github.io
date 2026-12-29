@@ -10,18 +10,18 @@
     "zh": "相机，网页"
   },
   "text": {
-    "en": "Use Other Senses to turn a clip or camera feed into footage with delayed colours, traces of movement or a compound-eye view. Export a short clip or a single still.",
-    "zh": "用异种感官相机处理视频或摄像头画面，得到颜色延迟、动作残影或复眼效果，再导出短片或静帧。"
+    "en": "A camera with eight senses that no known animal has. In one, colours arrive one after another; in another, a thing becomes visible only after it has left; in a third, whatever moves bends its surroundings. An ordinary camera promises to show what is there. This one shows how much of that depends on who is looking.",
+    "zh": "一台带有八种感官的相机，没有哪种已知的动物拥有它们。有的让颜色先后到达，有的要等东西离开以后才看见它，有的让移动的东西拖弯周围的一切。普通的相机承诺呈现眼前的一切，这一台呈现的是：眼前有什么，取决于谁在看。"
   },
   "how": {
-    "en": "Open the camera or load a clip. Choose a mode, or combine one visibility mode with one form mode. Hold the image to see the source. Save a still as JPG or transparent PNG, or record up to thirty seconds.",
-    "zh": "打开摄像头或导入短片。可以选一种模式，也可以把一种控制可见性的模式和一种改变形态的模式叠起来。按住画面可暂看原影像。可存 JPG、透明 PNG，或录制最长三十秒的短片。"
+    "en": "Turn on the camera or play a film, choose a sense and stay on one place. The senses can be combined and each can be made stronger or weaker. Press on the picture to see it with ordinary eyes. All of them share one memory of what has been seen. Photographs can be saved on a transparent ground, films up to thirty seconds. Nothing leaves the device.",
+    "zh": "打开摄像头，或放一段影片，选一种感官，对着一个地方看一会儿。几种感官可以叠在一起，强弱可以分别调。按住画面，换回普通的眼睛。它们共用一份对画面的记忆。照片可以存成透明底，影片最长三十秒，画面不会离开这台设备。"
   },
   "links": [
     {
       "title": {
-        "en": "Open tool (Chinese interface)",
-        "zh": "打开工具"
+        "en": "Play (in Chinese)",
+        "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/other-senses/"
     }
@@ -54,62 +54,37 @@
   ],
   "images": [
     {
-      "file": "21-compound.jpg",
+      "file": "01-film.jpg",
       "kind": "work",
-      "caption": {
-        "en": "Compound-eye view",
-        "zh": "复眼模式"
-      },
       "alt": {
-        "en": "The eye from the drawing repeats across a field of small cells",
-        "zh": "原画中的眼睛在小格里反复出现"
-      },
-      "full": true
-    },
-    {
-      "file": "31-compound-controls.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Select Compound Eye below the video",
-        "zh": "在视频下方选择“复眼”"
-      },
-      "alt": {
-        "en": "Select Compound Eye below the video",
-        "zh": "在视频下方选择“复眼”"
+        "en": "A drawn eye split into yellow, magenta and cyan by colours that arrive late",
+        "zh": "一只画出来的眼睛，因为颜色先后到达而散成黄、品红和青"
       }
     },
     {
-      "file": "32-late-mode.jpg",
-      "kind": "process",
-      "part": "using-tool",
-      "caption": {
-        "en": "Switch to Late to separate colours in motion",
-        "zh": "切换到“迟到”，看运动中的颜色错位"
-      },
+      "file": "02-absence.jpg",
+      "kind": "work",
       "alt": {
-        "en": "Switch to Late to separate colours in motion",
-        "zh": "切换到“迟到”，看运动中的颜色错位"
+        "en": "A drawn eye in front of the grey trail of the places it has left",
+        "zh": "画出来的眼睛，身后是它离开过的地方浮出的灰色影子"
+      }
+    },
+    {
+      "file": "03-soft.jpg",
+      "kind": "work",
+      "alt": {
+        "en": "The eye pulled out of shape, the paper around it turning violet",
+        "zh": "眼睛被拖变形，周围的纸变成淡紫色"
       }
     }
   ],
-  "parts": [
+  "films": [
     {
-      "id": "using-tool",
-      "title": {
-        "en": "Using the tool",
-        "zh": "实际使用"
-      },
-      "text": {
-        "en": "Load a moving crop of The Sun Scorches My Eyes. Select Compound Eye to repeat fragments across small cells, then switch to Late to offset the colour channels as the clip moves.",
-        "zh": "导入由《阳光灼痛我的眼睛》制成的移动短片。先选“复眼”，让局部在小格中重复，再切到“迟到”，看不同颜色在运动中错开。"
-      },
-      "rows": [
-        [
-          "31-compound-controls.jpg",
-          "32-late-mode.jpg"
-        ]
-      ]
+      "file": "use.mp4",
+      "small": "use-small.mp4",
+      "still": "01-film.jpg",
+      "length": "0:12",
+      "ratio": 1.7778
     }
   ]
 }
