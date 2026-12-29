@@ -1,7 +1,7 @@
 // 画面、工具、规则面板、谱系。生态规则在 sim.js。
 (function () {
 'use strict';
-const { World, phenotype, G, W, H, CW, CH, BS, BW, BH, YEAR, DIALS, ODD, WHEN, THEN, DOOM, BIOMES, AGES, clamp } = Life, $ = i => document.getElementById(i);
+const { World, phenotype, G, W, H, CW, CH, BS, BW, BH, YEAR, DIALS, ODD, WHEN, THEN, DOOM, clamp } = Life, $ = i => document.getElementById(i);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = $('world'), cx = cv.getContext('2d'), river = $('tree'), rx = river.getContext('2d');
 let world, speed = 1, tool = '', sel = 0, follow = false, hiSp = 0, cam = { x: W / 2, y: H / 2, z: 1 }, view = { w: 1, h: 1, d: 1 }, frame = 0, ready = false;
@@ -18,8 +18,8 @@ const oddT = { chimera: '吃谁像谁：咬死猎物的，身上长出猎物的�
 const dialT = { mut: '变异', split: '算新种的门槛', breed: '生得多快', life: '活多久', hunger: '饿得多快', grow: '植物长多快', hunt: '捕食冲动', climate: '气候多要命', season: '四季差别', crowd: '同类太多会病', rot: '尸体烂多快', pace: '走多快', doom: '灭绝来得多勤' };
 
 /* ---------- 尺寸与镜头 ---------- */
-function minZ() { return Math.max(view.w / W, view.h / H); } // 世界始终铺满画面，像壁纸一样，不留空边
-function fixCam() { cam.z = clamp(cam.z, minZ(), 15); const a = view.w / 2 / cam.z, b = view.h / 2 / cam.z; cam.x = a >= W / 2 ? W / 2 : clamp(cam.x, a, W - a); cam.y = b >= H / 2 ? H / 2 : clamp(cam.y, b, H - b); }
+function minZ() { return Math.max(view.w / W, view.h / H); }
+function fixCam() { cam.z = clamp(cam.z, minZ(), 7); const a = view.w / 2 / cam.z, b = view.h / 2 / cam.z; cam.x = clamp(cam.x, a, W - a); cam.y = clamp(cam.y, b, H - b); }
 function resize() {
   const s = $('stage'); view = { w: s.clientWidth, h: s.clientHeight, d: [Math.min(1.5, devicePixelRatio || 1), 1, .8][quality] };
   cv.width = view.w * view.d; cv.height = view.h * view.d; river.width = river.clientWidth * view.d; river.height = river.clientHeight * view.d;
@@ -27,28 +27,6 @@ function resize() {
 }
 const toWorld = (px, py) => [(px - view.w / 2) / cam.z + cam.x, (py - view.h / 2) / cam.z + cam.y];
 
-/* ---------- 画风时代：参数化调色，两个时代之间数年渐变 ---------- */
-const AGE_STYLE = {
-  primeval: { sat: .62, light: .95, pastel: 0, neon: 0, gloss: .18, ink: 1.25, rough: 1, dark: 0, round: 0, accent: '#8a6a42' },
-  forest: { sat: .85, light: 1.0, pastel: .08, neon: 0, gloss: .4, ink: .9, rough: .4, dark: 0, round: .3, accent: '#5d7a52' },
-  macaron: { sat: .95, light: 1.08, pastel: .75, neon: 0, gloss: .55, ink: .55, rough: .1, dark: 0, round: 1, accent: '#d98bb0' },
-  modern: { sat: .8, light: 1.02, pastel: .12, neon: 0, gloss: .3, ink: .8, rough: .15, dark: 0, round: .2, accent: '#4a6a8a' },
-  cyber: { sat: 1.5, light: .92, pastel: 0, neon: 1, gloss: .7, ink: .7, rough: .2, dark: .85, round: 0, accent: '#00d5ff' },
-  glossy: { sat: 1.12, light: 1.05, pastel: .18, neon: .15, gloss: 1, ink: .6, rough: .05, dark: 0, round: .7, accent: '#3a9a8a' } };
-let ageRev = 0, ageKey = '';
-function applyAge() {
-  if (!world || !world.age) return;
-  const a = AGE_STYLE[world.age.from] || AGE_STYLE.primeval, b = AGE_STYLE[world.age.cur] || a, u = world.ageMix();
-  const mix = {}; for (const k in b) if (k !== 'accent') mix[k] = a[k] + (b[k] - a[k]) * u;
-  Body.setAge(mix);
-  const key = world.age.cur + ':' + Math.round(u * 8);
-  if (key !== ageKey) { ageKey = key; ageRev++; grounded = -999; // 渐变分档重绘，不每帧重算
-    document.body.dataset.age = world.age.cur;
-    document.documentElement.style.setProperty('--accent', u > .5 ? b.accent : a.accent);
-    for (const s of world.species.values()) delete s.col;
-    for (const p of world.plants) { p.cv = null; p.k = 0; }
-  }
-}
 /* ---------- 地面：颜色跟着冷热、干湿、明暗、肥瘦走；旱处开裂，湿处洇开，冷处结霜，热处起砂 ---------- */
 const mk = Body.canvas, GW = 1267, GH = 800, gnd = mk(GW, GH), gx = gnd.getContext('2d'), clim = mk(CW, CH), clx = clim.getContext('2d'), tmp = mk(GW, GH), tx = tmp.getContext('2d'), mask = mk(CW, CH), mx = mask.getContext('2d');
 const layers = []; let grain = null;
@@ -103,8 +81,8 @@ function pose(c) {
 const buf = new Float32Array(16);
 function screen(c, wob) { const s = c.pts, z = cam.z; for (let i = 0; i < 8; i++) { let x = s[i * 2], y = s[i * 2 + 1]; if (wob && i) { const q = Math.min(7, i + 1) * 2, r = (i - 1) * 2, dx = s[q] - s[r], dy = s[q + 1] - s[r + 1], d = Math.hypot(dx, dy) || 1, w = Math.sin(c.ph * .9 - i * 1.1) * wob * i / 7; x -= dy / d * w; y += dx / d * w; } buf[i * 2] = (x - cam.x) * z + view.w / 2; buf[i * 2 + 1] = (y - cam.y) * z + view.h / 2; } return buf; }
 function spriteOf(c) {
-  const need = clamp(cam.z * view.d, 1.2, 9); // 高 zoom 渲染更精细
-  if (!c.spr || c.sprRev !== c.rev || c.sprAge !== ageRev || c.spr.k < need * .7) { if (c.spr && budget <= 0) return c.spr; budget--; c.spr = Body.sprite(c.g, need); c.sprRev = c.rev; c.sprAge = ageRev; }
+  const need = clamp(cam.z * view.d, 1.2, 5);
+  if (!c.spr || c.sprRev !== c.rev || c.spr.k < need * .7) { if (c.spr && budget <= 0) return c.spr; budget--; c.spr = Body.sprite(c.g, need); c.sprRev = c.rev; }
   return c.spr;
 }
 
@@ -120,12 +98,12 @@ function plates(fast) {
   if (!job) {
     const far = !plate || Math.abs(plate.z / cam.z - 1) > .01 || Math.hypot(plate.x - cam.x, plate.y - cam.y) * cam.z > 30;
     if (!far && frame - lastJob < (speed > 4 ? 40 : 80) && !fast) return;
-    if (frame - grounded > 200 || fast || !plate || world.epoch !== shownEpoch) { ground(); drawDitch(); grounded = frame; shownEpoch = world.epoch; }
+    if (frame - grounded > 200 || fast || !plate) { ground(); drawDitch(); grounded = frame; }
     const L = layer(spare, cam.z, view.d), c = L.cv.getContext('2d'); spare = null; c.setTransform(L.d, 0, 0, L.d, 0, 0);
-    const ox = L.w / 2 - L.x * L.z, oy = L.h / 2 - L.y * L.z; c.drawImage(clim, 0, 0, L.w, L.h); c.imageSmoothingQuality = 'high'; c.drawImage(gnd, ox, oy, W * L.z, H * L.z); c.imageSmoothingQuality = 'low'; { const p = c.createPattern(grain, 'repeat'), u = L.z * .55; p.setTransform(new DOMMatrix([u, 0, 0, u, ox % (512 * u), oy % (512 * u)])); c.fillStyle = p; c.fillRect(0, 0, L.w, L.h); } if (ditched) c.drawImage(ditch, ox, oy, W * L.z, H * L.z);
+    const ox = L.w / 2 - L.x * L.z, oy = L.h / 2 - L.y * L.z; c.fillStyle = '#cbd3c1'; c.fillRect(0, 0, L.w, L.h); c.imageSmoothingQuality = 'high'; c.drawImage(gnd, ox, oy, W * L.z, H * L.z); c.imageSmoothingQuality = 'low'; { const p = c.createPattern(grain, 'repeat'), u = L.z * .55; p.setTransform(new DOMMatrix([u, 0, 0, u, ox % (512 * u), oy % (512 * u)])); c.fillStyle = p; c.fillRect(0, 0, L.w, L.h); } if (ditched) c.drawImage(ditch, ox, oy, W * L.z, H * L.z);
     job = { L, c, ox, oy, i: 0, list: world.plants.slice().sort((a, b) => a.max - b.max), dead: world.corpses.filter(q => q.age > 150) };
   }
-  const { L, c, ox, oy, list, dead } = job, t0 = performance.now(), z = L.z, pk = clamp(Math.ceil(z * L.d), 1, 7), all = list.length + dead.length, max = plate ? 5 : 400;
+  const { L, c, ox, oy, list, dead } = job, t0 = performance.now(), z = L.z, pk = clamp(Math.ceil(z * L.d), 1, 4), all = list.length + dead.length, max = plate ? 5 : 400;
   while (job.i < all && performance.now() - t0 < max) { for (let n = 0; n < 12 && job.i < all; n++) { const i = job.i++, p = i < list.length ? list[i] : dead[i - list.length], x = p.x * z + ox, y = p.y * z + oy, m = 95 * z; if (x < -m || y < -m || x > L.w + m || y > L.h + m) continue;
     if (i < list.length) { if (!p.cv || p.k < pk) { hide(p, 'cv', Body.plant(p, pk)); hide(p, 'k', pk); } const s = (.42 + .58 * Math.sqrt(clamp(p.e / p.max))) * z * p.cv.R; c.drawImage(p.cv, x - s, y - s, 2 * s, 2 * s); }
     else { const q = p.c; if (!q.pts) pose(q); if (!p.bare) p.bare = Body.sprite(p.g, clamp(z * L.d, 1, 3), true); const b = place(q, z, ox, oy); c.globalAlpha = clamp(p.e / p.e0 * 1.6); Body.draw(c, p.g, q.p, p.bare, b, z * p.size, q.ph, { bare: 1, far: 1 }); c.globalAlpha = 1; } } }
@@ -134,13 +112,12 @@ function plates(fast) {
 const flat = new Float32Array(16);
 function place(c, z, ox, oy) { for (let i = 0; i < 16; i += 2) { flat[i] = c.pts[i] * z + ox; flat[i + 1] = c.pts[i + 1] * z + oy; } return flat; }
 function render() {
-  frame++; budget = 3; if (frame % 20 === 0) applyAge(); const { w, h, d } = view, z = cam.z;
+  frame++; budget = 3; const { w, h, d } = view, z = cam.z;
   if (follow && sel) { const c = world.byId.get(sel); if (c) { cam.x += (c.x - cam.x) * .08; cam.y += (c.y - cam.y) * .08; fixCam(); } }
   plates(holding && tool);
   cx.setTransform(d, 0, 0, d, 0, 0); const ox = w / 2 - cam.x * z, oy = h / 2 - cam.y * z, on = (x, y, m) => { const X = x * z + ox, Y = y * z + oy; return X > -m && Y > -m && X < w + m && Y < h + m; };
   cx.imageSmoothingQuality = 'low';
-  cx.drawImage(clim, 0, 0, w, h); cx.drawImage(gnd, ox, oy, W * z, H * z);
-  if (plate) { const k = z / plate.z, pw = plate.w * k, ph = plate.h * k, px = plate.x * z + ox - pw / 2, py = plate.y * z + oy - ph / 2; if (k === 1) cx.drawImage(plate.cv, Math.round(px * d) / d, Math.round(py * d) / d, pw, ph); else cx.drawImage(plate.cv, px, py, pw, ph); }
+  if (plate) { const k = z / plate.z, pw = plate.w * k, ph = plate.h * k, px = plate.x * z + ox - pw / 2, py = plate.y * z + oy - ph / 2; if (px > 0 || py > 0 || px + pw < w || py + ph < h) cx.drawImage(clim, ox, oy, W * z, H * z); if (k === 1) cx.drawImage(plate.cv, Math.round(px * d) / d, Math.round(py * d) / d, pw, ph); else cx.drawImage(plate.cv, px, py, pw, ph); }
   for (const q of world.corpses) { if (q.age > 260) continue; const c = q.c; if (!c.pts) pose(c); if (!on(q.x, q.y, 80 * z)) continue; cx.globalAlpha = 1 - q.age / 260; Body.draw(cx, q.g, c.p, spriteOf(c), screen(c, 0), z * q.size, c.ph, { far: c.p.L * z * d < 90 }); cx.globalAlpha = 1; }
   const paint = c => {
     if (!on(c.x, c.y, 90 * z)) return; pose(c); const sz = world.size(c), s = z * sz, b = screen(c, c.p.w * .16 * sz * (c.p.legs < 2 ? 2.4 : 1));
@@ -154,10 +131,6 @@ function render() {
   for (const c of riders) { const o = world.byId.get(c.host); if (o && o.pts) { c.a = Math.atan2(o.pts[1] - o.pts[7], o.pts[0] - o.pts[6]) + .5; c.x = o.pts[6]; c.y = o.pts[7]; } paint(c); }
   if (thing) { cx.strokeStyle = '#6a2ff0'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(thing.x * z + ox, thing.y * z + oy, thing.kind === 'land' ? 10 : (thing.kind === 'plant' ? Body.radius(thing.o.max) * (.42 + .58 * Math.sqrt(clamp(thing.o.e / thing.o.max))) : 24) * z + 6, 0, 7); cx.stroke(); }
   if (world.event && world.event.kind === 'meteor' && world.t - world.event.t < 130) { const E = world.event, u = (world.t - E.t) / 130, x = E.x * z + ox, y = E.y * z + oy; for (let i = 0; i < 4; i++) { cx.globalAlpha = (1 - u) * .7; cx.strokeStyle = '#161417'; cx.lineWidth = 9 * (1 - u) / (i + 1); cx.beginPath(); cx.arc(x, y, (60 + u * 520 - i * 34) * z > 0 ? (60 + u * 520 - i * 34) * z : 0, 0, 7); cx.stroke(); } cx.globalAlpha = 1; }
-  for (const f of world.fx || []) { const u = (world.t - f.t) / (YEAR * 1.2); if (u < 0 || u > 1) continue; const x = f.x * z + ox, y = f.y * z + oy;
-    cx.globalAlpha = (1 - u) * .5; cx.strokeStyle = f.kind === 'alien' ? '#6a2ff0' : '#4a4232'; cx.lineWidth = 2.5 * (1 - u) + .5;
-    cx.beginPath(); cx.arc(x, y, (30 + u * 420) * z, 0, 7); cx.stroke();
-    cx.globalAlpha = (1 - u) * .16; cx.fillStyle = f.kind === 'alien' ? '#6a2ff0' : '#7a8a5f'; cx.beginPath(); cx.arc(x, y, 130 * z * (1 - u * .5), 0, 7); cx.fill(); cx.globalAlpha = 1; }
   if (tool && brushAt) { cx.strokeStyle = '#1b1b1c'; cx.lineWidth = 1; cx.globalAlpha = .7; const R = tool === 'ditch' || tool === 'fill' ? 14 * z : 130 * z; cx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283, r = R + Math.sin(a * 7 + frame * .06) * Math.min(3, R * .1); cx.lineTo(brushAt.x + Math.cos(a) * r, brushAt.y + Math.sin(a) * r); } cx.stroke(); cx.globalAlpha = 1; }
 }
 
@@ -185,7 +158,7 @@ const spCols = () => { for (const s of world.species.values()) if (s.col) Object
 
 /* ---------- 文字 ---------- */
 const when = t => `第 ${(t / YEAR | 0) + 1} 年${'春夏秋冬'[(t % YEAR) / YEAR * 4 | 0]}`;
-let shownLog = 0, shownEpoch = -1, shownFlash = null;
+let shownLog = 0;
 const TIP = {
   starve: '最近饿死的虫比较多。食物不够了：选下面的“弄湿”或“照亮”涂在植物附近让它长快点，或者点“改规则”把“饿得多快”调低。',
   climate: '最近被气候熬死的虫比较多。这块地对它们太极端了：用加热/降温/弄湿/晒干把地调回温和一点，或者点地面看看哪里待着舒服。',
@@ -208,8 +181,7 @@ function deathTip() {
 function text() {
   deathTip();
   const n = world.creatures.filter(c => !c.dead).length, k = [...world.species.values()].filter(s => s.n >= 3).length;
-  $('stat').textContent = `${when(world.t)} · ${world.age ? AGES[world.age.cur].name + '时代 · ' : ''}${world.era ? world.era.name : ''}，${n} 只活着，${k} 个种`;
-  if (world.flash && world.flash !== shownFlash) { shownFlash = world.flash; grounded = -999; $('omen').hidden = false; $('omenT').textContent = world.flash.title; $('omenS').textContent = world.flash.sub; $('omen').classList.remove('go'); void $('omen').offsetWidth; $('omen').classList.add('go'); }
+  $('stat').textContent = `${when(world.t)}，${n} 只活着，${k} 个种`;
   const l = world.log[world.log.length - 1]; if (l && l !== shownLog) { shownLog = l; $('news').textContent = l.text; } if (!$('all').hidden && world.pages.length !== drawn) logs(); if (frame % 60 === 0) atlas();
 }
 let drawn = 0;
@@ -227,9 +199,6 @@ function change(p, q) {
   return o.length ? o.join('，') + '。' : '几乎没变。';
 }
 function logs() {
-  const ch = $('chronicle');
-  if (ch && world.chronicle) { const key = world.chronicle.length + ':' + (world.chronicle[world.chronicle.length - 1] || {}).t;
-    if (ch.dataset.k !== key) { ch.dataset.k = key; ch.replaceChildren(...world.chronicle.slice().reverse().map(c => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = `${when(c.t)} · ${c.title}`; const p = document.createElement('p'); p.className = 'dim'; p.textContent = c.text; li.append(b, p); return li; })); } }
   const P = world.pages, box = $('logs'), had = new Map([...box.children].map(e => [+e.dataset.t, e])), end = $('all').scrollTop + $('all').clientHeight > $('all').scrollHeight - 60 && drawn; drawn = P.length;
   box.replaceChildren(...P.map((p, i) => { if (had.has(p.t)) return had.get(p.t);
     const li = document.createElement('li'); li.dataset.t = p.t; if (p.doom) li.className = 'doom'; const mkEl = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
@@ -241,7 +210,7 @@ function logs() {
 const lvl = (v, a) => a[Math.min(a.length - 1, v * a.length | 0)];
 const TEMP = ['很冷', '偏冷', '不冷不热', '偏热', '很热'], WET = ['很旱', '偏旱', '不干不湿', '偏湿', '很湿'];
 function describe(c) {
-  const g = c.g, p = c.p, b = []; if (p.sh > .1) b.push('背着壳'); if (p.be > .1) b.push('有脖子，四条粗腿'); else if (p.bl > .1) b.push('一圈触手'); else b.push(p.legs ? `${p.legs * 2} 条细腿` : '没有腿，靠扭'); if (g[29] > .6) b.push('有翅膀'); if (g[9] > .5) b.push('带刺'); if (p.cell > .45) b.push('还是一个细胞团，靠鞭毛漂移'); if (p.glow > .3) b.push('会发光'); if (p.flat > .45) b.push('扁平贴地'); if (p.sym > .45) b.push('背上共生着植物'); if (p.neck > .3) b.push('长脖子');
+  const g = c.g, p = c.p, b = []; if (p.sh > .1) b.push('背着壳'); if (p.be > .1) b.push('有脖子，四条粗腿'); else if (p.bl > .1) b.push('一圈触手'); else b.push(p.legs ? `${p.legs * 2} 条细腿` : '没有腿，靠扭'); if (g[29] > .6) b.push('有翅膀'); if (g[9] > .5) b.push('带刺');
   return [['吃', lvl(g[G.diet], ['只吃植物', '多半吃植物，也捡尸体', '什么都吃', '多半吃肉', '只吃肉'])], ['身体', b.join('，')], ['眼睛', lvl(g[G.eyes], ['看不见', '看得近', '看得不远', '看得远', '看得很远'])],
     ['性子', g[G.cling] > .6 ? (g[G.give] > .5 ? '爱趴在大动物背上，替它清理' : '爱趴在大动物背上吸它') : g[G.social] > .6 ? '群居，边吃边往同伴靠' : g[G.social] < .3 ? '独居，见到同类就躲' : '有时凑在一起，有时单走'], ['喜欢', `${lvl(g[G.tOpt], TEMP)}、${lvl(g[G.wOpt], WET)}`]];
 }
@@ -284,7 +253,7 @@ let specId = 0;
 function spec(id, was) {
   const s = world.species.get(id) || (was && { id: 0, name: was.name, ref: was.g, par: 0, born: 5, n: 0, peak: was.n, total: was.n }); if (!s) return; specId = s.id;
   $('spec').hidden = false; $('spec').scrollTop = 0; $('pState').textContent = s.n ? `活着 ${s.n} 只` : s.died ? `${yearOf(s.died)}灭绝` : '已经没有了';
-  $('pName').textContent = s.name; $('pGenus').textContent = genusName(s) ? `${genusName(s)} · ${morphList(s).length > 1 ? '变体 ' + morphList(s).join('、') : '暂无明显变体'}` : ''; $('pForm').hidden = true; $('pRe').hidden = !s.id; $('pText').textContent = intro(s); const c = $('pPic'); c.g = null; Body.portrait(c, s.ref, 1);
+  $('pName').textContent = s.name; $('pForm').hidden = true; $('pRe').hidden = !s.id; $('pText').textContent = intro(s); const c = $('pPic'); c.g = null; Body.portrait(c, s.ref, 1);
   const g = s.ref, live = world.creatures.filter(q => !q.dead && q.sp === s.id); facts($('pFacts'), [...describe({ g, p: phenotype(g) }), ['数量', `最多时 ${s.peak} 只，一共出生过 ${s.total} 只`]]);
   $('pSee').hidden = !live.length; $('pSee').onclick = () => { const q = live.find(q => world.byId.has(q.id)); if (!q) return; open('card'); sel = q.id; lastSel = q; follow = true; cam.z = Math.max(cam.z, 2.4); card(); };
   const L = linesOf(s); $('pLineT').hidden = $('pLine').hidden = L.length < 2;
@@ -300,100 +269,26 @@ $('pForm').onsubmit = e => {
   spec(s.id); atlasKey = ''; atlas(); if (!$('all').hidden) { drawn = 0; $('logs').replaceChildren(); logs(); } if (!$('card').hidden) { chainFor = 0; card(); }
 };
 $('bSpec').onclick = () => { if (lastSel) spec(lastSel.sp); };
-/* 下载一张复古图鉴图版：高清 PNG，含完整物种图与分类信息 */
-$('pDown').onclick = () => {
-  const s = world.species.get(specId); if (!s) return;
-  const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 1050; const c = cv.getContext('2d');
-  c.fillStyle = '#f4efe0'; c.fillRect(0, 0, 1400, 1050);
-  for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(120,100,70,${Math.random() * .07})`; c.fillRect(Math.random() * 1400, Math.random() * 1050, 2, 2); }
-  c.strokeStyle = '#5a4a32'; c.lineWidth = 3; c.strokeRect(36, 36, 1328, 978);
-  c.lineWidth = 1; c.strokeRect(52, 52, 1296, 946);
-  c.fillStyle = '#3a3226'; c.textAlign = 'center';
-  c.font = '600 34px "Noto Serif SC", serif'; c.fillText('人 工 生 命 世 界 · 自 然 图 鉴', 700, 118);
-  c.font = '24px "Noto Serif SC", serif'; c.fillStyle = '#6d5f45';
-  c.fillText(`${world.seed.toString(36).toUpperCase()} 号世界 · ${BIOMES[world.biome] ? BIOMES[world.biome].name : ''} · ${world.age ? AGES[world.age.cur].name + '时代' : ''} · 第 ${Math.floor(world.t / YEAR) + 1} 年`, 700, 162);
-  const pic = document.createElement('canvas'); pic.style.width = '1100px'; pic.style.height = '560px';
-  Object.defineProperty(pic, 'clientWidth', { value: 1100 }); Object.defineProperty(pic, 'clientHeight', { value: 560 });
-  Body.portrait(pic, s.ref, 1);
-  c.drawImage(pic, 150, 190, 1100, 560);
-  c.fillStyle = '#2c2619'; c.font = '600 76px "Noto Serif SC", serif'; c.fillText(s.name, 700, 845);
-  c.font = '30px "Noto Serif SC", serif'; c.fillStyle = '#5a4a32';
-  c.fillText(`${genusName(s)}${morphList(s).length > 1 ? ' · 变体 ' + morphList(s).join('、') : ''} · ${s.n ? '活着 ' + s.n + ' 只' : '已灭绝'} · 最多时 ${s.peak} 只`, 700, 900, 1080);
-  c.font = '26px "Noto Serif SC", serif'; c.fillStyle = '#6d5f45';
-  const rows = describe({ g: s.ref, p: phenotype(s.ref) }).map(r => r.join('：')).join('　');
-  c.fillText(rows.slice(0, 46), 640, 950, 1040);
-  c.save(); c.translate(1240, 920); c.rotate(-.12); c.strokeStyle = '#9a3f42'; c.lineWidth = 3;
-  c.beginPath(); c.arc(0, 0, 52, 0, 7); c.stroke(); c.fillStyle = '#9a3f42'; c.font = '600 30px "Noto Serif SC", serif';
-  c.fillText('图鉴', 0, -2); c.font = '20px serif'; c.fillText('No.' + s.id, 0, 28); c.restore();
-  cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${s.name}-图鉴.png`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
-};
-let atlasKey = '', atlasTree = true, atlasAll = false, treeGenus = -1, treeScale = 0; // -1=按属总览，0=全部展开，>0=只看这个属；treeScale 0=适配全貌
-const MORPH = ['黛蓝型', '苔绿型', '鸢紫型', '莓紫型', '朱赤型', '锈铜型', '沙蜡型', '灰霜型'];
-const genusName = s => { const gn = world.genera && world.genera.get(s.genus); return gn ? gn.name : ''; };
-const morphList = s => Object.entries(s.morphs || {}).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => MORPH[k]);
+let atlasKey = '', atlasTree = true, atlasAll = false;
 function atlas() {
   if ($('atlas').hidden) return; const every = [...world.species.values()].filter(s => s.n > 0 || s.peak >= 5), show = new Set();
-  for (const s of every) if (atlasAll || s.n > 0) for (const q of atlasTree ? linesOf(s) : [s]) show.add(q);
+  for (const s of every) if (atlasAll || (s.n > 0 && (s.peak >= 3))) for (const q of atlasTree ? linesOf(s) : [s]) show.add(q);
   const key = [atlasTree, atlasAll, ...[...show].map(s => s.id + (s.n ? '' : 'x'))].join(); for (const e of document.querySelectorAll('[data-n]')) { const s = world.species.get(+e.dataset.n); if (s && s.n) e.textContent = `活着 ${s.n} 只`; } if (key === atlasKey) return; atlasKey = key;
   $('aTree').setAttribute('aria-pressed', atlasTree); $('aList').setAttribute('aria-pressed', !atlasTree); $('aAll').checked = atlasAll; const live = every.filter(s => s.n > 0).length;
-  const generaN = new Set(every.filter(s => s.n > 0).map(s => s.genus)).size;
-  $('aSay').textContent = atlasTree ? `从左往右，左边变成了右边。${atlasAll ? '淡的已经灭绝。' : '这里是还活着的种和它们的祖先。'}点一个看它的介绍。` : `活着 ${generaN} 个属、${live} 个种${atlasAll ? `，灭绝 ${every.length - live} 种` : ''}。同属的种基因相近，点开属看底下的种和变体。`;
+  $('aSay').textContent = atlasTree ? `从左往右，左边变成了右边。${atlasAll ? '淡的已经灭绝。' : '这里是还活着的种和它们的祖先。'}点一个看它的介绍。` : `活着 ${live} 种${atlasAll ? `，灭绝 ${every.length - live} 种` : ''}。点一个看它的介绍。`;
   const node = (s, note) => { const b = el('button', 'node' + (s.n ? '' : ' gone')), t = el('span'), n = el('span', 'dim', s.n ? `活着 ${s.n} 只` : `${yearOf(s.died || s.born)}灭绝`); if (s.n) n.dataset.n = s.id; t.append(el('b', '', s.name), n); if (note) t.append(el('span', 'dim', note)); b.append(face(s.ref), t); b.onclick = () => spec(s.id); return b; };
   const box = $('aBody'), keepX = box.scrollLeft; box.className = atlasTree ? 'tree' : 'list';
-  $('treeBar').style.display = atlasTree ? '' : 'none';
-  if (atlasTree && treeGenus === -1) { // 默认按属折叠：一页看全所有属，点箭头展开后代
-    const byG = new Map(); for (const s of show) { if (!byG.has(s.genus)) byG.set(s.genus, []); byG.get(s.genus).push(s); }
-    const groups = [...byG.entries()].map(([gid, list]) => ({ gid, list, alive: list.reduce((a, s) => a + s.n, 0), live: list.filter(s => s.n > 0).length })).sort((a, b) => (b.live > 0) - (a.live > 0) || b.alive - a.alive);
-    $('aSay').textContent = `生命树按属折叠：${groups.length} 个属。点一个属，展开它的后代；也可以一键全部展开。`;
-    box.replaceChildren(...groups.map(gr => { const rep0 = gr.list.find(s => s.n > 0) || gr.list[0];
-      const b = el('button', 'genusCard'), t = el('span');
-      t.append(el('b', '', genusName(rep0) || '未归属'), el('span', 'dim', ` ${gr.live} 个种活着 · 共 ${gr.alive} 只 · 一共 ${gr.list.length} 个种`));
-      b.append(face(rep0.ref), t, el('span', 'arrow', '›'));
-      b.onclick = () => { treeGenus = gr.gid; treeScale = 0; atlasKey = ''; atlas(); };
-      return b; }));
-    return;
-  }
-  if (atlasTree && treeGenus > 0) for (const s of [...show]) if (s.genus !== treeGenus) show.delete(s);
-  if (!atlasTree) { box.style.height = ''; box.className = 'genera';
-    const byG = new Map(); for (const s of show) { if (!byG.has(s.genus)) byG.set(s.genus, []); byG.get(s.genus).push(s); }
-    const groups = [...byG.entries()].map(([gid, list]) => ({ gid, list: list.sort((a, b) => (b.n > 0) - (a.n > 0) || b.n - a.n), alive: list.reduce((a, s) => a + s.n, 0), live: list.filter(s => s.n > 0).length }))
-      .sort((a, b) => (b.live > 0) - (a.live > 0) || b.alive - a.alive);
-    box.replaceChildren(...groups.map(gr => {
-      const det = el('details', 'genus'); if (gr.live && groups.indexOf(gr) < 6) det.open = true;
-      const rep0 = gr.list.find(s => s.n > 0) || gr.list[0];
-      const sum = el('summary'); sum.append(face(rep0.ref), el('b', '', genusName(rep0) || '未归属'), el('span', 'dim', ` ${gr.live} 个种活着 · 共 ${gr.alive} 只${gr.list.length > gr.live ? ` · 灭绝 ${gr.list.length - gr.live} 种` : ''}`));
-      const inner = el('div', 'list');
-      inner.replaceChildren(...gr.list.map(s => { const mo = morphList(s); return node(s, mo.length > 1 ? '变体：' + mo.join('、') : ''); }));
-      det.append(sum, inner); return det;
-    })); return; }
+  if (!atlasTree) { box.style.height = ''; box.replaceChildren(...[...show].sort((a, b) => (b.n > 0) - (a.n > 0) || (a.n > 0 ? b.n - a.n : b.died - a.died)).map(s => node(s, ''))); return; }
   // 每个种一格：同一列离祖先一样远，父母摆在孩子们中间
   const kids = new Map(), roots = [], pos = new Map(), CW2 = innerWidth < 640 ? 196 : 236, RH = 146; for (const s of [...show].sort((a, b) => a.born - b.born)) { const p = upOf(s); if (p && show.has(p)) kids.set(p, [...(kids.get(p) || []), s]); else roots.push(s); }
   let row = 0, deep = 0; const put = (s, d) => { deep = Math.max(deep, d); const k = kids.get(s); if (!k) { pos.set(s, [d, row++]); return; } k.forEach(q => put(q, d + 1)); pos.set(s, [d, (pos.get(k[0])[1] + pos.get(k[k.length - 1])[1]) / 2]); }; roots.forEach(s => put(s, 0));
   const w = (deep + 1) * CW2, h = row * RH, NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), wrap = el('div', 'canopy'), num = s => 1 + (kids.get(s) || []).reduce((a, q) => a + num(q), 0); svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('aria-hidden', 'true'); wrap.style.width = w + 'px'; wrap.style.height = h + 'px'; wrap.append(svg);
   for (const [p, list] of kids) for (const s of list) { const a = pos.get(p), b = pos.get(s), x0 = a[0] * CW2 + 104, y0 = a[1] * RH + 36, x1 = b[0] * CW2 - 2, y1 = b[1] * RH + 36, r = Body.rng(s.id * 31 + 5); for (let i = 0; i < 3; i++) { const e = document.createElementNS(NS, 'path'), j = () => (r() - .5) * 9; e.setAttribute('d', `M${x0} ${y0 + j() * .5}C${x0 + 50 + j()} ${y0 + j()} ${x1 - 62 + j()} ${y1 + j()} ${x1} ${y1 + j() * .3}`); e.setAttribute('stroke', i ? '#1b1b1c' : s.col ||= Body.color(s.ref)); e.setAttribute('stroke-width', i ? .5 + r() * .5 : Math.min(7, 1.6 + Math.sqrt(num(s)))); e.setAttribute('fill', 'none'); e.setAttribute('stroke-linecap', 'round'); e.setAttribute('opacity', s.n || num(s) > 1 ? 1 : .35); svg.append(e); } }
   for (const [s, [d, y]] of pos) { const p = upOf(s), b = node(s, p && show.has(p) ? differ(p.ref, s.ref, 2) : '最早的祖先'); b.style.left = d * CW2 + 'px'; b.style.top = y * RH + 'px'; b.style.width = CW2 - 30 + 'px'; wrap.append(b); }
-  const fit = Math.min(1, (box.clientWidth - 8) / w, Math.max(.18, (box.clientHeight - 8) / Math.max(1, h)));
-  const sc = treeScale || fit;
-  const view2 = el('div', 'treeView'); view2.style.width = Math.ceil(w * sc) + 'px'; view2.style.height = Math.ceil(h * sc) + 'px';
-  wrap.style.transform = `scale(${sc})`; wrap.style.transformOrigin = '0 0';
-  view2.append(wrap); box.replaceChildren(view2);
-  box.scrollLeft = treeScale ? keepX : 0; box.scrollTop = treeScale ? box.scrollTop : 0;
+  box.replaceChildren(wrap); box.scrollLeft = keepX;
 }
 $('bAtlas').onclick = () => { if (!$('atlas').hidden) { open(''); return; } open('atlas'); atlasKey = ''; atlas(); };
-$('aTree').onclick = () => { atlasTree = true; atlas(); };
-$('tGenus').onclick = () => { treeGenus = -1; treeScale = 0; atlasKey = ''; atlas(); };
-$('tAll').onclick = () => { treeGenus = 0; treeScale = 0; atlasKey = ''; atlas(); };
-$('tFit').onclick = () => { treeScale = 0; atlasKey = ''; atlas(); };
-$('tIn').onclick = () => { treeScale = Math.min(1.6, (treeScale || .3) * 1.35); atlasKey = ''; atlas(); };
-$('tOut').onclick = () => { treeScale = Math.max(.08, (treeScale || .3) / 1.35); atlasKey = ''; atlas(); };
-$('aBody').addEventListener('wheel', e => { if (!atlasTree || treeGenus === -1 || !e.ctrlKey) return; e.preventDefault(); treeScale = clamp((treeScale || .3) * Math.exp(-e.deltaY * .002), .08, 1.6); atlasKey = ''; atlas(); }, { passive: false });
-{ let pinchD = 0; const pts = new Map();
-  $('aBody').addEventListener('pointerdown', e => pts.set(e.pointerId, [e.clientX, e.clientY]));
-  $('aBody').addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size === 2 && atlasTree && treeGenus !== -1) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (pinchD) { treeScale = clamp((treeScale || .3) * d / pinchD, .08, 1.6); atlasKey = ''; atlas(); } pinchD = d; } });
-  const up2 = e => { pts.delete(e.pointerId); if (pts.size < 2) pinchD = 0; };
-  $('aBody').addEventListener('pointerup', up2); $('aBody').addEventListener('pointercancel', up2); } $('aList').onclick = () => { atlasTree = false; atlas(); }; $('aAll').onchange = e => { atlasAll = e.target.checked; atlas(); };
+$('aTree').onclick = () => { atlasTree = true; atlas(); }; $('aList').onclick = () => { atlasTree = false; atlas(); }; $('aAll').onchange = e => { atlasAll = e.target.checked; atlas(); };
 
 /* ---------- 规则面板 ---------- */
 let ruleTimer = 0;
@@ -463,11 +358,6 @@ $('bRules').onclick = () => { if ($('rules').hidden) { panel(); open('rules'); }
 $('bLog').onclick = () => open($('all').hidden ? 'all' : ''); $('bFollow').onclick = () => { follow = !follow; if (follow && cam.z < 2) cam.z = 2; card(); };
 
 /* ---------- 工具和速度 ---------- */
-/* 底部功能区收起 → 全屏看世界 */
-function setZen(on) { document.body.classList.toggle('zen', on); $('zenBar').hidden = !on; requestAnimationFrame(resize); }
-$('bZen').onclick = () => setZen(true);
-$('bUnzen').onclick = () => setZen(false);
-addEventListener('keydown', e => { if (e.key === 'f' && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) setZen(!document.body.classList.contains('zen')); });
 function bar() { 
   $('tools').innerHTML = TOOLS.map(([k, t]) => `<button data-k="${k}" aria-pressed="${k === tool}">${t}</button>`).join(''); $('speeds').innerHTML = SPEEDS.map(([k, t]) => `<button data-s="${k}" aria-pressed="${k === speed}">${t}</button>`).join('');
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tool = tool === b.dataset.k ? '' : b.dataset.k; cv.classList.toggle('paint', !!tool); if (!tool) brushAt = null; bar(); }); document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { speed = +b.dataset.s; bar(); });
@@ -477,7 +367,7 @@ addEventListener('keydown', e => { if (/INPUT|SELECT|BUTTON/.test(e.target.tagNa
 /* ---------- 手 ---------- */
 const ptr = new Map(); let moved = 0, painted = 0, pinch = 0, lastDid = {};
 const at = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-function zoomAt(p, k) { const [a, b] = toWorld(p.x, p.y); cam.z = clamp(cam.z * k, minZ(), 15); cam.x = a - (p.x - view.w / 2) / cam.z; cam.y = b - (p.y - view.h / 2) / cam.z; fixCam(); }
+function zoomAt(p, k) { const [a, b] = toWorld(p.x, p.y); cam.z = clamp(cam.z * k, minZ(), 7); cam.x = a - (p.x - view.w / 2) / cam.z; cam.y = b - (p.y - view.h / 2) / cam.z; fixCam(); }
 function dab(p) { const [x, y] = toWorld(p.x, p.y); world.brush(tool, x, y, 130, .035); painted++; }
 let holding = 0;
 cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch {} const p = at(e); ptr.set(e.pointerId, p); moved = 0; if (ptr.size === 1 && tool) { brushAt = p; holding = 1; dab(p); } if (ptr.size === 2) { holding = 0; const [a, b] = [...ptr.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
@@ -494,7 +384,7 @@ river.addEventListener('click', e => { const y = e.clientY - river.getBoundingCl
   const c = world.creatures.find(c => !c.dead && c.sp === b.id); open('card'); if (c) { sel = c.id; lastSel = c; } else { sel = 0; lastSel = { id: -1, sp: b.id, g: b.ref, p: phenotype(b.ref), gen: '？', age: 0, kids: 0, kills: 0 }; } hiSp = b.id; card(); if (!c) facts($('cText'), [...describe(lastSel), ['结局', `一共出现过 ${b.total} 只，已经灭绝`]]); drawRiver(); });
 
 /* ---------- 新世界、存档 ---------- */
-function start(w) { world = w; ageKey = ''; applyAge(); plate = job = null; grounded = -999; drawn = 0; sel = 0; lastSel = null; chainFor = 0; hiSp = 0; follow = false; shownLog = 0; shownDoom = w.event; ditchKey = ''; $('wname').textContent = `${w.seed.toString(36).toUpperCase()} 号世界 · ${BIOMES[w.biome] ? BIOMES[w.biome].name : ''}`; shownFlash = w.flash; shownEpoch = -1; $('news').textContent = '点虫、植物或地面，看它是什么。'; if (world.log.length) shownLog = world.log[world.log.length - 1]; open(''); cam = { x: W / 2, y: H / 2, z: Math.max(minZ(), 1.12) }; fixCam(); text(); drawRiver(); }
+function start(w) { world = w; plate = job = null; grounded = -999; drawn = 0; sel = 0; lastSel = null; chainFor = 0; hiSp = 0; follow = false; shownLog = 0; shownDoom = w.event; ditchKey = ''; $('wname').textContent = `${w.seed.toString(36).toUpperCase()} 号世界`; $('news').textContent = '点虫、植物或地面，看它是什么。'; if (world.log.length) shownLog = world.log[world.log.length - 1]; open(''); cam = { x: W / 2, y: H / 2, z: Math.max(minZ(), 1.12) }; fixCam(); text(); drawRiver(); }
 const snap = () => { spCols(); return JSON.parse(JSON.stringify(world.save())); };
 // 现在这个世界一直自动记着，下次打开接着活
 function keep() { if (!ready || window.__paused) return; store.set('alife-last2', snap()); }
