@@ -12,8 +12,21 @@ const canvas = (w, h) => { const c = document.createElement('canvas'); c.width =
 
 /* 颜色：每组 = 墨、暗、亮、点缀。基因在相邻两组之间滑动，所以后代的颜色是慢慢变的 */
 const PAL = ['122b33 2c6a72 bcd3cc d8a24a', '15262a 3f7f6a d3dcc0 7a4fb0', '1e1a38 51418c c3b6dd 58c4b4', '2a1530 84407c e6c4d6 3a8f8a', '2c0f18 862f3c e0b9a8 efe0c0', '2f1d10 9c6430 e9cf9f 2f6d78', '332e28 9b8d79 ece4d3 9a3f42', '1b1f25 58636e d2d7d9 8261cf'].map(s => s.split(' ').map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16))));
-function pal(g) { const x = g[G.hue] * 6.999, i = x | 0, t = x - i; return PAL[i].map((c, k) => c.map((v, j) => Math.round(lerp(v, PAL[i + 1][k][j], t)))); }
+function pal(g) { const x = g[G.hue] * 6.999, i = x | 0, t = x - i;
+  const vivid = .55 + g[G.tint] * 1.15; // 警戒色 vs 保护色：色素基因决定鲜艳程度，个体差异明显
+  return PAL[i].map((c, k) => tone(c.map((v, j) => Math.round(lerp(v, PAL[i + 1][k][j], t))), k === 3 ? vivid * 1.2 : vivid)); }
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, blend = (a, b, t) => a.map((v, i) => lerp(v, b[i], t) | 0);
+/* 画风时代参数（view 每帧把两个时代按渐变比例混好传进来）：饱和/明度/粉彩/霓虹/光泽/描边/粗粝 */
+let AGE = { sat: .72, light: .96, pastel: 0, neon: 0, gloss: .25, ink: 1.15, rough: 1, dark: 0, round: 0 };
+const setAge = a => { AGE = a; };
+function tone(c, vivid = 1) { // vivid>1 警戒色更鲜艳，<1 保护色更灰
+  const m = (c[0] + c[1] + c[2]) / 3, s = AGE.sat * vivid;
+  let o = c.map(v => clamp((m + (v - m) * s) * AGE.light, 0, 255));
+  if (AGE.pastel) o = o.map(v => lerp(v, 246, AGE.pastel * .45));
+  if (AGE.neon) { const mx = Math.max(...o) || 1; o = o.map(v => clamp(v / mx * 235 * (0.55 + AGE.neon * .45), 0, 255)); }
+  if (AGE.dark) o = o.map(v => lerp(v, v * .55 + 18, AGE.dark * .6));
+  return o.map(v => v | 0);
+}
 const color = g => rgb(pal(g)[1]), wingOf = g => Math.max(0, g[G.tint] - .55) / .45;
 
 /* 身体半宽，s 从头 0 到尾 1 */
@@ -23,7 +36,7 @@ function half(g, p, s) {
   if (p.be) { const neck = Math.exp(-((s - .17) ** 2) / .003), tail = clamp((s - .66) / .14); v = lerp(v, (.95 - .5 * neck) * (1 - .8 * tail) + .05, p.be * .9); }
   if (p.bl) v = lerp(v, 1.15 * Math.sqrt(Math.max(0, 1 - ((s - .42) / .6) ** 2)) + .05, p.bl);
   const cap = Math.sqrt(Math.min(1, s * 10)) * Math.sqrt(Math.min(1, (1 - s) * 7));
-  return Math.max(.35, p.w / 2 * v * cap * (1 + .05 * (1 - p.be) * (1 - p.bl) * sin(s * (10 + g[G.rings] * 22) * Math.PI)) * 1.2);
+  return Math.max(.35, p.w / 2 * v * cap * (1 + (p.flat || 0) * .8) * (1 + .05 * (1 - p.be) * (1 - p.bl) * sin(s * (10 + g[G.rings] * 22) * Math.PI)) * 1.2);
 }
 /* 皮：先铺自己的颜色，再把画的肌理揉进去 */
 function skin(c, g, P, x, y, w, h, a = .6) {
@@ -42,6 +55,23 @@ function sprite(g, k, bare) {
   const cv = canvas((p.L + pad * 2) * k, hh * 2 * k), c = cv.getContext('2d'); c.scale(k, k); c.translate(pad, hh); c.lineJoin = c.lineCap = 'round';
   const r = rng((g[G.u] * 1e6 + g[G.len] * 1e5) | 0), N = 40, H = Array.from({ length: N + 1 }, (_, i) => half(g, p, i / N)), at = s => H[Math.round(clamp(s) * N)];
   const path = (j, q = 1) => { c.beginPath(); for (let i = 0; i <= N; i++) c.lineTo(i / N * p.L + (r() - .5) * j, -H[i] * q + (r() - .5) * j); for (let i = N; i >= 0; i--) c.lineTo(i / N * p.L + (r() - .5) * j, H[i] * q + (r() - .5) * j); c.closePath(); };
+  if (p.cell > .35 && !bare) { // 细胞/藻团：一个圆球，里面有核和叶绿体小点，尾巴是鞭毛
+    const R = Math.max(p.w, p.L * .8) * .62, cv2 = canvas((R * 2 + pad * 2) * k, (R * 2 + 6) * k), c2 = cv2.getContext('2d');
+    c2.scale(k, k); c2.translate(R + pad, R + 3);
+    const q = c2.createRadialGradient(-R * .35, -R * .4, R * .1, 0, 0, R);
+    q.addColorStop(0, rgb(blend(P[2], [255,255,255], .35), .95)); q.addColorStop(.55, rgb(P[1], .92)); q.addColorStop(1, rgb(blend(P[1], P[0], .55), .95));
+    c2.fillStyle = q; c2.beginPath();
+    for (let i = 0; i <= 36; i++) { const a = i / 36 * TAU, f = 1 + .05 * sin(a * 3 + g[G.u] * 9) + .03 * sin(a * 7); c2.lineTo(cos(a) * R * f, sin(a) * R * .92 * f); }
+    c2.closePath(); c2.fill(); c2.strokeStyle = rgb(P[0], .75); c2.lineWidth = .7 * AGE.ink; c2.stroke();
+    c2.save(); c2.clip();
+    for (let i = 0; i < 14; i++) { const a = r() * TAU, d = r() * R * .78; c2.fillStyle = rgb(blend(P[3], [90, 160, 90], .45), .5 + r() * .4); c2.beginPath(); c2.ellipse(cos(a) * d, sin(a) * d * .9, R * (.08 + r() * .1), R * (.05 + r() * .06), a, 0, TAU); c2.fill(); }
+    c2.fillStyle = rgb(P[0], .8); c2.beginPath(); c2.arc(R * .12, -R * .08, R * .3, 0, TAU); c2.fill();
+    c2.fillStyle = rgb(P[3], .9); c2.beginPath(); c2.arc(R * .12, -R * .08, R * .16, 0, TAU); c2.fill();
+    c2.fillStyle = 'rgba(255,255,255,.5)'; c2.beginPath(); c2.ellipse(-R * .38, -R * .45, R * .3, R * .13, -.6, 0, TAU); c2.fill();
+    c2.restore();
+    if (g[11] > .12) { c2.strokeStyle = rgb(P[0], .8); c2.lineWidth = Math.max(.6, R * .05); c2.lineCap = 'round'; for (let i = 0; i < 1 + (g[11] * 3 | 0); i++) { const a = 2.6 + i * .5; c2.beginPath(); c2.moveTo(cos(a) * R * .9, sin(a) * R * .85); c2.quadraticCurveTo(cos(a) * R * 1.5, sin(a) * R * 1.5 + R * .3, cos(a + .5) * R * 1.9, sin(a + .5) * R * 1.8); c2.stroke(); } }
+    return { cv: cv2, k, pad: pad + R - p.L / 2, hh: R + 3, L: p.L, cell: 1 };
+  }
   if (bare) { // 尸体：只剩一层壳和骨架的线
     c.strokeStyle = rgb(P[0]); c.lineWidth = .55; c.globalAlpha = .5; path(.3); c.stroke(); c.globalAlpha = .08; c.fillStyle = rgb(P[1]); c.fill(); c.globalAlpha = .4; c.beginPath(); c.moveTo(p.L * .04, 0); c.lineTo(p.L * .95, 0); for (let i = 2; i < 11; i++) { const s = i / 12, h = at(s) * .82, x = s * p.L; c.moveTo(x, -h); c.quadraticCurveTo(x - h * .6, 0, x, h); } c.stroke(); c.beginPath(); c.ellipse(-hr * .2, 0, hr * .8, hr * .7, 0, 0, TAU); c.stroke(); return { cv, k, pad, hh, L: p.L };
   }
@@ -59,8 +89,15 @@ function sprite(g, k, bare) {
   if (p.bl < .4) { const rn = Math.round((5 + g[G.rings] * 9) * (1 - .6 * p.be)); for (let i = 1; i < rn; i++) { const x = i / rn * p.L, h = at(i / rn), b = h * .5; c.lineWidth = Math.min(1.1, p.w * .055); c.strokeStyle = rgb(P[0], .6); c.beginPath(); c.moveTo(x, -h); c.quadraticCurveTo(x + b, 0, x, h); c.stroke(); c.strokeStyle = rgb(P[2], .4); c.lineWidth *= .7; c.beginPath(); c.moveTo(x + 1.1, -h); c.quadraticCurveTo(x + b + 1.1, 0, x + 1.1, h); c.stroke(); } }
   else { c.strokeStyle = rgb(P[2], .5); c.lineWidth = .5; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; c.beginPath(); c.moveTo(p.L * .42, 0); c.quadraticCurveTo(p.L * .42 + cos(a + .2) * p.L * .3, sin(a + .2) * p.w * .35, p.L * .42 + cos(a) * p.L * .7, sin(a) * p.w * .8); c.stroke(); } c.fillStyle = rgb(P[3], .55); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .78; c.beginPath(); c.ellipse(p.L * .42 + cos(a) * p.w * .2, sin(a) * p.w * .2, p.w * .13, p.w * .08, a, 0, TAU); c.fill(); } }
   const m = p.w * .66; c.globalCompositeOperation = 'multiply'; q = c.createLinearGradient(0, -m, 0, m); q.addColorStop(0, '#6d6570'); q.addColorStop(.26, '#ffffff'); q.addColorStop(.58, '#f0ebee'); q.addColorStop(1, '#453d4b'); c.fillStyle = q; c.fillRect(-5, -hh, p.L + 10, hh * 2);
-  c.globalCompositeOperation = 'screen'; q = c.createLinearGradient(0, -m * .75, 0, 0); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(.5, 'rgba(255,255,255,.3)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(p.L * .05, -m * .75, p.L * .85, m * .75); c.globalCompositeOperation = 'source-over'; c.restore();
-  c.strokeStyle = rgb(P[0]); c.globalAlpha = .9; c.lineWidth = .7; path(.12); c.stroke(); c.globalAlpha = .35; c.lineWidth = .35; path(.7); c.stroke(); c.globalAlpha = 1;
+  c.globalCompositeOperation = 'screen'; q = c.createLinearGradient(0, -m * .75, 0, 0); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(.5, `rgba(255,255,255,${.12 + AGE.gloss * .45})`); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(p.L * .05, -m * .75, p.L * .85, m * .75); c.globalCompositeOperation = 'source-over'; c.restore();
+  if (p.sym > .15) { // 共生植物：背上长一丛小叶/苔
+    for (let i = 0; i < 4 + p.sym * 7; i++) { const s = .18 + .6 * r(), x = s * p.L, h = at(s), l = (3 + p.w * .3) * p.sym * (.6 + r() * .7);
+      c.strokeStyle = rgb(blend(P[1], [70, 130, 80], .6), .9); c.lineWidth = Math.max(.5, p.w * .04); c.beginPath(); c.moveTo(x, -h * .4); c.quadraticCurveTo(x + l * .2, -h - l * .6, x + l * .45, -h - l); c.stroke();
+      c.fillStyle = rgb(blend(P[2], [120, 180, 110], .55), .9); c.beginPath(); c.ellipse(x + l * .45, -h - l, l * .22, l * .11, -.7, 0, TAU); c.fill(); } }
+  if (p.glow > .15) { // 发光点：沿身体两侧一排
+    for (let i = 0; i < 3 + p.glow * 6; i++) { const s = .15 + .7 * i / (3 + p.glow * 6), x = s * p.L, h = at(s);
+      for (const z of [-1, 1]) { const q = c.createRadialGradient(x, z * h * .72, 0, x, z * h * .72, p.w * .16); q.addColorStop(0, rgb(blend(P[3], [255,255,220], .5), .95)); q.addColorStop(1, rgb(P[3], 0)); c.fillStyle = q; c.beginPath(); c.arc(x, z * h * .72, p.w * .16, 0, TAU); c.fill(); } } }
+  c.strokeStyle = rgb(P[0]); c.globalAlpha = .9; c.lineWidth = .7 * AGE.ink; path(.12 * AGE.rough + .04); c.stroke(); c.globalAlpha = .35; c.lineWidth = .35; path(.7); c.stroke(); c.globalAlpha = 1;
   if (g[8] > .72) for (let i = 0; i < 3 + (g[8] - .72) * 12; i++) { const s = .24 + i * .1; if (s > .85) break; for (const z of [-1, 1]) eye(c, s * p.L, z * at(s) * .48, Math.max(.8, p.w * .055), P, g); }
   if (p.bl < .55) head(c, g, p, P, hr);
   else for (const z of [-1, 1]) if (g[8] > .16) eye(c, p.L * .1, z * p.w * .2, p.w * (.05 + .07 * g[8]), P, g);
@@ -133,24 +170,26 @@ function draw(c, g, p, sp, pts, z, ph, o) {
 }
 function portrait(cv, g, ph) {
   const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) return; if (cv.width !== (w * d | 0)) { cv.width = w * d; cv.height = h * d; }
-  const c = cv.getContext('2d'), p = phenotype(g), z = Math.min(w * .56 / p.L, h * .4 / p.w, w > 150 ? 6.5 : 2.2); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
+  const c = cv.getContext('2d'), p = phenotype(g), z = Math.min((w - 28) / (p.L * 1.5 + 18), (h - 24) / (p.w * 3.4 + 14), w > 150 ? 6.5 : 2.2); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
   if (cv.g !== g) { cv.g = g; cv.sp = sprite(g, Math.min(9, z * d)); }
   const pts = new Float32Array(16); for (let i = 0; i < 8; i++) { pts[i * 2] = w / 2 - p.L * z * (.5 - i / 7); pts[i * 2 + 1] = h / 2 + sin(i * .8 - ph * .6) * Math.min(h * .05, p.L * z * .045); } draw(c, g, p, cv.sp, pts, z, ph);
 }
 /* 日志里的小像：同一把尺子，能看出谁大谁小 */
 function small(cv, g, z, gone) {
-  const d = Math.min(2, devicePixelRatio || 1), p = phenotype(g), w = Math.max(78, p.L * z + 56), h = 104; cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = w * d; cv.height = h * d;
+  const d = Math.min(2, devicePixelRatio || 1), p = phenotype(g), w = Math.max(92, p.L * z * 1.45 + 34), h = 118; z = Math.min(z, (h - 22) / (p.w * 3.2 + 12)); cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = w * d; cv.height = h * d;
   const c = cv.getContext('2d'); c.scale(d, d); const pts = new Float32Array(16); for (let i = 0; i < 8; i++) { pts[i * 2] = w / 2 - p.L * z * (.5 - i / 7); pts[i * 2 + 1] = h / 2 + sin(i * .8) * Math.min(5, p.L * z * .05); } draw(c, g, p, sprite(g, z * d, gone), pts, z, 1, { bare: gone });
 }
 
 /* ---------- 植物：五种长法，大小差很多；颜色 = 味道 ---------- */
 const LEAF = ['86a653', '3f9c82', '4d84a3', '8f6190', 'c8644a'].map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)));
-const leafC = v => { const x = clamp(v, 0, .999) * 4, i = x | 0; return blend(LEAF[i], LEAF[i + 1], x - i); };
+const leafC = v => { const x = clamp(v, 0, .999) * 4, i = x | 0; const c = blend(LEAF[i], LEAF[i + 1], x - i);
+  const m = (c[0] + c[1] + c[2]) / 3; // 植物整体低饱和、色调统一，和生物拉开
+  return tone(c.map(q => m + (q - m) * .42).map((q, j) => lerp(q, [118, 138, 104][j], .38)), .8); };
 const radius = max => 7 + 33 * Math.pow(max, .8);
 function leaf(c, l, w) { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(l * .25, -w, l * .7, -w * .8, l, 0); c.bezierCurveTo(l * .7, w * .8, l * .25, w, 0, 0); }
 function plant(q, k) {
   const R = radius(q.max), S = R * 1.15 + 3, cv = canvas(S * 2 * k, S * 2 * k), c = cv.getContext('2d'); c.scale(k, k); c.translate(S, S); c.lineCap = c.lineJoin = 'round';
-  const r = rng(q.seed), base = leafC(q.chem), ink = blend(base, [30, 34, 62], .62), glow = blend(leafC(clamp(q.chem + .22)), [246, 236, 196], .5), pale = blend(base, [246, 240, 212], .62), deep = blend(base, [28, 46, 72], .42), a0 = r() * TAU, type = Math.min(4, q.form * 5 | 0);
+  const r = rng(q.seed), base = leafC(q.chem), ink = blend(base, [30, 34, 62], .62), glow = blend(leafC(clamp(q.chem + .22)), [246, 236, 196], .5), pale = blend(base, [246, 240, 212], .62), deep = blend(base, [28, 46, 72], .42), a0 = r() * TAU, type = Math.min(8, q.form * 9 | 0);
   const soft = c.createRadialGradient(R * .05, R * .09, 0, R * .05, R * .09, R); soft.addColorStop(0, 'rgba(34,40,62,.24)'); soft.addColorStop(.6, 'rgba(34,40,62,.12)'); soft.addColorStop(1, 'rgba(34,40,62,0)'); c.fillStyle = soft; c.fillRect(-S, -S, S * 2, S * 2);
   const ball = (x, y, e, a, b) => { const g = c.createRadialGradient(x - e * .35, y - e * .4, e * .05, x, y, e); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.beginPath(); c.arc(x, y, e, 0, TAU); c.fill(); };
   if (type === 0) { // 蕨：每根叶尖都卷起来，小叶越往尖越小
@@ -168,19 +207,44 @@ function plant(q, k) {
       const g = c.createRadialGradient(x, y, 0, x, y, e); g.addColorStop(0, rgb(deep, .95)); g.addColorStop(.4, rgb(base, .85)); g.addColorStop(1, rgb(glow, .62)); c.fillStyle = g; c.fill(); c.strokeStyle = rgb(pale, .75); c.lineWidth = .3 + e * .012; c.beginPath(); for (let j = 0; j < m; j++) { const b = a + j / m * TAU; c.moveTo(x + cos(b) * e * .16, y + sin(b) * e * .16); c.lineTo(x + cos(b) * e, y + sin(b) * e); } c.stroke(); for (let j = 0; j < m; j++) { const b = a + j / m * TAU; ball(x + cos(b) * e, y + sin(b) * e, .45 + e * .075, '#fff', rgb(glow)); } ball(x, y, e * .15, rgb(pale), rgb(glow)); } }
   else if (type === 3) { // 叶莲：按黄金角一片片往里收，边上一道亮
     const n = 13 + Math.min(20, R * .6 | 0); for (let i = 0; i < n; i++) { const u = i / (n - 1), l = R * (1 - u * .8), h = l * (.25 + u * .16); c.save(); c.rotate(a0 + i * 2.39996); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(l * .28, -h * .75, l * .66, -h * 1.35, l, 0); c.bezierCurveTo(l * .66, h * 1.35, l * .28, h * .75, 0, 0); const g = c.createLinearGradient(0, 0, l, 0), mid = blend(deep, base, .3 + u * .7); g.addColorStop(0, rgb(ink)); g.addColorStop(.42, rgb(mid)); g.addColorStop(.86, rgb(blend(mid, glow, .55))); g.addColorStop(1, rgb(glow)); c.fillStyle = g; c.fill(); c.strokeStyle = rgb(pale, .7); c.lineWidth = .3 + R * .008; c.stroke(); c.strokeStyle = rgb(pale, .35); c.lineWidth = .3; c.beginPath(); c.moveTo(l * .3, 0); c.lineTo(l * .9, 0); c.stroke(); c.restore(); } ball(0, 0, R * .07, '#fff', rgb(glow)); }
+  else if (type === 4) { // 珊瑚：分叉的枝，枝头一颗颗小球
+    const branch = (x, y, a, l, w2, d) => { const ex = x + cos(a) * l, ey = y + sin(a) * l;
+      c.strokeStyle = rgb(blend(deep, base, d * .3), .95); c.lineWidth = Math.max(.6, w2); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + cos(a + .3) * l * .5, y + sin(a + .3) * l * .5, ex, ey); c.stroke();
+      ball(ex, ey, Math.max(.8, w2 * .75), rgb(pale), rgb(glow));
+      if (d < 3) for (const s of [-1, 1]) if (r() < .85) branch(ex, ey, a + s * (.35 + r() * .45), l * (.62 + r() * .2), w2 * .68, d + 1); };
+    for (let i = 0; i < 5; i++) branch(0, 0, a0 + i / 5 * TAU, R * .42, R * .09, 0); }
+  else if (type === 5) { // 水草：长长的飘带，波浪形
+    for (let i = 0; i < 7; i++) { const a = a0 + i / 7 * TAU, l = R * (.85 + r() * .3), w2 = R * .07;
+      c.save(); c.rotate(a); const g = c.createLinearGradient(0, 0, l, 0); g.addColorStop(0, rgb(deep)); g.addColorStop(1, rgb(glow, .8)); c.fillStyle = g;
+      c.beginPath(); c.moveTo(0, -w2); for (let j = 1; j <= 8; j++) c.lineTo(l * j / 8, -w2 + sin(j * 1.4 + i) * R * .06); for (let j = 8; j >= 0; j--) c.lineTo(l * j / 8, w2 + sin(j * 1.4 + i) * R * .06); c.closePath(); c.fill(); c.restore(); } }
+  else if (type === 6) { // 菌类：一簇伞盖，伞下有褶
+    const put = []; for (let i = 0; i < 6; i++) { const a = a0 + i * 2.4, d = i ? R * .45 * Math.sqrt(i / 6) : 0; put.push([cos(a) * d, sin(a) * d * .9, R * (i ? .3 : .44)]); }
+    put.sort((a, b) => a[1] - b[1]);
+    for (const [x, y, e] of put) { c.strokeStyle = rgb(pale, .95); c.lineWidth = e * .34; c.beginPath(); c.moveTo(x, y + e * .5); c.lineTo(x, y - e * .15); c.stroke();
+      const g = c.createRadialGradient(x - e * .3, y - e * .5, e * .1, x, y, e); g.addColorStop(0, rgb(pale)); g.addColorStop(.6, rgb(base)); g.addColorStop(1, rgb(deep));
+      c.fillStyle = g; c.beginPath(); c.ellipse(x, y - e * .18, e, e * .62, 0, Math.PI, TAU); c.quadraticCurveTo(x, y + e * .22, x - e, y - e * .18); c.fill();
+      c.strokeStyle = rgb(ink, .4); c.lineWidth = .4; for (let j = -3; j <= 3; j++) { c.beginPath(); c.moveTo(x, y - e * .1); c.lineTo(x + j * e * .28, y + e * .08 - Math.abs(j) * e * .05); c.stroke(); }
+      ball(x - e * .3, y - e * .55, e * .13, '#fff', rgb(glow)); } }
+  else if (type === 7) { // 肉质：厚厚的瓣，一层层叠，边上有小刺
+    for (let lay = 0; lay < 3; lay++) { const n = 8 - lay * 2, l = R * (1 - lay * .28), h = l * .34;
+      for (let i = 0; i < n; i++) { c.save(); c.rotate(a0 + lay * .4 + i / n * TAU);
+        const g = c.createLinearGradient(0, 0, l, 0); g.addColorStop(0, rgb(deep)); g.addColorStop(.7, rgb(base)); g.addColorStop(1, rgb(glow));
+        c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(l * .3, -h, l * .8, -h * .8, l, 0); c.bezierCurveTo(l * .8, h * .8, l * .3, h, 0, 0); c.fill();
+        c.strokeStyle = rgb(pale, .8); c.lineWidth = .4; c.stroke(); c.restore(); } }
+    ball(0, 0, R * .1, rgb(pale), rgb(glow)); }
   else { // 苔：一丛圆垫子，上面伸出细柄和小孢子
     const n = 6 + Math.min(12, R * .25 | 0), put = []; for (let i = 0; i < n; i++) { const a = a0 + i * 2.4, d = R * .62 * Math.sqrt(i / n); put.push([cos(a) * d, sin(a) * d * .92, R * (.33 - .15 * i / n + r() * .05)]); } put.sort((a, b) => a[1] - b[1]);
     for (const [x, y, e] of put) { ball(x, y, e, rgb(blend(base, glow, .55)), rgb(deep)); c.fillStyle = rgb(pale, .5); for (let j = 0; j < 9 + e; j++) { const b = j * 2.4, f = e * .8 * Math.sqrt((j + .5) / (9 + e)); c.beginPath(); c.arc(x + cos(b) * f - e * .06, y + sin(b) * f - e * .08, .25 + e * .035, 0, TAU); c.fill(); } }
     for (const [x, y, e] of put) for (let j = 0; j < 2; j++) { const a = -1.57 + (r() - .5) * 2.2, l = e * (.9 + r() * .7), px = x + cos(a) * l, py = y + sin(a) * l; c.strokeStyle = rgb(ink, .75); c.lineWidth = .3 + R * .006; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x, y - l * .6, px, py); c.stroke(); ball(px, py, .5 + e * .1, '#fff', rgb(glow)); } }
   cv.R = S; return cv;
 }
-const PLANT = ['蕨', '地衣', '伞花', '叶莲', '苔'], TASTE = ['青', '碧', '蓝', '紫', '赤'];
-const plantName = q => TASTE[Math.min(4, q.chem * 5 | 0)] + PLANT[Math.min(4, q.form * 5 | 0)];
+const PLANT = ['蕨', '地衣', '伞花', '叶莲', '珊瑚', '水草', '菌', '肉质', '苔'], TASTE = ['青', '碧', '蓝', '紫', '赤'];
+const plantName = q => TASTE[Math.min(4, q.chem * 5 | 0)] + PLANT[Math.min(8, q.form * 9 | 0)];
 // 地的颜色：湿的是苔绿，旱的是骨头和赭石，热的带铁锈，冷的发青白
 function soil(t, m, l, n) {
   const c = [203, 214, 194], to = (q, k) => { for (let i = 0; i < 3; i++) c[i] += (q[i] - c[i]) * k; }; t -= .5;
   to([84, 134, 112], clamp((m - .5) * 1.7, 0, .8)); to([224, 208, 160], clamp((.46 - m) * 1.7, 0, .6)); to([212, 156, 106], clamp(t * 1.2, 0, .42)); to([198, 226, 224], clamp(-t * 1.7, 0, .65)); to([138, 158, 92], clamp(n * .8, 0, .4));
-  const v = .62 + .4 * Math.min(1, .12 + l); return c.map(q => q * v);
+  const v = .62 + .4 * Math.min(1, .12 + l); return tone(c.map(q => q * v), .75);
 }
-window.Body = { soil, load, sprite, draw, portrait, small, plant, plantName, radius, color, canvas, rng };
+window.Body = { soil, load, sprite, draw, portrait, small, plant, plantName, radius, color, canvas, rng, setAge, pal };
 })();
