@@ -98,7 +98,7 @@ select{font-size:16px;width:100%;min-height:40px;background:transparent;border:0
 #chain button{flex:none;width:92px;padding:0;text-align:center;font-size:13px;line-height:1.3}
 #chain canvas{width:92px;height:62px;display:block}
 #all{width:100%;border:0}
-#all ul{list-style:none;margin:0;padding:0}
+#all ul{list-style:none;margin:0;padding:0}#chronicle li{border-top:1px solid var(--line);padding:6px 0}#chronicle p{margin:0}
 #all li{display:grid;grid-template-columns:170px minmax(0,1fr) 300px;gap:0 20px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
 #all h3{font-size:20px;margin:0;line-height:1.3}#all .doom{background:#dfdedd;margin:0 -18px;padding:10px 18px}
 #sForm{display:flex;gap:8px;align-items:center}#sForm input{flex:1;font-size:16px;min-height:40px;background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0 2px}#sForm .act{margin:0}#sNote{min-height:1.6em;margin-top:6px;color:var(--hot)}#sList{list-style:none;margin:0;padding:0}#sList li{border-bottom:1px solid var(--line);padding:8px 0 2px}#sList h3{margin:0;overflow-wrap:anywhere}#sList p{margin:0}#sList button{padding:0 14px 0 0}.pick{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}.pick:focus-within{outline:2px solid var(--hot)}
@@ -145,6 +145,7 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
       <p class="step1"><b>一</b><span>先看一会儿。顶上那行字是年份、活着多少只、几个种，旁边那句是刚发生的大事。</span></p>
       <p class="step1"><b>二</b><span>点一只虫，看它吃什么、怕什么、现在在干什么；再点一块地面，看那块地冷热干湿。</span></p>
       <p class="step1"><b>三</b><span>在最下面选一个工具（比如“降温”），在有虫的地方按住涂，然后把速度调到 16 倍，看几代以后那里的虫变成什么样。</span></p>
+      <p>每个新世界开局的地貌都不一样：沙漠绿洲、密林、湿地、草原、寒原、湖岛、杂地，顶上标题后面写着你这个世界是哪种。沙漠和寒原难活，但都有保底的绿洲或耐冻祖先，不会开局全灭。</p>
       <p>虫死得多也不用慌：顶上会写多半是怎么死的，还会给出你可以怎么做。关掉网页也没关系，世界会自动存好，下次打开接着活，藏到后台它也会继续。</p>
     </div>
     <div class="chapter" data-ch="ops">
@@ -176,8 +177,11 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
       <p>没有剧本。每只虫身上有 35 个数，定它多大、几条腿、吃什么、怕不怕冷。孩子从父母那里拿来这些数，每次都随机改一点。改坏的饿死、被吃掉或被气候熬死，改好的活下来多生。变得够不一样了，就算一个新种，图鉴里多一页，名字按它的颜色和最显眼的零件起。</p>
       <p>零件是固定的：壳、粗腿、翅膀、触手都是做好的，要几代才长得出来，谁会长、什么时候长，每个世界都不同。</p>
       <p>每个世界开局的脾气也不一样——有的偏冷、有的偏旱、有的祖先更爱吃肉、有的变异更快——所以你和朋友的世界最后长成的样子不会一样。</p>
-      <h3>灾难</h3>
-      <p>每隔几年世界会自己来一次灾难：冰期、大旱、火山灰、瘟疫、陨石，躲不开。活下来的几种会占满空地，长成新的样子。</p>
+      <h3>大事件：世界会翻天覆地</h3>
+      <p>这个世界不会一直一个样。每 5–10 年有一次看得见的变化：雨季、旱年、植物大爆发、河流改道、新湖形成或干涸、林子扩张、气候整体漂移、热浪、寒潮——地面颜色、植物分布、谁占便宜都会跟着变。</p>
+      <p>每 10–20 年还有一次大事件：洪水、火山、地裂、外来物种入侵，极少数时候甚至有带着孢子的天外来客坠落，带来没见过的植物和虫。加上原有的冰期、大旱、火山灰、瘟疫、陨石。开 16 倍速看几十年，世界应该已经换了好几副样子——变化来得慢，但每次都翻天覆地。</p>
+      <p>大事件前约一季会有征兆写在顶上（云层压低、地面发抖……）。事件发生时画面上会有光圈扩散，地面也会真的变样。每次大事件后世界进入一个新「纪」，以当时最兴旺的种命名，顶上状态栏能看到；点「日志」最上面是世界编年史，开局地貌和每件大事都记在里面，可以回看这个世界是怎么一步步变成现在这样的。</p>
+      <p>群居的种还会跟着季节迁徙，半年往暖湿处挪、半年挪回来；四季的冷热明暗差别也看得见，地面会结霜、开裂、洇开。</p>
     </div>
     <div class="chapter" data-ch="death">
       <h3>虫为什么会死</h3>
@@ -223,14 +227,14 @@ figure{margin:0;flex:none;text-align:center}figure canvas{display:block;margin:a
     <h3>存过的</h3><p class="dim" id="sNone">还没有。</p><ul id="sList"></ul>
     <h3>换手机、给朋友</h3><p>存成文件，到另一台设备打开这个网页，再从文件读回来。浏览器清理数据时上面的存档会没有，文件不会。</p>
     <button class="act" id="sFile">把现在存成文件</button><label class="act pick">从文件读回来<input type="file" id="sPick"></label></section>
-  <section class="sheet" id="all" hidden aria-label="生长日志"><header><h2>生长日志</h2><span><button id="bSkip">快进 10 代</button><button id="bFirst">第一代 / 最新</button><button data-close>关</button></span></header><ul id="logs"></ul></section>
+  <section class="sheet" id="all" hidden aria-label="生长日志"><header><h2>编年史与生长日志</h2><span><button id="bSkip">快进 10 代</button><button id="bFirst">第一代 / 最新</button><button data-close>关</button></span></header><h3>世界编年史</h3><ul id="chronicle"></ul><h3>按代看</h3><ul id="logs"></ul></section>
   <div id="omen" hidden><p id="omenS"></p><p id="omenT"></p></div>
   <div id="load">正在孵化</div>
 </div>
 <div id="bar"><span id="tools" style="display:contents"></span><span class="gap"></span><i></i><span id="speeds" style="display:contents"></span></div>
 <div id="river"><canvas id="tree" aria-label="谱系：每条线是一个物种，越粗数量越多"></canvas></div>
-<script src="sim.js?v=4"></script>
-<script src="body.js?v=4"></script>
-<script src="view.js?v=4"></script>
+<script src="sim.js?v=5"></script>
+<script src="body.js?v=5"></script>
+<script src="view.js?v=5"></script>
 </body>
 </html>

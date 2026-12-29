@@ -1,7 +1,7 @@
 // 画面、工具、规则面板、谱系。生态规则在 sim.js。
 (function () {
 'use strict';
-const { World, phenotype, G, W, H, CW, CH, BS, BW, BH, YEAR, DIALS, ODD, WHEN, THEN, DOOM, clamp } = Life, $ = i => document.getElementById(i);
+const { World, phenotype, G, W, H, CW, CH, BS, BW, BH, YEAR, DIALS, ODD, WHEN, THEN, DOOM, BIOMES, clamp } = Life, $ = i => document.getElementById(i);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = $('world'), cx = cv.getContext('2d'), river = $('tree'), rx = river.getContext('2d');
 let world, speed = 1, tool = '', sel = 0, follow = false, hiSp = 0, cam = { x: W / 2, y: H / 2, z: 1 }, view = { w: 1, h: 1, d: 1 }, frame = 0, ready = false;
@@ -98,7 +98,7 @@ function plates(fast) {
   if (!job) {
     const far = !plate || Math.abs(plate.z / cam.z - 1) > .01 || Math.hypot(plate.x - cam.x, plate.y - cam.y) * cam.z > 30;
     if (!far && frame - lastJob < (speed > 4 ? 40 : 80) && !fast) return;
-    if (frame - grounded > 200 || fast || !plate) { ground(); drawDitch(); grounded = frame; }
+    if (frame - grounded > 200 || fast || !plate || world.epoch !== shownEpoch) { ground(); drawDitch(); grounded = frame; shownEpoch = world.epoch; }
     const L = layer(spare, cam.z, view.d), c = L.cv.getContext('2d'); spare = null; c.setTransform(L.d, 0, 0, L.d, 0, 0);
     const ox = L.w / 2 - L.x * L.z, oy = L.h / 2 - L.y * L.z; c.fillStyle = '#cbd3c1'; c.fillRect(0, 0, L.w, L.h); c.imageSmoothingQuality = 'high'; c.drawImage(gnd, ox, oy, W * L.z, H * L.z); c.imageSmoothingQuality = 'low'; { const p = c.createPattern(grain, 'repeat'), u = L.z * .55; p.setTransform(new DOMMatrix([u, 0, 0, u, ox % (512 * u), oy % (512 * u)])); c.fillStyle = p; c.fillRect(0, 0, L.w, L.h); } if (ditched) c.drawImage(ditch, ox, oy, W * L.z, H * L.z);
     job = { L, c, ox, oy, i: 0, list: world.plants.slice().sort((a, b) => a.max - b.max), dead: world.corpses.filter(q => q.age > 150) };
@@ -131,6 +131,10 @@ function render() {
   for (const c of riders) { const o = world.byId.get(c.host); if (o && o.pts) { c.a = Math.atan2(o.pts[1] - o.pts[7], o.pts[0] - o.pts[6]) + .5; c.x = o.pts[6]; c.y = o.pts[7]; } paint(c); }
   if (thing) { cx.strokeStyle = '#6a2ff0'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(thing.x * z + ox, thing.y * z + oy, thing.kind === 'land' ? 10 : (thing.kind === 'plant' ? Body.radius(thing.o.max) * (.42 + .58 * Math.sqrt(clamp(thing.o.e / thing.o.max))) : 24) * z + 6, 0, 7); cx.stroke(); }
   if (world.event && world.event.kind === 'meteor' && world.t - world.event.t < 130) { const E = world.event, u = (world.t - E.t) / 130, x = E.x * z + ox, y = E.y * z + oy; for (let i = 0; i < 4; i++) { cx.globalAlpha = (1 - u) * .7; cx.strokeStyle = '#161417'; cx.lineWidth = 9 * (1 - u) / (i + 1); cx.beginPath(); cx.arc(x, y, (60 + u * 520 - i * 34) * z > 0 ? (60 + u * 520 - i * 34) * z : 0, 0, 7); cx.stroke(); } cx.globalAlpha = 1; }
+  for (const f of world.fx || []) { const u = (world.t - f.t) / (YEAR * 1.2); if (u < 0 || u > 1) continue; const x = f.x * z + ox, y = f.y * z + oy;
+    cx.globalAlpha = (1 - u) * .5; cx.strokeStyle = f.kind === 'alien' ? '#6a2ff0' : '#4a4232'; cx.lineWidth = 2.5 * (1 - u) + .5;
+    cx.beginPath(); cx.arc(x, y, (30 + u * 420) * z, 0, 7); cx.stroke();
+    cx.globalAlpha = (1 - u) * .16; cx.fillStyle = f.kind === 'alien' ? '#6a2ff0' : '#7a8a5f'; cx.beginPath(); cx.arc(x, y, 130 * z * (1 - u * .5), 0, 7); cx.fill(); cx.globalAlpha = 1; }
   if (tool && brushAt) { cx.strokeStyle = '#1b1b1c'; cx.lineWidth = 1; cx.globalAlpha = .7; const R = tool === 'ditch' || tool === 'fill' ? 14 * z : 130 * z; cx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283, r = R + Math.sin(a * 7 + frame * .06) * Math.min(3, R * .1); cx.lineTo(brushAt.x + Math.cos(a) * r, brushAt.y + Math.sin(a) * r); } cx.stroke(); cx.globalAlpha = 1; }
 }
 
@@ -158,7 +162,7 @@ const spCols = () => { for (const s of world.species.values()) if (s.col) Object
 
 /* ---------- 文字 ---------- */
 const when = t => `第 ${(t / YEAR | 0) + 1} 年${'春夏秋冬'[(t % YEAR) / YEAR * 4 | 0]}`;
-let shownLog = 0;
+let shownLog = 0, shownEpoch = -1, shownFlash = null;
 const TIP = {
   starve: '最近饿死的虫比较多。食物不够了：选下面的“弄湿”或“照亮”涂在植物附近让它长快点，或者点“改规则”把“饿得多快”调低。',
   climate: '最近被气候熬死的虫比较多。这块地对它们太极端了：用加热/降温/弄湿/晒干把地调回温和一点，或者点地面看看哪里待着舒服。',
@@ -181,7 +185,8 @@ function deathTip() {
 function text() {
   deathTip();
   const n = world.creatures.filter(c => !c.dead).length, k = [...world.species.values()].filter(s => s.n >= 3).length;
-  $('stat').textContent = `${when(world.t)}，${n} 只活着，${k} 个种`;
+  $('stat').textContent = `${when(world.t)} · ${world.era ? world.era.name : ''}，${n} 只活着，${k} 个种`;
+  if (world.flash && world.flash !== shownFlash) { shownFlash = world.flash; grounded = -999; $('omen').hidden = false; $('omenT').textContent = world.flash.title; $('omenS').textContent = world.flash.sub; $('omen').classList.remove('go'); void $('omen').offsetWidth; $('omen').classList.add('go'); }
   const l = world.log[world.log.length - 1]; if (l && l !== shownLog) { shownLog = l; $('news').textContent = l.text; } if (!$('all').hidden && world.pages.length !== drawn) logs(); if (frame % 60 === 0) atlas();
 }
 let drawn = 0;
@@ -199,6 +204,9 @@ function change(p, q) {
   return o.length ? o.join('，') + '。' : '几乎没变。';
 }
 function logs() {
+  const ch = $('chronicle');
+  if (ch && world.chronicle) { const key = world.chronicle.length + ':' + (world.chronicle[world.chronicle.length - 1] || {}).t;
+    if (ch.dataset.k !== key) { ch.dataset.k = key; ch.replaceChildren(...world.chronicle.slice().reverse().map(c => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = `${when(c.t)} · ${c.title}`; const p = document.createElement('p'); p.className = 'dim'; p.textContent = c.text; li.append(b, p); return li; })); } }
   const P = world.pages, box = $('logs'), had = new Map([...box.children].map(e => [+e.dataset.t, e])), end = $('all').scrollTop + $('all').clientHeight > $('all').scrollHeight - 60 && drawn; drawn = P.length;
   box.replaceChildren(...P.map((p, i) => { if (had.has(p.t)) return had.get(p.t);
     const li = document.createElement('li'); li.dataset.t = p.t; if (p.doom) li.className = 'doom'; const mkEl = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
@@ -384,7 +392,7 @@ river.addEventListener('click', e => { const y = e.clientY - river.getBoundingCl
   const c = world.creatures.find(c => !c.dead && c.sp === b.id); open('card'); if (c) { sel = c.id; lastSel = c; } else { sel = 0; lastSel = { id: -1, sp: b.id, g: b.ref, p: phenotype(b.ref), gen: '？', age: 0, kids: 0, kills: 0 }; } hiSp = b.id; card(); if (!c) facts($('cText'), [...describe(lastSel), ['结局', `一共出现过 ${b.total} 只，已经灭绝`]]); drawRiver(); });
 
 /* ---------- 新世界、存档 ---------- */
-function start(w) { world = w; plate = job = null; grounded = -999; drawn = 0; sel = 0; lastSel = null; chainFor = 0; hiSp = 0; follow = false; shownLog = 0; shownDoom = w.event; ditchKey = ''; $('wname').textContent = `${w.seed.toString(36).toUpperCase()} 号世界`; $('news').textContent = '点虫、植物或地面，看它是什么。'; if (world.log.length) shownLog = world.log[world.log.length - 1]; open(''); cam = { x: W / 2, y: H / 2, z: Math.max(minZ(), 1.12) }; fixCam(); text(); drawRiver(); }
+function start(w) { world = w; plate = job = null; grounded = -999; drawn = 0; sel = 0; lastSel = null; chainFor = 0; hiSp = 0; follow = false; shownLog = 0; shownDoom = w.event; ditchKey = ''; $('wname').textContent = `${w.seed.toString(36).toUpperCase()} 号世界 · ${BIOMES[w.biome] ? BIOMES[w.biome].name : ''}`; shownFlash = w.flash; shownEpoch = -1; $('news').textContent = '点虫、植物或地面，看它是什么。'; if (world.log.length) shownLog = world.log[world.log.length - 1]; open(''); cam = { x: W / 2, y: H / 2, z: Math.max(minZ(), 1.12) }; fixCam(); text(); drawRiver(); }
 const snap = () => { spCols(); return JSON.parse(JSON.stringify(world.save())); };
 // 现在这个世界一直自动记着，下次打开接着活
 function keep() { if (!ready || window.__paused) return; store.set('alife-last2', snap()); }
