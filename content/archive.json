@@ -326,6 +326,7 @@
             "en": "Experimental Tools",
             "zh": "实验工具"
           },
+          "lead": true,
           "works": [
             "playground",
             "living-brush",
