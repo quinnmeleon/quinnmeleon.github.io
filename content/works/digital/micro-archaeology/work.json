@@ -14,13 +14,13 @@
     "zh": "把每张图当作可以挖掘的地面。圈下的一小块会长成一只生物：线条变成足，明暗变成壳，表皮就是那一块的像素，没有另外画的零件。它并不是原先藏在图里的，它来自对一小块地方的注视。"
   },
   "how": {
-    "en": "Put in a picture, zoom in and draw a circle. A round, a long or a cracked piece each grows differently, with eleven body plans in all; the same piece can also grow another way. The finds drop into one world, where they crawl, fly and are slowly buried, glow in the dark, and mix when one is laid on another. The full world can be dug into again. Finds and world are saved as pictures.",
-    "zh": "放一张图，放大，圈出一块。圈得圆、圈得长、圈到裂缝，长出来的都不一样，骨架一共十一种；同一块也可以换个长法。标本掉进同一个世界，会爬，会飞，早来的慢慢被土埋住；天黑以后，它们自己发光；把一只放到另一只身上，会长出新的一只。世界堆满了，又可以当作新的地面继续挖。标本和世界都能存成图片。"
+    "en": "Put in a picture, zoom in and draw a circle. A round, a long or a cracked piece each grows differently, with eleven body plans in all; the same piece can also grow another way. The finds drop into one world, where they crawl, fly and are slowly buried, glow in the dark, and mix when one is laid on another. The full world can be dug into again. Each find can be saved on its own as a large picture on a transparent ground, or all of them at once.",
+    "zh": "放一张图，放大，圈出一块。圈得圆、圈得长、圈到裂缝，长出来的都不一样，骨架一共十一种；同一块也可以换个长法。标本掉进同一个世界，会爬，会飞，早来的慢慢被土埋住；天黑以后，它们自己发光；把一只放到另一只身上，会长出新的一只。世界堆满了，又可以当作新的地面继续挖。每一只都能单独存成透明底的大图，也可以一次全部存下。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
+        "en": "Play",
         "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/micro-archaeology/"

@@ -3,7 +3,8 @@ import { t, count, parts, KINDS } from './content.mjs';
 import { arrange } from './roots.mjs';
 
 // A work that is a tool visitors can open and use.
-const playable = w => w.links.some(l => l.url.startsWith('https://quinnmeleon.github.io/tools/'));
+const TOOLS = 'https://quinnmeleon.github.io/tools/';
+const playable = w => w.links.some(l => l.url.startsWith(TOOLS));
 
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
@@ -370,7 +371,7 @@ export function pages(ctx) {
       : '';
     const how = w.how ? `<div class="wk-how"><h2>${W('how')}</h2><div class="text">${paras(w.how)}</div></div>` : '';
     const open = w.links.length
-      ? `<p class="wk-open">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
+      ? `<p class="wk-open">${w.links.map(l => `<a href="${esc(!zh && l.url.startsWith(TOOLS) ? l.url + '?lang=en' : l.url)}" target="_blank" rel="noopener">${esc(T(l.title))}</a>`).join('')}</p>`
       : '';
     const jump =
       w.parts.length > 2 && !ctx.preview

@@ -20,7 +20,7 @@
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
+        "en": "Play",
         "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/playground/"
@@ -34,8 +34,8 @@
       "file": "01-park.jpg",
       "kind": "work",
       "alt": {
-        "en": "A pixel park cut open like ground: a haunted house with one eye, a bone roller coaster, mushrooms, a two-headed worm and a pool",
-        "zh": "像地层一样剖开的像素园区：独眼鬼屋、骨头过山车、蘑菇、双头虫和一座水池"
+        "en": "A pixel park in faded green, violet and pink: creatures live in caves under a fairground, joined by rails to a pool in the middle",
+        "zh": "旧旧的绿、紫、粉色像素园区：怪东西住在地下的洞里，小轨道把它们和中间的水池连起来"
       }
     },
     {
@@ -60,7 +60,7 @@
       "file": "use.mp4",
       "small": "use-small.mp4",
       "still": "01-park.jpg",
-      "length": "0:23",
+      "length": "0:22",
       "ratio": 1.7778
     }
   ]
