@@ -10,17 +10,17 @@
     "zh": "影像转为物体，网页"
   },
   "text": {
-    "en": "A film pressed into a block. Each frame is a thin layer, the beginning at the bottom, the end on top, and the sides show what happened in between. Duration becomes thickness: a movement that was over in seconds can be walked around, dug into and cut open, and one cut runs through several moments at once.",
-    "zh": "把一段影片压成一块化石。每一格画面是一层薄片，开头在最底下，结尾在最上面，侧面是两者之间发生的事。时长变成厚度，几秒钟就结束的动作，可以绕着看、往下挖、切开来；一刀下去，同时经过好几个时刻。"
+    "en": "A film pressed into a block. Each frame is a thin layer, the beginning at the bottom, the end on top, and the sides show what happened in between. Duration becomes thickness: a movement that was over in seconds can be walked around and dug into. Take away everything that stood still, and what moved is left as a single long body, the whole of its path at once.",
+    "zh": "把一段影片压成一块化石。每一格画面是一层薄片，开头在最底下，结尾在最上面，侧面是两者之间发生的事。时长变成厚度，几秒钟就结束的动作，可以绕着看、往下挖。把静止的都拿掉，动过的东西便只剩一条长长的身体，它走过的整条路同时在场。"
   },
   "how": {
-    "en": "Choose a few seconds of film, or record ten with the camera, and press. Click to dig towards earlier pictures, cut at a slant, or keep only what moved. The layers can also be compacted, so that repeated places shrink to thin seams, or laid back into a flat film, translucent or as line drawing. Pictures, line work and films can be saved.",
-    "zh": "选几秒影片，或用摄像头录十秒，压成石头。点一下往下挖，露出更早的画面；也可以斜着切，或只留下动过的东西。还可以给它加压，重复的地方收成薄缝；或把一层层重新放回平面，叠成半透明的影像和线描，再变回一段影片。图片、线稿和影片都能存。"
+    "en": "Choose a few seconds of film, or record with the camera. The frames stack up in front of you. Press and drag to dig: the deeper the pit, the earlier the picture, and the small film in the corner stops at the second you have reached. Slice puts the end on one side and the beginning on the other, Ripple alternates earlier and later in rings, Movers keeps only what moved. Wake sets time flowing inside the block, or lets the long body crawl. It can be saved as a picture, a cut-out, a line drawing or a film.",
+    "zh": "选几秒影片，或用摄像头录一段，画面会在眼前一格一格叠起来。按住拖动就是挖，挖得越深，画面越早，角落里的原影片会停在挖到的那一秒。“斜切”让一头是结尾、另一头是开头，“波纹”一圈早、一圈晚，“只留动的”拿掉静止的背景。“活起来”让时间在石头里流动，长长的身体也会自己爬。结果可以存成图、透明底的图、线稿或影片。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
+        "en": "Play",
         "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/gesture-fossil/"
@@ -57,24 +57,24 @@
       "file": "01-film.jpg",
       "kind": "work",
       "alt": {
-        "en": "A drawing of two faces pressed into a block, its movement drawn out along the sides",
-        "zh": "两张脸的速写压成一块化石，移动的痕迹沿着侧面拉开"
+        "en": "A drawn eye turned into a long striped worm, coiled above the drawing it moved across",
+        "zh": "一只画出来的眼睛变成长长的、带环纹的虫，盘在它走过的那张画上"
       }
     },
     {
-      "file": "21-fossil.jpg",
+      "file": "02-dig.jpg",
       "kind": "work",
       "alt": {
-        "en": "The block cut at a slant, two painted faces stretched across the cut",
-        "zh": "斜着切开的化石，两张画出来的脸沿着切面拉长"
+        "en": "A drawing of two faces pressed into a block; a pit shows earlier pictures and chips fall off",
+        "zh": "两张脸的速写压成一块，挖开的坑里露出更早的画面，碎片往下掉"
       }
     },
     {
-      "file": "23-flat-cut.jpg",
+      "file": "03-slice.jpg",
       "kind": "work",
       "alt": {
-        "en": "The cut seen from above as a flat picture, the faces bent and doubled",
-        "zh": "从正上方看切面，摊平成一张图，脸被弯折、重复"
+        "en": "The same block cut at a slant, the faces drawn out into long folds",
+        "zh": "同一块石头斜着切开，脸被拉成一道道长褶"
       }
     }
   ],
@@ -83,7 +83,7 @@
       "file": "use.mp4",
       "small": "use-small.mp4",
       "still": "01-film.jpg",
-      "length": "0:11",
+      "length": "0:18",
       "ratio": 1.7778
     }
   ]

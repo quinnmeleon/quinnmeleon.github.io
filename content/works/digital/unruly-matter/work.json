@@ -10,17 +10,17 @@
     "zh": "数字材料实验室，网页"
   },
   "text": {
-    "en": "A table of materials with a will of their own. Clay remembers its shape and creeps back, two paints refuse to touch, dry film goes on cracking after it has been torn, a parasite lives only on the edge of paint. In painting, the resistance of a material often decides more than intention does. This table returns that resistance to a digital image.",
-    "zh": "一张台面，上面的材料各有脾气。黏土记得自己的形状，会慢慢退回去；两种颜料互不相碰，中间总留一道缝；干膜扯开以后，裂缝还会继续跑；寄生的东西只活在颜料边上。画画时，材料的抵抗往往比意图更能决定结果，这张台面把这种抵抗还给了数字图像。"
+    "en": "A table of materials with a will of their own. Clay remembers its shape and creeps back, ink climbs instead of falling, frost freezes whatever it crosses, rust eats only dry film, foam swells and pushes its neighbours aside before it bursts. In painting, the resistance of a material often decides more than intention does. This table returns that resistance to a digital image.",
+    "zh": "一张台面，上面的材料各有脾气。黏土记得自己的形状，会慢慢退回去；墨不往下掉，而是往上流；霜爬到哪里，哪里就冻住；锈只吃干膜；泡胀大，把旁边的东西顶开，再一个个破掉。画画时，材料的抵抗往往比意图更能决定结果，这张台面把这种抵抗还给了数字图像。"
   },
   "how": {
-    "en": "Put in a picture and choose what it becomes: clay, paint, dry film, or a host for the parasite. Then push, pour, cut or wipe, and add other materials; some reactions occur only where they meet. A piece of time glass shows the table as it was ten seconds ago. Every new table has a different temper. The result is saved with or without the ground, or recorded.",
-    "zh": "放一张图，选择它变成什么：黏土、颜料、干膜，或被寄生。然后推、倒、切、擦，再加进别的材料，有些反应只在它们相遇的地方发生。放一块“时间玻璃”，里面是台面大约十秒前的样子。每开一块新台面，脾气和颜色都不同。结果可以存成透明底，也可以录下变化的过程。"
+    "en": "Put in a picture and choose what it becomes: clay, paint, dry film, ink, frost. Then push, pour, cut or wipe, and add other materials; there are nine, and some reactions occur only where two of them meet. Three sliders under Temper decide how soft, how runny and how fragile everything is. A piece of glass shows the table as it was ten seconds ago. Every new slab has other colours and another temper. The result is saved with or without the ground, or recorded.",
+    "zh": "放一张图，选择它变成什么：黏土、颜料、干膜、墨或霜。然后推、倒、切、擦，再加进别的材料；材料一共九种，有些反应只在两种相遇的地方发生。“调脾气”里有三根滑条，决定一切有多软、多稀、多容易裂。放一块玻璃，里面是台面大约十秒前的样子。每换一块新台面，颜色和脾气都不同。结果可以存成透明底，也可以录下变化的过程。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
+        "en": "Play",
         "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/unruly-matter/"
@@ -57,24 +57,16 @@
       "file": "01-film.jpg",
       "kind": "work",
       "alt": {
-        "en": "A violet and green sketch as paint, drawn into long strands",
-        "zh": "紫色和绿色的速写化成颜料，被拉成长长的条"
+        "en": "A sketch turned to purple ink that climbs over the edge, with frost and pink foam spreading across it",
+        "zh": "速写化成紫色的墨，往上漫出边缘，霜和粉色的泡在上面蔓延"
       }
     },
     {
-      "file": "01-effect.jpg",
+      "file": "02-paint.jpg",
       "kind": "work",
       "alt": {
-        "en": "A sketch turned into paint and pushed apart into strands and islands",
-        "zh": "速写变成颜料，被推开成一缕缕、一块块"
-      }
-    },
-    {
-      "file": "03-parasite.jpg",
-      "kind": "work",
-      "alt": {
-        "en": "Poured paint hanging in folds, crossed by a band of pale parasite",
-        "zh": "颜料倒下来，垂成一道道褶，中间横着一片浅色的寄生"
+        "en": "A sketch turned to two paints, dragged into long smooth strands with gaps between them",
+        "zh": "速写化成两种颜料，被推成长长的、光滑的条，中间留着缝"
       }
     }
   ],
@@ -83,7 +75,7 @@
       "file": "use.mp4",
       "small": "use-small.mp4",
       "still": "01-film.jpg",
-      "length": "0:11",
+      "length": "0:13",
       "ratio": 1.7778
     }
   ]

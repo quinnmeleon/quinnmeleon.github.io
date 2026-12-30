@@ -14,13 +14,13 @@
     "zh": "一支不用手的画笔。听见声音，它就画：哼唱、说话、音乐，或轻轻一口气。线条由几股铅笔线绞成，与这个网站里的树枝同出一处。它记得听过的声音，也会听腻，因此同样的声音不一定得到同样的线。"
   },
   "how": {
-    "en": "Turn on the microphone or play a song; the space bar also counts as a sound. High sounds climb, low ones sink, a beat throws the line off course, and in silence it grows by itself. A picture laid underneath becomes a line drawing, and the new lines follow its contours. Press, and they gather there. Sound is only measured, never recorded. The drawing is saved with or without the picture, or as a film of its growth.",
-    "zh": "打开麦克风，或放一首歌；没有声音时，按住空格也可以。声音高，线往上爬；声音低，线往下沉；鼓点会让它猛地拐弯；安静下来，它便自己生长。垫一张图，图会变成线描，新的线沿着轮廓走；按住画面，线往那里聚。声音只用来测量，不会录下。存图时可以带上底图，也可以只留线条，还能存下整个生长过程。"
+    "en": "Turn on the microphone or play a song; the space bar also counts as a sound. High sounds climb, low ones sink, a beat throws the line off course, and in silence it grows by itself. A photograph laid underneath is reduced to the outlines of what is in it; a line drawing keeps its own lines. New lines follow them, closely or loosely. Press, and they gather there. Sound is only measured, never recorded. The drawing is saved with or without the picture, or as a film of its growth.",
+    "zh": "打开麦克风，或放一首歌；没有声音时，按住空格也可以。声音高，线往上爬；声音低，线往下沉；鼓点会让它猛地拐弯；安静下来，它便自己生长。垫一张照片，它会认出里面东西的轮廓；垫一张线稿，就直接用原来的线。新的线沿着轮廓走，贴得多紧可以调；按住画面，线往那里聚。声音只用来测量，不会录下。存图时可以带上底图，也可以只留线条，还能存下整个生长过程。"
   },
   "links": [
     {
       "title": {
-        "en": "Play (in Chinese)",
+        "en": "Play",
         "zh": "打开玩"
       },
       "url": "https://quinnmeleon.github.io/tools/breath-brush/"
@@ -57,8 +57,8 @@
       "file": "01-film.jpg",
       "kind": "work",
       "alt": {
-        "en": "The sketch Turbo Chook, pale, with coloured strands growing along its contours",
-        "zh": "速写 Turbo Chook 变淡，彩色的线沿着轮廓生长"
+        "en": "The sketch Turbo Chook as a line drawing, with coloured strands growing along its contours",
+        "zh": "速写 Turbo Chook 化成线描，彩色的线沿着轮廓生长"
       }
     },
     {
