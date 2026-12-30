@@ -50,7 +50,8 @@ export function pages(ctx) {
   const contents = w => parts(w, lang);
 
   // Rows of works for a category. Everything in a row has the same height; k gives each work its share of the width.
-  function rows(list) {
+  // The first work of a series marked "lead" stands alone, large.
+  function rows(list, lead) {
     const out = [],
       a = w => w.images[0].web.w / w.images[0].web.h;
     let i = 0,
@@ -58,7 +59,7 @@ export function pages(ctx) {
     while (i < list.length) {
       const left = list.length - i,
         o = list[i];
-      let n = a(o) > 1.9 || left < 2 || (row % 4 === 3 && a(o) > 1.2 && left !== 2) ? 1 : 2;
+      let n = (lead && !i) || a(o) > 1.9 || left < 2 || (row % 4 === 3 && a(o) > 1.2 && left !== 2) ? 1 : 2;
       if (n === 2 && list.length > 5 && left > 2 && left !== 4 && row % 2 === 0 && a(o) + a(list[i + 1]) + a(list[i + 2]) < 4.2) n = 3;
       out.push({ n, side: row % 2, items: list.slice(i, i + n) });
       i += n;
@@ -179,7 +180,7 @@ export function pages(ctx) {
                       : ''
                   }${s.text ? `<div class="text">${paras(s.text)}</div>` : ''}</header>`
                 : ''
-            }${rows(s.works)
+            }${rows(s.works, s.lead)
               .map(
                 r =>
                   `<div class="row n${r.n} s${r.side}">${r.items
