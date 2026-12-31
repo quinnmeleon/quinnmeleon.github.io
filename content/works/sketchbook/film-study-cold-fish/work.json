@@ -1,0 +1,27 @@
+{
+  "id": "film-study-cold-fish",
+  "title": {
+    "en": "Film Study: Cold Fish",
+    "zh": "电影习作：《冰冷热带鱼》"
+  },
+  "date": {
+    "en": "31 December 2026",
+    "zh": "2026 年 12 月 31 日"
+  },
+  "text": {
+    "en": "Crayon. A scene I love from the film Cold Fish (2010).",
+    "zh": "蜡笔。电影《冰冷热带鱼》（2010）里我很喜欢的一幕。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A red and orange figure leans over a body with a blade standing in it, crayon",
+        "zh": "红橙色的人俯在一具身体上，身体上立着一把刀，蜡笔"
+      }
+    }
+  ]
+}
