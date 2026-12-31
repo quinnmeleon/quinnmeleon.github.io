@@ -1,0 +1,27 @@
+{
+  "id": "castlemaine-botanical-gardens",
+  "title": {
+    "en": "Castlemaine Botanical Gardens",
+    "zh": "卡斯尔梅恩植物园"
+  },
+  "date": {
+    "en": "28 December 2026",
+    "zh": "2026 年 12 月 28 日"
+  },
+  "text": {
+    "en": "Drawn on site in the botanical gardens at Castlemaine.",
+    "zh": "在卡斯尔梅恩（Castlemaine）植物园写生。"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A long-haired figure grown into a carved seat under twisting branches, with birds, a caterpillar and two ducks, black ink",
+        "zh": "盘曲的树枝下，长发的人与雕花的座椅长在一起，旁边有鸟、毛虫和两只鸭子，黑色墨线"
+      }
+    }
+  ]
+}
