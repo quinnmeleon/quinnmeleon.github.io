@@ -1,0 +1,27 @@
+{
+  "id": "caterpillar-tattoo",
+  "title": {
+    "en": "Caterpillar Tattoo",
+    "zh": "毛毛虫纹身"
+  },
+  "date": {
+    "en": "26 December 2026",
+    "zh": "2026 年 12 月 26 日"
+  },
+  "medium": {
+    "en": "Pen",
+    "zh": "水笔"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A long striped caterpillar with an eye winds round a many-eyed body, black pen",
+        "zh": "长着眼睛的条纹长虫缠绕着一具布满眼睛的身体，黑色水笔"
+      }
+    }
+  ]
+}
