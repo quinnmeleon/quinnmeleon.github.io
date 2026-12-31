@@ -1,0 +1,27 @@
+{
+  "id": "a-pigeon-and-my-friend",
+  "title": {
+    "en": "A Pigeon and My Friend",
+    "zh": "一只鸽子和我的朋友"
+  },
+  "date": {
+    "en": "31 December 2026",
+    "zh": "2026 年 12 月 31 日"
+  },
+  "medium": {
+    "en": "Coloured pencil",
+    "zh": "彩铅"
+  },
+  "hidden": false,
+  "tags": [],
+  "images": [
+    {
+      "file": "page.jpg",
+      "kind": "drawing",
+      "alt": {
+        "en": "A round eye with a spiral pupil under a crest of blue and pink feathers, and a second, smaller eye",
+        "zh": "蓝粉色的羽冠下一只瞳孔是螺旋的圆眼睛，旁边还有一只小一些的眼睛"
+      }
+    }
+  ]
+}

@@ -8,9 +8,13 @@
     "en": "31 December 2026",
     "zh": "2026 年 12 月 31 日"
   },
+  "medium": {
+    "en": "Crayon",
+    "zh": "蜡笔"
+  },
   "text": {
-    "en": "Crayon. A scene I love from the film Cold Fish (2010).",
-    "zh": "蜡笔。电影《冰冷热带鱼》（2010）里我很喜欢的一幕。"
+    "en": "A scene I love from the film Cold Fish (2010).",
+    "zh": "电影《冰冷热带鱼》（2010）里我很喜欢的一幕。"
   },
   "hidden": false,
   "tags": [],
