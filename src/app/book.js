@@ -207,8 +207,9 @@ export default async function book(root, { y }) {
       const two = p.half != null,
         bw = two ? 2 * w : w,
         ar = im.width / im.height,
-        fit = Math.abs(ar / (bw / h) - 1) < 0.14,
-        z = fit ? Math.max(bw / im.width, h / im.height) : Math.min((bw * 0.94) / im.width, (h * 0.94) / im.height),
+        // a drawing is shown whole, as large as the page allows; only one that has almost the shape of the page fills it
+        fill = Math.abs(ar / (bw / h) - 1) < 0.04,
+        z = Math[fill ? 'max' : 'min'](bw / im.width, h / im.height),
         iw = im.width * z,
         ih = im.height * z;
       x.imageSmoothingQuality = 'high';
