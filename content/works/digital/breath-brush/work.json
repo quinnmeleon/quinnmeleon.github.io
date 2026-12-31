@@ -10,12 +10,12 @@
     "zh": "以声音作画，网页"
   },
   "text": {
-    "en": "A brush without a hand. It draws when it hears something: humming, speech, music, a breath. The lines are twisted from several pencil strands, like the branches of this website. The brush remembers what it has heard and grows tired of it, so that the same sound does not always lead to the same line.",
-    "zh": "一支不用手的画笔。听见声音，它就画：哼唱、说话、音乐，或轻轻一口气。线条由几股铅笔线绞成，与这个网站里的树枝同出一处。它记得听过的声音，也会听腻，因此同样的声音不一定得到同样的线。"
+    "en": "A brush without a hand. It draws when it hears something: humming, speech, music, the soundtrack of a whole film. The lines are twisted from several pencil strands, like the branches of this website. The brush remembers what it has heard and grows tired of it, so that the same sound does not always lead to the same line. After a long time the page can no longer hold them, and they run out over its edge.",
+    "zh": "一支不用手的画笔。听见声音，它就画：哼唱、说话、音乐，或一整部电影的声音。线条由几股铅笔线绞成，与这个网站里的树枝同出一处。它记得听过的声音，也会听腻，因此同样的声音不一定得到同样的线。画得久了，纸页装不下，线便越过边缘，往外面长。"
   },
   "how": {
-    "en": "Turn on the microphone or play a song; the space bar also counts as a sound. High sounds climb, low ones sink, a beat throws the line off course, and in silence it grows by itself. A photograph laid underneath is reduced to the outlines of what is in it; a line drawing keeps its own lines. New lines follow them, closely or loosely. Press, and they gather there. Sound is only measured, never recorded. The drawing is saved with or without the picture, or as a film of its growth.",
-    "zh": "打开麦克风，或放一首歌；没有声音时，按住空格也可以。声音高，线往上爬；声音低，线往下沉；鼓点会让它猛地拐弯；安静下来，它便自己生长。垫一张照片，它会认出里面东西的轮廓；垫一张线稿，就直接用原来的线。新的线沿着轮廓走，贴得多紧可以调；按住画面，线往那里聚。声音只用来测量，不会录下。存图时可以带上底图，也可以只留线条，还能存下整个生长过程。"
+    "en": "Choose where the sound comes from: the microphone, whatever the computer is playing, or a song or film of your own; the space bar also counts. Then choose the ground: blank paper, a photograph whose outlines the lines follow, or the camera, so that they grow on the footage itself. High sounds climb, low ones sink, a beat throws the line off course, and in silence it grows by itself. One stroke draws everything as a single line that waits when it is quiet. Sound stays on the device. The drawing saves itself as it goes, and leaves as a picture, with the lines beyond the page if wanted, or as a film of its growth, up to twenty minutes long.",
+    "zh": "先选声音从哪里来：麦克风、电脑里正在放的声音，或自己的歌和影片；按住空格也算出声。再选画在哪里：白纸；照片，线会沿着里面的轮廓走；或相机，线直接长在录像上。声音高，线往上爬；声音低，线往下沉；鼓点会让它猛地拐弯；安静下来，它便自己生长。“一笔画完”从头到尾只有一条线，没有声音就停在原地等。声音不会离开这台设备。画的时候会自动保存，最后可以存成图，连越出纸页的线一起，也可以存成生长过程的视频，最长二十分钟。"
   },
   "links": [
     {
@@ -57,6 +57,14 @@
       "file": "01-film.jpg",
       "kind": "work",
       "alt": {
+        "en": "A page filled with blue, teal and violet lines that burst over its edges and swing far outside it",
+        "zh": "一页纸被蓝、青、紫的线填满，线冲出纸边，远远甩到外面"
+      }
+    },
+    {
+      "file": "03-outlines.jpg",
+      "kind": "work",
+      "alt": {
         "en": "The sketch Turbo Chook as a line drawing, with coloured strands growing along its contours",
         "zh": "速写 Turbo Chook 化成线描，彩色的线沿着轮廓生长"
       }
@@ -75,8 +83,12 @@
       "file": "use.mp4",
       "small": "use-small.mp4",
       "still": "01-film.jpg",
-      "length": "0:11",
-      "ratio": 1.4356
+      "length": "0:17",
+      "ratio": 1.4356,
+      "text": {
+        "en": "The second half is one drawing made from ninety minutes of synthesised sound.",
+        "zh": "后半段是一张画，由九十分钟合成的声音画成。"
+      }
     }
   ]
 }

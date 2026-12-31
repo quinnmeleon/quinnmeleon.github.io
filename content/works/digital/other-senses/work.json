@@ -10,12 +10,12 @@
     "zh": "相机，网页"
   },
   "text": {
-    "en": "Human sight takes a great deal for granted: that things have a place, that left is not right, that what is seen is present. Each of the eight invented creatures in this camera lacks one of these certainties. One has dozens of eyes, each living in a different moment. One sees only what has already left. For another, still things are alive and moving things are stone. None of them distorts the world; each of them is only consistent in its own way.",
-    "zh": "人看东西时，默认了很多事：东西有自己的位置，左和右分得清，看见的就是现在。这台相机里住着八种编造出来的生物，每一种都少了其中一样。有的长着几十只眼，每只活在不同的时刻；有的只看得见已经离开的；有的认定静止的才是活物，会动的都是石头。它们并没有把世界看错，只是各有一套自洽的看法。"
+    "en": "Human sight takes a great deal for granted: that still things can be seen, that left is not right, that what is seen is present. Each of the seven invented senses in this camera lacks one of these certainties. One sees only movement; when everything stands still, the world is gone. One goes on seeing things after they have moved on. One has thousands of eyes, each in its own moment. None of them distorts the world; each is only consistent in its own way.",
+    "zh": "人看东西时，默认了很多事：静止的也看得见，左和右分得清，看见的就是现在。这台相机里有七种编造出来的感官，每一种都少了其中一样。有的只看得见正在动的，一切停下，世界就消失；有的在东西走了以后，才慢慢看到它；有的长着几千只眼，各在各的时刻。它们并没有把世界看错，只是各有一套自洽的看法。"
   },
   "how": {
-    "en": "Turn on the camera, or put in a film or a photograph. Choose a creature and stay on something that moves for a few seconds; one line above the picture says how it differs from a person. The small picture in the corner is what human eyes would see, so the two can be compared at any time. A second layer can be added on top, or everything left to chance. Photographs can be saved as cut-outs, films up to thirty seconds. Nothing leaves the device.",
-    "zh": "打开摄像头，或放一段影片、一张图。选一种生物，对着会动的东西看几秒，画面上方有一句话，说明它和人差在哪里。角落的小图是人看到的，随时可以对照。还能再叠一层，或者掷一下，交给随机。照片可以存成透明底，影片最长三十秒，画面不会离开这台设备。"
+    "en": "Turn on the camera, or put in a film or a photograph. Choose a sense and point it at something that moves; one line above the picture says how it differs from a person. The small picture in the corner is what human eyes would see, so the two can be compared at any time. Change and Late can also be laid over the other five, in ready-made or chosen colours. Photographs can be saved as cut-outs. Films run up to thirty seconds, and the untouched original is recorded with them. Nothing leaves the device.",
+    "zh": "打开摄像头，或放一段影片、一张图。选一种感官，对着会动的东西，画面上方有一句话，说明它和人差在哪里。角落的小图是人看到的，随时可以对照。“变化”和“迟到”还能叠在另外五种上面，颜色有现成的几组，也可以自己选。照片可以存成透明底；影片最长三十秒，没加效果的原视频会一起录下来。画面不会离开这台设备。"
   },
   "links": [
     {
@@ -57,24 +57,24 @@
       "file": "01-film.jpg",
       "kind": "work",
       "alt": {
-        "en": "Dozens of honeycomb eyes, each showing the same drawn eye at another moment",
-        "zh": "几十只蜂窝状的眼睛，每一只里是同一只画出来的眼睛的不同时刻"
+        "en": "A drawn eye followed by its own last two seconds in teal, blue and violet",
+        "zh": "一只画出来的眼睛，身后跟着两秒内的自己，由青到蓝再到紫"
       }
     },
     {
-      "file": "02-stone.jpg",
+      "file": "02-change.jpg",
       "kind": "work",
       "alt": {
-        "en": "A drawn eye frozen to grey stone in the middle of a writhing ground of dark cells",
-        "zh": "画出来的眼睛冻成灰色的石头，四周的地面裂成一格格，在蠕动"
+        "en": "On black, only the movement of the eye is visible, fresh in pink and fading to green",
+        "zh": "黑暗里只看得见眼睛的移动：刚动过的是粉色，慢慢退成绿色"
       }
     },
     {
-      "file": "03-heap.jpg",
+      "file": "03-eyes.jpg",
       "kind": "work",
       "alt": {
-        "en": "The same drawing crumbled into beads and sorted by colour, in the shape of an eye",
-        "zh": "同一张画碎成一粒粒珠子，按颜色排开，围成眼睛的形状"
+        "en": "The same eye received by thousands of small eyes, scattered into teal and violet grains",
+        "zh": "同一只眼睛被几千只小眼接住，散成青色和紫色的颗粒"
       }
     }
   ],
@@ -83,7 +83,7 @@
       "file": "use.mp4",
       "small": "use-small.mp4",
       "still": "01-film.jpg",
-      "length": "0:14",
+      "length": "0:15",
       "ratio": 1.7778
     }
   ]
