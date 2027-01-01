@@ -7,14 +7,16 @@ const YEAR = 5400, HASH = 100, HW = W / HASH, HH = H / HASH;
 const G = {}; // 基因名 -> 位置
 const GENES = ['len','wid','w1','w2','w3','w4','legs','legLen','eyes','spikes','jaw','tail','diet','hunt','fear','social',
   'tOpt','wOpt','speed','brood','life','gut','cling','give','tol','skin','u','v','hue','tint','wander','rings','shell','beast','bloom',
-  'cx','plan','fly','petal','stalk','sail','garden','bead','lure','frill'];   // cx 是身体有多复杂：0 是一个细胞；plan 是长成哪一路；后面八个是怪零件，要很多代才长得出来
+  'cx','plan','fly','petal','stalk','sail','garden','bead','lure','frill','crown','rise','giant','heads'];   // 最后四个很晚才有：满头角、站起来、长成巨兽、好几个脑袋。 cx 是身体有多复杂：0 是一个细胞；plan 是长成哪一路；后面八个是怪零件，要很多代才长得出来
 GENES.forEach((n, i) => G[n] = i);
 // 判断“是不是同一种”时各基因的分量：身体和食性重，花纹轻
 const WEIGHT = GENES.map(n => ({len:1.3,wid:1,legs:1.2,diet:1.6,jaw:1,spikes:1,gut:.9,tOpt:.9,wOpt:.9,skin:.12,u:0,v:.08,hue:.04,tint:.04,wander:.2,rings:.12,give:.3,tol:.3,brood:.4,life:.4,speed:.5,fear:.4,
-  cx:2.6,plan:2.6,shell:1.5,beast:1.5,bloom:1.5,fly:1.3,petal:1.3,stalk:1.1,sail:1.2,garden:1.2,bead:1.3,lure:1,frill:1}[n] || .6));   // 颜色几乎不算：同样的身子换个颜色还是同一种
-const WSUM = WEIGHT.reduce((a, b) => a + b, 0);
+  cx:2.6,plan:2.6,shell:1.5,beast:1.5,bloom:1.5,fly:1.3,petal:1.3,stalk:1.1,sail:1.2,garden:1.2,bead:1.3,lure:1,frill:1,crown:1.2,rise:2.2,giant:1.6,heads:1.3}[n] || .6));   // 颜色几乎不算：同样的身子换个颜色还是同一种
+const WSUM = WEIGHT.slice(0, 45).reduce((a, b) => a + b, 0);
 const PARTS = ['shell', 'beast', 'bloom', 'fly', 'petal', 'stalk', 'sail', 'garden', 'bead', 'lure', 'frill'].map(n => G[n]);
-const CAP = 380, GREEN = 520, EASY = 215;   // 动物和植物最多这么多，再多手机会卡
+// 后来才有的四样，各自从第几年起可以长
+const LATE = [['crown', 42], ['heads', 54], ['giant', 62], ['rise', 76]], LATE_AT = Object.fromEntries(LATE.map(([k, y]) => [G[k], y]));
+const CAP = 380, GREEN = 600, EASY = 215;   // 动物和植物最多这么多，再多手机会卡
 const ROOT = .09;   // 吃不到的根：植物被啃光还能再长
 const SPLIT = .15, GENUS = .235;   // 差到 SPLIT 算新种，差到 GENUS 算新的一类
 // 人可以改的规则。滑杆是倍数，1 是默认
@@ -36,7 +38,7 @@ const MINOR = { warm: { name: '暖年', T: .1, M: 0, L: .04 }, cool: { name: '�
 // 开局的地貌。冷热、干湿、明暗的底子和起伏，spots 是绿洲或水塘
 const LANDS = { meadow: { name: '草甸', T: .5, M: .56, L: .74, a: .42 }, forest: { name: '密林', T: .46, M: .68, L: .5, a: .42 }, desert: { name: '沙漠绿洲', T: .66, M: .27, L: .86, a: .3, spots: 7, dm: .42, dt: -.14 }, marsh: { name: '沼泽', T: .55, M: .78, L: .6, a: .32 }, ice: { name: '冰原', T: .28, M: .5, L: .72, a: .34, spots: 5, dm: .14, dt: .3 }, mixed: { name: '半荒漠半森林', T: .52, M: .48, L: .68, a: .85 }, reef: { name: '浅滩', T: .58, M: .62, L: .8, a: .6, spots: 5, dm: .2, dt: 0 } };
 // 画风的时代：前面走得慢，后面越来越快；相邻两个之间慢慢混
-const ERAS = ['史前', '森林', '马卡龙', '赛博朋克', '油彩'], ERA_AT = [0, 18, 33, 46, 57, 67];
+const ERAS = ['史前', '森林', '马卡龙', '赛博朋克', '油彩', '深海', '水墨', '青瓷', '菌境', '琥珀', '极光'], ERA_AT = [0, 18, 33, 46, 57, 67];
 const FLORA = 13;   // 植物有十三种长法，最后一种是天外来的
 const hyp = (a, b) => Math.sqrt(a * a + b * b);
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
@@ -62,29 +64,31 @@ const PLANS = [['ball', 'chain', 'spore', 'blob'], ['leaf', 'frond', 'disc', 'be
 // 基因 -> 身体。cx 小的只是一个球，零件要等身体够复杂才显出来
 function phenotype(g) {
   const cx = g[35] ?? .9, st = cx < .25 ? 0 : cx < .5 ? 1 : cx < .72 ? 2 : 3, k = clamp((cx - .5) / .1), k3 = clamp((cx - .58) / .12), pl = g[36] || 0;
-  const body = st < 2 ? PLANS[st][Math.min(3, pl * 4 | 0)] : PLANS[2][pl < .46 ? 0 : pl < .6 ? 1 : pl < .8 ? 2 : 3], worm = body === 'worm', shield = body === 'shield', arms = 5 + (g[31] * 4 | 0);
+  const k4 = clamp((cx - .7) / .08), up = on(g[46] || 0) * k4 > .2 && st > 2;
+  const body = up ? 'stand' : st < 2 ? PLANS[st][Math.min(3, pl * 4 | 0)] : PLANS[2][pl < .46 ? 0 : pl < .6 ? 1 : pl < .8 ? 2 : 3], worm = body === 'worm', shield = body === 'shield', arms = 5 + (g[31] * 4 | 0);
   const X = i => on(g[i] || 0), sh = worm ? X(32) * k : 0, bl = worm ? X(34) * k : 0, be = worm && bl < .3 ? X(33) * k3 : 0;
-  const x = { fly: worm || shield ? X(37) * k3 : 0, petal: worm && bl < .3 ? X(38) * k3 : 0, stalk: X(39) * k * (st > 1), sail: worm || shield ? X(40) * k3 * (1 - sh) : 0, garden: X(41) * k3, bead: worm && !be ? X(42) * k3 : 0, lure: worm || shield || body === 'coil' ? X(43) * k3 : 0, frill: worm ? X(44) * k : 0 };
+  const x = { fly: worm || shield ? X(37) * k3 : 0, petal: worm && bl < .3 ? X(38) * k3 : 0, stalk: X(39) * k * (st > 1), sail: worm || shield ? X(40) * k3 * (1 - sh) : 0, garden: X(41) * k3, bead: worm && !be ? X(42) * k3 : 0, lure: worm || shield || body === 'coil' ? X(43) * k3 : 0, frill: worm ? X(44) * k : 0, horn: worm || shield || up ? X(45) * k4 : 0 };
+  const gi = X(47) * k4, hx = (worm && bl < .3) || up ? X(48) * k4 : 0, hd = hx > .12 ? 1 + Math.min(3, hx * 3.6 | 0) : 0, big = 1 + (up ? 1.25 : 2.1) * gi;   // big 是看起来大几倍；吃喝按小一点的身子算，不然养不活
   let L = (20 + 62 * g[0] ** 1.35) * (1 - .4 * bl) * (1 + .12 * be), w = (5.5 + g[1] * (4 + L * .24)) * (1 + .45 * bl + .15 * sh);
   if (st === 0) { L = 9 + 9 * g[0] + 14 * cx; w = body === 'chain' ? L * .42 : L; if (body === 'chain') L *= 1.9; }
   else if (st === 1) { L = 15 + 26 * g[0] + 16 * (cx - .25); w = L * (body === 'frond' ? .46 : body === 'leaf' ? .62 : .92); }
-  else if (shield) { L *= .82; w = L * (.5 + .2 * g[1]); } else if (body === 'star' || body === 'coil') { L = 20 + 34 * g[0]; w = L * .88; }
-  const legs = st < 2 || body === 'star' || body === 'coil' ? 0 : bl > .45 ? 0 : be > .12 ? 2 : Math.round(g[6] * 6.4 * k);
-  const m = Math.max(.12, L * w / 480), q = m ** .75, xs = x.sail + x.garden + x.bead + x.lure + x.petal + x.stalk + x.frill;
-  const speed = (.28 + .95 * g[18]) * (st === 0 ? .5 : st === 1 ? .62 : 1) * (1 + .1 * Math.min(legs, 4) * (.4 + g[7])) * (1 - .3 * g[9]) * (1 + .35 * be) * (1 - .4 * sh) * (1 - .25 * bl) * (1 + .22 * x.fly) * (1 - .18 * x.garden) * (.7 + L / 105);
-  return { L, w, legs, arms, sh, be, bl, m, q, speed, st, body, x, cx, sun: clamp(1.2 - cx / .5), cap: 34 + 62 * m, sense: st === 0 ? 34 : st === 1 ? 60 + 70 * g[8] : 60 + 190 * g[8] * (.4 + .6 * k) + 40 * x.stalk, life: (4200 + 11000 * g[20]) * (st === 0 ? .3 : st === 1 ? .5 : .85),
-    upkeep: m ** .62 * .86 * (.0105 + .010 * g[18] * g[18] + .003 * g[8] + .003 * g[9] + .0025 * g[10] + .0006 * legs + .0022 * be + .0012 * sh - .0032 * bl + .0006 * xs) + .003 * g[20] + .0035,
-    power: m * (.35 + 1.5 * g[10] * (.3 + .7 * k)) * (1 + .5 * be + .4 * x.petal), armor: 1 + 1.6 * g[9] + 2.4 * sh + .5 * bl + (shield ? 1 : 0) + (body === 'coil' ? 1.2 : 0) + .5 * x.bead };
+  else if (shield) { L *= .82; w = L * (.5 + .2 * g[1]); } else if (body === 'star' || body === 'coil') { L = 20 + 34 * g[0]; w = L * .88; } else if (up) { L = 50 + 58 * g[0]; w = L * (.34 + .24 * g[1]); }
+  const legs = st < 2 || body === 'star' || body === 'coil' || up ? 0 : bl > .45 ? 0 : be > .12 ? 2 : Math.round(g[6] * 6.4 * k);
+  const m = Math.max(.12, L * w / (up ? 620 : 480)) * (1 + .8 * gi), q = m ** .75, xs = x.sail + x.garden + x.bead + x.lure + x.petal + x.stalk + x.frill + x.horn; L *= big; w *= big; if (gi > .25 && !up) x.garden = Math.max(x.garden, .2 + .45 * gi);
+  const speed = (.28 + .95 * g[18]) * (st === 0 ? .5 : st === 1 ? .62 : 1) * (1 + .1 * Math.min(legs, 4) * (.4 + g[7])) * (1 - .3 * g[9]) * (1 + .35 * be) * (1 - .4 * sh) * (1 - .25 * bl) * (1 + .22 * x.fly) * (1 - .18 * x.garden) * (.7 + Math.min(110, L) / 105);
+  return { gi, hd, up: up ? 1 : 0, L, w, legs, arms, sh, be, bl, m, q, speed, st, body, x, cx, sun: clamp(1.2 - cx / .5), cap: 34 + 62 * m, sense: st === 0 ? 34 : st === 1 ? 60 + 70 * g[8] : 60 + 190 * g[8] * (.4 + .6 * k) + 40 * x.stalk + (gi ? L * .7 : 0), life: (4200 + 11000 * g[20]) * (st === 0 ? .3 : st === 1 ? .5 : .85) * (1 + .6 * gi),
+    upkeep: m ** .62 * .86 * (1 - .38 * Math.min(1, gi * 1.5)) * (1 - .15 * (up ? 1 : 0)) * (.0105 + .010 * g[18] * g[18] + .003 * g[8] + .003 * g[9] + .0025 * g[10] + .0006 * legs + .0022 * be + .0012 * sh - .0032 * bl + .0006 * xs) + .003 * g[20] + .0035,
+    power: m * (.35 + 1.5 * g[10] * (.3 + .7 * k)) * (1 + .5 * be + .4 * x.petal), armor: 1 + 1.6 * g[9] + 2.4 * sh + .5 * bl + (shield ? 1 : 0) + (body === 'coil' ? 1.2 : 0) + .5 * x.bead + .9 * x.horn + 2.5 * gi };
 }
 
 // 名字 = 颜色 + 最显眼的一样东西：锈瓮是锈色带壳的，苔梳是绿色多腿的。活着的种之间尽量不共用一个字
 const TINT = ['潭黛蓝湖靛', '苔萍藓竹艾', '鸢茄堇葡桔', '紫藕莓苋梅', '朱赤椒枣柿', '锈姜铜栗茶', '沙蜡麻米纸', '灰铅烟铁霜'];
-const PART = { ball: '珠卵露泡丸', chain: '链串绦', spore: '星芒霰', blob: '糊涎斑', leaf: '毯席笺', frond: '羽翎箩', disc: '盘钱饼', bell: '铃钟罩', shield: '甲胄盾', star: '爪轮蒺', coil: '螺涡卷', petal: '蕊萼瓣', stalk: '杈枝叉', sail: '帆旌篷', garden: '圃岛丘', bead: '簇葫葚', lure: '烛萤盏', frill: '缕鳃绺', shell: '瓮钵盔瓦碗', beast: '蹄鬃犊獠角', bloom: '伞帘铃裙灯', wing: '扇蝶翅', many: '梳耙帚篦', none: '舌绳肠带', spike: '刺芒针棘', eyes: '瞳镜窗', blind: '芋薯茧', jaw: '钳锯剪斧', tail: '鞭穗须', big: '墩缸鼓', small: '籽豆粒芽', thin: '杆藤线', other: '皮团梭囊袋' };
-const KIND = { ball: '球胞', chain: '链藻', spore: '星孢', blob: '变形体', leaf: '叶毯', frond: '羽叶', disc: '盘虫', bell: '铃水母', shield: '盾甲', star: '多臂', coil: '螺壳', beast: '兽形', bloom: '触手伞', shell: '背壳', petal: '花面', bead: '串珠', wing: '有翅', sail: '背帆', garden: '驮园', stalk: '眼柄', lure: '提灯', frill: '须鳃', worm: '长虫' };
+const PART = { ball: '珠卵露泡丸', chain: '链串绦', spore: '星芒霰', blob: '糊涎斑', leaf: '毯席笺', frond: '羽翎箩', disc: '盘钱饼', bell: '铃钟罩', shield: '甲胄盾', star: '爪轮蒺', coil: '螺涡卷', stand: '偶巫叟僧俑', giant: '鲸岳象鳌', horn: '冠冕戟杖', heads: '歧骈孪', petal: '蕊萼瓣', stalk: '杈枝叉', sail: '帆旌篷', garden: '圃岛丘', bead: '簇葫葚', lure: '烛萤盏', frill: '缕鳃绺', shell: '瓮钵盔瓦碗', beast: '蹄鬃犊獠角', bloom: '伞帘铃裙灯', wing: '扇蝶翅', many: '梳耙帚篦', none: '舌绳肠带', spike: '刺芒针棘', eyes: '瞳镜窗', blind: '芋薯茧', jaw: '钳锯剪斧', tail: '鞭穗须', big: '墩缸鼓', small: '籽豆粒芽', thin: '杆藤线', other: '皮团梭囊袋' };
+const KIND = { ball: '球胞', chain: '链藻', spore: '星孢', blob: '变形体', leaf: '叶毯', frond: '羽叶', disc: '盘虫', bell: '铃水母', shield: '盾甲', star: '多臂', coil: '螺壳', stand: '立偶', giant: '巨兽', horn: '角冠', heads: '多首', beast: '兽形', bloom: '触手伞', shell: '背壳', petal: '花面', bead: '串珠', wing: '有翅', sail: '背帆', garden: '驮园', stalk: '眼柄', lure: '提灯', frill: '须鳃', worm: '长虫' };
 // 一个种属于哪个大类：看它最要紧的一样
-function kindOf(g) { const p = phenotype(g), x = p.x; if (p.body !== 'worm') return p.body; if (p.bl > .1) return 'bloom'; if (p.be > .1) return 'beast'; const o = [['petal', x.petal], ['bead', x.bead], ['shell', p.sh], ['wing', x.fly], ['sail', x.sail], ['garden', x.garden], ['stalk', x.stalk * .7], ['lure', x.lure * .7], ['frill', x.frill * .7]].sort((a, b) => b[1] - a[1])[0]; return o[1] > .12 ? o[0] : 'worm'; }
+function kindOf(g) { const p = phenotype(g), x = p.x; if (p.up) return 'stand'; if (p.gi > .25) return 'giant'; if (p.hd) return 'heads'; if (x.horn > .25) return 'horn'; if (p.body !== 'worm') return p.body; if (p.bl > .1) return 'bloom'; if (p.be > .1) return 'beast'; const o = [['petal', x.petal], ['bead', x.bead], ['shell', p.sh], ['wing', x.fly], ['sail', x.sail], ['garden', x.garden], ['stalk', x.stalk * .7], ['lure', x.lure * .7], ['frill', x.frill * .7]].sort((a, b) => b[1] - a[1])[0]; return o[1] > .12 ? o[0] : 'worm'; }
 function traits(g) {
-  const p = phenotype(g), t = [], x = p.x; if (p.body !== 'worm') t.push(p.body); if (p.st < 2) return t.concat('other');
+  const p = phenotype(g), t = [], x = p.x; if (p.gi > .25 && !p.up) t.push('giant'); if (p.hd) t.push('heads'); if (p.body !== 'worm') t.push(p.body); if (x.horn > .25) t.push('horn'); if (p.st < 2) return t.concat('other');
   for (const k of ['petal', 'bead', 'sail', 'garden', 'lure', 'stalk', 'frill']) if (x[k] > .12) t.push(k);
   if (p.sh > .1) t.push('shell'); if (p.be > .1) t.push('beast'); if (p.bl > .1) t.push('bloom'); if (x.fly > .1) t.push('wing');
   if (g[9] > .6) t.push('spike'); if (g[10] > .68) t.push('jaw'); if (p.legs >= 5) t.push('many'); if (!p.legs && p.bl < .1) t.push('none');
@@ -104,7 +108,8 @@ function nameOf(g, par, all, seed) {
 function epithet(g, ref, names, base, seed) {
   const p = phenotype(g), q = phenotype(ref), o = [], add = (d, a, b) => { if (Math.abs(d) > .05) o.push([Math.abs(d), d > 0 ? a : b]); };
   add(Math.log(p.m / q.m) * .5, '大', '小'); add(Math.log(p.L / p.w * q.w / q.L), '长', '圆'); add((p.legs - q.legs) * .2, '多足', '少足'); add(g[16] - ref[16], '炎', '霜'); add(g[17] - ref[17], '泽', '旱'); add(g[12] - ref[12], '噬', '素'); add(g[9] - ref[9], '棘', '光'); add(g[8] - ref[8], '明', '盲'); add(g[15] - ref[15], '群', '独'); add(g[18] - ref[18], '疾', '缓'); add(g[11] - ref[11], '曳', '秃'); add(g[10] - ref[10], '巨颚', '软'); add(g[30] - ref[30], '游', '守');
-  for (const k in p.x) add(p.x[k] - q.x[k], { fly: '翅', petal: '花', stalk: '枝', sail: '帆', garden: '苔', bead: '节', lure: '灯', frill: '须' }[k], '素');
+  add(p.gi - q.gi, '巨', '矮'); add((p.hd - q.hd) * .4, '多头', '单头');
+  for (const k in p.x) add(p.x[k] - q.x[k], { fly: '翅', petal: '花', stalk: '枝', sail: '帆', garden: '苔', bead: '节', lure: '灯', frill: '须', horn: '角' }[k], '素');
   o.sort((a, b) => b[0] - a[0]); for (const [, a] of o) if (!names.has(a + base)) return a + base; for (const [, a] of o.slice(0, 4)) for (const [, b] of o) if (a !== b && !names.has(a + b + base)) return a + b + base;
   const alt = '东西南北上下左右甲乙丙丁戊己庚辛'; for (let i = 0; i < alt.length; i++) { const a = alt[(i + seed) % alt.length]; if (!names.has(a + base)) return a + base; } return '又' + base + names.size;
 }
@@ -151,11 +156,11 @@ class World {
       const g = Float32Array.from(GENES, () => this.r());
       g[G.diet] = clamp(this.r() * .3 + C.diet * .6); g[G.hunt] = clamp(this.r() * .6 + C.hunt); g[G.social] = clamp(.3 + g[G.social] * .6 + C.social); g[G.len] = clamp(g[G.len] * .5 + C.size); g[G.speed] = .2 + this.r() * .5;
       g[G.jaw] *= .3; g[G.legs] *= .6; g[G.spikes] *= .35; g[G.eyes] = .1 + g[G.eyes] * .4; g[G.cling] *= .5; g[G.skin] = (s + this.r()) / 6; g[G.hue] = (s + this.r() * .8) / 6;
-      for (const i of PARTS) g[i] = .1 * this.r(); g[G.cx] = .03 + .1 * this.r(); g[G.plan] = (s % 4 + .15 + .7 * this.r()) / 4;
+      for (const i of PARTS) g[i] = .1 * this.r(); for (const [k] of LATE) g[G[k]] = .1 * this.r(); g[G.cx] = .03 + .1 * this.r(); g[G.plan] = (s % 4 + .15 + .7 * this.r()) / 4;
       const x = W * (.1 + .8 * this.r()), y = H * (.12 + .76 * this.r()), c = this.cell(x, y); g[G.tOpt] = this.T[c]; g[G.wOpt] = this.M[c];
       for (let i = 0; i < 26; i++) { const c = this.addCreature(this.mutate(g, .3), x + this.gauss() * 170, y + this.gauss() * 170, null); c.age = this.r() * 2500; c.e = c.p.cap * .6; }
     }
-    this.event = null; this.dooms = 0; this.craters = []; this.next = YEAR * (10 + 6 * this.r()) * C.doom; this.nextS = YEAR * (4 + 3 * this.r()); this.minor = null; this.nextDrift = YEAR * 9; this.last = []; this.pages = []; this.sample(); this.page(1);
+    this.eras = []; this.eraOld = 0; this.lateN = 0; this.nextLate = 0; this.event = null; this.dooms = 0; this.craters = []; this.next = YEAR * (10 + 6 * this.r()) * C.doom; this.nextS = YEAR * (4 + 3 * this.r()); this.minor = null; this.nextDrift = YEAR * 9; this.last = []; this.pages = []; this.sample(); this.page(1);
   }
   static rules(o) {
     o = o || {};
@@ -185,17 +190,30 @@ class World {
   lump(x, y, R, t, m, l, a = this.T0, b = this.M0, c = this.L0) { for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) { const d = hyp((i + .5) * CS - x, (j + .5) * CS - y) / R; if (d < 1.4) { const k = Math.min(1, (1.4 - d) * 1.3), q = j * CW + i; a[q] = clamp(a[q] + t * k, .04, .96); b[q] = clamp(b[q] + m * k, .04, .96); c[q] = clamp(c[q] + l * k, .1, .96); } } }
   /* 时代走到哪了：0 史前，1 森林…… 小数是两个之间混了多少。走完一轮就挑两个混着走 */
   era(t = this.t) {
+    let P = 0; for (const p of this.eras) if (p.t <= t) P = p; if (!P) return this.flow(t);
+    const k = clamp((t - P.t) / (YEAR * .8)); if (P.b < 0) return k < 1 ? { a: P.a, b: this.lead(t + YEAR), k: k * k * (3 - 2 * k) } : this.flow(t); return k < 1 ? { a: P.a, b: P.b, k: k * k * (3 - 2 * k) } : { a: P.b, b: P.b, k: 0 };
+  }
+  // 不去管它的时候，时代自己怎么走
+  flow(t) {
     const y = (t - (this.e0 || 0)) / YEAR * this.char.tempo, n = ERA_AT.length - 1; let i = 0; while (i < n - 1 && y >= ERA_AT[i + 1]) i++;
     if (y < ERA_AT[n]) { const u = clamp((y - ERA_AT[i]) / (ERA_AT[i + 1] - ERA_AT[i])), k = clamp((u - .45) / .55); return { a: i, b: Math.min(4, i + 1), k: i === 4 ? 0 : k * k * (3 - 2 * k) }; }
-    const q = (y - ERA_AT[n]) / 13, j = q | 0, u = clamp((q - j - .4) / .6), at = v => v < 1 ? 4 : (this.seed % 97 * 7 + v * 3 + (v * v * (this.seed % 5 + 1))) % 5; return { a: at(j), b: at(j + 1), k: u * u * (3 - 2 * u) };
+    const q = (y - ERA_AT[n]) / 13, j = q | 0, u = clamp((q - j - .4) / .6), old = t < this.eraOld, S = this.seed, N = ERAS.length - 5;
+    const at = v => v < 1 ? 4 : old ? (S % 97 * 7 + v * 3 + (v * v * (S % 5 + 1))) % 5 : v % 3 === 0 ? (S + v / 3 * 2) % 5 : 5 + (S + (v - (v / 3 | 0)) * (S % 2 ? 5 : 1)) % N;
+    return { a: at(j), b: at(j + 1), k: u * u * (3 - 2 * u) };
   }
+  lead(t) { const e = this.flow(t); return e.k > .5 ? e.b : e.a; }
+  // 人挑一个时代；-1 是让它自己走
+  setEra(i) { const e = this.era(), a = e.k > .5 ? e.b : e.a; if (i >= ERAS.length || (i === a && this.held() === i)) return; this.eras.push({ t: this.t, a, b: i }); if (this.eras.length > 80) this.eras.splice(1, 1); if (i >= 0) { this.firsts['era' + i] = 1; this.say(`你让世界往${ERAS[i]}时代走`, 0, 'era'); } else this.say('你让时代自己走下去', 0, 'era'); }
+  lead2() { const e = this.era(); return e.k > .5 ? e.b : e.a; }
+  held() { const p = this.eras[this.eras.length - 1]; return p ? p.b : -1; }
   goal() { const y = this.t / YEAR * this.char.tempo; return y < 3 ? .1 + y * .05 : y < 9 ? .25 + (y - 3) * .047 : y < 18 ? .532 + (y - 9) * .032 : Math.min(.97, .82 + (y - 18) * .008); }
   // 每一大类有自己的偏向：爱长哪两样零件、吃什么、长多大、变得快还是慢。由世界编号和类别算出来，不用存
   niche(fam) {
     const all = this.niches ||= new Map(); let n = all.get(fam); if (n) return n;
     let h = Math.imul(this.seed ^ Math.imul(fam, 0x9E3779B1), 0x85EBCA6B) >>> 0; const r = () => (h = Math.imul(h ^ h >>> 15, 0x2C1B3C6D) + 0x3C6EF372 >>> 0) / 4294967296; r();
     const from = this.bent.slice(), parts = [from.splice(r() * from.length | 0, 1)[0], r() < .8 ? from[r() * from.length | 0] : PARTS[r() * PARTS.length | 0]], d = r();
-    n = { parts, diet: d < .58 ? .06 + .2 * r() : d < .8 ? .42 + .15 * r() : .76 + .15 * r(), len: r() < .25 ? .8 + .15 * r() : .12 + .55 * r(), wid: .15 + .75 * r(), pace: .8 + .32 * r() }; all.set(fam, n); return n;
+    n = { parts, diet: d < .58 ? .06 + .2 * r() : d < .8 ? .42 + .15 * r() : .76 + .15 * r(), len: r() < .25 ? .8 + .15 * r() : .12 + .55 * r(), wid: .15 + .75 * r(), pace: .8 + .32 * r() };
+    const L = [45, 47, 46, 48], a = r() * 4 | 0; n.late = [L[a], L[(a + 1 + (r() * 3 | 0)) % 4]]; n.both = r(); all.set(fam, n); return n;
   }
   cell(x, y) { return clamp(y / CS | 0, 0, CH - 1) * CW + clamp(x / CS | 0, 0, CW - 1); }
   climate(k) {
@@ -242,11 +260,14 @@ class World {
   mutate(g, k = 1, sp, cell) {
     k *= this.rules.d.mut * (this.char ? this.char.mut : 1); if (this.event && this.event.kind === 'storm') k *= 2.8; else if (this.burst > this.t) k *= 1.5;   // 大事过后空出来的地方多，变得快
     const o = Float32Array.from(g), r = () => this.r(), N = sp && this.niche(sp.fam), slow = sp ? sp.slow : 1, to = this.t && N ? Math.min(.97, this.goal() * N.pace) : 0, late = o[35] > .45, lean = late && N && k > 0 && !slow; let turn = false;   // 每上一个台阶，身子有一半机会换个长法
-    for (let i = 0; i < 45; i++) {
+    const year = this.t / YEAR * (this.char ? this.char.tempo : 1), stop = this.bigs > 12, dye = year > 30 ? .085 : .032;   // 后来颜色花纹变得更快，同一种里也有深有浅
+    for (let i = 0; i < GENES.length; i++) {
       const q = r(), part = i > 31;
       if (i === 35) { o[i] += (slow ? 0 : Math.max(0, to - o[i]) * .14 * Math.min(1.6, k)) + this.gauss() * .006; o[i] = clamp(o[i], .02, .98); if ((g[35] < .25 && o[35] >= .25) || (g[35] < .5 && o[35] >= .5)) turn = r() < .5; continue; }
       if (i === 36) { if (turn) o[i] = r() * .9999; else if (q < .006 * k) o[i] = clamp(o[i] + this.gauss() * .55, 0, .9999); else o[i] = clamp(o[i] + this.gauss() * .006, 0, .9999); continue; }
-      if (q < .008 * k) o[i] += this.gauss() * (part ? .2 : .4); else if (q < .36 && k) o[i] += this.gauss() * (part ? .035 : .032) * k;
+      if (i > 44) { // 很晚才有的四样：先有一类往这边长，越往后一类占得越多
+        if (k && q < .36) o[i] += this.gauss() * .03 * k; if (lean && q < .45) { const own = year > LATE_AT[i] && (N.late[0] === i || (N.late[1] === i && (year > 105 || N.both < .3))); o[i] += own && o[i] < .92 && !(i === 47 && stop) && !(i === 46 && this.ups > 40) ? .034 * k : !own && o[i] < .4 ? -.006 : 0; } o[i] = clamp(o[i], 0, .9999); continue; }
+      if (q < .008 * k) o[i] += this.gauss() * (part ? .2 : .4); else if (q < .36 && k) o[i] += this.gauss() * (part ? .035 : i > 24 && i < 30 ? dye : .032) * k;
       if (lean && q < .4) {
         if (part) { let push = N.parts.includes(i) ? .042 : o[i] > .45 ? .001 : -.006;   // 脚下的地也在推
           if (cell !== undefined) { const T = this.T[cell], M = this.M[cell], L = this.Lt[cell]; if ((i === 32 || i === 40) && T > .6 && M < .4) push += .008; if ((i === 34 || i === 38 || i === 44) && M > .66) push += .007; if ((i === 39 || i === 43) && L < .42) push += .01; if ((i === 41 || i === 33) && T < .36) push += .008; if (i === 37 && L > .86) push += .004; }
@@ -258,7 +279,7 @@ class World {
     return o;
   }
   addCreature(g, x, y, par, spid) {
-    const c = new Creature(this.nid++, g, clamp(x, 8, W - 8), clamp(y, 8, H - 8), this.r() * 6.283, par ? par.gen + 1 : 1);
+    const c = new Creature(this.nid++, g, clamp(x, 40, W - 40), clamp(y, 40, H - 40), this.r() * 6.283, par ? par.gen + 1 : 1);
     c.sp = spid || this.classify(g, par ? par.sp : 0);
     const s = this.species.get(c.sp); s.n++; s.total++; if (s.n > s.peak) s.peak = s.n;
     if (!s.told && s.n >= 5 && s.par) { s.told = 1; const p = this.species.get(s.par); this.say(s.fam === s.id ? `新的一类：${s.name}，祖先是${p ? p.name : '别处来的'}` : `${p ? p.name : ''}里分出一个新种：${s.name}`, s.id, s.fam === s.id ? 'kind' : 'new'); }
@@ -267,7 +288,8 @@ class World {
       if (p.st > 0 && !f.st1) hit('st1', '细胞抱成一团，成了软软的一片'); if (p.st > 1 && !f.st2) hit('st2', '有了头和尾，会爬了'); if (p.st > 2 && !f.st3) hit('st3', '身体复杂到什么都长得出来');
       if (p.st > 1) { for (const [k, t] of [['sh', '背上长出了壳'], ['be', '有了脖子和粗腿，开始像兽'], ['bl', '身子散开，长成一圈触手']]) if (!f[k] && p[k] > .12) hit(k, t);
         for (const [k, t] of [['fly', '长出翅膀'], ['petal', '脸像花一样张开'], ['stalk', '眼睛举到了杆子上'], ['sail', '背上竖起一面帆'], ['garden', '背上长出一片林子'], ['bead', '身子断成一串珠子'], ['lure', '头上挑起一盏灯'], ['frill', '两边垂下成排的鳃']]) if (!f[k] && p.x[k] > .14) hit(k, t);
-        for (const [k, t] of [['shield', '身子压成一面盾'], ['star', '没有头尾，只有几条胳膊'], ['coil', '缩进一只螺里']]) if (!f[k] && p.body === k) hit(k, t); } }
+        for (const [k, t] of [['shield', '身子压成一面盾'], ['star', '没有头尾，只有几条胳膊'], ['coil', '缩进一只螺里'], ['stand', '站了起来']]) if (!f[k] && p.body === k) hit(k, t);
+        if (!f.horn && p.x.horn > .2) hit('horn', '头上长满了角'); if (!f.hd && p.hd) hit('hd', '长出了不止一个脑袋'); if (!f.gi && p.gi > .3) hit('gi', '长成了巨兽'); } }
     this.bank.push(g); if (this.bank.length > 60) this.bank.splice(this.r() * 60 | 0, 1);
     return c;
   }
@@ -304,9 +326,9 @@ class World {
   }
   // 每一类占多少；晒太阳的有多挤。每 40 步数一次
   weigh() {
-    if (this.sunAt !== undefined && this.t - this.sunAt < 40 && this.t >= this.sunAt && this.famN) return this.sunOver; this.sunAt = this.t; const by = new Map(), like = new Map(), all = this.creatures.length || 1; this.famN = new Map(); this.common = new Map(); let sun = 0; this.cells = 0;
-    for (const s of this.species.values()) if (s.n > 0) { this.common.set(s.id, s.n > 34 ? 1 : .03 + (s.n / 34) ** 2); by.set(s.fam, (by.get(s.fam) || 0) + s.n); const kd = s.kd ||= kindOf(s.ref); like.set(kd, (like.get(kd) || 0) + s.n); const p = s.ph ||= phenotype(s.ref); if (p.st < 2) sun += s.n; if (p.st === 0) { this.cells += s.n; if (!this.spore || s.n > 25) this.spore = { id: s.id }; } }
-    for (const s of this.species.values()) if (s.n > 0) this.famN.set(s.id, Math.max(by.get(s.fam) / all - .22, like.get(s.kd) / all - .34)); this.fams = 0; for (const v of by.values()) if (v > 2) this.fams++; return this.sunOver = Math.max(0, sun - Math.max(75, 215 - (this.creatures.length - sun) * 1.2));
+    if (this.sunAt !== undefined && this.t - this.sunAt < 40 && this.t >= this.sunAt && this.famN) return this.sunOver; this.sunAt = this.t; const by = new Map(), like = new Map(), all = this.creatures.length || 1; this.famN = new Map(); this.common = new Map(); let sun = 0, meat = 0; this.cells = 0; this.bigs = 0; this.ups = 0;
+    for (const s of this.species.values()) if (s.n > 0) { this.common.set(s.id, s.n > 34 ? 1 : .03 + (s.n / 34) ** 2); by.set(s.fam, (by.get(s.fam) || 0) + s.n); const kd = s.kd ||= kindOf(s.ref); like.set(kd, (like.get(kd) || 0) + s.n); const p = s.ph ||= phenotype(s.ref); if (s.ref[12] > .5) meat += s.n; if (p.up) this.ups += s.n; if (p.gi > .3) this.bigs += s.n; if (p.st < 2) sun += s.n; if (p.st === 0) { this.cells += s.n; if (!this.spore || s.n > 25) this.spore = { id: s.id }; } }
+    for (const s of this.species.values()) if (s.n > 0) this.famN.set(s.id, Math.max(by.get(s.fam) / all - .22, like.get(s.kd) / all - .34)); this.fams = 0; for (const v of by.values()) if (v > 2) this.fams++; this.meat = Math.max(0, meat / all - .24); return this.sunOver = Math.max(0, sun - Math.max(75, 215 - (this.creatures.length - sun) * 1.2));
   }
   size(c) { return .4 + .6 * Math.min(1, c.age / 900); }
 
@@ -316,7 +338,7 @@ class World {
     const g = c.g, p = c.p, x = c.x, y = c.y, cell = this.cell(x, y), D = this.rules.d, R = p.sense * (.45 + .55 * this.Lt[cell]) + 20, diet = g[12], mine = p.power * this.size(c), body = p.m * this.size(c) * p.armor * .42;
     let sx = 0, sy = 0, best = 0, tx = 0, ty = 0, kind = '', target = 0, fx = 0, fy = 0, scare = 0, kx = 0, ky = 0, kin = 0, mate = 0, md = 90, crowd = 0;
     if (!this.common) this.weigh(); const hungry = clamp(1.25 - c.e / p.cap), x0 = Math.max(0, (x - R) / HASH | 0), x1 = Math.min(HW - 1, (x + R) / HASH | 0), y0 = Math.max(0, (y - R) / HASH | 0), y1 = Math.min(HH - 1, (y + R) / HASH | 0), R2 = R * R;
-    const old = c.target, f = Math.min(1, 1.25 * (1 - diet)) * hungry * 9;
+    const wide = p.up || p.gi > .25; const old = c.target, f = Math.min(1, 1.25 * (1 - diet)) * hungry * 9;
     if (diet < .85 && hungry > .26) {
       if (c.kind === 'plant' && old && old.e > ROOT) { const d = hyp(old.x - x, old.y - y); if (d < R) best = this.taste(g, old, d, f, D); if (best > 0) { tx = old.x; ty = old.y; kind = 'plant'; target = old; } }
       for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const L = this.hp[j * HW + i]; for (let n = 0; n < L.length; n++) { const q = L[n], a = q.x - x, b = q.y - y, d2 = a * a + b * b; if (d2 > R2 || q.e <= ROOT) continue; const d = Math.sqrt(d2); if (Math.min(.9, q.e - ROOT) * f / (d + 25) <= best) continue; const s = this.taste(g, q, d, f, D); if (s > best) { best = s; tx = q.x; ty = q.y; kind = 'plant'; target = q; } } }
@@ -325,7 +347,7 @@ class World {
     const eatKin = this.rules.odd.cannibal && hungry > .7 && diet > .3, hunts = diet > .35 && hungry > .45, clings = g[22] > .6 && !c.host && hungry < .9;
     for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { const L = this.hc[j * HW + i]; for (let n = 0; n < L.length; n++) {
       const o = L[n], a = o.x - x, b = o.y - y, d2 = a * a + b * b; if (d2 > R2 || o === c || o.dead || o.host === c.id || c.host === o.id) continue;
-      const d = Math.sqrt(d2), op = o.p, gap = (p.w + op.w) * .55 + 5; if (d < gap && !o.host) { const k = (gap - d) / (d + .5); sx -= a * k; sy -= b * k; }
+      const d = Math.sqrt(d2), op = o.p, gap = (p.w + op.w) * (wide && (op.up || op.gi > .25) ? .95 : .55) + 5; if (d < gap && !o.host) { const k = (gap - d) / (d + .5); sx -= a * k; sy -= b * k; }
       if (o.sp === c.sp && !eatKin) { kin++; kx += o.x; ky += o.y; if (d < 70) crowd++; if (d < md && o.age > 700) { md = d; mate = o.id; } continue; }
       if (!hunts && !clings && o.g[12] <= .35) continue;
       const os = this.size(o);
@@ -334,7 +356,7 @@ class World {
       if (clings && op.m * os > p.m * 1.9 && !o.riders) { const s = g[22] * 6 / (d + 25); if (s > best) { best = s; tx = o.x; ty = o.y; kind = 'cling'; target = o; } }
     } }
     c.crowd = crowd; c.mate = mate;
-    { const q = hyp(sx, sy); if (q > 0) { const k = Math.min(2.2, q) / q, nx = clamp(c.x + sx * k, 10, W - 10), ny = clamp(c.y + sy * k, 10, H - 10); if (!this.blocked(nx, ny)) { c.x = nx; c.y = ny; } } }
+    { const q = hyp(sx, sy); if (q > 0) { const k = Math.min(wide ? 6 : 2.2, q) / q, nx = clamp(c.x + sx * k, 24, W - 24), ny = clamp(c.y + sy * k, 24, H - 24); if (!this.blocked(nx, ny)) { c.x = nx; c.y = ny; } } }
     let ang = c.a + this.gauss() * (.3 + g[30] * 1.1), sp = .45, st = '闲走';
     if (kind) {
       ang = Math.atan2(ty - c.y, tx - c.x); sp = kind === 'prey' ? 1.75 : .85;
@@ -352,6 +374,9 @@ class World {
       else if (hungry < .32) { sp = .12; st = '歇着'; }
     }
     if (scare > .22) { ang = Math.atan2(fy, fx); sp = 1.4; st = '逃'; kind = ''; target = 0; }
+    // 离边近了就往里拐。不管是找吃的、跟着同伴还是逃，都不会一直顶着墙
+    { const m = 130 + p.L * .5, ex = c.x < m ? 1 - c.x / m : c.x > W - m ? (W - c.x) / m - 1 : 0, ey = c.y < m ? 1 - c.y / m : c.y > H - m ? (H - c.y) / m - 1 : 0;
+      if (ex || ey) { let vx = Math.cos(ang), vy = Math.sin(ang); const k = target && kind === 'plant' ? .7 : 1.9; if (vx * ex < 0 || !kind) vx += ex * k; if (vy * ey < 0 || !kind) vy += ey * k; ang = Math.atan2(vy, vx); if (!kind && sp < .45) sp = .45; } }
     c.want = ang; c.go = sp; c.state = st; c.kind = kind; c.target = target;
   }
 
@@ -413,21 +438,22 @@ class World {
     const t = ++this.t, D = this.rules.d, O = this.rules.odd;
     if (t % 30 === 0) this.climate(30);
     if (t % 6 === 1 || !this.hc) this.hash();
-    // 植物
+    // 植物。身子越长越大，地也要越来越肥才养得起
+    const lush = D.grow * (1 + .9 * clamp((t / YEAR - 20) / 50));
     for (let i = t % 16; i < this.plants.length; i += 16) {
       const p = this.plants[i], c = p.c ??= this.cell(p.x, p.y); p.age += 16;
       const fit = Math.exp(-((this.T[c] - p.t) ** 2 + (this.M[c] - p.w) ** 2) / .05) * (.15 + 1.1 * this.Lt[c]) * (.25 + this.N[c]) * (.25 + .9 * this.M[c]);
-      const grow = .112 * D.grow * fit * (p.e + .12) * (1 - p.e / p.max);
+      const grow = .112 * lush * fit * (p.e + .12) * (1 - p.e / p.max);
       p.e += grow - .001 * (1 - Math.min(1, fit * 2.2)) - (p.age > 26000 ? .004 : 0);
       this.N[c] = Math.max(.05, this.N[c] - grow * .02);
       if (p.e > p.max * .55 && this.plants.length < GREEN && this.r() < .032 * fit * D.grow) {
         const a = this.r() * 6.283, d = 26 + this.r() * (this.r() < .1 ? 420 : 60 + 60 * p.max), x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d;
-        if (x > 10 && y > 10 && x < W - 10 && y < H - 10) { if (this.room(x, y, p.max * .8)) { this.addPlant(x, y, p, .06); p.e -= .06; } }
+        if (x > 44 && y > 44 && x < W - 44 && y < H - 44) { if (this.room(x, y, p.max * .8)) { this.addPlant(x, y, p, .06); p.e -= .06; } }
       }
     }
     if (this.event) { const E = this.event; if (t - E.t > E.dur) this.endDoom();
       else if (E.kind === 'plague' && t % 20 === 0) { let top = 0; for (const s of this.species.values()) if (!top || s.n > top.n) top = s; for (const c of this.creatures) if (!c.dead && c.sp === top.id && this.r() < .02 + .012 * Math.min(6, c.crowd)) { c.sick = t; if (this.r() < .4) this.kill(c, 'doom'); } }
-      else if (E.kind === 'tide' && t % 12 === 0 && this.plants.length < GREEN + 60) { const a = this.r() * 6.283, d = this.r() * 700 * Math.min(1, (t - E.t) / 2200) + 30, x = E.x + Math.cos(a) * d, y = E.y + Math.sin(a) * d * .8; if (x > 10 && y > 10 && x < W - 10 && y < H - 10) { const mom = this.plants.find(p => p.id === E.mom); if (this.room(x, y, .5)) { this.addPlant(x, y, mom || E.seed, .3); const p = this.plants[this.plants.length - 1]; p.t = this.T[this.cell(x, y)]; p.w = this.M[this.cell(x, y)]; } } }
+      else if (E.kind === 'tide' && t % 12 === 0 && this.plants.length < GREEN + 60) { const a = this.r() * 6.283, d = this.r() * 700 * Math.min(1, (t - E.t) / 2200) + 30, x = E.x + Math.cos(a) * d, y = E.y + Math.sin(a) * d * .8; if (x > 44 && y > 44 && x < W - 44 && y < H - 44) { const mom = this.plants.find(p => p.id === E.mom); if (this.room(x, y, .5)) { this.addPlant(x, y, mom || E.seed, .3); const p = this.plants[this.plants.length - 1]; p.t = this.T[this.cell(x, y)]; p.w = this.M[this.cell(x, y)]; } } }
     } else if (D.doom && t > this.next && t > YEAR * 2 && this.r() < .002 * D.doom) this.doom(this.pick());
     if (this.minor) { const N = this.minor; if (t - N.t > N.dur) this.minor = null; else if (N.kind === 'fire' && t % 15 === 0) this.burn(N); }
     else if (D.doom && !this.event && t > this.nextS && t < this.next - 1200) this.small();
@@ -435,9 +461,10 @@ class World {
     if (t % 600 === 0) { const e = this.era(), i = e.k > .5 ? e.b : e.a; if (i && !this.firsts['era' + i]) { this.firsts['era' + i] = 1; this.say(`世界慢慢变了样：${ERAS[i]}时代`, 0, 'era'); } }
     if (t % 40 === 0) { const N0 = this.creatures.length;
       this.plants = this.plants.filter(p => p.e > .015);
+      if (t > YEAR * 10 && t % 120 === 0 && this.plants.length < GREEN + 30) { const x = 60 + (W - 120) * this.r(), y = 60 + (H - 120) * this.r(); if (!this.plants.some(p => hyp(p.x - x, p.y - y) < 190)) { this.addPlant(x, y, null, .35); this.plants[this.plants.length - 1].max = .6 + 1.5 * this.r(); } }   // 大片空地会自己冒出新的一丛
       if (this.plants.length < 90) this.addPlant(this.r() * W, this.r() * H, null, .2);
       // 空了就有东西从边上搬进来；活化石断了，土里的孢子会醒
-      if (t > YEAR * 2 && !(this.lastCome > t - YEAR * 1.6) && (N0 < 95 || (t > YEAR * 12 && t % 400 === 0 && N0 < 330 && this.fams < 8))) { this.lastCome = t; const [x, y] = this.edge(), s = this.strangers(12, clamp(x, 200, W - 200), clamp(y, 200, H - 200), 0, .08 + .3 * this.r()); this.say(`${N0 < 95 ? '地方空了，' : ''}边上搬来一群${s.name}`, s.id, 'egg'); }
+      if (t > YEAR * 2 && !(this.lastCome > t - YEAR * (this.fams < 6 && t > YEAR * 25 ? .7 : 1.6)) && (N0 < 95 || (t > YEAR * 12 && t % 400 === 0 && N0 < 330 && this.fams < 8))) { this.lastCome = t; const [x, y] = this.edge(), s = this.strangers(12, clamp(x, 200, W - 200), clamp(y, 200, H - 200), 0, .08 + .3 * this.r()); this.say(`${N0 < 95 ? '地方空了，' : ''}边上搬来一群${s.name}`, s.id, 'egg'); }
       if (t > YEAR * 13 && t % 400 === 0 && !(this.lastHunt > t - YEAR * 5) && N0 > 180 && this.hunters() < 4) { this.lastHunt = t; const [x, y] = this.edge(), s = this.strangers(9, clamp(x, 150, W - 150), clamp(y, 150, H - 150), 0, .84); this.say(`来了一群吃肉的：${s.name}`, s.id, 'kill'); }
       if (t > YEAR * 6 && this.cells < 14 && this.spore && !(this.lastSpore > t - YEAR * 2.5)) { this.lastSpore = t; const s = this.species.get(this.spore.id); if (s) { const x = W * (.1 + .8 * this.r()), y = H * (.1 + .8 * this.r()), c0 = this.cell(x, y); if (s.n === 0) { s.died = 0; this.say(`土里的孢子醒了，${s.name}又回来了`, s.id, 'egg'); } s.slow = 1;
         for (let i = 0; i < 16; i++) { const g = Float32Array.from(s.ref); g[16] = this.T[c0]; g[17] = this.M[c0]; const c = this.addCreature(g, x + this.gauss() * 160, y + this.gauss() * 160, null, s.id); c.age = 600; c.e = c.p.cap * .6; } } }
@@ -447,12 +474,13 @@ class World {
         if (!(this.lastBank > t - YEAR)) { this.say('快死光的时候，埋在土里的卵醒了几颗', 0, 'egg'); this.lastBank = t; }
       }
     }
+    if (t % 200 === 0 && t > this.nextLate) this.later();
     for (const d of this.corpses) { d.age++; const k = d.e0 * .00022 * D.rot; d.e -= k; const c = this.cell(d.x, d.y); this.N[c] = Math.min(1.3, this.N[c] + k * .02);
       if (O.sprout && d.age === 500) for (let i = 0; i < 2 + d.c.p.m; i++) this.addPlant(clamp(d.x + this.gauss() * d.c.p.L * .5, 12, W - 12), clamp(d.y + this.gauss() * d.c.p.L * .5, 12, H - 12), null, .25);
     }
     if (t % 10 === 0) this.corpses = this.corpses.filter(d => d.e > .3);
     // 动物
-    const list = this.creatures, N = list.length, over = Math.max(0, N - EASY) / 100, W0 = this.weigh(), Tm = this.T, Mm = this.M, Lm = this.Lt, famN = this.famN, clim = D.climate, hung = D.hunger, cwd = D.crowd, pace = D.pace, lifeK = D.life, lines = this.rules.lines.length, floatK = O.float, swapK = O.swap, driftK = O.drift;
+    const famK = .045 + .05 * clamp((t / YEAR - 35) / 30), list = this.creatures, N = list.length, over = Math.max(0, N - EASY) / 100, W0 = this.weigh(), Tm = this.T, Mm = this.M, Lm = this.Lt, famN = this.famN, clim = D.climate, hung = D.hunger, cwd = D.crowd, pace = D.pace, lifeK = D.life, lines = this.rules.lines.length, floatK = O.float, swapK = O.swap, driftK = O.drift;
     for (let i = 0, n = list.length; i < n; i++) {
       const c = list[i]; if (c.dead) continue;
       const g = c.g, p = c.p; c.age++;
@@ -460,7 +488,7 @@ class World {
       const cell = this.cell(c.x, c.y), sz = this.size(c);
       const dt = Math.max(0, Math.abs(Tm[cell] - g[16]) - .13), dw = Math.max(0, Math.abs(Mm[cell] - g[17]) - .16);
       let stress = (dt * dt * .24 + dw * dw * .16) * p.q * clim;
-      let cost = hung * p.upkeep * (.5 + .5 * sz) * (.55 + .6 * (c.go || .4)) * (1 - .25 * g[12]) + (c.crowd > 1 + 8 * g[15] ? (c.crowd - 1 - 8 * g[15]) * .0022 * p.q * cwd : 0) + (over * over * .02 * (p.q + .25) * (g[12] > .6 ? .15 : 1) + Math.max(0, famN.get(c.sp) || 0) * .03 * p.q) * cwd;
+      let cost = hung * p.upkeep * (.5 + .5 * sz) * (.55 + .6 * (c.go || .4)) * (1 - .25 * g[12]) + (c.crowd > 1 + 8 * g[15] ? (c.crowd - 1 - 8 * g[15]) * .0022 * p.q * cwd : 0) + (over * over * .02 * (p.q + .25) * (g[12] > .6 ? .15 : 1) + Math.max(0, famN.get(c.sp) || 0) * famK * p.q + (g[12] > .5 ? this.meat * .085 * p.q : 0) + (p.gi > .3 && this.bigs > 12 ? (this.bigs - 12) * .0016 * p.q : 0) + (p.up && this.ups > 40 ? (this.ups - 40) * .0011 * p.q : 0)) * cwd;
       const host = c.host && this.byId.get(c.host);
       if (c.host && !host) { c.host = 0; }
       if (host) {
@@ -469,16 +497,18 @@ class World {
         cost *= .45; c.x = host.x; c.y = host.y; c.a = host.a; c.state = g[23] > .5 ? '趴在别人背上，帮它清理' : '趴在别人背上，吸它';
         if (this.r() < (1 - host.g[24]) * .0009 || c.e > p.cap * .9) { c.host = 0; host.riders = 0; c.noCling = t + 900; c.x += 12; }
       } else {
-        if ((t + c.id) % (p.st === 0 ? 24 : p.st === 1 ? 14 : 8) === 0) this.think(c);
+        if ((t + c.id) % (p.st === 0 ? 24 : p.st === 1 ? 14 : p.up || p.gi > .25 ? 12 : 8) === 0) this.think(c);
         // 走
         let da = c.want - c.a; da -= 6.283185307 * Math.round(da / 6.283185307);
-        if (da > .02 || da < -.02 || c.stuck) { c.a += (da < -1 ? -1 : da > 1 ? 1 : da) * (.09 - .0004 * p.L); c.ca = Math.cos(c.a); c.sa = Math.sin(c.a); } else if (c.ca === 9.5) { c.ca = Math.cos(c.a); c.sa = Math.sin(c.a); }
+        if (da > .02 || da < -.02 || c.stuck) { c.a += (da < -1 ? -1 : da > 1 ? 1 : da) * Math.max(.022, .09 - .0004 * p.L); c.ca = Math.cos(c.a); c.sa = Math.sin(c.a); } else if (c.ca === 9.5) { c.ca = Math.cos(c.a); c.sa = Math.sin(c.a); }
         const tgt = p.speed * pace * (c.boost > t ? 1.9 : 1) * (c.still > t ? 0 : 1) * (c.go || .4) * (.7 + .3 * sz) * (c.kind && c.target && hyp(c.target.x - c.x, c.target.y - c.y) < 9 + p.w * .4 + (c.kind === 'plant' ? 14 * Math.sqrt(c.target.max) : 0) ? .08 : 1);
         c.v += (tgt - c.v) * .06;
-        const nx = c.x + c.ca * c.v, ny = c.y + c.sa * c.v;
-        if ((this.blocked(nx, ny) && !floatK) || nx < 14 || ny < 14 || nx > W - 14 || ny > H - 14) {
+        const nx = c.x + c.ca * c.v, ny = c.y + c.sa * c.v, wl = 18 + p.L * .2, out = (nx < wl && nx < c.x) || (ny < wl && ny < c.y) || (nx > W - wl && nx > c.x) || (ny > H - wl && ny > c.y);
+        if (out) { // 到边了：贴着滑开，头往里转
+          c.want = Math.atan2(clamp(c.y, 300, H - 300) - c.y + this.gauss() * 60, clamp(c.x, 300, W - 300) - c.x + this.gauss() * 60); c.a += clamp(Math.atan2(Math.sin(c.want - c.a), Math.cos(c.want - c.a)), -.12, .12); c.v *= .8; if (c.kind !== 'plant') { c.kind = ''; c.target = 0; }
+          c.x += c.x < wl ? .5 : c.x > W - wl ? -.5 : 0; c.y += c.y < wl ? .5 : c.y > H - wl ? -.5 : 0;
+        } else if (this.blocked(nx, ny) && !floatK) {
           c.v *= .3; c.stuck = 14; c.side = c.side && this.r() < .97 ? c.side : (this.r() < .5 ? -1.9 : 1.9); c.a += c.side * .06;
-          if (nx < 14 || ny < 14 || nx > W - 14 || ny > H - 14) { c.want = Math.atan2(H / 2 - c.y, W / 2 - c.x) + this.gauss() * .8; c.a += clamp(Math.atan2(Math.sin(c.want - c.a), Math.cos(c.want - c.a)), -.12, .12); }
           if (this.blocked(c.x, c.y)) { c.x += Math.cos(c.a) * 1.2; c.y += Math.sin(c.a) * 1.2; c.x = clamp(c.x, 10, W - 10); c.y = clamp(c.y, 10, H - 10); }
         } else { c.x = nx; c.y = ny; }
         // 吃
@@ -552,14 +582,25 @@ class World {
   // 地貌慢慢挪：冷热干湿往一张新的地图上靠
   drift(k = .35) { this.nextDrift = this.t + YEAR * (8 + 6 * this.r()); const n = () => new Float32Array(CW * CH), a = n(), b = n(), c = n(), s = Object.values(LANDS)[this.r() * 7 | 0]; this.noise(a, s.T, .6); this.noise(b, s.M, .66); this.noise(c, s.L, .4); for (let i = 0; i < a.length; i++) { this.T1[i] += (a[i] - this.T1[i]) * k; this.M1[i] += (b[i] - this.M1[i]) * k; this.L1[i] += (c[i] - this.L1[i]) * k; } }
   // 一群外来的：borrow 是现在这里的一只，改得很厉害
-  strangers(n, x, y, alien, diet) {
+  strangers(n, x, y, alien, diet, late) {
     const live = this.creatures.filter(c => !c.dead), from = live.length ? live[this.r() * live.length | 0].g : this.bank[0], g = Float32Array.from(from, (v, i) => i < 32 ? (this.r() < .6 ? this.r() : v) : v); const c = this.cell(x, y); g[G.tOpt] = this.T[c]; g[G.wOpt] = this.M[c];
     g[G.cx] = clamp(alien ? .86 : Math.max(from[35], this.goal()) + .03, .1, .96); const odd = PARTS.filter(i => !this.bent.includes(i)).sort(() => this.r() - .5); for (const i of PARTS) g[i] = .12 * this.r(); if (alien || g[G.cx] > .55) for (const i of odd.slice(0, alien ? 3 : 2)) g[i] = .6 + .35 * this.r();
     g[G.plan] = alien ? .56 + .42 * this.r() : this.r(); g[G.len] = .3 + .5 * this.r(); g[G.eyes] = Math.max(.4, g[G.eyes]); g[G.life] = .5 + .4 * this.r(); g[G.jaw] = .3 + .5 * this.r(); g[G.diet] = alien ? .3 + .35 * this.r() : g[G.diet]; const near = this.plants.slice().sort((a, b) => hyp(a.x - x, a.y - y) - hyp(b.x - x, b.y - y)).slice(0, 8); if (near.length) g[G.gut] = near[this.r() * near.length | 0].chem;
+    for (const [k] of LATE) g[G[k]] = .1 * this.r(); if (late) { g[G.cx] = .88 + .08 * this.r(); g[G.plan] = this.r() < .8 ? .2 : .5; for (const k in late) g[G[k]] = late[k]; if (late.giant) { g[G.len] = .55 + .4 * this.r(); g[G.wid] = .35 + .5 * this.r(); g[G.speed] *= .7; } g[G.life] = .6 + .3 * this.r(); g[G.brood] = .1 + .25 * this.r(); g[G.speed] = .3 + .35 * this.r(); g[G.spikes] = Math.max(.35, g[G.spikes]); if (late.heads) g[G.bloom] *= .5; g[G.hue] = this.r(); g[G.skin] = this.r(); }
     if (diet !== undefined) g[G.diet] = diet; const id = this.classify(g, 0, 1), s = this.species.get(id); if (!alien) s.al = 0; for (let i = 0; i < n; i++) { const q = this.addCreature(this.mutate(g, .25), x + this.gauss() * 80, y + this.gauss() * 80, null, id); q.age = 900; q.e = q.p.cap * .8; q.gen = this.pages.length ? this.pages[this.pages.length - 1].g : 1; } return s;
   }
+  // 很晚才来的：先是满头角的、好几个脑袋的、巨兽、站起来的，各来一回；之后隔几年来一群更怪的
+  later() {
+    const Y = this.t / YEAR * this.char.tempo, i = this.lateN, r = () => this.r(); if (i < LATE.length && Y < LATE[i][1]) return; if (i >= LATE.length && this.creatures.length > CAP - 30) { this.nextLate = this.t + YEAR; return; }
+    const a = i < LATE.length ? LATE[i][0] : !this.bigs ? 'giant' : !this.ups ? 'rise' : this.bigs > 12 ? ['rise', 'crown', 'heads'][r() * 3 | 0] : LATE[r() * 4 | 0][0], more = i < LATE.length ? [] : LATE.map(q => q[0]).filter(k => k !== a && r() < (Y > 150 ? .5 : Y > 105 ? .34 : .18) && !(k === 'giant' && this.bigs > 12)), set = {}; set[a] = .74 + .24 * r(); for (const k of more) set[k] = .55 + .4 * r();
+    const x = 260 + (W - 520) * r(), y = 260 + (H - 520) * r(), big = !!set.giant, F = this.firsts; if (i < LATE.length) F[{ crown: 'horn', heads: 'hd', giant: 'gi', rise: 'stand' }[a]] = 1;
+    const s = this.strangers(big ? 7 : set.rise ? 16 : 12, x, y, 0, big ? .1 + .3 * r() : r() < .6 ? .08 + .3 * r() : .5 + .35 * r(), set);
+    this.say((i < LATE.length ? { crown: '来了一群头上长满角的：', heads: '来了一群不止一个脑袋的：', giant: '地面在抖，巨兽来了：', rise: '有东西站起来了：' }[a] : more.length ? '来了一群更怪的：' : { crown: '又来了一群长角的：', heads: '又来了一群多头的：', giant: '又来了几头巨兽：', rise: '又有东西站起来了：' }[a]) + s.name, s.id, 'egg');
+    this.lateN++; this.nextLate = this.t + YEAR * (this.lateN < LATE.length ? .7 : this.bigs && this.ups ? 4 + 4 * r() : 2);
+  }
+  edgeR() { return this.er = ((this.er || .37) * 9301 + .49297) % 1; }   // 读档时把挤在边上的往里散开，不动世界自己的随机数
   hunters() { let n = 0; for (const c of this.creatures) if (!c.dead && c.g[12] > .6) n++; return n; }
-  edge() { const a = this.r(); return a < .25 ? [60, H * this.r()] : a < .5 ? [W - 60, H * this.r()] : a < .75 ? [W * this.r(), 60] : [W * this.r(), H - 60]; }
+  edge() { const a = this.r(), x = 220 + (W - 440) * this.r(), y = 220 + (H - 440) * this.r(); return a < .25 ? [220, y] : a < .5 ? [W - 220, y] : a < .75 ? [x, 220] : [x, H - 220]; }
   burn(N) { const u = (this.t - N.t) / N.dur, R = 60 + 420 * u; N.R = R; for (const p of this.plants) { const d = hyp(p.x - N.x, p.y - N.y); if (d < R && d > R - 90 && this.r() < .3) { p.e = Math.min(p.e, .1); const c = this.cell(p.x, p.y); this.N[c] = Math.min(1.3, this.N[c] + .12); } } }
   small() {
     let k = Object.keys(MINOR)[this.r() * 9 | 0]; if (k === 'seed' && this.known >= this.flora.length) k = 'bloom'; if (k === this.lastS) k = 'guest'; if (this.known < this.flora.length && this.t > YEAR * 6 * (this.known - 2)) k = 'seed'; this.lastS = k; const r = () => this.r();
@@ -593,7 +634,7 @@ class World {
   }
   page(gen) {
     const C = this.creatures.filter(c => !c.dead), prev = this.pages[this.pages.length - 1], n = C.length || 1, avg = f => C.reduce((a, c) => a + f(c), 0) / n;
-    const m = { size: avg(c => c.p.m), slim: avg(c => c.p.L / c.p.w), legs: avg(c => c.p.legs * 2), eyes: avg(c => c.g[8]), spikes: avg(c => c.g[9]), jaw: avg(c => c.g[10]), diet: avg(c => c.g[12]), wing: C.filter(c => c.p.x.fly > .1).length / n, cx: avg(c => c.p.cx), st: [0, 1, 2, 3].map(q => C.filter(c => c.p.st === q).length / n), x: Object.fromEntries(['petal', 'stalk', 'sail', 'garden', 'bead', 'lure', 'frill'].map(k => [k, C.filter(c => c.p.x[k] > .12).length / n])), body: Object.fromEntries(['shield', 'star', 'coil'].map(k => [k, C.filter(c => c.p.body === k).length / n])), sh: C.filter(c => c.p.sh > .1).length / n, be: C.filter(c => c.p.be > .1).length / n, bl: C.filter(c => c.p.bl > .1).length / n, social: avg(c => c.g[15]), ride: C.filter(c => c.host).length / n };
+    const m = { size: avg(c => c.p.m), slim: avg(c => c.p.L / c.p.w), legs: avg(c => c.p.legs * 2), eyes: avg(c => c.g[8]), spikes: avg(c => c.g[9]), jaw: avg(c => c.g[10]), diet: avg(c => c.g[12]), wing: C.filter(c => c.p.x.fly > .1).length / n, cx: avg(c => c.p.cx), st: [0, 1, 2, 3].map(q => C.filter(c => c.p.st === q).length / n), x: Object.fromEntries(['petal', 'stalk', 'sail', 'garden', 'bead', 'lure', 'frill'].map(k => [k, C.filter(c => c.p.x[k] > .12).length / n])), body: Object.fromEntries(['shield', 'star', 'coil'].map(k => [k, C.filter(c => c.p.body === k).length / n])), sh: C.filter(c => c.p.sh > .1).length / n, be: C.filter(c => c.p.be > .1).length / n, bl: C.filter(c => c.p.bl > .1).length / n, late: { horn: C.filter(c => c.p.x.horn > .2).length / n, hd: C.filter(c => c.p.hd).length / n, gi: C.filter(c => c.p.gi > .25).length / n, up: C.filter(c => c.p.up).length / n }, social: avg(c => c.g[15]), ride: C.filter(c => c.host).length / n };
     const tops = [...this.species.values()].filter(s => s.n > 0).sort((a, b) => b.n - a.n).slice(0, 6).map(s => {
       const mem = C.filter(c => c.sp === s.id), mean = GENES.map((_, i) => mem.reduce((a, c) => a + c.g[i], 0) / mem.length); let best = mem[0], bd = 9;
       for (const c of mem) { const d = distance(c.g, mean); if (d < bd) { bd = d; best = c; } }
@@ -605,7 +646,7 @@ class World {
   }
   save() {
     const f = a => Array.from(a, v => Math.round(v * 1000) / 1000);
-    return { v: 3, names: 2, char: this.char, bent: this.bent, flora: this.flora, known: this.known, minor: this.minor, nextS: this.nextS, nextDrift: this.nextDrift, last: this.last, lastS: this.lastS, e0: this.e0, spore: this.spore, lastSpore: this.lastSpore, lastCome: this.lastCome, burst: this.burst, lastHunt: this.lastHunt, pageAt: this.pageAt, T1: f(this.T1), M1: f(this.M1), L1: f(this.L1), craters: this.craters, event: this.event, dooms: this.dooms, next: this.next, rules: this.rules, seed: this.seed, rs: this.rs, t: this.t, nid: this.nid, nsp: this.nsp, log: this.log, firsts: this.firsts, hist: this.hist, histStep: this.histStep,
+    return { v: 3, names: 2, char: this.char, bent: this.bent, flora: this.flora, known: this.known, minor: this.minor, nextS: this.nextS, nextDrift: this.nextDrift, last: this.last, lastS: this.lastS, e0: this.e0, spore: this.spore, lastSpore: this.lastSpore, lastCome: this.lastCome, burst: this.burst, lastHunt: this.lastHunt, eras: this.eras, eraOld: this.eraOld, lateN: this.lateN, nextLate: this.nextLate, pageAt: this.pageAt, T1: f(this.T1), M1: f(this.M1), L1: f(this.L1), craters: this.craters, event: this.event, dooms: this.dooms, next: this.next, rules: this.rules, seed: this.seed, rs: this.rs, t: this.t, nid: this.nid, nsp: this.nsp, log: this.log, firsts: this.firsts, hist: this.hist, histStep: this.histStep,
       T0: f(this.T0), M0: f(this.M0), L0: f(this.L0), dT: f(this.dT), dM: f(this.dM), dL: f(this.dL), N: f(this.N), block: Array.from(this.block).join(''),
       plants: this.plants.map(p => ({ ...p, c: undefined, x: Math.round(p.x), y: Math.round(p.y), e: +p.e.toFixed(3), t: +p.t.toFixed(3), w: +p.w.toFixed(3), chem: +p.chem.toFixed(3), form: +p.form.toFixed(3), max: +p.max.toFixed(3) })), pages: this.pages.map(p => ({ ...p, tops: p.tops.map(q => ({ ...q, g: f(q.g) })) })), bank: this.bank.slice(-20).map(f), species: [...this.species.values()].map(s => ({ ...s, ph: undefined, kd: undefined, ref: f(s.ref), famRef: s.fam === s.id && s.famRef ? f(s.famRef) : undefined })),
       creatures: this.creatures.filter(c => !c.dead).map(c => ({ id: c.id, g: f(c.g), x: Math.round(c.x), y: Math.round(c.y), a: +c.a.toFixed(2), e: +c.e.toFixed(2), age: c.age, gen: c.gen, sp: c.sp, kids: c.kids, kills: c.kills, rest: c.rest })) };
@@ -616,6 +657,8 @@ class World {
     for (const k of ['craters', 'event', 'dooms', 'next', 'rs', 't', 'nid', 'nsp', 'log', 'firsts', 'hist', 'histStep', 'plants']) w[k] = o[k];
     if (!old) for (const k of ['char', 'bent', 'flora', 'known', 'minor', 'nextS', 'nextDrift', 'last', 'lastS', 'e0', 'spore', 'lastSpore', 'lastCome', 'burst', 'lastHunt', 'pageAt']) w[k] = o[k];
     else { w.e0 = Math.max(0, o.t - 14 * YEAR); w.nextS = o.t + YEAR * 2; w.nextDrift = o.t + YEAR * 5; w.next = Math.max(o.next, o.t + YEAR * 5); w.known = w.flora.length; for (const k of ['st1', 'st2', 'st3']) w.firsts[k] = 1; if (w.firsts.wing) w.firsts.fly = 1; }
+    w.eras = Array.isArray(o.eras) ? o.eras.filter(e => e && isFinite(e.t) && e.a >= 0 && e.a < ERAS.length && e.b >= -1 && e.b < ERAS.length).map(e => ({ t: +e.t, a: e.a | 0, b: e.b | 0 })) : []; w.lateN = o.lateN | 0; w.nextLate = o.nextLate || o.t + YEAR * .3; w.eraOld = o.eraOld || 0;
+    if (!o.eras) { w.eraOld = o.t; const e = w.flow(o.t - 1), a = e.k > .5 ? e.b : e.a; if (!old) w.eras.push({ t: o.t + YEAR * 3, a, b: -1 }); w.eraOld = o.t + YEAR * 3; }   // 以前只有五个时代：先照旧，三年后再慢慢走进新的
     for (const k of ['T0', 'M0', 'L0', 'dT', 'dM', 'dL', 'N', 'T1', 'M1', 'L1']) w[k] = Float32Array.from(o[k]);
     w.pages = o.pages.map(p => ({ ...p, tops: p.tops.map(q => ({ ...q, g: pad(q.g) })) }));
     w.block = Uint8Array.from(o.block, Number); w.bank = o.bank.map(pad);
@@ -626,7 +669,8 @@ class World {
       swap.sort((a, b) => b[0].length - a[0].length); const re = t => { for (const [a, b] of swap) t = t.split(a).join(b); return t; };
       w.log = w.log.map(l => ({ ...l, text: re(l.text) })); w.pages = w.pages.map(p => ({ ...p, ev: p.ev.map(e => ({ ...e, text: re(e.text) })), text: p.text && re(p.text), tops: p.tops.map(q => ({ ...q, name: w.species.has(q.sp) ? w.species.get(q.sp).name : q.name })) }));
     }
-    w.creatures = o.creatures.map(c => { const g = pad(c.g); const q = new Creature(c.id, g, c.x, c.y, c.a, c.gen); q.state = '闲走'; q.want = c.a; for (const k of ['e', 'age', 'sp', 'kids', 'kills', 'rest']) q[k] = +c[k] || 0; return q; });
+    w.creatures = o.creatures.map(c => { const g = pad(c.g); const q = new Creature(c.id, g, c.x, c.y, c.a, c.gen); q.state = '闲走'; q.want = c.a; q.x = clamp(c.x, 40, W - 40); q.y = clamp(c.y, 40, H - 40); const mid = 200; if (c.x < 60 || c.x > W - 60) q.x += (c.x < W / 2 ? 1 : -1) * w.edgeR() * mid; if (c.y < 60 || c.y > H - 60) q.y += (c.y < H / 2 ? 1 : -1) * w.edgeR() * mid; for (const k of ['e', 'age', 'sp', 'kids', 'kills', 'rest']) q[k] = +c[k] || 0; return q; });
+    for (const p of w.plants) { p.x = clamp(p.x, 46, W - 46); p.y = clamp(p.y, 46, H - 46); }
     w.byId = new Map(w.creatures.map(c => [c.id, c])); w.corpses = []; w.hc = null; w.recent = []; w.climate(0);
     if (old) { w.say('世界长大了一圈：你原来那块地还在正中间', 0, 'egg'); }
     return w;
@@ -644,5 +688,5 @@ function grow(o, w) {
   out.plants = o.plants.map(p => ({ ...mv(p), k: p.k ?? Math.min(4, p.form * 5 | 0) })); let id = o.nid; for (const p of w.plants) if (!inside(p)) out.plants.push({ ...p, id: id++ }); out.nid = id;
   out.creatures = o.creatures.map(mv); out.craters = (o.craters || []).map(mv); out.event = o.event ? mv(o.event) : null; return out;
 }
-root.Life = { World, kindOf, KIND, STAGE, LANDS, MINOR, ERAS, SPLIT, GENUS, PARTS,  phenotype, distance, G, GENES, W, H, CS, CW, CH, BS, BW, BH, YEAR, clamp, DIALS, ODD, WHEN, THEN, DOOM };
+root.Life = { World, kindOf, KIND, STAGE, LANDS, MINOR, ERAS, SPLIT, GENUS, PARTS, LATE, phenotype, distance, G, GENES, W, H, CS, CW, CH, BS, BW, BH, YEAR, clamp, DIALS, ODD, WHEN, THEN, DOOM };
 })(typeof window === 'undefined' ? globalThis : window);
