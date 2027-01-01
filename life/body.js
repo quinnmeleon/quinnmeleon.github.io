@@ -20,10 +20,17 @@ const LOOKS = [
   { sat: 1.02, lig: 0, mix: .08, to: [70, 120, 84], neon: 0, gloss: .05, soft: .1, gmix: .34, gto: [176, 206, 172], gdark: 0, pmix: .3, pto: [98, 142, 100], plig: 0, psat: 1.05 },
   { sat: .95, lig: .24, mix: .16, to: [255, 206, 218], neon: 0, gloss: .12, soft: .62, gmix: .46, gto: [250, 232, 236], gdark: 0, pmix: .26, pto: [246, 196, 208], plig: .2, psat: 1.05 },
   { sat: 1.7, lig: -.1, mix: .14, to: [64, 40, 150], neon: 1, gloss: .2, soft: 0, gmix: .9, gto: [46, 40, 92], gdark: 1, pmix: .4, pto: [62, 54, 126], plig: -.14, psat: 1.5 },
-  { sat: 1.4, lig: .02, mix: .06, to: [190, 150, 90], neon: .12, gloss: 1, soft: 0, gmix: .55, gto: [190, 196, 214], gdark: .12, pmix: .12, pto: [120, 130, 170], plig: 0, psat: 1.45 }];
+  { sat: 1.4, lig: .02, mix: .06, to: [190, 150, 90], neon: .12, gloss: 1, soft: 0, gmix: .55, gto: [190, 196, 214], gdark: .12, pmix: .12, pto: [120, 130, 170], plig: 0, psat: 1.45 },
+  { sat: 1.3, lig: .04, mix: .2, to: [40, 120, 150], neon: .42, gloss: .25, soft: 0, gmix: .9, gto: [22, 52, 76], gdark: .95, pmix: .42, pto: [34, 92, 116], plig: -.1, psat: 1.3 },                  // 深海
+  { sat: .14, lig: .03, mix: .1, to: [70, 70, 74], neon: 0, gloss: 0, soft: .1, gmix: .93, gto: [236, 232, 220], gdark: 0, pmix: .5, pto: [112, 118, 118], plig: .04, psat: .2 },                    // 水墨
+  { sat: .9, lig: .06, mix: .3, to: [70, 110, 176], neon: 0, gloss: .42, soft: .3, gmix: .84, gto: [226, 236, 236], gdark: 0, pmix: .66, pto: [98, 142, 186], plig: .1, psat: .9 },                    // 青瓷
+  { sat: 1.14, lig: .05, mix: .22, to: [214, 120, 84], neon: .1, gloss: .1, soft: .12, gmix: .84, gto: [96, 78, 96], gdark: .5, pmix: .46, pto: [206, 138, 112], plig: .04, psat: 1.15 },             // 菌境
+  { sat: 1.12, lig: 0, mix: .2, to: [196, 104, 40], neon: 0, gloss: .55, soft: 0, gmix: .8, gto: [232, 186, 112], gdark: .06, pmix: .34, pto: [176, 124, 58], plig: 0, psat: 1.1 },                     // 琥珀
+  { sat: 1.15, lig: .12, mix: .18, to: [150, 200, 226], neon: .24, gloss: .2, soft: .25, gmix: .88, gto: [44, 58, 92], gdark: .8, pmix: .42, pto: [104, 142, 176], plig: .02, psat: 1.1 }];             // 极光
+LOOKS.forEach((l, i) => { l.own = LOOKS.map((_, j) => +(i === j)); });   // 现在各个时代各占几分，地面挑图层用
 const styles = new Map();
 function style(e) {
-  const n = Math.round(e.k * 8), key = n === 0 ? `${e.a}` : n === 8 ? `${e.b}` : e.a === e.b ? `${e.a}` : `${e.a}${e.b}${n}`; let S = styles.get(key); if (S) return S;
+  const n = Math.round(e.k * 8), key = n === 0 ? `${e.a}` : n === 8 ? `${e.b}` : e.a === e.b ? `${e.a}` : `${e.a}-${e.b}-${n}`; let S = styles.get(key); if (S) return S;
   const A = LOOKS[n === 8 ? e.b : e.a], B = LOOKS[e.b], k = n === 8 ? 0 : n / 8; S = { key }; for (const q in A) S[q] = Array.isArray(A[q]) ? A[q].map((v, i) => lerp(v, B[q][i], k)) : lerp(A[q], B[q], k); styles.set(key, S); return S;
 }
 let cur = style({ a: 0, b: 0, k: 0 });
@@ -33,6 +40,8 @@ function pal(g) {
   const x = g[G.hue] * 6.999, i = x | 0, t = x - i, S = cur, vivid = .78 + .62 * g[G.tint], st = (g[35] || 0) < .25 ? 1 : 0;
   const P = PAL[i].map((c, k) => { let q = c.map((v, j) => lerp(v, PAL[i + 1][k][j], t)); if (st && k) q = blend(q, [[], [58, 146, 132], [196, 236, 214], [240, 214, 130]][k], .7); q = satur(q, vivid * S.sat); if (k) q = lift(blend(q, S.to, S.mix * (st ? .4 : 1)), S.lig * (k === 1 ? 1 : .6)); return q; });
   if (S.neon > .05) { const n = S.neon, a = [[70, 240, 230], [255, 80, 200], [190, 255, 90], [255, 170, 60], [130, 120, 255]][(g[G.hue] * 4 + g[G.v] * 5 | 0) % 5]; P[1] = blend(P[1], blend(P[1], [18, 16, 48], .5), n); P[2] = blend(P[2], blend(P[2], a, .6), n); P[3] = blend(P[3], a, n * .9); P.edge = a; }
+  const ink = S.own[6], blue = S.own[7]; if (ink > .05) { P[3] = blend(P[3], [182, 58, 42], ink * .9); P[1] = blend(P[1], blend([64, 66, 70], [150, 150, 146], g[G.hue]), ink * .7); }
+  if (blue > .05) { P[0] = blend(P[0], [26, 46, 104], blue * .8); P[1] = blend(P[1], blend([48, 88, 168], [122, 170, 196], g[G.hue]), blue * .72); P[2] = blend(P[2], [240, 244, 242], blue * .8); P[3] = blend(P[3], [198, 142, 74], blue * .7); }
   P[0] = blend(P[0], P[1], .28 * S.soft); return P.map ? Object.assign(P.map(c => c.map(v => v | 0)), { edge: P.edge || P[3] }) : P;
 }
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, blend = (a, b, t) => a.map((v, i) => lerp(v, b[i], t) | 0);
@@ -50,8 +59,11 @@ function half(g, p, s) {
   return Math.max(.35, p.w / 2 * v * cap * (1 + .05 * (1 - p.be) * (1 - p.bl) * sin(s * (10 + g[G.rings] * 22) * Math.PI)) * 1.2);
 }
 /* 皮：先铺自己的颜色，再把画的肌理揉进去 */
+// 水墨和青瓷里，肌理也跟着褪成墨色、青花色
+const dyed = {};
+function tone(i) { const k = cur.own[6] > .5 ? 1 : cur.own[7] > .5 ? 2 : 0, m = img.s[i]; if (!k) return m; const key = k * 10 + i; if (!dyed[key]) { const c = dyed[key] = canvas(m.width, m.height), x = c.getContext('2d'); x.drawImage(m, 0, 0); x.globalCompositeOperation = k > 1 ? 'color' : 'saturation'; x.fillStyle = k > 1 ? '#4f7fc4' : '#808080'; x.fillRect(0, 0, c.width, c.height); } return dyed[key]; }
 function skin(c, g, P, x, y, w, h, a = .6) {
-  const m = img.s[Math.min(9, g[G.skin] * 10 | 0)], sw = Math.min(600, 110 + 160 * g[G.wid]), sh = Math.min(440, sw * h / w + 30), sx = g[G.u] * (640 - sw), sy = g[G.v] * (480 - sh);
+  const m = tone(Math.min(9, g[G.skin] * 10 | 0)), sw = Math.min(600, 110 + 160 * g[G.wid]), sh = Math.min(440, sw * h / w + 30), sx = g[G.u] * (640 - sw), sy = g[G.v] * (480 - sh);
   c.save(); c.globalCompositeOperation = 'overlay'; c.globalAlpha = a; c.drawImage(m, sx, sy, sw, sh, x, y, w, h); c.globalCompositeOperation = 'soft-light'; c.globalAlpha = a * .8; c.drawImage(m, sx, sy, sw, sh, x, y, w, h); c.restore();
 }
 function eye(c, x, y, r, P, g, look = Math.PI) {
@@ -66,7 +78,7 @@ function sprite(g, k, bare, st) {
   if (st) cur = st; const q = sprite0(g, k, bare); q.st = cur; q.body = phenotype(g).body; return q;
 }
 function sprite0(g, k, bare) {
-  { const p = phenotype(g); if (DISC[p.body]) return round(g, p, k, bare); if (p.st < 2) return soft(g, p, k, bare); }
+  { const p = phenotype(g); if (p.up) return idol(g, p, k, bare); if (DISC[p.body]) return round(g, p, k, bare); if (p.st < 2) return soft(g, p, k, bare); }
   const p = phenotype(g), P = pal(g), hr = p.w * (.4 + .2 * g[2]) * (1 + .15 * p.be), pad = 4 + hr * 1.7 + g[9] * 5, hh = Math.max(p.w * .75, hr * 1.7) + 3 + g[9] * 6;
   const cv = canvas((p.L + pad * 2) * k, hh * 2 * k), c = cv.getContext('2d'); c.scale(k, k); c.translate(pad, hh); c.lineJoin = c.lineCap = 'round';
   const r = rng((g[G.u] * 1e6 + g[G.len] * 1e5) | 0), N = 40, H = Array.from({ length: N + 1 }, (_, i) => half(g, p, i / N)), at = s => H[Math.round(clamp(s) * N)];
@@ -174,6 +186,83 @@ function round(g, p, k, bare) {
     ring(a => big * (.9 + .1 * cos(a))); const q = c.createRadialGradient(-R * .25, -R * .3, R * .1, 0, 0, R * 1.1); q.addColorStop(0, rgb(P[2])); q.addColorStop(.6, rgb(blend(P[1], P[2], .3))); q.addColorStop(1, rgb(blend(P[1], P[0], .5))); c.fillStyle = q; c.fill(); c.save(); c.clip(); skin(c, g, P, -R, -R, R * 2, R * 2, .5); for (let i = 0; i <= m * 3; i++) { const a = i / m * TAU, d = big * Math.exp(-i / m * .72); w.push([cos(a) * d, sin(a) * d, d, a]); } for (let i = 0; i < m * 2.4; i += hue > .5 ? 2 : 3) { const [x, y, d, a] = w[i]; c.strokeStyle = rgb(P[0], .42); c.lineWidth = d * .05; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(cos(a + .16) * d * .7, sin(a + .16) * d * .7, cos(a) * d * .5, sin(a) * d * .5); c.stroke(); if (g[9] > .45 && i < m) { c.fillStyle = rgb(P[3], .8); c.beginPath(); c.arc(x * .8, y * .8, d * .06, 0, TAU); c.fill(); } } for (let i = 1; i < w.length; i++) { c.strokeStyle = rgb(P[0], .85); c.lineWidth = w[i][2] * .075; c.beginPath(); c.moveTo(w[i - 1][0], w[i - 1][1]); c.lineTo(w[i][0], w[i][1]); c.stroke(); } finish(c, g, P, -R, 0, R * 2, R, 1); c.restore(); c.strokeStyle = ink; c.lineWidth = .8; ring(a => big * (.9 + .1 * cos(a))); c.stroke(); c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.ellipse(-R * .3, -R * .48, R * .3, R * .1, -.5, 0, TAU); c.fill(); }
   return { cv, k, R: B, disc: 1, L: p.L };
 }
+/* 一根往尖里收的角，能弯，能分杈 */
+function tusk(c, x, y, a, l, w, curl, deep, P, ink, r) {
+  const n = Math.abs(curl) > 2 ? 18 : 9, A = [], tip = []; let px = x, py = y, b = a; for (let i = 0; i <= n; i++) { A.push([px, py, b, w * (1 - i / n) ** .8 + .12]); b += curl / n; px += cos(b) * l / n; py += sin(b) * l / n; if (deep && i > 1 && i < n - 1 && i % (deep > 1 ? 2 : 3) === 0) tip.push([px, py, b, i / n]); }
+  tip.forEach(([X, Y, d, u], i) => tusk(c, X, Y, d + (i % 2 ? -1 : 1) * (.6 + .35 * r()), l * (.52 - .22 * u), w * (1 - u) * .75, (i % 2 ? .5 : -.5) * (.4 + r()), deep - 1, P, ink, r));
+  const q = c.createLinearGradient(x, y, px, py); q.addColorStop(0, rgb(blend(P[1], P[0], .35))); q.addColorStop(.5, rgb(blend(P[2], P[1], .35))); q.addColorStop(1, rgb(blend(P[2], [255, 250, 236], .45))); c.fillStyle = q; c.strokeStyle = ink; c.lineWidth = Math.max(.35, w * .14);
+  c.beginPath(); for (const [X, Y, d, h] of A) c.lineTo(X - sin(d) * h, Y + cos(d) * h); for (let i = n; i >= 0; i--) { const [X, Y, d, h] = A[i]; c.lineTo(X + sin(d) * h, Y - cos(d) * h); } c.closePath(); c.fill(); c.stroke();
+  if (w > 1) { c.globalAlpha = .45; c.beginPath(); for (let i = 1; i < n - 1; i++) { const [X, Y, d, h] = A[i]; c.moveTo(X - sin(d) * h, Y + cos(d) * h); c.lineTo(X + sin(d) * h * .6, Y - cos(d) * h * .6); } c.stroke(); c.globalAlpha = 1; }
+}
+/* 角：五种长法。画的时候朝右，头在正中间 */
+function crown(g, k) {
+  const p = phenotype(g), P = pal(g), h = p.x.horn, hr = p.up ? p.w * .34 : p.w * (.4 + .2 * g[2]), l = hr * (1 + 2.1 * h), R = l * 1.5 + hr, cv = canvas(R * 2 * k, R * 2 * k), c = cv.getContext('2d'), r = rng(g[G.u] * 1e6 | 0), ink = rgb(blend(P[0], P.edge, cur.neon * .7)), t = g[G.v] * 5 | 0, w = hr * (.16 + .1 * g[G.wid]); c.scale(k, k); c.translate(R, R); c.lineJoin = 'round';
+  for (const z of [-1, 1]) { const T = (a, L, W, curl, deep, d = .7, o = .55) => tusk(c, cos(a) * hr * d, z * sin(a) * hr * d, z * (a * o + .12), L, W, z * curl, deep, P, ink, r);
+    if (t === 0) T(.9, l * 1.15, w * 1.15, -.5, h > .55 ? 2 : 1, .7, .95);                                          // 鹿角，杈上再分杈
+    else if (t === 1) { const n = 3 + h * 6 | 0; for (let i = n; i > 0; i--) T(.12 + i / n * 1.9, l * (1.05 - .5 * i / n) * (.8 + .3 * r()), w * .85, .25 * (i % 2 ? 1 : -1), 0, .8, 1); if (z > 0) T(0, l * 1.2, w, 0, 0); }   // 一头的刺冠
+    else if (t === 2) { T(1.5, l * 1.9, w * 1.7, 4.4, 0, .72, .5); if (h > .5) T(.5, l * .8, w, -.6, 0); }              // 盘起来的羊角
+    else if (t === 3) { T(.8, l * 1.5, w * 1.2, 1.7, 0, .7, .35); T(1.3, l * 1.05, w * .9, 1.5, 0, .8, .8); if (h > .45) T(1.9, l * .7, w * .8, 1.2, 0, .8, 1); }   // 一对对往后弯
+    else { T(.55, l * 1.2, w, .6, 2, .7, .7); T(1.5, l * .8, w * .8, .5, 1, .75, 1); } }                                   // 像一棵树
+  return { cv, R };
+}
+/* 多出来的脑袋，单独一张 */
+function face2(g, k) {
+  const p = phenotype(g), P = pal(g), R = p.w * (.4 + .2 * g[2]) * .8, B = R * 2, cv = canvas(B * 2 * k, B * 2 * k), c = cv.getContext('2d'); c.scale(k, k); c.translate(B - (p.L * .035 - R * .25), B); c.lineJoin = c.lineCap = 'round'; head(c, g, p, P, R); return { cv, R: B, r: R };
+}
+/* 站起来的：一件拖到地上的袍子，一张面具。没有手也没有脚。脚底在 y = 0，头朝上 */
+const robe = (g, p, s) => { const k = [.36 + .34 * g[2], .3 + .4 * g[3], .44 + .42 * g[4], .6 + .5 * g[5]], x = clamp(s) * 3, i = Math.min(2, x | 0), t = x - i, u = t * t * (3 - 2 * t); return p.w * .62 * lerp(k[i], k[i + 1], u) * Math.min(1, .5 + Math.sqrt(s * 9) * .5); };
+const body2 = (g, p) => { const mr = p.w * (.3 + .14 * g[2]), neck = p.L * (.02 + .16 * Math.max(0, g[11] - .3)), my = -p.L + mr, sh = my + mr * .8 + neck; return { mr, my, sh }; };
+function idol(g, p, k, bare) {
+  const P = pal(g), { mr, my, sh } = body2(g, p), HW = p.w * 1.15 + 4, top = p.L + mr * 1.2 + 4, low = p.w * .12 + 3, cv = canvas(HW * 2 * k, (top + low) * k), c = cv.getContext('2d'), r = rng((g[G.u] * 1e6 + g[G.len] * 1e5) | 0), ink = rgb(blend(P[0], P.edge, cur.neon * .8)), N = 26, Hh = -sh, type = g[G.v] * 4 | 0; c.scale(k, k); c.translate(HW, top); c.lineCap = c.lineJoin = 'round'; if (bare) c.globalAlpha = .26;
+  const hem = u => sin(u * 9 + g[G.u] * 6) * p.w * .035 + Math.abs(sin(u * 6)) * p.w * .05, out = () => { c.beginPath(); for (let i = 0; i <= N; i++) c.lineTo(-robe(g, p, i / N), sh + Hh * i / N); const w = robe(g, p, 1); for (let i = 1; i < 16; i++) { const u = i / 16 * 2 - 1; c.lineTo(u * w, hem(u)); } for (let i = N; i >= 0; i--) c.lineTo(robe(g, p, i / N), sh + Hh * i / N); c.closePath(); };
+  // 脖子
+  { const w = mr * .34; c.fillStyle = rgb(blend(P[1], P[0], .35)); c.strokeStyle = ink; c.lineWidth = .7; c.beginPath(); c.moveTo(-w, my); c.lineTo(-w * 1.3, sh + Hh * .1); c.lineTo(w * 1.3, sh + Hh * .1); c.lineTo(w, my); c.fill(); c.stroke(); c.globalAlpha *= .6; c.strokeStyle = rgb(P[3]); for (let y = my + mr * .9; y < sh; y += Math.max(1.4, mr * .2)) { c.beginPath(); c.moveTo(-w * 1.1, y); c.quadraticCurveTo(0, y + w * .4, w * 1.1, y); c.stroke(); } c.globalAlpha = bare ? .26 : 1; }
+  c.save(); out(); c.clip(); let q = c.createLinearGradient(0, sh, 0, 0); q.addColorStop(0, rgb(blend(P[1], P[2], .3))); q.addColorStop(.5, rgb(P[1])); q.addColorStop(1, rgb(blend(P[1], P[0], .5))); c.fillStyle = q; c.fillRect(-HW, sh - 4, HW * 2, Hh + low + 4);
+  const row = 5 + g[G.rings] * 6 | 0;
+  if (type === 0) { for (let i = -6; i <= 6; i++) { c.strokeStyle = rgb(i % 2 ? P[0] : P[2], .5); c.lineWidth = p.w * .03; c.beginPath(); for (let j = 0; j <= 12; j++) { const s = j / 12; c.lineTo(i / 6.5 * robe(g, p, s) + sin(s * 5 + i) * p.w * .012, sh + Hh * s + 2); } c.stroke(); } for (let j = 1; j < row; j++) { const s = j / row, y = sh + Hh * s, w = robe(g, p, s); c.fillStyle = rgb(j % 2 ? P[3] : P[2], .85); for (let i = -3; i <= 3; i++) { c.beginPath(); c.ellipse(i / 3.6 * w, y + (1 - (i / 3.6) ** 2) * p.w * .05, p.w * .028, p.w * .045, 0, 0, TAU); c.fill(); } } }   // 直褶，挂着珠
+  else if (type === 1) { for (let j = row; j >= 0; j--) { const s = (j + 1) / (row + 1), y = sh + Hh * s, w = robe(g, p, s) * 1.05, n = 4 + (j / 2 | 0), e = w / n; for (let i = 0; i < n; i++) { const x = -w + e + i * 2 * e, hh = Hh / row * 1.5; const t = c.createLinearGradient(0, y - hh, 0, y + e * .3); t.addColorStop(0, rgb(blend(P[1], P[0], .35))); t.addColorStop(.75, rgb(blend(P[1], P[2], (i + j) % 3 ? .35 : .8))); t.addColorStop(1, rgb((i + j) % 4 ? P[2] : P[3])); c.fillStyle = t; c.beginPath(); c.moveTo(x - e * 1.05, y - hh); c.bezierCurveTo(x - e * 1.1, y - e * .1, x - e * .5, y + e * .35, x, y + e * .4); c.bezierCurveTo(x + e * .5, y + e * .35, x + e * 1.1, y - e * .1, x + e * 1.05, y - hh); c.fill(); c.strokeStyle = rgb(P[0], .55); c.lineWidth = .4; c.stroke(); c.beginPath(); c.moveTo(x, y - hh * .6); c.lineTo(x, y + e * .25); c.stroke(); } } }   // 一层层羽毛
+  else if (type === 2) { for (let j = 0; j < row; j++) { const a = j / row, b = (j + 1) / row, ya = sh + Hh * a, yb = sh + Hh * b, w = robe(g, p, b) * 1.1; c.fillStyle = rgb([P[2], P[1], P[3], P[1]][j % 4], j % 4 === 2 ? .8 : .55); c.beginPath(); c.moveTo(-w, ya); c.quadraticCurveTo(0, ya + p.w * .16, w, ya); c.lineTo(w, yb - Hh / row * .25); c.quadraticCurveTo(0, yb - Hh / row * .25 + p.w * .16, -w, yb - Hh / row * .25); c.fill(); c.strokeStyle = rgb(P[0], .6); c.lineWidth = .5; c.stroke(); const n = 7; c.beginPath(); for (let i = 0; i <= n; i++) { const u = i / n * 2 - 1, y = ya + (1 - u * u) * p.w * .08, m = Hh / row; if (j % 2) c.lineTo(u * w, y + (i % 2 ? m * .2 : m * .6)); else { c.moveTo(u * w + m * .14, y + m * .4); c.arc(u * w, y + m * .4, m * .14, 0, TAU); } } c.stroke(); } }   // 一圈圈织纹
+  else { c.fillStyle = rgb(P[2], .8); c.beginPath(); c.moveTo(0, sh); for (let j = 0; j <= 14; j++) c.lineTo(-robe(g, p, j / 14) * (.3 + .1 * sin(j * 1.6)), sh + Hh * j / 14); for (let j = 14; j >= 0; j--) c.lineTo(robe(g, p, j / 14) * (.3 + .1 * sin(j * 1.6)), sh + Hh * j / 14); c.fill(); const n = 2 + g[G.rings] * 3 | 0; for (let j = 0; j < n; j++) { const s = .18 + .66 * j / Math.max(1, n - 1), y = sh + Hh * s, e = p.w * (.1 + .03 * (n - j)); eye(c, 0, y, e, P, g, 0); c.strokeStyle = rgb(P[0], .6); c.lineWidth = .5; for (let i = 1; i < 4; i++) { c.beginPath(); c.ellipse(0, y, e * (1.25 + i * .32), e * (1.15 + i * .2), 0, 0, TAU); c.stroke(); } } for (const z of [-1, 1]) for (let j = 0; j < row * 2; j++) { const s = (j + .5) / row / 2, w = robe(g, p, s); c.beginPath(); c.moveTo(z * w * .5, sh + Hh * s); c.quadraticCurveTo(z * w * .75, sh + Hh * s + p.w * .1, z * w, sh + Hh * s + p.w * .03); c.stroke(); } }   // 前襟长着眼睛
+  skin(c, g, P, -HW, sh - 2, HW * 2, Hh + low, .5);
+  c.globalCompositeOperation = 'multiply'; q = c.createLinearGradient(-p.w * .6, 0, p.w * .6, 0); const sf = cur.soft; q.addColorStop(0, rgb(blend([128, 116, 132], [236, 222, 232], sf))); q.addColorStop(.3, '#ffffff'); q.addColorStop(.62, '#f2edf0'); q.addColorStop(1, rgb(blend([76, 66, 84], [206, 186, 204], sf))); c.fillStyle = q; c.fillRect(-HW, sh - 4, HW * 2, Hh + low + 4); c.globalCompositeOperation = 'source-over';
+  c.save(); c.translate(0, sh); c.rotate(Math.PI / 2); finish(c, g, P, 0, 0, Hh, p.w * .5, .6); c.restore(); c.restore(); c.strokeStyle = ink; c.lineWidth = .9; out(); c.stroke();
+  // 领子
+  { const w = robe(g, p, .05) * 1.15, n = 9; for (let i = 0; i <= n; i++) { const u = i / n * 2 - 1, l = mr * (.5 + .25 * (1 - u * u)); c.fillStyle = rgb(i % 2 ? P[2] : P[3]); c.strokeStyle = ink; c.lineWidth = .45; c.save(); c.translate(u * w * .8, sh + Hh * .02); c.rotate(-u * .9); leaf(c, 0.01, 0); c.beginPath(); c.moveTo(-l * .17, 0); c.quadraticCurveTo(-l * .2, l * .7, 0, l); c.quadraticCurveTo(l * .2, l * .7, l * .17, 0); c.fill(); c.stroke(); c.restore(); } }
+  const more = Math.min(4, p.hd); for (let i = more; i > 0; i--) { const z = i % 2 ? 1 : -1, d = 1 + (i > 2); const x = z * (p.w * .26 + mr * .5) * d * .92, y = my + mr * (.55 + .5 * d); c.strokeStyle = ink; c.lineWidth = mr * .34; c.beginPath(); c.moveTo(0, sh + Hh * .08); c.quadraticCurveTo(x * .9, sh + Hh * .05, x, y); c.stroke(); c.strokeStyle = rgb(P[1]); c.lineWidth = mr * .22; c.stroke(); mask(c, g, p, P, x, y, mr * .66, ink, i); }
+  mask(c, g, p, P, 0, my, mr, ink, 0); return { cv, k, idol: 1, HW, top, L: p.L };
+}
+function mask(c, g, p, P, x, y, R, ink, n) {
+  const t = ((g[G.skin] * 7 | 0) + n * 2) % 7, sh = () => { c.beginPath();
+    if (t === 0) c.ellipse(0, 0, R, R * .96, 0, 0, TAU);
+    else if (t === 1) c.ellipse(0, -R * .1, R * .7, R * 1.25, 0, 0, TAU);
+    else if (t === 2) { c.moveTo(-R * 1.15, -R * .95); c.quadraticCurveTo(0, -R * .2, R * 1.15, -R * .95); c.bezierCurveTo(R * 1.25, R * .5, R * .5, R * 1.1, 0, R * 1.15); c.bezierCurveTo(-R * .5, R * 1.1, -R * 1.25, R * .5, -R * 1.15, -R * .95); }   // 弯月
+    else if (t === 3) { c.moveTo(0, -R * 1.05); c.bezierCurveTo(R * 1.1, -R * 1.05, R * 1.05, R * .2, R * .42, R * .45); c.quadraticCurveTo(R * .2, R * 1.2, 0, R * 1.9); c.quadraticCurveTo(-R * .2, R * 1.2, -R * .42, R * .45); c.bezierCurveTo(-R * 1.05, R * .2, -R * 1.1, -R * 1.05, 0, -R * 1.05); }   // 鸟骨
+    else if (t === 4) { c.moveTo(0, -R * 1.5); c.bezierCurveTo(R * .5, -R * .8, R * 1.05, -R * .2, R * .9, R * .4); c.quadraticCurveTo(R * .5, R * 1.05, 0, R * 1.05); c.quadraticCurveTo(-R * .5, R * 1.05, -R * .9, R * .4); c.bezierCurveTo(-R * 1.05, -R * .2, -R * .5, -R * .8, 0, -R * 1.5); }   // 水滴
+    else if (t === 5) { for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU - 1.57, d = R * (i % 4 < 2 ? 1.22 : .92); c.lineTo(cos(a) * d, sin(a) * d); } c.closePath(); }   // 日轮
+    else { c.moveTo(-R * .8, -R); c.lineTo(R * .8, -R); c.quadraticCurveTo(R * 1.1, 0, R * .55, R * 1.05); c.lineTo(-R * .55, R * 1.05); c.quadraticCurveTo(-R * 1.1, 0, -R * .8, -R); } };   // 方盾
+  c.save(); c.translate(x, y); sh(); c.save(); c.clip(); const q = c.createRadialGradient(-R * .3, -R * .5, R * .1, 0, 0, R * 1.7); q.addColorStop(0, rgb(blend(P[2], [255, 252, 244], .5))); q.addColorStop(.55, rgb(blend(P[2], P[1], .15))); q.addColorStop(1, rgb(blend(P[1], P[0], .5))); c.fillStyle = q; c.fillRect(-R * 1.5, -R * 1.7, R * 3, R * 3.8); skin(c, g, P, -R * 1.3, -R * 1.5, R * 2.6, R * 3.4, .32);
+  c.strokeStyle = rgb(P[1], .8); c.lineWidth = R * .06; for (const z of [-1, 1]) for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(z * R * .12, -R * (1.1 - i * .2)); c.quadraticCurveTo(z * R * (.5 + i * .1), -R * (.9 - i * .24), z * R * 1.1, -R * (.3 - i * .34)); c.stroke(); } c.fillStyle = rgb(P[3], .8); for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(0, -R * (.95 - i * .2), R * .06 * (1 + i * .3), 0, TAU); c.fill(); }
+  for (const z of [-1, 1]) { c.fillStyle = rgb(P[3], .5); c.beginPath(); c.ellipse(z * R * .52, R * .42, R * .2, R * .1, z * -.3, 0, TAU); c.fill(); } c.restore();
+  c.strokeStyle = ink; c.lineWidth = Math.max(.6, R * .06); sh(); c.stroke();
+  const e = 1 + ((g[8] * 5 | 0) + n) % 5, big = R * (.2 + .12 * g[8]), E = (X, Y, s) => eye(c, X * R, Y * R, big * s, P, g, 0); if (e === 1) E(0, 0, 1.7); else if (e === 2) { E(-.4, -.02, 1); E(.4, -.02, 1); } else if (e === 3) { E(-.42, .08, .9); E(.42, .08, .9); E(0, -.42, 1.1); } else if (e === 4) for (const z of [-1, 1]) { E(z * .34, .18, .8); E(z * .5, -.25, .62); } else { E(-.4, .02, .95); E(.4, .02, .95); for (const z of [-1, 0, 1]) E(z * .36, -.5 - (z ? 0 : .1), .45); }
+  c.strokeStyle = rgb(P[0], .8); c.lineWidth = R * .05; c.beginPath(); if (t !== 3) { const m = g[10]; if (m > .55) for (let i = -2; i <= 2; i++) { c.moveTo(i * R * .1, R * .55); c.lineTo(i * R * .1, R * .74); } c.moveTo(-R * .26, R * .64); c.quadraticCurveTo(0, R * (.64 + (m - .5) * .2), R * .26, R * .64); } else { c.moveTo(0, R * .5); c.lineTo(0, R * 1.7); } c.stroke(); c.restore();
+}
+function stand(c, g, p, sp, pts, z, ph, bare, far) {
+  const x = (pts[4] + pts[8]) / 2, y = (pts[5] + pts[9]) / 2 + p.L * .3 * z, face = pts[0] - pts[14], side = face < 0 ? -1 : 1, { mr, my, sh } = body2(g, p), sway = bare ? 0 : sin(ph * .55) * .05, bob = bare ? 0 : Math.abs(sin(ph * .55)) * p.L * .012, sx = .5 + .5 * Math.min(1, Math.abs(face) / (p.L * z) * 1.8), T = c.getTransform();
+  c.transform(z * side * sx, 0, -sway * z * side, z, x, y); c.lineCap = c.lineJoin = 'round';
+  if (bare) { c.transform(1, 0, 0, .45, 0, 0); c.drawImage(sp.cv, -sp.HW, -sp.top, sp.cv.width / sp.k, sp.cv.height / sp.k); c.setTransform(T); return; }
+  const q = c.createRadialGradient(0, 0, 0, 0, 0, p.w); q.addColorStop(0, 'rgba(24,30,44,.34)'); q.addColorStop(1, 'rgba(24,30,44,0)'); c.save(); c.scale(1.15, .3); c.fillStyle = q; c.beginPath(); c.arc(0, 0, p.w, 0, TAU); c.fill(); c.restore();
+  // 袍子底下一排拖着走的须
+  const w = robe(g, p, 1), nh = far ? 5 : 9; c.strokeStyle = sp.ink; c.lineWidth = p.w * .055; c.beginPath(); for (let i = 0; i < nh; i++) { const u = i / (nh - 1) * 2 - 1, k = sin(ph * 1.1 + i * 2.1), l = p.w * (.13 + .05 * k); c.moveTo(u * w * .9, -p.w * .04); c.quadraticCurveTo(u * w * .95, l * .6, u * w * .98 + k * p.w * .06 - p.w * .05, l); } c.stroke(); c.strokeStyle = sp.limb; c.lineWidth = p.w * .028; c.stroke();
+  const put = (o, X, Y, a, s) => { c.save(); c.translate(X, Y - bob); c.rotate(a); c.scale(s, s); c.drawImage(o.cv, -o.R, -o.R, o.R * 2, o.R * 2); c.restore(); };
+  if (g[46] > .88) { const R = mr * 2.1; c.strokeStyle = sp.dot; c.lineWidth = mr * .09; c.globalAlpha = .85; c.beginPath(); c.arc(0, my - bob, R, 0, TAU); c.stroke(); c.lineWidth = mr * .05; c.beginPath(); c.arc(0, my - bob, R * .88, 0, TAU); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU + ph * .01, l = i % 2 ? 1.12 : 1.24; c.moveTo(cos(a) * R * 1.03, my - bob + sin(a) * R * 1.03); c.lineTo(cos(a) * R * l, my - bob + sin(a) * R * l); } c.stroke(); c.globalAlpha = 1; }   // 头后面一圈光
+  if (sp.wing) for (const v of [-1, 1]) { c.save(); c.translate(0, sh + p.L * .08); c.scale(v, 1); c.rotate(-.5 + sin(ph * .8) * .12); const W = sp.wing; c.drawImage(W.cv, 0, -W.w, W.cv.width / W.k, W.cv.height / W.k); c.restore(); }
+  const arms = 1 + Math.min(2, g[6] * 3 | 0), arm = (v, i) => { const X = v * robe(g, p, .06) * .9, Y = sh + p.L * (.05 + .07 * i), l = p.L * (.34 + .2 * g[7]) * (1 - .12 * i), s = sin(ph * .55 + i * 1.3 + (v > 0 ? 2 : 0)) * .16, a = 1.57 - v * (.42 + .3 * i) + s, kx = X + cos(a) * l * .55, ky = Y + sin(a) * l * .55, b = a + v * (.5 + .25 * i) + s, tx = kx + cos(b) * l * .6, ty = ky + sin(b) * l * .6, t = p.w * (.1 - .018 * i), e = b + v * 2.2; c.strokeStyle = sp.ink; c.lineWidth = t; c.beginPath(); c.moveTo(X, Y); c.quadraticCurveTo(kx, ky, tx, ty); c.quadraticCurveTo(tx + cos(b) * t * 2, ty + sin(b) * t * 2, tx + cos(e) * t * 1.7, ty + sin(e) * t * 1.7); c.stroke(); c.strokeStyle = sp.limb; c.lineWidth = t * .55; c.stroke(); if (!far) { c.strokeStyle = sp.dot; c.lineWidth = t * .8; c.setLineDash([t * .25, t * 1.5]); c.lineCap = 'butt'; c.stroke(); c.setLineDash([]); c.lineCap = 'round'; } };
+  for (let i = arms - 1; i > 0; i--) { arm(-1, i); arm(1, i); } if (sp.flower) put(sp.flower, 0, my, sin(ph * .2) * .1, 1.05); if (sp.crown) put(sp.crown, 0, my - mr * .35, -1.5708 + sin(ph * .3) * .03, 1);
+  c.drawImage(sp.cv, -sp.HW, -sp.top, sp.cv.width / sp.k, sp.cv.height / sp.k); arm(-1, 0); arm(1, 0);
+  if (p.x.garden > .1) for (let i = 0; i < 4; i++) { const v = i % 2 ? 1 : -1, e = mr * (.7 + .5 * p.x.garden) * (1 - .15 * i), im = flora({ chem: (g[G.gut] + i * .17) % 1, form: 0, k: [5, 4, 11, 3][i], max: .3, seed: (g[G.u] * 1e6 | 0) + i }, e * z * T.a, sp.st); c.drawImage(im.cv, v * robe(g, p, .1) * (.95 - .2 * (i > 1)) - e, sh + p.L * .03 * i - e, e * 2, e * 2); }
+  c.setTransform(T); const hx = x + side * sx * (-my) * sway * 0, hy = y + (my - mr) * z; if (p.x.lure > .1) lamp(c, sp, hx, hy, side > 0 ? -.5 : -2.64, (mr * 2.4) * (.5 + .7 * p.x.lure) * z, Math.max(1.4 * z, mr * .32 * z), ph, z, hx, hy);
+}
 /* 花脸：一圈花瓣垫在头后面 */
 function flower(g, k) {
   const p = phenotype(g), P = pal(g), a = p.x.petal, R = p.w * (.55 + .75 * a) + 3, cv = canvas(R * 2.2 * k, R * 2.2 * k), c = cv.getContext('2d'), n = 6 + g[G.rings] * 7 | 0; c.scale(k, k); c.translate(R * 1.1, R * 1.1);
@@ -183,13 +272,14 @@ function flower(g, k) {
 const X = new Float32Array(17), Y = new Float32Array(17);
 function parts(sp, g) {
   if (sp.g === g) return sp; sp.g = g; cur = sp.st || cur; const P = pal(g), p = phenotype(g), x = p.x; sp.P = P; sp.ink = rgb(blend(blend(P[0], P[1], .15), P.edge, cur.neon * .7)); sp.limb = rgb(blend(P[1], P[2], .25)); sp.soft = rgb(P[1], .75); sp.hi = rgb(P[2]); sp.mid = rgb(P[1]); sp.dot = rgb(P[3]); sp.film = rgb(blend(P[3], P[2], .35), .78);
-  sp.wing = x.fly > .06 ? wing(g, sp.k) : null; sp.shell = p.sh > .02 ? shell(g, sp.k) : null; sp.flower = x.petal > .08 ? flower(g, sp.k) : null; return sp;
+  sp.wing = x.fly > .06 ? wing(g, sp.k) : null; sp.shell = p.sh > .02 ? shell(g, sp.k) : null; sp.flower = x.petal > .08 ? flower(g, sp.k) : null; sp.crown = x.horn > .1 ? crown(g, sp.k) : null; sp.face2 = p.hd && !p.up ? face2(g, sp.k) : null; return sp;
 }
 /* 画一只：pts 是 8 个脊点（头在 0），ph 是走路的相位 */
 function draw(c, g, p, sp, pts, z, ph, o) {
   const n = 7, bare = o && o.bare, eat = o && o.eat, far = o && o.far, x = p.x, M = far ? 6 : 12; if (!bare) parts(sp, g);
   const T = c.getTransform(), base = T.a, ex = T.e, ey = T.f;
   const stamp = (cv, px, py, a, sx, sy, ox, oy, k = sp.k) => { const ca = cos(a) * base, sa = sin(a) * base; c.setTransform(ca * sx, sa * sx, -sa * sy, ca * sy, px * base + ex, py * base + ey); c.drawImage(cv, ox, oy, cv.width / k * z, cv.height / k * z); c.setTransform(base, 0, 0, base, ex, ey); };
+  if (sp.idol) { stand(c, g, p, sp, pts, z, ph, bare, far); return; }
   if (sp.disc) { disc(c, g, p, sp, pts, z, ph, bare, far, eat, stamp); return; }
   for (let i = 0; i <= M; i++) { const s = i / M * n, a = Math.min(n - 1, s | 0), t = s - a, p0 = Math.max(0, a - 1) * 2, p1 = a * 2, p2 = (a + 1) * 2, p3 = Math.min(n, a + 2) * 2, t2 = t * t, t3 = t2 * t;
     for (let q = 0; q < 2; q++) { const A = pts[p0 + q], B = pts[p1 + q], C = pts[p2 + q], E = pts[p3 + q]; (q ? Y : X)[i] = .5 * (2 * B + (C - A) * t + (2 * A - 5 * B + 4 * C - E) * t2 + (3 * B - A - 3 * C + E) * t3); } }
@@ -210,7 +300,12 @@ function draw(c, g, p, sp, pts, z, ph, o) {
     if (g[8] > .4 && !p.be && !p.bl && x.stalk < .12) { const j = g[8] * p.w * z, hx = X[0] + cos(a0) * p.w * .3 * z, hy = Y[0] + sin(a0) * p.w * .3 * z; for (let q = -1; q < 2; q += 2) { const w = sin(ph * .4 + q) * .2; c.moveTo(hx, hy); c.quadraticCurveTo(hx + cos(a0 + q * .8) * j * .7, hy + sin(a0 + q * .8) * j * .7, hx + cos(a0 + q * .5 + w) * j * 1.25, hy + sin(a0 + q * .5 + w) * j * 1.25); } }
     c.stroke();
     if (thick) { c.beginPath(); limb(); c.lineWidth = Math.max(1, thick + 1.3 * z); c.stroke(); c.strokeStyle = sp.limb; c.lineWidth = Math.max(.6, thick); c.stroke(); }
-    if (g[10] > .35) { const R = hr, hx = X[0] + cos(a0) * R * .7, hy = Y[0] + sin(a0) * R * .7, j = (g[10] - .15) * (3 + p.w * .55) * z, op = .3 + (eat ? .4 * Math.abs(sin(ph * 3)) : 0); c.fillStyle = sp.ink; c.beginPath(); for (let q = -1; q < 2; q += 2) { const b = a0 + q * (.55 + op); c.moveTo(hx + cos(a0 + q * 1.4) * R * .5, hy + sin(a0 + q * 1.4) * R * .5); c.quadraticCurveTo(hx + cos(b) * j * 1.1, hy + sin(b) * j * 1.1, hx + cos(a0 + q * .1) * j * 1.35, hy + sin(a0 + q * .1) * j * 1.35); c.quadraticCurveTo(hx + cos(b) * j * .7, hy + sin(b) * j * .7, hx + cos(a0 + q * .7) * R * .3, hy + sin(a0 + q * .7) * R * .3); } c.fill(); }
+    if (g[10] > .35) { const R = hr, hx = X[0] + cos(a0) * (R * .7 - p.bl * p.w * .4 * z), hy = Y[0] + sin(a0) * (R * .7 - p.bl * p.w * .4 * z), j = (g[10] - .15) * (3 + p.w * .55) * z, op = .3 + (eat ? .4 * Math.abs(sin(ph * 3)) : 0); c.fillStyle = sp.ink; c.beginPath(); for (let q = -1; q < 2; q += 2) { const b = a0 + q * (.55 + op); c.moveTo(hx + cos(a0 + q * 1.4) * R * .5, hy + sin(a0 + q * 1.4) * R * .5); c.quadraticCurveTo(hx + cos(b) * j * 1.1, hy + sin(b) * j * 1.1, hx + cos(a0 + q * .1) * j * 1.35, hy + sin(a0 + q * .1) * j * 1.35); c.quadraticCurveTo(hx + cos(b) * j * .7, hy + sin(b) * j * .7, hx + cos(a0 + q * .7) * R * .3, hy + sin(a0 + q * .7) * R * .3); } c.fill(); }
+    if (sp.face2) { // 多出来的脖子和脑袋，左一个右一个往外分
+      const F = sp.face2, j = Math.max(1, M * .16 | 0), bx = X[j], by = Y[j], R = F.R * z, n = p.hd; for (let i = n - 1; i >= 0; i--) { const q = i % 2 ? 1 : -1, d = i >> 1, a = a0 + q * (.75 + .5 * d) + sin(ph * .4 + i * 2) * .12, l = (p.w * (1.15 - .1 * d) + p.L * .07) * z, a2 = a - q * .45, mx = bx + cos(a + q * .35) * l * .6, my = by + sin(a + q * .35) * l * .6, tx = bx + cos(a) * l, ty = by + sin(a) * l, t = p.w * (.46 - .05 * d) * z;
+        c.strokeStyle = sp.ink; c.lineWidth = t + 1.3 * z; c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(mx, my, tx, ty); c.stroke(); c.strokeStyle = sp.mid; c.lineWidth = t; c.stroke(); if (!far) { c.strokeStyle = sp.hi; c.globalAlpha *= .5; c.lineWidth = t * .8; c.setLineDash([t * .1, t * .22]); c.lineCap = 'butt'; c.stroke(); c.setLineDash([]); c.lineCap = 'round'; c.globalAlpha /= .5; }
+        if (sp.crown) stamp(sp.crown.cv, tx, ty, a2, .6, .6, -sp.crown.R * z, -sp.crown.R * z); stamp(F.cv, tx, ty, a2 + Math.PI, 1, 1, -R, -R); } }
+    if (sp.crown && g[G.v] * 5 >= 2) stamp(sp.crown.cv, X[0] - cos(a0) * p.bl * p.w * .3 * z, Y[0] - sin(a0) * p.bl * p.w * .3 * z, a0, 1, 1, -sp.crown.R * z, -sp.crown.R * z);
     if (sp.flower) { const f = (eat ? .8 + .16 * sin(ph * 2) : 1), R = sp.flower.R * z; stamp(sp.flower.cv, X[0] + cos(a0) * hr * .1, Y[0] + sin(a0) * hr * .1, a0 + sin(ph * .2) * .12, f, f, -R, -R); }
     if (sp.wing) { const i = Math.max(1, M * .28 | 0), a = ang(i), f = .35 + .3 * sin(ph * 1.6), W = sp.wing; for (let q = -1; q < 2; q += 2) { if (x.fly > .55) stamp(W.cv, X[i + 1], Y[i + 1], a + q * (.4 + f * .7), .72, q * .8, -2 * z, -W.w * z); stamp(W.cv, X[i], Y[i], a + q * (.75 + f), 1, q, -2 * z, -W.w * z); } }
   }
@@ -218,11 +313,12 @@ function draw(c, g, p, sp, pts, z, ph, o) {
   for (let i = M - 1; i >= 0; i--) { const dx = X[i + 1] - X[i], dy = Y[i + 1] - Y[i], d = Math.hypot(dx, dy) || .01, pre = i ? .4 : end, post = i === M - 1 ? end : .4, ca = dx / d * base, sa = dy / d * base; c.setTransform(ca, sa, -sa, ca, X[i] * base + ex, Y[i] * base + ey); c.drawImage(S, sp.pad * k + (i - pre) * seg, 0, (1 + pre + post) * seg, S.height, -pre * d, -h / 2, (1 + pre + post) * d, h); }
   c.setTransform(base, 0, 0, base, ex, ey); if (bare || p.st < 2) return;
   if (sp.shell) { const i = Math.round(M * .5), R = sp.shell.R * 1.2 * z; stamp(sp.shell.cv, X[i], Y[i], ang(Math.min(M - 1, i)), 1, 1, -R, -R); }
+  if (sp.crown && g[G.v] * 5 < 2) stamp(sp.crown.cv, X[0] - cos(a0) * (hr * .25 + p.bl * p.w * .35 * z), Y[0] - sin(a0) * (hr * .25 + p.bl * p.w * .35 * z), a0, 1, 1, -sp.crown.R * z, -sp.crown.R * z);
   if (x.sail > .1) { // 背帆：从背上立起来，往一边倒，一根根骨撑着
     const m = far ? 5 : 9, H = p.w * (.5 + 1.3 * x.sail) * z, tip = []; c.beginPath(); for (let i = 0; i <= m; i++) { const j = Math.min(M, Math.round((.14 + .62 * i / m) * M)), a = ang(Math.min(M - 1, j)) - 1.25 + sin(ph * .3 + i * .4) * .07, l = H * (.35 + .65 * sin(Math.PI * (i + .6) / (m + 1.2))); tip.push([X[j], Y[j], X[j] + cos(a) * l, Y[j] + sin(a) * l]); } c.moveTo(tip[0][0], tip[0][1]); for (let i = 0; i <= m; i++) { const q = tip[i], r = tip[i + 1]; c.lineTo(q[2], q[3]); if (r) { const mx = (q[2] + r[2]) / 2 * .84 + (q[0] + r[0]) / 2 * .16, my = (q[3] + r[3]) / 2 * .84 + (q[1] + r[1]) / 2 * .16; c.quadraticCurveTo(mx, my, r[2], r[3]); } } for (let i = m; i >= 0; i--) c.lineTo(tip[i][0], tip[i][1]); c.fillStyle = sp.film; c.fill(); c.strokeStyle = sp.ink; c.lineWidth = Math.max(.5, .6 * z); c.stroke(); c.beginPath(); for (const q of tip) { c.moveTo(q[0], q[1]); c.lineTo(q[2], q[3]); } c.stroke(); }
   if (x.garden > .1) { // 背上的林子
     const m = 2 + x.garden * 5 | 0; for (let i = 0; i < m; i++) { const j = Math.min(M - 1, Math.round((.24 + .56 * i / Math.max(1, m - 1)) * M)), a = ang(j), q = { chem: (g[G.gut] + i * .13) % 1, form: 0, k: [4, 3, 5, 11, 1, 6][(g[G.v] * 6 + i) % 6 | 0], max: .3, seed: (g[G.u] * 1e6 | 0) + i }, R = p.w * (.32 + .3 * x.garden) * z * (1 - .12 * (i % 3)), im = flora(q, R * base, sp.st); c.drawImage(im.cv, X[j] + cos(a + 1.57) * p.w * .1 * z * (i % 2 ? 1 : -1) - R, Y[j] + sin(a + 1.57) * p.w * .1 * z * (i % 2 ? 1 : -1) - R, R * 2, R * 2); } }
-  if (x.stalk > .1) stalks(c, g, sp, X[0] + cos(a0) * hr * .4, Y[0] + sin(a0) * hr * .4, a0, (3 + p.w * .9) * x.stalk * z + hr * .5, Math.max(1.1 * z, p.w * (.1 + .1 * g[8]) * z), ph, z);
+  if (x.stalk > .1) stalks(c, g, sp, X[0] + cos(a0) * (hr * .4 - p.bl * p.w * .5 * z), Y[0] + sin(a0) * (hr * .4 - p.bl * p.w * .5 * z), a0, (3 + p.w * .9) * x.stalk * z + hr * .5, Math.max(1.1 * z, p.w * (.1 + .1 * g[8]) * z), ph, z);
   if (x.lure > .1) lamp(c, sp, X[Math.min(1, M)], Y[Math.min(1, M)], a0, (6 + p.w * 1.3) * (.4 + .8 * x.lure) * z, Math.max(1.6 * z, p.w * .17 * z), ph, z, X[0], Y[0]);
 }
 function stalks(c, g, sp, x, y, a0, l, e, ph, z) { for (let q = -1; q < 2; q += 2) { const b = a0 + q * .55 + sin(ph * .35 + q) * .14, tx = x + cos(b) * l, ty = y + sin(b) * l; c.strokeStyle = sp.ink; c.lineWidth = e * .8; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + cos(a0 + q * .95) * l * .5, y + sin(a0 + q * .95) * l * .5, tx, ty); c.stroke(); c.strokeStyle = sp.limb; c.lineWidth = e * .45; c.stroke(); eye(c, tx, ty, e, sp.P, g); } }
@@ -241,7 +337,7 @@ function disc(c, g, p, sp, pts, z, ph, bare, far, eat, stamp) {
 /* 拉直了摆好姿势，给小图、画像和照片用 */
 const straight = (p, z, cx, cy, wave) => { const q = new Float32Array(16); for (let i = 0; i < 8; i++) { q[i * 2] = cx - p.L * z * (.5 - i / 7); q[i * 2 + 1] = cy + (wave ? sin(i * .8 - wave) * p.L * z * .03 : 0); } return q; };
 /* 缩得很小的时候，整只贴一张小图：两个姿势来回换 */
-const reach = (g, p) => p.L * (p.body === 'bell' ? 1.45 : p.body === 'coil' ? 1.1 : DISC[p.body] ? .8 : .62) + p.w * (1.1 + p.x.fly + p.x.sail + p.x.lure * 1.5 + p.x.stalk) + (p.legs ? 4 + g[7] * (5 + p.L * .15) : 0) + (g[11] > .35 ? (g[11] - .25) * p.L * .8 : 0) + p.x.fly * p.L * .5 + p.bl * p.L * .6 + 6;
+const reach = (g, p) => p.up ? p.L * 1.05 + p.w * (.6 + 1.9 * p.x.horn + p.x.petal) : p.hd * p.w * .35 + p.w * p.x.horn * 1.5 + p.L * (p.body === 'bell' ? 1.45 : p.body === 'coil' ? 1.1 : DISC[p.body] ? .8 : .62) + p.w * (1.1 + p.x.fly + p.x.sail + p.x.lure * 1.5 + p.x.stalk) + (p.legs ? 4 + g[7] * (5 + p.L * .15) : 0) + (g[11] > .35 ? (g[11] - .25) * p.L * .8 : 0) + p.x.fly * p.L * .5 + p.bl * p.L * .6 + 6;
 function tiny(g, k, st) {
   const p = phenotype(g), R = reach(g, p), s = Math.ceil(R * 2 * k), cv = canvas(s * 2, s), c = cv.getContext('2d'), sp = sprite(g, Math.max(1, k), false, st); for (let i = 0; i < 2; i++) { c.save(); c.beginPath(); c.rect(i * s, 0, s, s); c.clip(); draw(c, g, p, sp, straight(p, k, i * s + s / 2, s / 2, 0), k, 1 + i * 2.6, { far: 1 }); c.restore(); } return { cv, k, s, R, st };
 }
@@ -256,6 +352,7 @@ function fit(c, g, st, x, y, w, h, d, max, ph, hold) {
   const p = phenotype(g), b = extent(g, st), z = Math.min(w / b.w, h / b.h, max); let sp = hold && hold.sp; if (!sp || hold.g !== g || hold.z !== z) { sp = sprite(g, Math.min(hold ? 10 : 18, Math.max(1, z * d)), false, st); if (hold) { hold.sp = sp; hold.g = g; hold.z = z; } }
   draw(c, g, p, sp, straight(p, z, x + w / 2 - b.x * z, y + h / 2 - b.y * z, 1 + (hold ? ph * .06 : 0)), z, ph, {});
 }
+const small2 = (c, g, st, x, y, w, h, d) => fit(c, g, st, x, y, w, h, d, 3, 1);
 function portrait(cv, g, ph, st) {
   const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth || cv.w0 || 0, h = cv.clientHeight || cv.h0 || 0; if (!w) return; if (cv.width !== (w * d | 0)) { cv.width = w * d; cv.height = h * d; }
   const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); fit(c, g, st, w * .06, h * .08, w * .88, h * .84, d, w > 150 ? 7 : 2.6, ph, cv.hold ||= {});
@@ -345,5 +442,5 @@ function soil(t, m, l, n, S, tone) {
   to([150, 201, 196], clamp((m - .5) * 2, 0, .88)); to([247, 242, 228], clamp((.48 - m) * 2.4, 0, .9)); to([190, 172, 154], clamp((t - .06) * 1.7, 0, .5) * clamp(1.25 - m)); to([236, 244, 249], clamp(-t * 2.4, 0, .85)); to([176, 206, 168], clamp(n * .7, 0, .34)); to([128, 142, 150], clamp((.52 - l) * 1.5, 0, .55));
   to([[214, 226, 236], [226, 232, 208], [236, 222, 222], [206, 230, 224]][tone * 4 | 0], .16); to(S.gto, S.gmix * (.72 + .28 * m)); const v = (.93 + .09 * Math.min(1, .12 + l)) * (1 - S.gdark * .14); return c.map(q => Math.min(255, q * v));
 }
-window.Body = { soil, load, sprite, tiny, draw, portrait, small, photo, extent, flora, sprout, style, plantName, radius, formOf, color, canvas, rng };
+window.Body = { soil, load, sprite, tiny, draw, portrait, small, small2, photo, extent, flora, sprout, style, plantName, radius, formOf, color, canvas, rng };
 })();

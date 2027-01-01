@@ -16,9 +16,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-@font-face{font-family:"Life Old";src:url(fonts/old.woff2?v=1) format("woff2");font-display:swap}
-@font-face{font-family:"Life Kai";src:url(fonts/kai.woff2?v=1) format("woff2");font-display:swap}
-@font-face{font-family:"Life Fell";src:url(fonts/fell.woff2?v=1) format("woff2");font-display:swap}
+@font-face{font-family:"Life Old";src:url(fonts/old.woff2?v=2) format("woff2");font-display:swap}
+@font-face{font-family:"Life Kai";src:url(fonts/kai.woff2?v=2) format("woff2");font-display:swap}
+@font-face{font-family:"Life Fell";src:url(fonts/fell.woff2?v=2) format("woff2");font-display:swap}
 :root{color-scheme:light;--bg:#e9e1cb;--ink:#372c1b;--dim:#756447;--line:#a48d6066;--hot:#7a3fb8;--paper:#f3ecd9;--brown:#8d7549;--old:"Life Fell","Life Kai","Noto Serif SC","Songti SC",STSong,SimSun,serif;
 --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .17 0 0 0 .34 -.08'/%3E%3C/filter%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .5 -.22'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3Crect width='260' height='260' filter='url(%23m)'/%3E%3C/svg%3E");--eh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='12'%3E%3Cg fill='none' stroke='%238d7549' stroke-linecap='round'%3E%3Cpath d='M0 2.2C12 1.4 24 3 36 2.1S60 1.6 72 2.2' stroke-width='1.1'/%3E%3Cpath d='M0 9.6C14 10.4 26 9 40 9.8S62 10.2 72 9.6' stroke-width='.7'/%3E%3Cpath d='M9 6c5-3 10-3 14 0c-4 3-9 3-14 0M49 6c4-3 9-3 14 0c-5 3-10 3-14 0' stroke-width='.7'/%3E%3C/g%3E%3Cg fill='%238d7549'%3E%3Ccircle cx='36' cy='6' r='1.5'/%3E%3Ccircle cx='30.6' cy='6' r='.7'/%3E%3Ccircle cx='41.4' cy='6' r='.7'/%3E%3Ccircle cx='0' cy='6' r='1'/%3E%3Ccircle cx='72' cy='6' r='1'/%3E%3C/g%3E%3C/svg%3E");--ev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='72'%3E%3Cg transform='matrix(0 1 1 0 0 0)'%3E%3Cg fill='none' stroke='%238d7549' stroke-linecap='round'%3E%3Cpath d='M0 2.2C12 1.4 24 3 36 2.1S60 1.6 72 2.2' stroke-width='1.1'/%3E%3Cpath d='M0 9.6C14 10.4 26 9 40 9.8S62 10.2 72 9.6' stroke-width='.7'/%3E%3Cpath d='M9 6c5-3 10-3 14 0c-4 3-9 3-14 0M49 6c4-3 9-3 14 0c-5 3-10 3-14 0' stroke-width='.7'/%3E%3C/g%3E%3Cg fill='%238d7549'%3E%3Ccircle cx='36' cy='6' r='1.5'/%3E%3Ccircle cx='30.6' cy='6' r='.7'/%3E%3Ccircle cx='41.4' cy='6' r='.7'/%3E%3Ccircle cx='0' cy='6' r='1'/%3E%3Ccircle cx='72' cy='6' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
@@ -78,7 +78,7 @@ dl{display:grid;grid-template-columns:minmax(3.2em,max-content) 1fr;gap:0 14px;m
 .act:hover{background:#fffaf0}
 #help{width:440px}
 #help .sub{color:var(--dim);margin:6px 0 10px}
-#evo{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 6px;text-align:center;font-size:13px;color:var(--dim)}
+#evo{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 6px;text-align:center;font-size:13px;color:var(--dim)}
 #evo canvas{width:100%;height:74px;display:block}
 #chNav{display:flex;flex-wrap:wrap;gap:0 2px;margin:0 -8px 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 #chNav button{padding:0 8px}
@@ -131,6 +131,9 @@ select{font-size:16px;width:100%;min-height:40px;background:transparent;border:0
 .step{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;width:100%;padding:4px 0;text-align:left;white-space:normal;line-height:1.4;border-top:1px solid var(--line)}.step .pic{width:92px;height:64px}.step span span{display:block}.step.me b{color:var(--hot)}
 .row{display:flex;overflow-x:auto;gap:6px}
 .mine{color:var(--hot)}
+#pano{padding:0 0 18px}#pano h3{margin:10px 0 6px}#pano figure{margin:0;max-width:1100px}#pano figure img{display:block;width:100%;aspect-ratio:1440/912;background:#dbe6df}#pano figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}#pano .act{margin:8px 0 0 8px}#pano p{margin:6px 0}#panoNote:empty{display:none}@media(min-width:1000px){#pano{display:grid;grid-template-columns:minmax(0,min(64%,82vh)) 1fr;column-gap:26px;align-items:start;grid-template-rows:auto auto auto 1fr}#pano h3{grid-column:1/-1}#pano figure{grid-row:2/5}#pano>p,#panoRow{grid-column:2}#panoRow{align-content:start;max-height:58vh;overflow:auto}}
+.pan{padding:0!important;text-align:left;font-size:13px;line-height:1.5}.pan img{display:block;width:176px;aspect-ratio:1440/912}.pan span{display:block}.pan[aria-pressed=true] span{color:var(--hot)}
+#ages{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:14px}.age{padding:0;text-align:left;line-height:1.5}.age canvas{display:block;width:100%;aspect-ratio:150/84;background:#dbe6df}#ages .age[aria-pressed=true] canvas{outline:2px solid var(--hot);outline-offset:2px}.age span{display:block;padding-top:3px}#shotPic{display:block;max-width:100%;max-height:60vh;margin-top:10px}#ageAuto[aria-pressed=true]{color:var(--hot)}
 /* 大事的小签条，不挡画面 */
 #omen{position:absolute;left:50%;top:18px;transform:translateX(-50%);max-width:min(460px,calc(100% - 28px));padding:10px 26px 12px;text-align:center;pointer-events:none;background:var(--tex),var(--paper);border:1px solid var(--brown);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--line),0 4px 16px #3a2c1430;opacity:0;z-index:1}
 #omen.go{animation:om 6.5s ease both}#omen p{margin:0}#omenT{font-size:26px;line-height:1.3}#omen.minor #omenT{font-size:19px}#omenS{font-size:14px;color:var(--dim);line-height:1.45}
@@ -144,14 +147,14 @@ body{font-size:15px}.sheet:not(#all,#atlas){top:auto;left:0;width:auto;height:70
 .sheet:not(#all,#atlas)::before{left:0;right:0;top:0;width:auto;height:12px;background:var(--eh) repeat-x center}
 .sheet:not(#all,#atlas) header{margin-top:0}
 #help.folded{height:auto}#all,#atlas{padding-left:22px;padding-right:14px}#aBody{margin-right:-14px}
-#river{height:60px}body.full #river,body.full #bar{display:none}#face,#tPic{height:150px}#pPic{height:180px}button{min-height:44px}
+#river{height:60px}body.full #river,body.full #bar{display:none}#face,#tPic{height:150px}#chain{margin-right:-16px}#pPic{height:180px}button{min-height:44px}
 #head{gap:0 10px;padding:0 12px 12px}#top{margin:0 -8px;width:calc(100% + 16px)}#top button:not(.round){padding:0 8px}#head h1{font-size:16px}#stat{font-size:13px;overflow:hidden;text-overflow:ellipsis;flex:1}#news{flex-basis:100%;order:3;font-size:14px;min-height:1.62em}
-#all header{flex-wrap:wrap}#all h2{margin-bottom:0}#scroll{flex-wrap:wrap;overflow:visible}#scroll .gap,#scroll .gap+i{display:none}#tools{display:flex!important;width:100%;overflow-x:auto;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}#tools button{padding:0 5px;margin:auto}#speeds+i{margin-left:auto}#scroll button{padding:0 8px}#scroll #tools button{padding:0 5px}#bar{padding-top:8px}.sheet h2{font-size:23px}#aTop button,#aTop label{padding:0 7px;min-height:38px}.dial{grid-template-columns:8em 1fr 2.6em}}
+#all header{flex-wrap:wrap}#all h2{margin-bottom:0}#scroll{flex-wrap:wrap;overflow:visible}#scroll .gap,#scroll .gap+i{display:none}#tools{display:flex!important;width:100%;overflow-x:auto;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}#tools button{padding:0 5px;margin:auto}#scroll i{display:none}#bFit{margin-left:auto}#scroll button{padding:0 6px}#scroll #tools button{padding:0 5px}#bar{padding-top:8px}.sheet h2{font-size:23px}#aTop button,#aTop label{padding:0 7px;min-height:38px}.dial{grid-template-columns:8em 1fr 2.6em}}
 @media(max-height:480px){#river{display:none}.sheet:not(#all,#atlas){height:92%}}
 </style>
 </head>
 <body>
-<div id="head"><h1 id="wname" data-live></h1><p id="stat" data-live></p><p id="news" aria-live="polite" data-live></p><div id="top"><button id="bRules">改规则</button><button id="bLog">日志</button><button id="bAtlas">图鉴</button><button id="bEnds">引发灾难</button><button id="bSaves">存档</button><button id="bNew">新世界</button><button id="lang" data-live></button><button id="bHelp" class="round" aria-label="使用手册" title="使用手册">?</button></div></div>
+<div id="head"><h1 id="wname" data-live></h1><p id="stat" data-live></p><p id="news" aria-live="polite" data-live></p><div id="top"><button id="bRules">改规则</button><button id="bLog">日志</button><button id="bAtlas">图鉴</button><button id="bEra">时代</button><button id="bEnds">引发灾难</button><button id="bSaves">存档</button><button id="bNew">新世界</button><button id="lang" data-live></button><button id="bHelp" class="round" aria-label="使用手册" title="使用手册">?</button></div></div>
 <div id="tip" role="status"><b>提示</b><span id="tipText" data-live></span><button id="tipX" aria-label="关掉提示">✕</button></div>
 <div id="stage">
   <canvas id="world" aria-label="世界：点一只动物看它，选一样工具后在地上涂"></canvas>
@@ -166,9 +169,9 @@ body{font-size:15px}.sheet:not(#all,#atlas){top:auto;left:0;width:auto;height:70
     <p class="sub">你指挥不了它们，只能动环境和规则</p>
     <nav id="chNav" aria-label="手册章节"><button data-ch="goal" aria-pressed="true">第一分钟</button><button data-ch="ops" aria-pressed="false">看懂画面</button><button data-ch="tools" aria-pressed="false">动手</button><button data-ch="evo" aria-pressed="false">演化</button><button data-ch="death" aria-pressed="false">为什么死</button><button data-ch="touch" aria-pressed="false">手机</button></nav>
     <div class="chapter on" data-ch="goal"><h3>这个世界在干什么</h3><p>没有输赢，也没有任务。它们自己吃、自己生、自己变样，也会死绝。你是看它们、偶尔推一把的人。什么都不做，它也会活下去。</p><h3>怎么玩</h3><p class="step1"><b>一</b><span>先看。顶上写着第几年、活着多少只、几大类，旁边那句是刚发生的事。</span></p><p class="step1"><b>二</b><span>点一只活物，看它吃什么、怕什么、正在干什么。再点一块空地，看那里冷不冷、旱不旱、谁待得住。</span></p><p class="step1"><b>三</b><span>在最下面选一样工具，比如“弄湿”，按住在地上涂。</span></p><p class="step1"><b>四</b><span>把速度调到 16 倍，等几年。那块地上的东西会慢慢变得和别处不一样。</span></p><h3>每个人的世界都不同</h3><p>开局可能是草甸、密林、沙漠绿洲、沼泽、冰原、浅滩，或半荒漠半森林。祖先不同，容易长出的零件也不同，所以你和朋友的世界不会长成一样。</p><p>关掉网页也没关系，世界会自动记住，下次接着活。</p></div>
-    <div class="chapter" data-ch="ops"><h3>看懂画面</h3><p>会动的是活物，成片不动的是植物。植物的颜色就是它的味道，每种活物只吃得惯几种颜色。</p><p>地面会说话：旱了开裂，湿了发青，冷了结霜，热了起砂纹。</p><p>底下那排线是谱系。一条线是一个种，越粗数量越多，断了就是没了。点一条线能看是谁。</p><h3>顶上的按钮</h3><dl><dt>改规则</dt><dd>定自然法则，比如“被咬就裂成两只”。对所有活物都算数，改了马上生效。改坏了可以恢复原样。</dd><dt>日志</dt><dd>每一代的样子和发生过的事。能快进 10 代。</dd><dt>图鉴</dt><dd>谁变成了谁。能看整棵生命树，也能存下每个种的照片。</dd><dt>引发灾难</dt><dd>亲手放一场灾难，或翻看已经灭绝的种。打开它不会让谁灭绝，要点了灾难的名字才算。</dd><dt>存档</dt><dd>存一份、读回来，或存成文件换设备。</dd><dt>新世界</dt><dd>换一个全新的世界。现在这个会自动收进存档。</dd></dl><h3>时间</h3><p>停、1 倍、4 倍、16 倍。16 倍时一年大约 6 秒。空格键可以停。</p><p>“收起”把下面的工具和谱系折起来，“全屏”只留世界。</p></div>
+    <div class="chapter" data-ch="ops"><h3>看懂画面</h3><p>会动的是活物，成片不动的是植物。植物的颜色就是它的味道，每种活物只吃得惯几种颜色。</p><p>地面会说话：旱了开裂，湿了发青，冷了结霜，热了起砂纹。</p><p>底下那排线是谱系。一条线是一个种，越粗数量越多，断了就是没了。点一条线能看是谁。</p><h3>顶上的按钮</h3><dl><dt>改规则</dt><dd>定自然法则，比如“被咬就裂成两只”。对所有活物都算数，改了马上生效。改坏了可以恢复原样。</dd><dt>日志</dt><dd>最上面是世界全貌，每十年、每换一个时代留一张。下面是每一代的样子和发生过的事。能快进 10 代。</dd><dt>图鉴</dt><dd>谁变成了谁。能看整棵生命树，也能存下每个种的照片。</dd><dt>引发灾难</dt><dd>亲手放一场灾难，或翻看已经灭绝的种。打开它不会让谁灭绝，要点了灾难的名字才算。</dd><dt>存档</dt><dd>存一份、读回来，或存成文件换设备。</dd><dt>新世界</dt><dd>换一个全新的世界。现在这个会自动收进存档。</dd></dl><h3>时间</h3><p>停、1 倍、4 倍、16 倍。16 倍时一年大约 6 秒。空格键可以停。</p><p>“看全貌”一次看到整个世界，再点一下回来；手机上是上下铺满，左右滑着看。“截图”只截世界，可以当壁纸。“收起”把下面的工具和谱系折起来，“全屏”只留世界。</p></div>
     <div class="chapter" data-ch="tools"><h3>选一样工具，在地上按住涂</h3><dl><dt>加热 / 降温</dt><dd>怕冷怕热的会走开或死掉，受得了的留下来生孩子。几代以后，那里的就变样了。</dd><dt>弄湿 / 晒干</dt><dd>湿地植物长得快。每种植物和活物都有自己喜欢的干湿。</dd><dt>照亮 / 遮暗</dt><dd>细胞和软体靠晒太阳活，植物也要光。太暗的地方谁也看不远。</dd><dt>挖沟 / 填平</dt><dd>沟把一群分成两边，各变各的。种子能飘过沟，活物过不去。</dd><dt>看</dt><dd>不用工具。点东西看说明，拖着走，滚轮放大缩小。</dd></dl></div>
-    <div class="chapter" data-ch="evo"><h3>它们是怎么变的</h3><p>一开始只有几种单细胞，晒着太阳漂。几年后细胞抱成一团，成了软体；再后来有了头和尾；再往后，什么都可能长出来。</p><p>每个孩子都像父母，但会差一点点。差得不好的饿死、冻死、被吃掉，差得正好的留下来。每一大类还有自己的脾气，爱往不同的方向长。</p><p>只换颜色不算新种。身体差得够多才算一个新的小种，差得更多，就自成一大类。</p><h3>会发生什么</h3><dl><dt>小变化</dt><dd>每 5 到 10 年一次：野火、起雾、河改道、长出新植物、别处迁来几只。</dd><dt>大事</dt><dd>每 10 到 20 年一次：冰期、大旱、大水、火山灰、瘟疫、陨石、大地裂开、疯长、变异潮、外来物种、天外来客。过后地貌和住户都会不一样。</dd><dt>时代</dt><dd>整个世界的样子会慢慢换：史前、森林、马卡龙、赛博朋克、油彩。前面慢，后面快。</dd></dl></div>
+    <div class="chapter" data-ch="evo"><h3>它们是怎么变的</h3><p>一开始只有几种单细胞，晒着太阳漂。几年后细胞抱成一团，成了软体；再后来有了头和尾；再往后，什么都可能长出来。</p><p>过了四十多年，有的满头长角，有的不止一个脑袋；六十多年，巨兽来了，大得背上能长林子；再晚一些，有东西站了起来，穿着长袍，戴着面具。越往后，一身上长的东西越多。</p><p>每个孩子都像父母，但会差一点点。差得不好的饿死、冻死、被吃掉，差得正好的留下来。每一大类还有自己的脾气，爱往不同的方向长。</p><p>只换颜色不算新种。身体差得够多才算一个新的小种，差得更多，就自成一大类。</p><h3>会发生什么</h3><dl><dt>小变化</dt><dd>每 5 到 10 年一次：野火、起雾、河改道、长出新植物、别处迁来几只。</dd><dt>大事</dt><dd>每 10 到 20 年一次：冰期、大旱、大水、火山灰、瘟疫、陨石、大地裂开、疯长、变异潮、外来物种、天外来客。过后地貌和住户都会不一样。</dd><dt>时代</dt><dd>整个世界的样子会慢慢换：史前、森林、马卡龙、赛博朋克、油彩，再往后是深海、水墨、青瓷、菌境、琥珀、极光。点顶上的“时代”可以自己选。</dd></dl></div>
     <div class="chapter" data-ch="death"><h3>死很多，该不该管</h3><p>死是平常事。顶上那句会写某个种死绝多半是因为什么。死得太多时，上面还会出现一条提示，告诉你能做什么。</p><dl><dt>饿死</dt><dd>附近没有吃得惯的植物。把植物多的地方弄湿、照亮；或在“改规则”里把“饿得多快”调低。</dd><dt>被气候熬死</dt><dd>那块地对它太冷、太热、太旱或太湿。用工具调温和一点，或等它们搬走。</dd><dt>被吃掉</dt><dd>吃肉的太多了。挖一条沟隔开，或者等猎物长出刺和壳。吃肉的没得吃，自己也会少。</dd><dt>老死</dt><dd>正常换代，不用管。</dd><dt>死于灾难</dt><dd>活下来的会占满空地，长成新样子。先看着就好。</dd><dt>死于规则</dt><dd>你定的规则太狠了。去“改规则”里删掉那条。</dd></dl><h3>死光了会怎样</h3><p>不会真的空掉。土里的孢子会醒，边上也会搬来新的。</p></div>
     <div class="chapter" data-ch="touch"><h3>手指怎么用</h3><dl><dt>双指捏合</dt><dd>放大、缩小。缩到最小能看见整片地，放到最大能看清一只眼睛。</dd><dt>单指拖动</dt><dd>挪动画面。选了工具时，是按住涂。</dd><dt>点一下</dt><dd>看活物、植物或地面的说明。</dd><dt>按钮太多</dt><dd>顶上和底下两排都可以左右滑。</dd><dt>这本手册</dt><dd>右上角的 ? 随时能打开。点小箭头可以先折起来。</dd></dl></div>
     </div></section>
@@ -198,15 +201,19 @@ body{font-size:15px}.sheet:not(#all,#atlas){top:auto;left:0;width:auto;height:70
     <h3>存过的</h3><p class="dim" id="sNone">还没有。</p><ul id="sList" data-live></ul>
     <h3>换手机、给朋友</h3><p>存成文件，到另一台设备打开这个网页，再从文件读回来。浏览器清理数据时上面的存档会没有，文件不会。</p>
     <button class="act" id="sFile">把现在存成文件</button><label class="act pick"><span>从文件读回来</span><input type="file" id="sPick"></label></section>
-  <section class="sheet" id="all" hidden aria-label="生长日志"><header><h2>生长日志</h2><span><button id="bSkip" data-live></button><button id="bFirst">第一代 / 最新</button><button data-close>关</button></span></header><ul id="logs" data-live></ul></section>
+  <section class="sheet" id="all" hidden aria-label="生长日志"><header><h2>生长日志</h2><span><button id="bSkip" data-live></button><button id="bFirst">第一代 / 最新</button><button data-close>关</button></span></header><div id="pano"><h3>世界全貌</h3><figure><img id="panoBig" alt="整个世界的样子"><figcaption><span id="panoSay" data-live></span><span><button class="act" id="panoNow">看现在的</button><button class="act" id="panoGet">存这张图</button><button class="act" id="panoGo">去看活的</button></span></figcaption></figure><p class="mine" id="panoNote" role="status" data-live></p><p class="dim" id="panoHint" data-live></p><div class="row" id="panoRow" data-live></div></div><ul id="logs" data-live></ul></section>
+  <section class="sheet" id="shot" hidden aria-label="截图"><header><h2>截图</h2><button data-close>关</button></header>
+    <p>只截世界，不带按钮和字。可以当壁纸。</p><div id="shotKinds" data-live></div><p class="mine" id="shotNote" role="status" data-live></p><img id="shotPic" alt="刚截的图" hidden></section>
+  <section class="sheet" id="era" hidden aria-label="时代"><header><h2>时代</h2><button data-close>关</button></header>
+    <p>选一个，地面、植物和活物会在一年里慢慢换过去。只换样子，不会让谁死。</p><p class="dim" id="ageNow" data-live></p><button class="act" id="ageAuto">让时代自己走</button><div id="ages" data-live></div></section>
   <div id="omen" data-live hidden><p id="omenT"></p><p id="omenS"></p></div>
   <div id="load" data-live></div>
 </div>
-<div id="bar"><div id="scroll"><span id="tools" style="display:contents" data-live></span><span class="gap"></span><i></i><span id="speeds" style="display:contents" data-live></span><i></i><button id="bLow">收起</button><button id="bWide">全屏</button></div></div>
+<div id="bar"><div id="scroll"><span id="tools" style="display:contents" data-live></span><span class="gap"></span><i></i><span id="speeds" style="display:contents" data-live></span><i></i><button id="bFit">看全貌</button><button id="bShot">截图</button><i></i><button id="bLow">收起</button><button id="bWide">全屏</button></div></div>
 <div id="river"><canvas id="tree" aria-label="谱系：每条线是一个物种，越粗数量越多"></canvas></div>
-<script src="lang.js?v=5"></script>
-<script src="sim.js?v=5"></script>
-<script src="body.js?v=5"></script>
-<script src="view.js?v=5"></script>
+<script src="lang.js?v=6"></script>
+<script src="sim.js?v=6"></script>
+<script src="body.js?v=6"></script>
+<script src="view.js?v=6"></script>
 </body>
 </html>
